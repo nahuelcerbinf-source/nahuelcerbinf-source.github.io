@@ -1,0 +1,17 @@
+TIENDA.contacto={h:'Escribinos',p:'Para consultar un color, una medida o un encargo.',datos:[['WhatsApp','221 522-6047'],['Mail','mukahomedeco@gmail.com'],['Envíos','A todo el país por Correo Argentino.'],['Cambios','Dentro de los 15 días de la compra.']]};
+TIENDA.paginas={encargos:{img:'p32b',col:'#6e4f37',ac:'#f4e3cd',h1:'Se teje para vos',p:'Casi todo se hace por encargo, así que podés pedirlo en tu color y tu medida.',cta:['Consultar un encargo','#/contacto'],nota:['El encargo como ventaja','Hoy se lee "por encargue" en el nombre de muchos productos y no se explica cómo es.'],
+ bloques:[{h:'Cómo se pide (propuesta)',lista:[['1','Elegís la pieza y nos decís color y medida.'],['2','Te confirman el precio y el plazo por WhatsApp.'],['3','Se teje y sale por Correo Argentino.']]},
+ {h:'Cuánto tarda',img:'o59',p:['Posavasos y almohadones: entre 7 y 15 días hábiles.','Alfombras: unos 10 días hábiles.','Mantas y pies de cama: entre 15 y 30 días.']},
+ {frase:'Otro color u otra medida: preguntá, que se teje a pedido.'}]},
+medidas:{img:'p13',col:'#53606d',ac:'#f4e3cd',h1:'Medidas y cuidado',p:'Para saber si entra en tu cama y cómo se mantiene.',cta:['Ver las mantas','#/'],nota:['Las dos preguntas de siempre','Hoy hay que abrir ficha por ficha para comparar medidas.'],
+ bloques:[{h:'Mantas y pies de cama',lista:[['Viena','70 x 120 cm, para el sillón o la punta de la cama.'],['La mayoría','80 x 160 cm, cruzada a los pies.'],['Con flecos, gris','80 x 190 cm, cae más a los costados.']]},
+ {h:'Almohadones',img:'a62',inv:1,p:['Hay de 40 x 40, 50 x 50, redondos de 40 y alargados.','Los tejidos traen relleno de vellón siliconado y funda que se saca para lavar.']},
+ {h:'Lavado',img:'o18',p:['La alfombra combinada va al lavarropas.','Propuesta: cargar en cada manta cómo se lava y cómo se seca.']}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia y por qué ayuda a vender.',puntos:[
+['Fuera el cartel de fábrica','Debajo del nombre dice "Escribí sobre tu marca".','La portada muestra una cama vestida con tu manta, con precio y botón.','Es lo primero que se ve: ahora genera ganas en vez de dudas.','#/'],
+['Un nombre con identidad','No hay logo, y el nombre está en la letra de la plantilla.','Propuesta: "muka" escrito con una letra cálida, hasta que tengas tu logo.','Una marca que se reconoce da confianza para pagar por adelantado.','#/'],
+['Armar la cama antes de comprar','Cada pieza se ve sola y no se sabe cuál va con cuál.','Se elige manta y almohadones, se ve la combinación y el total.','Quien venía por una pieza puede llevar tres.','#/'],
+['Medida, material y plazo a la vista','Están dentro de un párrafo, con el mail en el medio.','Cada ficha los muestra ordenados.','Con una manta de $170.000 nadie compra sin saber esto.','#/p/oslo'],
+['Nombres que se distinguen','Hay varios "Pack por 3", "Pie de cama" y "Almohadón tejido".','Cada uno dice qué es, y los colores o tamaños van en la misma ficha.','Se compara sin ir y volver.','#/p/suiza'],
+['Ordenado por categorías','96 productos en una lista, y la única categoría del menú es de mesa.','Mantas, almohadones, pufs y alfombras, mesa y pared.','Se llega a lo que se busca en un toque.','#/'],
+['El encargo, explicado','"Por encargue" aparece en el nombre y no se entiende qué implica.','Una página con los pasos y los plazos.','La espera se acepta mejor cuando se sabe de antemano.','#/encargos']]};
