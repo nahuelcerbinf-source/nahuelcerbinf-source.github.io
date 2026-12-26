@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>Taller Demo</title>
+<meta name="claude:search" content="App para talleres mecánicos: órdenes por patente, presupuesto con repuestos y mano de obra, y una página donde el cliente aprueba y sigue el arreglo. Demo interactiva en azul y blanco, con datos inventados. Orden de trabajo, seguimiento de reparación.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&family=Saira:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:light-dark(#ffffff,#0e1a24);--card:light-dark(#ffffff,#172633);--ink:light-dark(#0e1a24,#eaf4fb);--mut:light-dark(#4f6272,#a0b6c6);--line:light-dark(#d2dee7,#2d4152);--soft:light-dark(#e8f1f8,#22374a);--pri:light-dark(#075f9e,#7cc8ff);--band:#0b4f82;--ok:light-dark(#0d7a4a,#5fd39b);--bad:light-dark(#b3261e,#ff9a8f);--wait:light-dark(#f3c14b,#f3c14b);--pri-ink:light-dark(#fff,#0e1a24);--band-ink:#fff;--f:"Saira";--ft:"Saira Semi Condensed"}
+:root{color-scheme:light dark;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--ft),var(--f),system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:26px}h3{font-size:17px;line-height:1.3}p{margin:0}
+.top{background:var(--band);color:var(--band-ink)}
+.top>div,main,footer{max-width:1080px;margin:auto;padding-inline:16px}
+.top>div{display:flex;align-items:end;gap:16px;padding-top:22px}
+.top h1{font-size:clamp(28px,6vw,44px)}.top p{margin:6px 0 20px;max-width:46ch}
+.top svg{width:clamp(92px,24vw,200px);height:auto;margin-left:auto;flex:none;display:block}
+nav{background:var(--band);position:sticky;top:0;z-index:5}
+nav div{max-width:1080px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--band-ink);text-decoration:none;padding:11px 14px;border-radius:12px 12px 0 0;font-weight:600}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding-block:24px 40px;display:grid;gap:18px}
+main>*{min-width:0}
+.mut{color:var(--mut)}.sm{font-size:14px}.b{font-weight:600}.r{text-align:right}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1 1 140px}.end{margin-left:auto}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);list-style:none;margin:0;padding:0}
+.list>li{padding:14px 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.list>li+li{border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.nums div{border-top:3px solid var(--ink);padding-top:8px}.nums b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--ft),var(--f)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--card)}.tag.bad{background:var(--bad);color:var(--card)}.tag.wait{background:var(--wait);color:#241a00}
+button,.btn{font:600 16px/1.2 var(--f),system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+button:disabled{opacity:.45;cursor:default}button.txt{border:0;background:none;padding-inline:6px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.pick button{justify-content:space-between;text-align:left;padding:14px 16px;font-weight:500}.pick small{display:block;color:var(--mut);font-size:14px}
+.hrs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px}.days button{flex:none;flex-direction:column;gap:0;min-width:66px}
+.on:not(a){background:var(--pri)!important;color:var(--pri-ink)!important;border-color:var(--pri)!important}.on small{color:inherit!important}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+.chk input{width:20px;min-height:20px;accent-color:var(--pri)}
+input,select,textarea{font:16px/1.3 var(--f),system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--mut);background:var(--card);color:var(--ink)}
+form{display:grid;gap:14px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog>div{display:grid;gap:14px}
+.msg{background:var(--soft);border-radius:4px 16px 16px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
+.empty{border:1px dashed var(--mut);border-radius:var(--r);padding:28px 16px;text-align:center;color:var(--mut)}
+footer{padding-block:18px 28px;border-top:1px solid var(--line);display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:14px}
+@media(max-width:480px){nav div{gap:0;justify-content:space-between}nav a{padding-inline:8px;font-size:15px}}
+@media(max-width:480px){.nums{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;line-height:1.3}.nums div b{font-size:22px}.dias{width:100%}.dias button{flex:1}.busca{flex-basis:100%}}
+@media(min-width:900px){.tablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.tablero .grid{grid-template-columns:minmax(0,1fr)}}
+.tablero{display:grid;gap:20px}
+.pat{border:2px solid var(--ink);border-radius:6px;padding:1px 8px;font-weight:700;letter-spacing:.06em}.pasos{list-style:none;margin:0;padding:0}.pasos li{position:relative;padding:0 0 18px 32px;color:var(--mut)}.pasos li::before{content:'';position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);background:var(--card);z-index:1}.pasos li:not(:last-child)::after{content:'';position:absolute;left:11px;top:8px;bottom:-6px;width:2px;background:var(--line)}.pasos .ya,.pasos .ahora{color:var(--ink)}.pasos .ya::before{background:var(--ok);border-color:var(--ok)}.pasos .ahora{font-weight:700}.pasos .ahora::before{background:var(--pri);border-color:var(--pri)}
+</style></head><body>
+<header class="top"><div><div><h1>Taller Demo</h1><p>El presupuesto por escrito y el cliente sabiendo cómo va su auto.</p></div><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 74q2-16 18-18l22-3 20-20q5-5 12-5h38q8 0 13 6l16 19 24 5q13 3 13 17v11H14z" fill="#e94f37"/><path d="M14 80h176v6H14z" fill="#b63524"/><path d="M66 52l15-15q3-3 7-3h12v18zM108 34h16q5 0 8 4l11 14h-35z" fill="#cfe9fa"/><rect x="4" y="100" width="192" height="8" fill="#7fb2d6"/><rect x="92" y="106" width="16" height="14" fill="#5a8fb5"/><g fill="#0e1a24"><circle cx="52" cy="86" r="16"/><circle cx="152" cy="86" r="16"/></g><g fill="#c7d3dc"><circle cx="52" cy="86" r="7"/><circle cx="152" cy="86" r="7"/></g></svg></div></header>
+<nav aria-label="Secciones"><div></div></nav>
+<main></main>
+<footer><span>Demo de Nahuel, La Plata. Negocio, personas y precios inventados.</span><button class="txt" data-a="reiniciar">Reiniciar la demo</button></footer>
+<dialog></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+// Kit común de las demos: datos en el navegador de cada visitante, pestañas, ventanas y mensajes.
+const $ = (s, e = document) => e.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const plata = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("es-AR");
+const p2 = (n) => String(n).padStart(2, "0");
+const iso = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const aFecha = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const hoy = () => iso(new Date());
+const masDias = (s, n) => { const d = aFecha(s); d.setDate(d.getDate() + n); return iso(d); };
+const masMes = (s) => { const d = aFecha(s), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+const difDias = (a, b) => Math.round((aFecha(b) - aFecha(a)) / 864e5);
+const corta = (s) => { const [, m, d] = s.split("-"); return `${+d}/${+m}`; };
+const larga = (s) => { const t = aFecha(s).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }); return t[0].toUpperCase() + t.slice(1); };
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const numero = (v) => { const t = String(v).trim(), n = Number((/,|^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "") : t).replace(",", ".") || "x"); return Number.isFinite(n) ? n : NaN; };
+
+let S, UI = {};
+const clave = () => "demo-" + APP.id + "-1";
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(clave())); } catch { S = null; }
+  // Si nadie la usó, los ejemplos se rearman para que siempre arranquen en el día de hoy.
+  if (!S || (!S.usada && S.dia !== hoy())) S = { dia: hoy(), usada: false, ...APP.inicio() };
+}
+function guardar() { S.usada = true; try { localStorage.setItem(clave(), JSON.stringify(S)); } catch { /* sin almacenamiento: dura lo que dura la visita */ } }
+function vista() { const h = location.hash.slice(1); return APP.vistas.some((v) => v[0] === h) ? h : APP.vistas[0][0]; }
+function pintar() {
+  $("nav div").innerHTML = APP.vistas.map(([k, t]) => `<a href="#${k}" class="${k === vista() ? "on" : ""}" ${k === vista() ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  const foco = document.activeElement?.id, pos = document.activeElement?.selectionStart;
+  $("main").innerHTML = APP[vista()]();
+  const el = foco && document.getElementById(foco);
+  if (el && $("main").contains(el)) { el.focus(); try { el.setSelectionRange(pos, pos); } catch { /* campo sin cursor */ } }
+}
+let reloj;
+function aviso(t) { const e = $("#toast"); e.textContent = t; e.hidden = false; clearTimeout(reloj); reloj = setTimeout(() => (e.hidden = true), 3200); }
+function abrir(html) { const d = $("dialog"); d.innerHTML = `<div>${html}<button type="button" data-a="cerrar">Cerrar</button></div>`; if (!d.open) d.showModal(); }
+function cerrar() { if ($("dialog").open) $("dialog").close(); }
+/** Muestra el mensaje listo. El enlace deja elegir el contacto: los teléfonos de la demo son inventados. */
+function mensaje(para, texto) {
+  UI.texto = texto;
+  abrir(`<h2>Mensaje para ${esc(para)}</h2><p class="msg">${esc(texto)}</p>
+  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Abrir WhatsApp</a><button data-a="copiar">Copiar</button></div>
+  <p class="sm mut">En la app real se abre directo el chat del cliente.</p>`);
+}
+const A = {
+  cerrar,
+  copiar: async () => { try { await navigator.clipboard.writeText(UI.texto); aviso("Mensaje copiado"); } catch { aviso("No se pudo copiar. Seleccioná el texto."); } },
+  reiniciar: () => { try { localStorage.removeItem(clave()); } catch { /* nada que borrar */ } S = null; UI = {}; cargar(); pintar(); aviso("Volvieron los datos de ejemplo"); },
+};
+const F = {};
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b); });
+document.addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; F[f.dataset.f](Object.fromEntries(new FormData(f, e.submitter)), f); });
+addEventListener("hashchange", () => { cerrar(); pintar(); scrollTo(0, 0); });
+const medios = `<label>Medio de pago<select name="medio" id="medio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label>`;
+const listo = () => { cargar(); pintar(); };
+
+const PASOS = ["Ingresó", "Presupuestado", "En reparación", "Listo", "Entregado"];
+const APP = { id: "taller", vistas: [["taller", "Taller"], ["seguimiento", "Lo que ve el cliente"]],
+  inicio: () => ({ ordenes: [
+    { id: "o1", pat: "AB123CD", auto: "Gol Trend 2015", cli: "Marcela Ponce", falla: "Ruido al frenar", paso: 1, ing: masDias(hoy(), -1), items: [["Pastillas delanteras", 48000, "r"], ["Rectificar discos", 35000, "m"], ["Mano de obra", 42000, "m"]], dias: 2, vale: masDias(hoy(), 4) },
+    { id: "o2", pat: "OPQ456", auto: "Corsa 2009", cli: "Sergio Leiva", falla: "No arranca en frío", paso: 0, ing: hoy(), items: [], dias: 1 },
+    { id: "o3", pat: "AE789FG", auto: "Kangoo 2020", cli: "Panadería Demo", falla: "Service de 60.000 km", paso: 2, ing: masDias(hoy(), -2), items: [["Aceite y filtros", 96000, "r"], ["Mano de obra", 38000, "m"]], dias: 1, vale: hoy(), ok: masDias(hoy(), -1) },
+    { id: "o4", pat: "NRT321", auto: "Fiesta 2014", cli: "Pablo Cáceres", falla: "Pierde agua", paso: 3, ing: masDias(hoy(), -4), items: [["Bomba de agua", 71000, "r"], ["Mano de obra", 55000, "m"]], dias: 2, vale: masDias(hoy(), 1), ok: masDias(hoy(), -3) }] }) };
+const ord = (id) => S.ordenes.find((o) => o.id === id), tot = (o) => o.items.reduce((s, i) => s + i[1], 0), norma = (p) => p.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const tabla = (o) => `<ul class="list">${o.items.map((i) => `<li class="sm"><span class="grow">${esc(i[0])}</span><span class="mut">${i[2] === "r" ? "Repuesto" : "Mano de obra"}</span><b class="num">${plata(i[1])}</b></li>`).join("")}<li><b class="grow">Total</b><b class="num" style="font-size:20px">${plata(tot(o))}</b></li></ul>`;
+APP.taller = () => { const v = S.ordenes.filter((o) => o.paso < 4), h = S.ordenes.filter((o) => o.paso === 4);
+  return `<div class="row"><h2 class="grow">${v.length} ${v.length === 1 ? "auto" : "autos"} en el taller</h2><button class="pri" data-a="nueva">Ingresar un auto</button></div>
+  ${v.length ? "" : `<p class="empty">No hay autos en el taller.</p>`}
+  <div class="tablero">${[0, 1, 2, 3].map((p) => { const l = v.filter((o) => o.paso === p); return l.length ? `<section style="display:grid;gap:10px"><h3>${["Para revisar", "Esperando el OK del cliente", "En reparación", "Listos para retirar"][p]} (${l.length})</h3><div class="grid">${l.map((o) => `<article class="card" style="display:grid;gap:10px"><div class="row"><span class="pat">${esc(o.pat)}</span><b>${esc(o.auto)}</b></div><p>${esc(o.falla)}<br><span class="sm mut">${esc(o.cli)}, ingresó el ${corta(o.ing)}</span></p>${o.no ? `<p class="tag bad" style="justify-self:start">Rechazó el presupuesto</p>` : ""}${o.items.length ? `<b class="num" style="font-size:22px">${plata(tot(o))}</b>` : ""}
+    <div class="row">${[`<button class="pri" data-a="presu" data-v="${o.id}">Armar presupuesto</button>`, `<button class="pri" data-a="enviar" data-v="${o.id}">${o.no ? "Reenviar" : "Enviar al cliente"}</button><button data-a="presu" data-v="${o.id}">Editar</button>`, `<button class="pri" data-a="termine" data-v="${o.id}">Está listo</button>`, `<button class="pri" data-a="entrega" data-v="${o.id}">Cobrar y entregar</button><button data-a="avisar" data-v="${o.id}">Avisar</button>`][p]}<button class="txt" data-a="mirar" data-v="${esc(o.pat)}">Ver como cliente</button></div></article>`).join("")}</div></section>` : ""; }).join("")}</div>
+  ${h.length ? `<h3>Entregados</h3><ul class="list">${h.slice().reverse().map((o) => `<li><span class="pat">${esc(o.pat)}</span><span class="grow">${esc(o.auto)}, ${esc(o.falla)}<span class="sm mut"><br>Entregado el ${corta(o.sale)}. Garantía hasta el ${corta(masDias(o.sale, 30))}</span></span><b class="num ok">${plata(tot(o))}</b></li>`).join("")}</ul>` : ""}`; };
+APP.seguimiento = () => { const o = S.ordenes.filter((o) => o.pat === UI.pat).at(-1);
+  return `<form class="card row" data-f="buscar"><label class="grow">Patente<input id="pat" name="pat" required value="${esc(UI.pat ?? "")}" placeholder="AB123CD" autocapitalize="characters" autocomplete="off"></label><button class="pri" style="align-self:end">Ver mi auto</button></form>
+  ${!UI.pat ? `<p class="mut">Probá con AB123CD (tiene un presupuesto para aprobar) o NRT321 (está listo).</p>` : !o ? `<p class="empty">No encontramos esa patente.</p>` : `<div class="two"><section class="card" style="display:grid;gap:16px"><div><h2>${esc(o.auto)}</h2><p class="mut">${esc(o.falla)}</p></div><ol class="pasos">${PASOS.map((p, i) => `<li class="${i < o.paso ? "ya" : i === o.paso ? "ahora" : ""}" ${i === o.paso ? 'aria-current="step"' : ""}>${p}${i === o.paso && i === 2 ? `<span class="sm mut"> desde el ${corta(o.ok)}, demora ${o.dias} ${o.dias === 1 ? "día" : "días"}</span>` : ""}</li>`).join("")}</ol></section>
+  <section style="display:grid;gap:12px">${o.items.length ? `<h2>${o.ok ? "Trabajo aprobado" : "Presupuesto"}</h2>${tabla(o)}${o.ok ? "" : `<p class="sm">Demora ${o.dias} ${o.dias === 1 ? "día" : "días"}. Precio válido hasta el ${corta(o.vale)}. Garantía del trabajo: 30 días.</p>${o.no ? `<p class="b">Lo rechazaste. El taller te va a contactar.</p>` : o.vale < hoy() ? `<p class="b">Se venció. Pedile al taller que lo actualice.</p>` : `<div class="row"><button class="pri" data-a="aprobar" data-v="${o.id}">Aprobar ${plata(tot(o))}</button><button data-a="rechazar" data-v="${o.id}">No, gracias</button></div>`}`}` : `<p class="empty">Todavía lo estamos revisando. Te avisamos cuando esté el presupuesto.</p>`}</section></div>`}`; };
+const renglon = (i = ["", "", "r"]) => `<div class="row item"><input name="que" class="grow" style="width:auto" placeholder="Repuesto o trabajo" aria-label="Detalle" value="${esc(i[0])}"><select name="tipo" aria-label="Tipo" style="width:128px"><option value="r">Repuesto</option><option value="m" ${i[2] === "m" ? "selected" : ""}>Mano de obra</option></select><input name="precio" inputmode="decimal" placeholder="$" aria-label="Precio" style="width:104px;text-align:right" value="${i[1]}"></div>`;
+const link = (o) => `Podés ver el detalle y seguir el arreglo en nuestra página con la patente ${o.pat}.`;
+Object.assign(A, {
+  nueva: () => abrir(`<h2>Ingresar un auto</h2><form data-f="nueva"><label>Patente<input id="npat" name="pat" required minlength="6" maxlength="9" autocapitalize="characters"></label><label>Auto<input id="nauto" name="auto" required maxlength="50" placeholder="Gol Trend 2015"></label><label>Cliente<input id="ncli" name="cli" required maxlength="60"></label><label>Qué le pasa<textarea id="nfalla" name="falla" required maxlength="200" rows="2"></textarea></label><button class="pri">Ingresar</button></form>`),
+  presu: (v) => { const o = ord(v); abrir(`<h2>Presupuesto ${esc(o.pat)}</h2><form data-f="presu"><input type="hidden" name="id" value="${o.id}"><div id="items" style="display:grid;gap:12px">${(o.items.length ? o.items : [undefined, ["Mano de obra", "", "m"]]).map((i) => renglon(i)).join("")}</div><button type="button" data-a="mas">Agregar renglón</button><label>Días de demora<input id="dias" name="dias" inputmode="numeric" required value="${o.dias}"></label><button class="pri">Guardar presupuesto</button></form>`); },
+  mas: () => $("#items").insertAdjacentHTML("beforeend", renglon()),
+  enviar: (v) => { const o = ord(v); if (o.no) { o.no = false; o.vale = masDias(hoy(), 5); guardar(); pintar(); } mensaje(o.cli, `Hola! Ya revisamos tu ${o.auto} (${o.pat}).\n\n${o.items.map((i) => `${i[0]}: ${plata(i[1])}`).join("\n")}\n\nTotal: ${plata(tot(o))}\nDemora: ${o.dias} ${o.dias === 1 ? "día" : "días"}. Válido hasta el ${corta(o.vale)}. Garantía: 30 días.\n\n${link(o)} ¿Lo hacemos?`); },
+  termine: (v) => { const o = ord(v); o.paso = 3; guardar(); pintar(); A.avisar(v); },
+  avisar: (v) => { const o = ord(v); mensaje(o.cli, `Hola! Tu ${o.auto} (${o.pat}) ya está listo para retirar. Total: ${plata(tot(o))}. ¡Te esperamos!`); },
+  entrega: (v) => { const o = ord(v); o.paso = 4; o.sale = hoy(); guardar(); pintar(); aviso(`Cobrado ${plata(tot(o))} y entregado`); },
+  mirar: (v) => { UI.pat = v; location.hash = "seguimiento"; },
+  aprobar: (v) => { const o = ord(v); o.paso = 2; o.ok = hoy(); guardar(); pintar(); aviso("Aprobado. El taller ya lo ve."); },
+  rechazar: (v) => { ord(v).no = true; guardar(); pintar(); },
+});
+Object.assign(F, {
+  buscar: (d) => { UI.pat = norma(d.pat); pintar(); },
+  nueva: (d) => { const pat = norma(d.pat); if (S.ordenes.some((o) => o.pat === pat && o.paso < 4)) return aviso("Esa patente ya está en el taller"); S.ordenes.push({ id: nuevoId(), pat, auto: d.auto.trim(), cli: d.cli.trim(), falla: d.falla.trim(), paso: 0, ing: hoy(), items: [], dias: 1 }); guardar(); cerrar(); pintar(); },
+  presu: (d, f) => { const items = [...f.querySelectorAll(".item")].map((r) => [r.children[0].value.trim(), numero(r.children[2].value || "x"), r.children[1].value]).filter((i) => i[0] || i[1]); const ok = items.filter((i) => i[0] && i[1] > 0), dias = numero(d.dias);
+    const usados = [...f.querySelectorAll(".item")].filter((r) => r.children[2].value.trim() || (r.children[0].value.trim() && r.children[0].value.trim() !== "Mano de obra")).length;
+    if (!ok.length || ok.length < usados) return aviso("Completá el detalle y el precio de cada renglón"); if (!(dias > 0)) return aviso("Poné los días de demora");
+    const o = ord(d.id); Object.assign(o, { items: ok, dias, paso: 1, no: false, vale: masDias(hoy(), 5) }); guardar(); cerrar(); pintar(); A.enviar(o.id); },
+});
+
+
+listo();
+}
+</script></body></html>

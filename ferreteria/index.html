@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>Ferretería Demo</title>
+<meta name="claude:search" content="App para ferreterías: arma presupuestos con cantidades sueltas, actualiza precios por proveedor sin perder margen y lleva la cuenta corriente de los clientes. Demo interactiva en amarillo y negro, con datos inventados. Presupuestador, fiado digital.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:light-dark(#ffffff,#17181a);--card:light-dark(#ffffff,#232528);--ink:light-dark(#17181a,#f4f4f0);--mut:light-dark(#5b5e63,#b2b5ba);--line:light-dark(#d8dade,#3b3e43);--soft:light-dark(#f1f2f3,#303337);--pri:light-dark(#17181a,#ffcd00);--band:#ffcd00;--ok:light-dark(#0d7a4a,#5fd39b);--bad:light-dark(#b3261e,#ff9a8f);--wait:light-dark(#ff9d2e,#ff9d2e);--pri-ink:light-dark(#fff,#17181a);--band-ink:#17181a;--f:"Barlow";--ft:"Barlow Condensed"}
+:root{color-scheme:light dark;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--ft),var(--f),system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:26px}h3{font-size:17px;line-height:1.3}p{margin:0}
+.top{background:var(--band);color:var(--band-ink)}
+.top>div,main,footer{max-width:1080px;margin:auto;padding-inline:16px}
+.top>div{display:flex;align-items:end;gap:16px;padding-top:22px}
+.top h1{font-size:clamp(28px,6vw,44px)}.top p{margin:6px 0 20px;max-width:46ch}
+.top svg{width:clamp(92px,24vw,200px);height:auto;margin-left:auto;flex:none;display:block}
+nav{background:var(--band);position:sticky;top:0;z-index:5}
+nav div{max-width:1080px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--band-ink);text-decoration:none;padding:11px 14px;border-radius:12px 12px 0 0;font-weight:600}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding-block:24px 40px;display:grid;gap:18px}
+main>*{min-width:0}
+.mut{color:var(--mut)}.sm{font-size:14px}.b{font-weight:600}.r{text-align:right}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1 1 140px}.end{margin-left:auto}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);list-style:none;margin:0;padding:0}
+.list>li{padding:14px 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.list>li+li{border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.nums div{border-top:3px solid var(--ink);padding-top:8px}.nums b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;font-family:var(--ft),var(--f)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--card)}.tag.bad{background:var(--bad);color:var(--card)}.tag.wait{background:var(--wait);color:#241a00}
+button,.btn{font:600 16px/1.2 var(--f),system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+button:disabled{opacity:.45;cursor:default}button.txt{border:0;background:none;padding-inline:6px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.pick button{justify-content:space-between;text-align:left;padding:14px 16px;font-weight:500}.pick small{display:block;color:var(--mut);font-size:14px}
+.hrs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px}.days button{flex:none;flex-direction:column;gap:0;min-width:66px}
+.on:not(a){background:var(--pri)!important;color:var(--pri-ink)!important;border-color:var(--pri)!important}.on small{color:inherit!important}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+.chk input{width:20px;min-height:20px;accent-color:var(--pri)}
+input,select,textarea{font:16px/1.3 var(--f),system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--mut);background:var(--card);color:var(--ink)}
+form{display:grid;gap:14px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog>div{display:grid;gap:14px}
+.msg{background:var(--soft);border-radius:4px 16px 16px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;width:max-content;max-width:calc(100vw - 32px)}
+.empty{border:1px dashed var(--mut);border-radius:var(--r);padding:28px 16px;text-align:center;color:var(--mut)}
+footer{padding-block:18px 28px;border-top:1px solid var(--line);display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:14px}
+@media(max-width:480px){nav div{gap:0;justify-content:space-between}nav a{padding-inline:8px;font-size:15px}}
+@media(max-width:480px){.nums{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;line-height:1.3}.nums div b{font-size:22px}.dias{width:100%}.dias button{flex:1}.busca{flex-basis:100%}}
+@media(min-width:900px){.tablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.tablero .grid{grid-template-columns:minmax(0,1fr)}}
+.tablero{display:grid;gap:20px}
+.top h1,h2{letter-spacing:.005em}h2{font-size:30px}
+</style></head><body>
+<header class="top"><div><div><h1>Ferretería Demo</h1><p>Presupuestos al instante, listas al día y la cuenta de cada cliente.</p></div><svg viewBox="0 0 200 120" aria-hidden="true"><g transform="rotate(-24 70 90)"><rect x="58" y="34" width="18" height="100" rx="7" fill="#a4582a"/><rect x="70" y="34" width="6" height="100" fill="#7d3f1a"/><path d="M34 14h50q16 0 20 14l-14 4q-4-4-10-4H34z" fill="#3b3f45"/><path d="M34 14h50q8 0 13 4H34z" fill="#6c727a"/></g><g transform="translate(150 68)"><path d="M0-36 31-18v36L0 36-31 18v-36z" fill="#8a9098"/><path d="M0-36 31-18v36L0 36z" fill="#6c727a"/><circle r="16" fill="#17181a"/><circle r="16" fill="none" stroke="#b9bec5" stroke-width="3"/></g></svg></div></header>
+<nav aria-label="Secciones"><div></div></nav>
+<main></main>
+<footer><span>Demo de Nahuel, La Plata. Negocio, personas y precios inventados.</span><button class="txt" data-a="reiniciar">Reiniciar la demo</button></footer>
+<dialog></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+// Kit común de las demos: datos en el navegador de cada visitante, pestañas, ventanas y mensajes.
+const $ = (s, e = document) => e.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const plata = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("es-AR");
+const p2 = (n) => String(n).padStart(2, "0");
+const iso = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const aFecha = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const hoy = () => iso(new Date());
+const masDias = (s, n) => { const d = aFecha(s); d.setDate(d.getDate() + n); return iso(d); };
+const masMes = (s) => { const d = aFecha(s), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+const difDias = (a, b) => Math.round((aFecha(b) - aFecha(a)) / 864e5);
+const corta = (s) => { const [, m, d] = s.split("-"); return `${+d}/${+m}`; };
+const larga = (s) => { const t = aFecha(s).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }); return t[0].toUpperCase() + t.slice(1); };
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const numero = (v) => { const t = String(v).trim(), n = Number((/,|^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "") : t).replace(",", ".") || "x"); return Number.isFinite(n) ? n : NaN; };
+
+let S, UI = {};
+const clave = () => "demo-" + APP.id + "-1";
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(clave())); } catch { S = null; }
+  // Si nadie la usó, los ejemplos se rearman para que siempre arranquen en el día de hoy.
+  if (!S || (!S.usada && S.dia !== hoy())) S = { dia: hoy(), usada: false, ...APP.inicio() };
+}
+function guardar() { S.usada = true; try { localStorage.setItem(clave(), JSON.stringify(S)); } catch { /* sin almacenamiento: dura lo que dura la visita */ } }
+function vista() { const h = location.hash.slice(1); return APP.vistas.some((v) => v[0] === h) ? h : APP.vistas[0][0]; }
+function pintar() {
+  $("nav div").innerHTML = APP.vistas.map(([k, t]) => `<a href="#${k}" class="${k === vista() ? "on" : ""}" ${k === vista() ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  const foco = document.activeElement?.id, pos = document.activeElement?.selectionStart;
+  $("main").innerHTML = APP[vista()]();
+  const el = foco && document.getElementById(foco);
+  if (el && $("main").contains(el)) { el.focus(); try { el.setSelectionRange(pos, pos); } catch { /* campo sin cursor */ } }
+}
+let reloj;
+function aviso(t) { const e = $("#toast"); e.textContent = t; e.hidden = false; clearTimeout(reloj); reloj = setTimeout(() => (e.hidden = true), 3200); }
+function abrir(html) { const d = $("dialog"); d.innerHTML = `<div>${html}<button type="button" data-a="cerrar">Cerrar</button></div>`; if (!d.open) d.showModal(); }
+function cerrar() { if ($("dialog").open) $("dialog").close(); }
+/** Muestra el mensaje listo. El enlace deja elegir el contacto: los teléfonos de la demo son inventados. */
+function mensaje(para, texto) {
+  UI.texto = texto;
+  abrir(`<h2>Mensaje para ${esc(para)}</h2><p class="msg">${esc(texto)}</p>
+  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Abrir WhatsApp</a><button data-a="copiar">Copiar</button></div>
+  <p class="sm mut">En la app real se abre directo el chat del cliente.</p>`);
+}
+const A = {
+  cerrar,
+  copiar: async () => { try { await navigator.clipboard.writeText(UI.texto); aviso("Mensaje copiado"); } catch { aviso("No se pudo copiar. Seleccioná el texto."); } },
+  reiniciar: () => { try { localStorage.removeItem(clave()); } catch { /* nada que borrar */ } S = null; UI = {}; cargar(); pintar(); aviso("Volvieron los datos de ejemplo"); },
+};
+const F = {};
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b); });
+document.addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; F[f.dataset.f](Object.fromEntries(new FormData(f, e.submitter)), f); });
+addEventListener("hashchange", () => { cerrar(); pintar(); scrollTo(0, 0); });
+const medios = `<label>Medio de pago<select name="medio" id="medio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label>`;
+const listo = () => { cargar(); pintar(); };
+
+const APP = { id: "ferreteria", vistas: [["mostrador", "Presupuesto"], ["precios", "Precios"], ["cuentas", "Cuenta corriente"]], vale: 3,
+  inicio: () => ({
+    arts: [["Cadena galvanizada 5 mm", "metro", "Metales del Sur", 2100, 60], ["Tornillo autoperforante", "unidad", "Metales del Sur", 28, 120], ["Tornillo autoperforante x100", "caja", "Metales del Sur", 2300, 55], ["Cable unipolar 2,5 mm", "metro", "Eléctrica Oeste", 520, 60], ["Térmica bipolar 20 A", "unidad", "Eléctrica Oeste", 9800, 45], ["Caño PVC 110 x 4 m", "unidad", "Sanitarios Plaza", 14500, 40], ["Codo PVC 110", "unidad", "Sanitarios Plaza", 1900, 60], ["Teflón 3/4", "rollo", "Sanitarios Plaza", 650, 80], ["Látex interior 10 l", "balde", "Pinturas Ruta 2", 31000, 38], ["Rodillo 22 cm", "unidad", "Pinturas Ruta 2", 4200, 55]].map(([n, u, prov, costo, margen], i) => ({ id: "a" + i, n, u, prov, costo, margen })),
+    carro: [{ id: "a5", c: 2 }, { id: "a6", c: 3 }, { id: "a0", c: 3.5 }], cliente: "c0",
+    clientes: [{ id: "c0", n: "Raúl (plomero)", movs: [{ dia: masDias(hoy(), -12), que: "Caños y codos", m: 84000 }, { dia: masDias(hoy(), -5), que: "Pago", m: -40000 }] }, { id: "c1", n: "Obra calle 60", movs: [{ dia: masDias(hoy(), -20), que: "Látex y rodillos", m: 152000 }] }, { id: "c2", n: "Silvia (electricista)", movs: [] }], cambios: [] }) };
+const art = (id) => S.arts.find((a) => a.id === id), precio = (a) => { const p = a.costo * (1 + a.margen / 100); return p < 500 ? Math.ceil(p / 5) * 5 : Math.ceil(p / 50) * 50; };
+const cant = (n) => n.toLocaleString("es-AR", { maximumFractionDigits: 2 }), saldo = (c) => c.movs.reduce((s, m) => s + m.m, 0), cli = (id) => S.clientes.find((c) => c.id === id);
+const sub = (l) => Math.round(precio(art(l.id)) * l.c), total = () => S.carro.reduce((s, l) => s + sub(l), 0);
+const filtra = () => { const q = (UI.q ?? "").toLowerCase().split(/\s+/); return S.arts.filter((a) => q.every((w) => (a.n + " " + a.prov).toLowerCase().includes(w))); };
+const busca = `aria-label="Buscar artículo" placeholder="Buscar: codo, cable, látex…"`;
+APP.mostrador = () => `<div class="two"><section style="display:grid;gap:12px"><h2>Artículos</h2><input id="buscar" data-buscar ${busca} value="${esc(UI.q)}"><ul class="list">${filtra().map((a) => `<li><span class="grow">${esc(a.n)}<span class="sm mut"> por ${a.u}</span></span><b class="num">${plata(precio(a))}</b><button data-a="suma" data-v="${a.id}" aria-label="Agregar ${esc(a.n)}">Agregar</button></li>`).join("") || "<li class='mut'>No hay artículos con ese nombre.</li>"}</ul></section>
+  <section class="card" style="display:grid;gap:14px"><h2>Presupuesto</h2>${S.carro.length ? `<ul style="list-style:none;margin:0;padding:0;display:grid;gap:12px">${S.carro.map((l) => { const a = art(l.id); return `<li class="row"><span class="grow">${esc(a.n)}<span class="sm mut"><br>${plata(precio(a))} por ${a.u}</span></span><input id="c-${a.id}" data-cant="${a.id}" inputmode="decimal" value="${cant(l.c)}" style="width:78px;text-align:right" aria-label="Cantidad de ${esc(a.n)}"><b class="num r" style="width:88px" id="s-${a.id}">${plata(sub(l))}</b><button class="txt" data-a="quita" data-v="${a.id}">Quitar</button></li>`; }).join("")}</ul>
+  <div class="row"><span class="grow">Vale hasta el ${corta(masDias(hoy(), APP.vale))}</span><b style="font-size:28px" class="num" id="total">${plata(total())}</b></div>
+  <label>Cliente<select id="cliente" data-cliente>${S.clientes.map((c) => `<option value="${c.id}" ${c.id === S.cliente ? "selected" : ""}>${esc(c.n)}${saldo(c) > 0 ? `, debe ${plata(saldo(c))}` : ""}</option>`).join("")}</select></label>
+  <div class="row"><button class="pri" data-a="manda">Enviar por WhatsApp</button><button data-a="anota">Llevó: anotar en cuenta</button></div>` : `<p class="empty">Agregá artículos de la lista.</p>`}</section></div>`;
+APP.precios = () => { const pr = [...new Set(S.arts.map((a) => a.prov))]; return `<div class="two"><form class="card" data-f="sube"><h2>Llegó una lista nueva</h2><label>Proveedor<select id="prov" name="prov">${pr.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label><label>Aumento del costo (%)<input id="pct" name="pct" inputmode="decimal" required value="8"></label><button class="pri">Ver cómo quedan</button></form>
+  <div class="card" style="display:grid;gap:10px"><h2>Últimos cambios</h2>${S.cambios.length ? S.cambios.slice().reverse().map((c, i) => `<p class="row"><span class="grow">${corta(c.dia)}: ${esc(c.prov)}, ${c.pct > 0 ? "+" : ""}${cant(c.pct)} %</span>${i ? "" : `<button data-a="deshace">Deshacer</button>`}</p>`).join("") : `<p class="mut">Todavía no cargaste aumentos.</p>`}</div></div>
+  <input id="buscar" data-buscar ${busca} value="${esc(UI.q)}"><ul class="list">${filtra().map((a) => `<li><span class="grow">${esc(a.n)}<span class="sm mut"><br>${esc(a.prov)}. Costo ${plata(a.costo)}, margen ${cant(a.margen)} %</span></span><b class="num">${plata(precio(a))}</b><button data-a="edita" data-v="${a.id}">Editar</button></li>`).join("")}</ul>`; };
+APP.cuentas = () => { const l = S.clientes.slice().sort((a, b) => saldo(b) - saldo(a)); return `<div class="row"><h2 class="grow">Te deben ${plata(l.reduce((s, c) => s + Math.max(0, saldo(c)), 0))}</h2><button data-a="nuevoCli">Nuevo cliente</button></div>${l.map((c) => `<ul class="list"><li><b class="grow">${esc(c.n)}</b><b class="num ${saldo(c) > 0 ? "bad" : "ok"}">${saldo(c) > 0 ? "Debe " + plata(saldo(c)) : saldo(c) < 0 ? "A favor " + plata(-saldo(c)) : "Al día"}</b>${saldo(c) > 0 ? `<button data-a="reclama" data-v="${c.id}">Avisar</button><button class="pri" data-a="paga" data-v="${c.id}">Anotar pago</button>` : ""}</li>${c.movs.slice(-5).reverse().map((m) => `<li class="sm"><span class="num">${corta(m.dia)}</span><span class="grow">${esc(m.que)}</span><span class="num ${m.m < 0 ? "ok" : ""}">${plata(m.m)}</span></li>`).join("")}</ul>`).join("")}`; };
+const detalle = () => S.carro.map((l) => `${cant(l.c)} ${art(l.id).u === "unidad" ? "" : art(l.id).u + " de "}${art(l.id).n}: ${plata(sub(l))}`).join("\n");
+Object.assign(A, {
+  suma: (v) => { const l = S.carro.find((l) => l.id === v); l ? l.c++ : S.carro.push({ id: v, c: 1 }); guardar(); pintar(); aviso("Agregado al presupuesto"); },
+  quita: (v) => { S.carro = S.carro.filter((l) => l.id !== v); guardar(); pintar(); },
+  manda: () => mensaje(cli(S.cliente).n, `Presupuesto de Ferretería Demo\n\n${detalle()}\n\nTotal: ${plata(total())}\nPrecio válido hasta el ${corta(masDias(hoy(), APP.vale))}.`),
+  anota: () => { const c = cli(S.cliente), t = total(); if (!t) return; c.movs.push({ dia: hoy(), que: S.carro.map((l) => art(l.id).n).join(", "), m: t }); S.carro = []; guardar(); pintar(); aviso(`${c.n} debe ${plata(saldo(c))}`); },
+  aplica: () => { const { prov, pct } = UI.lista; for (const a of S.arts) if (a.prov === prov) a.costo = a.costo * (1 + pct / 100); S.cambios.push({ dia: hoy(), prov, pct }); guardar(); cerrar(); pintar(); aviso("Precios actualizados"); },
+  deshace: () => { const c = S.cambios.pop(); for (const a of S.arts) if (a.prov === c.prov) a.costo = a.costo / (1 + c.pct / 100); guardar(); pintar(); aviso("Volvieron los precios anteriores"); },
+  edita: (v) => { const a = art(v); abrir(`<h2>${esc(a.n)}</h2><form data-f="edita"><input type="hidden" name="id" value="${a.id}"><label>Costo<input id="costo" name="costo" inputmode="decimal" required value="${Math.round(a.costo * 100) / 100}"></label><label>Margen (%)<input id="margen" name="margen" inputmode="decimal" required value="${a.margen}"></label><button class="pri">Guardar</button></form>`); },
+  paga: (v) => { const c = cli(v); abrir(`<h2>Pago de ${esc(c.n)}</h2><p>Debe <b>${plata(saldo(c))}</b>.</p><form data-f="paga"><input type="hidden" name="id" value="${c.id}"><label>Cuánto paga<input id="monto" name="monto" inputmode="decimal" required value="${saldo(c)}"></label>${medios}<button class="pri">Anotar pago</button></form>`); },
+  reclama: (v) => { const c = cli(v); mensaje(c.n, `Hola! Te paso el saldo de tu cuenta en Ferretería Demo: ${plata(saldo(c))} al ${corta(hoy())}. Cuando puedas, pasá o transferí. ¡Gracias!`); },
+  nuevoCli: () => abrir(`<h2>Nuevo cliente</h2><form data-f="cliente"><label>Nombre<input id="n" name="n" required minlength="2" maxlength="60"></label><button class="pri">Guardar</button></form>`),
+});
+Object.assign(F, {
+  sube: (d) => { const pct = numero(d.pct); if (!(pct > -90 && pct < 500) || !pct) return aviso("Poné un porcentaje, por ejemplo 8"); UI.lista = { prov: d.prov, pct }; abrir(`<h2>${esc(d.prov)}: ${pct > 0 ? "+" : ""}${cant(pct)} %</h2><ul class="list">${S.arts.filter((a) => a.prov === d.prov).map((a) => `<li class="sm"><span class="grow">${esc(a.n)}</span><s class="mut num">${plata(precio(a))}</s><b class="num">${plata(precio({ ...a, costo: a.costo * (1 + pct / 100) }))}</b></li>`).join("")}</ul><p class="sm mut">El margen de cada artículo se mantiene.</p><button class="pri" data-a="aplica">Actualizar precios</button>`); },
+  edita: (d) => { const c = numero(d.costo), m = numero(d.margen); if (!(c > 0) || !(m >= 0)) return aviso("Revisá el costo y el margen"); Object.assign(art(d.id), { costo: c, margen: m }); guardar(); cerrar(); pintar(); },
+  paga: (d) => { const c = cli(d.id), m = numero(d.monto); if (!(m > 0)) return aviso("Poné cuánto paga"); c.movs.push({ dia: hoy(), que: `Pago (${d.medio.toLowerCase()})`, m: -m }); guardar(); cerrar(); pintar(); aviso(saldo(c) > 0 ? `Queda debiendo ${plata(saldo(c))}` : "Cuenta al día"); },
+  cliente: (d) => { S.clientes.push({ id: nuevoId(), n: d.n.trim(), movs: [] }); guardar(); cerrar(); pintar(); },
+});
+document.addEventListener("input", (e) => { const t = e.target;
+  if (t.matches("[data-buscar]")) { UI.q = t.value; pintar(); }
+  if (t.dataset.cant) { const n = numero(t.value), l = S.carro.find((l) => l.id === t.dataset.cant); if (n >= 0) { l.c = n; guardar(); $("#s-" + l.id).textContent = plata(sub(l)); $("#total").textContent = plata(total()); } } });
+document.addEventListener("change", (e) => { if (e.target.matches("[data-cliente]")) { S.cliente = e.target.value; guardar(); } });
+
+
+listo();
+}
+</script></body></html>
