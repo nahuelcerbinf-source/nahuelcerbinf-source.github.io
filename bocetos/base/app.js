@@ -121,7 +121,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(d.ir){e.preventDefault();const f=()=>$('#'+d.ir)?.scrollIntoView();if($('#'+d.ir))f();else{location.hash='#/';setTimeout(f,80)}}
  else if(t.id=='ver'){document.body.classList.add('notas');$('#oc').hidden=false;location.hash='#/'}
  else if(t.id=='oc'){document.body.classList.remove('notas');t.hidden=true}
- else if(t.id=='mn'){const on=$('nav').classList.toggle('ab');t.setAttribute('aria-expanded',on)}
+ else if(t.id=='mn'){$('#av').hidden=true;const on=$('nav').classList.toggle('ab');t.setAttribute('aria-expanded',on)}
  else if(t.id=='ab'||t.id=='ver-c'||'ver' in d)abrir();
  else if('xa' in d)$('#av').hidden=true;
  else if(t.id=='pagar'){$('#car').close();location.hash='#/compra'}
