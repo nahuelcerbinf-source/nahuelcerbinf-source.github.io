@@ -160,9 +160,7 @@ details.tj{max-width:none;padding:0 18px}.sale .env{padding-top:0}
 @media (max-width:820px){.op .w{display:flex}.ops-r{gap:12px}.ops-r figure{width:290px;min-height:220px;padding:22px 20px}.op .ops-r blockquote{font-size:20px}}
 /* ---- original, renovada y cambios ---- */
 .modo{display:flex;background:#ffffff26;border-radius:99px;padding:3px}.aviso .modo button{border:0;padding:5px 15px;min-height:32px;color:#fff}.aviso .modo button[aria-pressed=true]{background:#fff;color:var(--caja)}
-.aviso #sig{background:#fff;color:var(--caja);padding:5px 15px}.aviso [hidden]{display:none}
 .orig-on header,.orig-on footer,.orig-on #ver-c,.orig-on .cup,.orig-on #av{display:none!important}
 .og{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;padding:12px 18px;background:#ececec;color:#222;font:500 15px/1.4 system-ui,sans-serif}.og>div{display:flex;gap:8px}.og button{border:1px solid #777;border-radius:99px;padding:5px 15px;min-height:34px;color:#222}.og button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
 .orig img{display:block;width:100%;max-width:1366px;height:auto;margin:auto}
-.notas #vista{counter-reset:cambio}.notas .nt{counter-increment:cambio;border-width:2px;border-radius:10px;scroll-margin:120px}.notas .nt:before{content:"Cambio " counter(cambio);display:inline-block;background:var(--guinda);color:#fff;border-radius:99px;padding:2px 11px;font-weight:600;font-size:13px;margin-bottom:6px}.notas .nt.este{box-shadow:0 0 0 5px #ffd84d}
 @media (max-width:820px){:root{--barra:104px}.aviso{flex-wrap:wrap;gap:6px 10px;padding:7px 14px}.aviso>span{flex:1}.modo{order:3;width:100%}.aviso .modo button{flex:1;padding:5px 4px}.og{padding:12px 16px}}
