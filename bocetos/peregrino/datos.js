@@ -113,26 +113,27 @@ const TIENDA={hoy:'el Passion Fruit',
   "puntaje": "5,0",
   "cuantas": "67 reseñas en Google",
   "url": "https://www.google.com/maps/place/Peregrino+Coffee+Roasters/@-31.4312872,-64.1924768,17z",
-  "lista": [
-   {
-    "cita": "Volveré muchas veces más a probar todos los café que producen",
-    "de": "Julia Zanetti, en Google",
-    "col": "#24574a",
-    "ac": "#d8f0a8"
-   },
-   {
-    "t": "Cuenta que fue por un café rico y se encontró con mucho más: uno de los dueños le explicó todo en detalle.",
-    "de": "Resumen de la reseña de Mariano Jure en Google",
-    "col": "#8d2f43",
-    "ac": "#ffd6c4"
-   },
-   {
-    "t": "Probó un café en grano black honey con unas cookies recién horneadas. Destaca la calidad y la atención.",
-    "de": "Resumen de la reseña de Sofía Cipolletta en Google",
-    "col": "#3a2d66",
-    "ac": "#d9ccff"
-   }
-  ],
+  "lista": [["Mariano Jure", "Fue por un café rico y se encontró con mucho más: Nico, uno de los dueños, le explicó todo en detalle."],
+   ["Julia Zanetti", "Piensa volver muchas veces hasta probar todos los cafés. La comida, casera y muy rica."],
+   ["Sofia Cipolletta", "Merendó con su pareja un black honey y cookies recién horneadas. Destaca la calidad."],
+   ["Christian Martinez", "Un lugar acogedor, con la tostadora a la vista. Dice que es el mejor café que probaron."],
+   ["Ambar Belen", "Fue a desayunar y quedó encantada con el lugar y con la familia que atiende."],
+   ["Ramiro Delgado", "Le gustaron el lugar, el café y la atención."],
+   ["Mariana Rocio Suárez", "Rico café y mucha amabilidad. Lo recomienda."],
+   ["Alejandro Gomez", "Lo elige para tomar café colombiano de alta calidad en Nueva Córdoba, atendido en familia."],
+   ["María DR", "Muy buena atención y café. Ya dijo que vuelve."],
+   ["Cristian Ferreira", "Café y panadería muy ricos, atendidos por Nicolás y Ruth."],
+   ["Milagros Quintana", "Dice que es la mejor atención que recibió. Café y comida caseros."],
+   ["Sofia Giuliana Poggi", "Se nota que a los dueños les apasiona el café y que la pases bien."],
+   ["Facundo Batalla", "Café, trato y lugar, todo muy bueno. Ve el esfuerzo de los dueños."],
+   ["Lourdes Encina", "Le sorprendió la calidad del café colombiano y lo amables que son."],
+   ["Noelia Torres", "Recomienda todo, pero el café es su favorito."],
+   ["Cintia Rodas", "Le encantó ir a compartirlo con amigos y familia."],
+   ["Franco Matías Peña", "Se queda con el café y con los laminados."],
+   ["Francisco Daniel Armas", "Muy rico el café, y los dueños tienen buena onda."],
+   ["Michelle Quiñones", "Un lugar tranquilo, con un café espectacular."],
+   ["Alejandra Saavedra", "Todo muy rico y muy bien atendida."]],
+  fuente:"Google",pie:"20 de las 67 reseñas, contadas en pocas palabras. Completas, en Google.",pal:[["#8a4b00", "#ffd257"], ["#24574a", "#d8f0a8"], ["#8d2f43", "#ffd6c4"], ["#5b2146", "#ffc6df"], ["#a02c25", "#ffd9b8"], ["#a3344f", "#ffe0a6"], ["#6b3a17", "#ffd59a"], ["#3a2d66", "#d9ccff"], ["#0b0b0b", "#fcd116"]],
   "nota": [
    "Tenés 5,0 en Google y no se ve",
    "Son 67 reseñas, y la tienda no las nombra. Son tu mejor argumento para quien todavía no te conoce."
