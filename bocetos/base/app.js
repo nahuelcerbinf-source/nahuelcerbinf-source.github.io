@@ -11,8 +11,10 @@ const ki=p=>sel[p.id]??p.def;
 const D=(()=>{const a=new Date(Date.now()-3*36e5),d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())),o=[];
  while(o.length<5){d.setUTCDate(d.getUTCDate()+1);const k=d.toISOString().slice(5,10);if(d.getUTCDay()%6&&!['12-25','01-01'].includes(k))o.push({s:['dom','lun','mar','mié','jue','vie','sáb'][d.getUTCDay()],n:d.getUTCDate()+'/'+(d.getUTCMonth()+1)})}return o})();
 
-const ops=(p,k)=>p.op?`<div><p class="et">${p.op}${p.ej?EJ('Propuesta'):''}</p><div class="ops">${p.v.map((v,i)=>`<button data-op="${i}" aria-pressed="${i==k}">${v.t}</button>`).join('')}</div></div>`:'';
-const card=p=>`<article class="p" ${pinta(p)}><div class="im">${im(p.img[0],p.n)}</div><div class="tx"><h3><a href="#/p/${p.id}">${p.n}</a></h3><p class="c">${p.corta}</p><p class="pr">${p.v.length>1&&p.v[0].p!=p.v[1].p?'Desde ':''}${plata(Math.min(...p.v.map(v=>v.p)))}</p></div></article>`;
+const ops=(p,k)=>p.op?`<div><p class="et">${p.op}${p.ej?EJ('Propuesta'):''}</p><div class="ops">${p.v.map((v,i)=>`<button data-op="${i}" aria-pressed="${i==k}">${v.t}${v.no?' <small>sin stock</small>':''}</button>`).join('')}</div></div>`:'';
+const agotado=p=>p.v.every(v=>v.no),gustos=p=>p.gusto?`<p class="gu">${p.gusto.map(g=>`<span>${g}</span>`).join('')}</p>`:'';
+const ahorro=(p,v)=>v.x&&p.v[0].p*v.x>v.p?`Ahorrás ${plata(p.v[0].p*v.x-v.p)} contra ${v.x} x ${p.v[0].n}`:'';
+const card=p=>`<article class="p" ${pinta(p)}><div class="im">${im(p.img[0],p.n)}${p.num?`<span class="num">${p.num}</span>`:''}${agotado(p)?'<span class="ago">Sin stock</span>':''}</div><div class="tx"><h3><a href="#/p/${p.id}">${p.n}</a></h3><p class="c">${p.corta}</p>${gustos(p)}<p class="pr">${(x=>(new Set(x).size>1?'Desde ':'')+plata(Math.min(...x)))(p.v.filter(v=>!v.no||agotado(p)).map(v=>v.p))}</p></div></article>`;
 
 /* ---- armador de caja: sabores uno por uno ---- */
 const caja=p=>cajas[p.id]??=[],tope=p=>p.v[ki(p)].u;
@@ -23,8 +25,8 @@ const sabores=p=>`<div class="sabores">${T.sabores.map((s,i)=>{const n=caja(p).f
 const cierre=p=>{const v=p.v[ki(p)],f=v.u-caja(p).length;return `<div class="cierre"><b>${f?`Caja ${v.t}: te ${f==1?'falta':'faltan'} ${f}`:`Caja ${v.t} completa`}</b><button class="btn" data-hadd ${f?'disabled':''}>Agregar al carrito, ${plata(v.p)}</button></div>`};
 
 /* ---- portada ---- */
-function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>Agregar la caja de ${v.n}</button>`;
-return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${cta}${nota(...T.hero.nota)}</div>`}
+function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>${T.hero.cta||'Agregar la caja de'} ${v.n}</button>`;
+return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${T.hero.prod?`<p class="et hp">${T.hero.prod}</p>`:''}${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}${cta}${nota(...T.hero.nota)}</div>`}
 const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op"><div class="w">${R.puntaje?`<div class="nota5"><strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">Leerlas en Google</a></div>`:''}
 <div class="giro" role="group" aria-label="Opiniones"><div class="ops-r">${R.lista.map((r,i)=>`<figure ${i==giro?'':'hidden'} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')}</div>${R.lista.length>1?`<div class="pun">${R.lista.map((r,i)=>`<button data-giro="${i}" aria-label="Opinión ${i+1}" aria-pressed="${i==giro}"></button>`).join('')}</div>`:''}</div>
 ${nota(...R.nota)}</div></section>`};
@@ -34,6 +36,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const
 const home=()=>`<div class="hero ${P[0].arma?'con-caja':''}" id="hero" ${pinta(P[0])}>${hero()}</div><div class="cinta"></div>
 ${P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</h2><p class="baj">${T.bSabores}</p>${nota(...T.nSabores)}<div id="gs">${sabores(P[0])+cierre(P[0])}</div></div></section>`:''}
 <div class="w datos">${T.datos.map(d=>`<p><b>${d[0]}</b><span>${d[1]}</span></p>`).join('')}</div>
+${T.extra?T.extra():''}
 <section id="productos" style="padding-top:26px"><div class="w"><h2>${T.tProductos}</h2>${nota(...T.nProductos,'sep')}<div class="filtros">${T.cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')}</div><div class="g">${P.filter(p=>cat=='todo'||p.cat==cat).map(card).join('')}</div></div></section>
 ${resena()}
 <section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}" target="_blank" rel="noopener">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>
@@ -43,30 +46,30 @@ ${resena()}
 const E=T.envio,zona=()=>E.cps[env.cp],opcion=()=>zona().tabs[env.tab][env.op];
 const envios=()=>`<div class="env"><div class="cp"><span>Entregas para el CP: <b>${zona().cp}</b> ${EJ('Ejemplo')}</span><button class="lk" data-cp>Cambiar CP</button></div>
 <div class="tabs"><button data-tab="0" aria-pressed="${env.tab==0}">🏠 Envío a domicilio</button><button data-tab="1" aria-pressed="${env.tab==1}">📦 Retiro o sucursal</button></div>
-${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-pressed="${env.op==i}"><i></i><span><b>${o.n}</b><small>${o.d}</small></span><b>${o.p?plata(o.p):'Gratis'}</b></button>`).join('')}<p class="ay">${E.aclara}</p></div>`;
+${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-pressed="${env.op==i}"><i></i><span><b>${o.n}</b><small>${o.d}</small></span><b>${o.p?plata(o.p):o.p===0?'Gratis':'A definir'}</b></button>`).join('')}<p class="ay">${E.aclara}</p></div>`;
 
 /* ---- ficha ---- */
-function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!p.arma||caja(p).length==v.u;
+function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
 return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
 <div class="co" ${pinta(p)}>
-<div class="tj lleno pre"><h1>${p.n}</h1><p class="precio">${plata(v.p)}</p><p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
+<div class="tj lleno pre"><h1>${p.n}</h1>${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
 ${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
 ${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p>${armador(p)}${sabores(p)}</div>`:''}
 ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
-<div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${lleno?'Agregar al carrito':'Completá la caja'}</button></div>
+<div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>
 <div class="tj lleno"><h2>Llevá más y pagá menos ${EJ()}</h2><p class="su">${T.suCantidad}</p><div class="lv">${T.cantidad.map(([n,d],i,a)=>`<div class="${i==a.length-1?'mj':''}"><span>Llevando ${n}${i==a.length-1?' o más':''}</span><strong>${d}% OFF</strong><span>Total ${n} u.</span><b>${plata(v.p*n*(1-d/100))}</b><s>${plata(v.p*n)}</s><button data-lv="${n}" ${lleno?'':'disabled'} aria-label="Agregar ${n} unidades">Agregar ${n}</button></div>`).join('')}</div></div>
 ${E?`<details class="tj sale"><summary>🚚 ¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>📦 ¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
 ${nota('Qué cambia en este producto',p.nota)}${nota('Lo que decidís vos',T.decidis)}
-<div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p></div>
+<div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p>${p.ficha?`<dl class="fic">${p.ficha.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</div>
 <div class="tj dato"><b>Qué trae</b><p>${p.trae}</p></div>
 <div class="dos">${T.dos.map(d=>`<div class="tj dato"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('')}</div></div></div></div>
 ${resena()}<section><div class="w"><h2 style="margin-bottom:24px">${T.tMas}</h2><div class="g rel">${P.filter(x=>x!=p).slice(0,4).map(card).join('')}</div></div></section>
-<div class="fija" ${pinta(p)}><b>${plata(v.p*cant)}</b><button class="btn" data-add ${lleno?'':'disabled'}>${lleno?'Agregar al carrito':'Completá la caja'}</button></div>`}
+<div class="fija" ${pinta(p)}><b>${plata(v.p*cant)}</b><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>`}
 
 /* ---- cuentas del carrito ---- */
 const precio=b=>prod(b.id).v[b.k].p*(b.promo?1-T.sumar.off/100:1),unidades=()=>carro.reduce((a,b)=>a+b.q,0);
-function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.reduce((a,b)=>a+(b.promo?0:precio(b)*b.q),0),sub=carro.reduce((a,b)=>a+precio(b)*b.q,0),o=off(n),des=Math.round(base*o/100),en=E?opcion().p:0;return {o,sub,des,en,tot:sub-des+en}}
-const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):'Gratis'):'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
+function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.reduce((a,b)=>a+(b.promo?0:precio(b)*b.q),0),sub=carro.reduce((a,b)=>a+precio(b)*b.q,0),o=off(n),des=Math.round(base*o/100),en=E?opcion().p||0:0;return {o,sub,des,en,tot:sub-des+en}}
+const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):opcion().p===0?'Gratis':'A definir'):'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
 const detalle=b=>{const p=prod(b.id),v=p.v[b.k];return `${v.n?`<small>${v.n}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
 const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
@@ -110,6 +113,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(d.q){cant=Math.max(1,cant+ +d.q);$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(p.v[ki(p)].p*cant)}
  else if(d.f){$('#gr').innerHTML=im(d.f,p.n,'eager');$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b==t))}
  else if(d.giro)girar(+d.giro);
+ else if(d.capa!=null){$$('[data-capa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.capa==d.capa));$('#zc').innerHTML=T.capa(+d.capa)}
  else if('cp' in d){env={cp:(env.cp+1)%E.cps.length,tab:env.tab,op:0};verEnvios()}
  else if(d.tab){env.tab=+d.tab;env.op=0;verEnvios()}
  else if(d.eo){env.op=+d.eo;verEnvios()}

@@ -1,0 +1,658 @@
+const TIENDA={
+ "nombre": "Nández Alfajores",
+ "real": "https://nandezalfajores.mitiendanube.com/",
+ "transferencia": 5,
+ "cantidad": [
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   4,
+   15
+  ]
+ ],
+ "pagos": "Se paga online, con los medios que ya tiene la tienda",
+ "suCantidad": "Para compartir, regalar o llevar de viaje. Podés combinar cajas.",
+ "decidis": "El descuento por transferencia y los de cantidad son ejemplos. Se cargan los tuyos, y si no querés alguno, se saca.",
+ "sumar": {
+  "id": "bocaditos",
+  "off": 10
+ },
+ "hero": {
+  "img": "sur12b",
+  "h1": "Seis sabores. Hechos en San Rafael.",
+  "p": "Alfajores artesanales de Mendoza, para compartir o regalar.",
+  "prod": "Chocolate negro, chocolate blanco, maní, nuez, coco y membrillo",
+  "cta": "Agregar la caja de",
+  "nota": [
+   "La caja más completa, lista para comprar",
+   "Hoy la portada abre con fotos y hay que bajar para ver un precio. Acá se elige el tamaño y se compra ahí mismo."
+  ]
+ },
+ "datos": [
+  [
+   "Envíos a todo el país",
+   "Con Andreani, a domicilio o a un punto de retiro"
+  ],
+  [
+   "4,9 en Google",
+   "Con 127 reseñas"
+  ],
+  [
+   "Llevando la x12 ahorrás",
+   "Sale $1.000 menos que dos cajas de 6"
+  ]
+ ],
+ "envio": {
+  "aclara": "Precios que daba la tienda el 26/12/2026 para una caja surtida x12. Cambian con el destino y el peso.",
+  "cuando": "Se envía con Andreani a todo el país. La fecha de llegada la calcula el correo según tu código postal.",
+  "cps": [
+   {
+    "cp": "1900, La Plata",
+    "tabs": [
+     [
+      {
+       "n": "Andreani a domicilio",
+       "d": "Envío estándar",
+       "p": 10969
+      }
+     ],
+     [
+      {
+       "n": "Punto de retiro",
+       "d": "Lo buscás cerca de tu casa",
+       "p": 8433
+      }
+     ]
+    ]
+   },
+   {
+    "cp": "5000, Córdoba",
+    "tabs": [
+     [
+      {
+       "n": "Andreani a domicilio",
+       "d": "Envío estándar",
+       "p": 10969
+      }
+     ],
+     [
+      {
+       "n": "Punto de retiro",
+       "d": "Lo buscás cerca de tu casa",
+       "p": 8433
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "tProductos": "Elegí tu caja",
+ "nProductos": [
+  "De 21 productos a 14",
+  "Las cajas x6 y x12 del mismo alfajor estaban separadas. Juntas, la lista se recorre rápido y no parece repetida."
+ ],
+ "tMas": "Otras cajas",
+ "dos": [
+  [
+   "Envíos",
+   "A todo el país, con Andreani."
+  ],
+  [
+   "Quién los hace",
+   "Nández, en San Rafael, Mendoza. Elaboración artesanal."
+  ]
+ ],
+ "resenas": {
+  "puntaje": "4,9",
+  "cuantas": "127 reseñas en Google",
+  "url": "https://www.google.com/maps/place/N%C3%A1ndez+Alfajores+Artesanales/@-34.6341094,-68.3498247,17z",
+  "lista": [
+   {
+    "t": "Los pone entre los mejores alfajores y chocolates de Mendoza. Destaca que son artesanales de verdad, la presentación y el precio.",
+    "de": "Resumen de la reseña de Germán Berra en Google",
+    "col": "#7f2c02",
+    "ac": "#ffd98a"
+   },
+   {
+    "t": "Para quien va de vacaciones a San Rafael, dice que son una parada obligada, y que no tienen comparación con los de las excursiones.",
+    "de": "Resumen de la reseña de Fabián Moreno en Google",
+    "col": "#5a1238",
+    "ac": "#ffc2dc"
+   },
+   {
+    "t": "Recorrió varios lugares buscando alfajores y se quedó con estos: mucha variedad y muy buen chocolate.",
+    "de": "Resumen de la reseña de Rodrigo L en Google",
+    "col": "#2f5122",
+    "ac": "#e2f07c"
+   }
+  ],
+  "nota": [
+   "127 reseñas que la tienda no muestra",
+   "Tenés 4,9 en Google. Quien entra desde otra provincia no te conoce, y esto es lo que más confianza le da."
+  ]
+ },
+ "franja": {
+  "img": [
+   "s1"
+  ],
+  "h": "El alfajor que se llevan de San Rafael",
+  "p": "Elaborados de forma artesanal, con ingredientes de calidad y combinaciones propias, como el malbec o el mendocino de nuez y miel.",
+  "b": "Verlos en Instagram",
+  "url": "https://instagram.com/nandezalfajores",
+  "nota": [
+   "De dónde sos, bien a la vista",
+   "El que viajó a San Rafael quiere volver a comerlos en su casa. Ese es tu cliente online, y esta parte le habla a él."
+  ]
+ },
+ "faq": [
+  [
+   "¿Hacen envíos?",
+   "Sí, a todo el país con Andreani. Podés recibirlo en tu casa o buscarlo en un punto de retiro."
+  ],
+  [
+   "¿Qué diferencia hay entre surtidos y especiales?",
+   "Los surtidos traen los seis sabores de siempre. Los especiales son malbec, frutos rojos y mendocino, de nuez y miel."
+  ],
+  [
+   "¿Cuánto duran?",
+   "Esta respuesta la completás vos. Hoy la tienda no lo dice, y es lo primero que se pregunta quien los compra para regalar."
+  ],
+  [
+   "¿Dónde están?",
+   "En San Rafael, Mendoza. En Google figura Los Alelíes 675."
+  ]
+ ],
+ "cats": [
+  [
+   "todo",
+   "Todo"
+  ],
+  [
+   "clasicos",
+   "Clásicos"
+  ],
+  [
+   "especiales",
+   "Especiales"
+  ],
+  [
+   "dulces",
+   "Conitos y chocolates"
+  ],
+  [
+   "combos",
+   "Combos"
+  ]
+ ],
+ "productos": [
+  {
+   "id": "surtidos",
+   "n": "Surtidos",
+   "col": "#7f2c02",
+   "ac": "#ffd98a",
+   "cat": "clasicos",
+   "corta": "Los seis sabores en una caja",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 14000,
+     "i": "sur12"
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 27000,
+     "i": "sur12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "sur12",
+    "sur6",
+    "s1"
+   ],
+   "d": "Los seis sabores de la casa: tres con baño de chocolate negro y tres con baño blanco.",
+   "trae": "En la caja x6, uno de cada sabor. En la x12, dos de cada uno: chocolate negro, chocolate blanco, maní, nuez, coco y membrillo.",
+   "nota": "Hoy la x6 y la x12 son dos productos separados. Además se ven 12 cuotas de $3.996, que suman $47.952 por una caja de $27.000: conviene no mostrar esa cuota.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "malbec",
+   "n": "Malbec",
+   "col": "#5a1238",
+   "ac": "#ffc2dc",
+   "cat": "especiales",
+   "corta": "Dulce de leche y corazón de malbec",
+   "v": [
+    {
+     "t": "",
+     "n": "6 alfajores",
+     "p": 16000,
+     "i": "malbec"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "malbec",
+    "esp12"
+   ],
+   "d": "Galleta de cacao, dulce de leche y corazón de malbec, con baño de chocolate semiamargo.",
+   "trae": "6 alfajores de malbec.",
+   "nota": "En Google, tus clientes nombran al Malbec y al Dubai entre los preferidos. Hoy no se destacan del resto."
+  },
+  {
+   "id": "pistacho-dubai",
+   "n": "Pistacho Dubai",
+   "col": "#2f5122",
+   "ac": "#e2f07c",
+   "cat": "especiales",
+   "corta": "Corazón de pistacho crocante",
+   "v": [
+    {
+     "t": "",
+     "n": "6 alfajores",
+     "p": 22500,
+     "i": "dub4"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "dub4",
+    "dub3",
+    "dub2",
+    "dub1"
+   ],
+   "d": "Alfajor de chocolate con dulce de leche y corazón de pistacho crocante, con baño semiamargo.",
+   "trae": "6 alfajores de pistacho.",
+   "nota": "La foto del corte es la mejor que tenés y hoy es la tercera del carrusel. Acá va primera."
+  },
+  {
+   "id": "especiales",
+   "n": "Especiales",
+   "col": "#8b1f2e",
+   "ac": "#ffd3b5",
+   "cat": "especiales",
+   "corta": "Malbec, frutos rojos y mendocino",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 16000,
+     "i": "esp6",
+     "no": 1
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 31000,
+     "i": "esp12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "esp12",
+    "esp6"
+   ],
+   "d": "Tres alfajores con baño negro: corazón de malbec, corazón de frutos rojos y el mendocino, de nuez y miel con dulce de leche.",
+   "trae": "Dos de cada variedad en la x6 y cuatro en la x12.",
+   "nota": "La x6 estaba sin stock el 26/12 y la x12 sí había. Juntas en una sola página, la venta no se pierde.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "clasicos-negros",
+   "n": "Clásicos negros",
+   "col": "#3a1a0a",
+   "ac": "#ffce8a",
+   "cat": "clasicos",
+   "corta": "Chocolate, dulce de leche y baño negro",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 14000,
+     "i": "cla12"
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 27000,
+     "i": "cla12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "cla12",
+    "cla6"
+   ],
+   "d": "El de siempre: alfajor de chocolate relleno de dulce de leche, bañado en chocolate negro.",
+   "trae": "6 o 12 alfajores clásicos negros.",
+   "nota": "Dos productos que pasan a ser uno, con el tamaño a un toque.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "blanco-y-negro",
+   "n": "Blanco y negro",
+   "col": "#5b4636",
+   "ac": "#fff0cf",
+   "cat": "clasicos",
+   "corta": "Mitad baño blanco, mitad baño negro",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 14000,
+     "i": "byn12"
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 27000,
+     "i": "byn12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "byn12",
+    "byn6"
+   ],
+   "d": "Alfajores de chocolate y dulce de leche, mitad con baño blanco y mitad con baño negro.",
+   "trae": "Mitad y mitad, en caja de 6 o de 12.",
+   "nota": "Es la caja fácil para regalar cuando no sabés qué le gusta al otro.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "surtidos-blancos",
+   "n": "Surtidos blancos",
+   "col": "#96610f",
+   "ac": "#fff1c4",
+   "cat": "clasicos",
+   "corta": "Chocolate, nuez y membrillo",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 14000,
+     "i": "blan12"
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 27000,
+     "i": "blan12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "blan12",
+    "s2"
+   ],
+   "d": "Tres sabores con baño blanco: chocolate con dulce de leche, nuez con dulce de leche, y membrillo.",
+   "trae": "Dos de cada uno en la x6 y cuatro en la x12.",
+   "nota": "Ahora cuenta qué sabores trae desde la tarjeta.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "surtidos-negros",
+   "n": "Surtidos negros",
+   "col": "#4a2204",
+   "ac": "#ffb765",
+   "cat": "clasicos",
+   "corta": "Chocolate, maní y coco",
+   "v": [
+    {
+     "t": "x6",
+     "n": "6 alfajores",
+     "p": 14000,
+     "i": "neg12"
+    },
+    {
+     "t": "x12",
+     "n": "12 alfajores",
+     "p": 27000,
+     "i": "neg12",
+     "x": 2
+    }
+   ],
+   "def": 1,
+   "img": [
+    "neg12",
+    "s4"
+   ],
+   "d": "Tres sabores con baño negro: chocolate, maní y coco, todos con dulce de leche.",
+   "trae": "Dos de cada uno en la x6 y cuatro en la x12.",
+   "nota": "Ahora cuenta qué sabores trae desde la tarjeta.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "conitos",
+   "n": "Conitos",
+   "col": "#6d3b05",
+   "ac": "#ffe08a",
+   "cat": "dulces",
+   "corta": "Dulce de leche y chocolate negro",
+   "v": [
+    {
+     "t": "x4",
+     "n": "4 conitos",
+     "p": 9500,
+     "i": "con4"
+    },
+    {
+     "t": "x12",
+     "n": "12 conitos",
+     "p": 25000,
+     "i": "con12",
+     "x": 3
+    }
+   ],
+   "def": 1,
+   "img": [
+    "con12",
+    "con4"
+   ],
+   "d": "Conitos de dulce de leche bañados en chocolate negro.",
+   "trae": "4 o 12 conitos.",
+   "nota": "La caja de 12 sale $3.500 menos que tres de 4. Es un buen argumento y hoy no se dice.",
+   "op": "Tamaño"
+  },
+  {
+   "id": "bocaditos",
+   "n": "Bocaditos",
+   "col": "#7a4a1c",
+   "ac": "#ffe9c2",
+   "cat": "dulces",
+   "corta": "Dulce de leche, chocolate y frutos secos",
+   "v": [
+    {
+     "t": "",
+     "n": "12 bocaditos",
+     "p": 17000,
+     "i": "boca"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "boca"
+   ],
+   "d": "Seis de chocolate blanco con nuez y seis de chocolate negro con almendras, rellenos de dulce de leche.",
+   "trae": "12 bocaditos surtidos.",
+   "nota": "Funciona bien para sumar en el carrito, como hace Para Campeones."
+  },
+  {
+   "id": "tableta",
+   "n": "Tableta de chocolate",
+   "col": "#3d3f63",
+   "ac": "#ffdf9e",
+   "cat": "dulces",
+   "corta": "150 g, elegí la combinación",
+   "v": [
+    {
+     "t": "Blanco con oreo",
+     "n": "Blanco con oreo",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Con leche y oreo",
+     "n": "Con leche y oreo",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Semiamargo con frutos secos",
+     "n": "Semiamargo con frutos secos",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Blanco con frutos secos",
+     "n": "Blanco con frutos secos",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Semiamargo con almendras",
+     "n": "Semiamargo con almendras",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Blanco con almendras",
+     "n": "Blanco con almendras",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Semiamargo con arándanos",
+     "n": "Semiamargo con arándanos",
+     "p": 7500,
+     "i": "tableta"
+    },
+    {
+     "t": "Blanco con arándanos",
+     "n": "Blanco con arándanos",
+     "p": 7500,
+     "i": "tableta"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "tableta"
+   ],
+   "d": "Tabletas de 150 g. Los frutos secos son maní, almendras y nueces.",
+   "trae": "Una tableta de 150 g.",
+   "nota": "Hoy las ocho combinaciones están en una lista desplegable. Acá se ven todas juntas.",
+   "op": "Combinación"
+  },
+  {
+   "id": "tableton",
+   "n": "Tabletón",
+   "col": "#5c2f52",
+   "ac": "#ffd0ea",
+   "cat": "dulces",
+   "corta": "200 g, tres combinaciones",
+   "v": [
+    {
+     "t": "Blanco con oreo",
+     "n": "Blanco con oreo",
+     "p": 9800,
+     "i": "tableton"
+    },
+    {
+     "t": "Semiamargo con frutos secos",
+     "n": "Semiamargo con frutos secos",
+     "p": 9800,
+     "i": "tableton"
+    },
+    {
+     "t": "Con leche y maní",
+     "n": "Con leche y maní",
+     "p": 9800,
+     "i": "tableton"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "tableton"
+   ],
+   "d": "Tabletón de 200 g. El semiamargo lleva maní, nueces y almendras.",
+   "trae": "Un tabletón de 200 g.",
+   "nota": "Va al lado de la tableta para que se note la diferencia de tamaño.",
+   "op": "Combinación"
+  },
+  {
+   "id": "combo-surtidos-conitos",
+   "n": "Surtidos + conitos",
+   "col": "#a02c05",
+   "ac": "#ffe08a",
+   "cat": "combos",
+   "corta": "12 surtidos y 12 conitos",
+   "v": [
+    {
+     "t": "",
+     "n": "Caja x12 + 12 conitos",
+     "p": 46800,
+     "i": "combo1",
+     "an": 52000
+    }
+   ],
+   "def": 0,
+   "img": [
+    "combo1",
+    "sur12",
+    "con12"
+   ],
+   "d": "Los seis sabores de la casa y una caja de conitos de dulce de leche.",
+   "trae": "12 alfajores surtidos y 12 conitos.",
+   "nota": "Hoy se llama «Combo 1». El nombre no dice qué trae, y el descuento es de los que ya tenés cargados."
+  },
+  {
+   "id": "combo-surtidos-especiales",
+   "n": "Surtidos + especiales",
+   "col": "#741a3b",
+   "ac": "#ffcf9c",
+   "cat": "combos",
+   "corta": "12 surtidos y 6 especiales",
+   "v": [
+    {
+     "t": "",
+     "n": "Caja x12 + 6 especiales",
+     "p": 38700,
+     "i": "combo2",
+     "an": 43000
+    }
+   ],
+   "def": 0,
+   "img": [
+    "combo2",
+    "sur12",
+    "esp6"
+   ],
+   "d": "Los seis sabores de la casa, más malbec, frutos rojos y mendocino.",
+   "trae": "12 alfajores surtidos y 6 especiales.",
+   "nota": "Hoy se llama «Combo 2». Con este nombre se entiende sin abrirlo."
+  }
+ ]
+};
+/* Cortados al medio: se toca cada alfajor de la foto y cuenta qué tiene y en qué cajas viene */
+TIENDA.cortes=[
+ {n:'Nuez',d:'Dulce de leche con nuez y baño blanco.',en:['surtidos','surtidos-blancos'],c:'#96610f',a:'#fff1c4'},
+ {n:'Chocolate blanco',d:'Tapas de chocolate, dulce de leche y baño blanco.',en:['surtidos','blanco-y-negro','surtidos-blancos'],c:'#5b4636',a:'#fff0cf'},
+ {n:'Membrillo',d:'Relleno de membrillo y baño blanco.',en:['surtidos','surtidos-blancos'],c:'#8b1f2e',a:'#ffd3b5'},
+ {n:'Maní',d:'Dulce de leche con maní y baño negro.',en:['surtidos','surtidos-negros'],c:'#7f2c02',a:'#ffd98a'},
+ {n:'Coco',d:'Dulce de leche con coco y baño negro.',en:['surtidos','surtidos-negros'],c:'#4a2204',a:'#ffb765'},
+ {n:'Chocolate negro',d:'Tapas de chocolate, dulce de leche y baño negro.',en:['surtidos','clasicos-negros','surtidos-negros','blanco-y-negro'],c:'#3a1a0a',a:'#ffce8a'}];
+TIENDA.capa=i=>{const x=TIENDA.cortes[i];return `<div id="capa" style="--c:${x.c};--a:${x.a}"><h3>${x.n}</h3><p>${x.d}</p><p>Viene en: ${x.en.map(e=>`<a href="#/p/${e}">${prod(e).n}</a>`).join(', ')}</p></div>`};
+TIENDA.extra=()=>`<section class="corte"><div class="w">${[['s2',0,[[19,26],[45,24],[68,24]]],['s4',3,[[23,25],[49,20],[69,22]]]].map(([f,b,z])=>`<div class="pila">${im(f,'Tres alfajores cortados al medio')}${z.map(([t,h],i)=>`<button data-capa="${b+i}" aria-pressed="${b+i==0}" aria-label="${TIENDA.cortes[b+i].n}" style="--ar:${t}%;--al:${h}%"></button>`).join('')}</div>`).join('')}<div class="t"><h2>Mirá qué tienen adentro</h2><p>Tocá cualquier alfajor de la foto.</p><div id="zc" style="width:100%" aria-live="polite">${TIENDA.capa(0)}</div>${nota('Tus mejores fotos, trabajando','Los cortes ya estaban en tu portada, pero no decían qué sabor era cada uno ni en qué caja viene.')}</div></div></section>`;
