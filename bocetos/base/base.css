@@ -194,3 +194,4 @@ header img{object-fit:contain}
 /* ---- ventana de compu baja (navegador con zoom): la portada se achica para que entren precio y botón ---- */
 @media (min-width:821px) and (max-width:1100px){#hero{zoom:.82}}@media (min-width:821px) and (max-height:540px){#hero{zoom:.76}}
 .gal,.co{min-width:0}#hero{overflow-x:clip}
+@media (min-width:821px) and (max-height:430px){#hero{zoom:.66}header .w{zoom:.84}}
