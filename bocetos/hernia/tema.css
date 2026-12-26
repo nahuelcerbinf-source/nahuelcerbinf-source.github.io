@@ -1,4 +1,4 @@
-@font-face{font-family:Ant;src:url(f/ant.woff2) format('woff2');font-display:swap}@font-face{font-family:Arc;src:url(f/ar400.woff2) format('woff2');font-weight:300 500;font-display:swap}@font-face{font-family:Arc;src:url(f/ar600.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@media (max-width:820px){.giro9{overflow-x:clip}}@font-face{font-family:Ant;src:url(f/ant.woff2) format('woff2');font-display:swap}@font-face{font-family:Arc;src:url(f/ar400.woff2) format('woff2');font-weight:300 500;font-display:swap}@font-face{font-family:Arc;src:url(f/ar600.woff2) format('woff2');font-weight:600 800;font-display:swap}
 /* Hernia: el rojo, el hueso y el negro de su logo, como un afiche pegado en la calle */
 :root{--tinta:#1a1817;--gris:#57504a;--linea:#d8cfb6;--papel:#ece3c8;--caja:#1a1817;--guinda:#b3201d;--oro:#8a5200;--h:Ant,sans-serif;--t:Arc,system-ui,sans-serif}
 body{background:#f7f2e2;font-size:16.5px}h1,h2,h3{font-weight:400;letter-spacing:.005em}h2{font-size:clamp(32px,4vw,54px);line-height:1.08;text-transform:uppercase}
