@@ -56,7 +56,7 @@ ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-presse
 
 /* ---- ficha ---- */
 function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
-return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
+return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi ${T.ficha?'f-'+T.ficha:''}"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
 <div class="co" ${pinta(p)}>
 <div class="tj lleno pre"><h1>${p.n}</h1>${T.resenas?.puntaje?`<button class="rg" data-ir="opiniones"><span aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google, ${T.resenas.cuantas.replace(" en Google","")}</button>`:""}${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ(T.trans||'Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
 ${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
