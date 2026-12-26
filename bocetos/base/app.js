@@ -25,7 +25,7 @@ const sabores=p=>`<div class="sabores">${T.sabores.map((s,i)=>{const n=caja(p).f
 const cierre=p=>{const v=p.v[ki(p)],f=v.u-caja(p).length;return `<div class="cierre"><b>${f?`Caja ${v.t}: te ${f==1?'falta':'faltan'} ${f}`:`Caja ${v.t} completa`}</b><button class="btn" data-hadd ${f?'disabled':''}>Agregar al carrito, ${plata(v.p)}</button></div>`};
 
 /* ---- portada ---- */
-function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>${T.hero.cta||'Agregar la caja de'} ${v.n}</button>`;
+function hero(){const p=P[0],k=ki(p),v=p.v[k];if(T.portadaHtml)return T.portadaHtml(p,k,v);const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>${T.hero.cta||'Agregar la caja de'} ${v.n}</button>`;
 return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${T.hero.prod?`<p class="et hp">${T.hero.prod}</p>`:''}${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}${cta}${nota(...T.hero.nota)}</div>`}
 const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op" id="opiniones"><div class="w">${R.puntaje||R.titulo?`<div class="nota5">${R.puntaje?`<strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>`:`<h2>${R.titulo}</h2>`}${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">${R.leer||"Leerlas en Google"}</a></div>`:''}
 <div class="giro" role="group" aria-label="Opiniones, pasan solas"><div class="ops-r">${Array.from({length:Math.max(2,Math.ceil(16/R.lista.length))},(_,v)=>R.lista.map(([de,t,cuando,e=5],i)=>{const [c,a]=R.pal[i%R.pal.length];return `<figure ${v?'aria-hidden="true"':''} style="--c:${c};--a:${a}"><figcaption><b>${de}</b>${R.puntaje?`<span class="est" role="img" aria-label="${e} estrellas">${"★".repeat(e)+"☆".repeat(5-e)}</span>`:''}</figcaption>${t?`<blockquote>${t}</blockquote>`:''}<small>${cuando?cuando+', en ':'En '}${R.fuente}</small></figure>`}).join('')).join('')}</div></div><p class="pie-r">${R.pie}</p><button class="pau" data-pausa>${pausa?'Seguir':'Pausar'}</button>
@@ -33,14 +33,20 @@ ${nota(...R.nota)}</div></section>`};
 /* las opiniones corren sin parar, a unos 50 px por segundo: se lee cada una sin tocar nada */
 let corre=0,antes=0;(function paso(t){const r=$('.ops-r');if(r){const n=T.resenas.lista.length,f=r.children,largo=f[n].offsetLeft-f[0].offsetLeft;if(!pausa&&antes)corre+=Math.min(t-antes,60)*(innerWidth>820?.05:.04);if(largo)corre%=largo;r.style.transform=`translate3d(${-corre}px,0,0)`}antes=t;requestAnimationFrame(paso)})(0);
 
-const home=()=>`<div class="hero ${P[0].arma?'con-caja':''}" id="hero" ${pinta(P[0])}>${hero()}</div><div class="cinta"></div>
-${P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</h2><p class="baj">${T.bSabores}</p>${nota(...T.nSabores)}<div id="gs">${sabores(P[0])+cierre(P[0])}</div></div></section>`:''}
-<div class="w datos">${T.datos.map(d=>`<p><b>${d[0]}</b><span>${d[1]}</span></p>`).join('')}</div>
-${T.extra?T.extra():''}
-<section id="productos" style="padding-top:26px"><div class="w"><h2>${T.tProductos}</h2>${nota(...T.nProductos,'sep')}<div class="filtros">${T.cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')}</div><div class="g">${P.filter(p=>cat=='todo'||p.cat==cat).map(card).join('')}</div></div></section>
-${resena()}
-<section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>
-<section id="preguntas"><div class="w"><h2 style="margin-bottom:14px">Antes de comprar</h2>${T.faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
+/* Secciones de la portada. Cada tienda elige cuáles van y en qué orden (T.orden), y puede sumar las suyas (T.secciones). */
+const grilla=()=>{const L=P.filter(p=>cat=='todo'||p.cat==cat);
+ if(T.grilla=='estantes'&&cat=='todo')return T.cats.slice(1).map(c=>{const X=P.filter(p=>p.cat==c[0]);return X.length?`<div class="est-t"><h3>${c[1]}</h3>${c[2]?`<p>${c[2]}</p>`:''}</div><div class="fila">${X.map(card).join('')}</div>`:''}).join('');
+ return `<div class="g">${L.map(card).join('')}</div>`};
+const SEC={
+sabores:()=>P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</h2><p class="baj">${T.bSabores}</p>${nota(...T.nSabores)}<div id="gs">${sabores(P[0])+cierre(P[0])}</div></div></section>`:'',
+datos:()=>T.datos?`<div class="w datos">${T.datos.map(d=>`<p><b>${d[0]}</b><span>${d[1]}</span></p>`).join('')}</div>`:'',
+extra:()=>T.extra?T.extra():'',
+productos:()=>`<section id="productos" style="padding-top:26px"><div class="w"><h2>${T.tProductos}</h2>${nota(...T.nProductos,'sep')}<div class="filtros">${T.cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')}</div><div class="gg gr-${T.grilla||'color'}">${grilla()}</div></div></section>`,
+resenas:()=>resena(),
+franja:()=>T.franja?`<section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>`:'',
+preguntas:()=>`<section id="preguntas"><div class="w"><h2 style="margin-bottom:14px">Antes de comprar</h2>${T.faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`,...T.secciones};
+const home=()=>`<div class="hero ${P[0].arma?'con-caja':''} ${T.portada?'h-'+T.portada:''}" id="hero" ${pinta(P[0])}>${hero()}</div><div class="cinta"></div>
+${(T.orden||['sabores','datos','extra','productos','resenas','franja','preguntas']).map(s=>SEC[s]()).join('\n')}`;
 
 /* ---- envíos, como en Para Campeones ---- */
 const E=T.envio,zona=()=>E.cps[env.cp],opcion=()=>zona().tabs[env.tab][env.op];
@@ -61,7 +67,7 @@ ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propues
 ${E?`<details class="tj sale"><summary>🚚 ¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>📦 ¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
 ${nota('Qué cambia en este producto',p.nota)}${nota('Lo que decidís vos',T.decidis)}
 <div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p>${p.ficha?`<dl class="fic">${p.ficha.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</div>
-<div class="tj dato"><b>Qué trae</b><p>${p.trae}</p></div>
+${T.enFicha?T.enFicha(p,k):''}<div class="tj dato"><b>Qué trae</b><p>${p.trae}</p></div>
 <div class="dos">${T.dos.map(d=>`<div class="tj dato"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('')}</div></div></div></div>
 ${resena()}<section><div class="w"><h2 style="margin-bottom:24px">${T.tMas}</h2><div class="g rel">${P.filter(x=>x!=p).slice(0,4).map(card).join('')}</div></div></section>
 <div class="fija" ${pinta(p)}><b>${plata(v.p*cant)}</b><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>`}
