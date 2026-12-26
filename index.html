@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<script>{let m=0;try{if(/[?&]animada/.test(location.search))localStorage.mov=1;m=localStorage.mov}catch(e){}if(!m&&!/[?&]animada/.test(location.search)&&matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("calm")}</script>
 <style>:root{color-scheme:light;--bg:#e9ecec;--ink:#14181a;--mu:#4c5558;--gr:#123c2c;--ln:#14181a2b;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:100px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -57,7 +58,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 .pin>.w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;padding:92px 0 14px}.cp h2{font-size:30px;margin-bottom:12px}.stp h3{font-size:25px}.stp .q{margin-bottom:2px}.stp h3+p{margin-top:6px;font-size:16px;line-height:1.4}.bars{margin-top:14px}.esc{height:100%;min-height:0}.vi{align-content:start}.tel{border-radius:30px;padding:7px}.vi{inset:7px;border-radius:24px;padding:36px 7px 7px}.tel:after{top:13px;height:14px}.sv a{grid-template-columns:minmax(0,1fr) 52px}.sv strong{grid-row:2;justify-self:start}.sv svg{width:52px;height:52px;padding:16px;grid-row:1;grid-column:2}}
 @media(max-width:700px){nav{padding-left:20px}nav .lg{font-size:20px}nav div{display:none}nav .b{min-height:46px;padding:0 18px;font-size:16px}.b{min-height:52px}#contacto,#mi{margin:0 8px;border-radius:28px}#contacto .w,#mi .w{width:calc(100% - 44px)}.df{gap:34px 20px}}
 @media(max-width:380px){nav{padding-left:16px}nav .lg{font-size:18px}nav .b{font-size:14px;padding:0 13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.calm *{animation:none!important;transition:none!important}.mov{display:none}.calm .mov{display:inline}footer div{flex-wrap:wrap}
 </style></head><body>
 <nav aria-label="Principal"><a class="lg" href="#hero" aria-label="Nahuel Cerbin, volver arriba"><span>Tiendas online</span><span>Nahuel Cerbin</span></a><div><a href="#trabajos">Mi tienda</a><a href="#mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="#treinta">30 días</a></div><a class="b" href="#contacto">Hagamos un Meet</a></nav>
 <main>
@@ -76,9 +77,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <section id="faq" class="band"><div class="w g"><h2>Antes de que preguntes</h2><div><details open><summary>Todavía no tengo tienda, ¿me servís igual?</summary><p>Sí. La armo desde cero en Tiendanube: diseño, productos, descuentos, envíos y pagos.</p></details><details><summary>Ya tengo tienda, pero no vende como quiero.</summary><p>La reviso como si fuera un cliente, te digo dónde se traba la compra y te muestro cómo quedaría antes de tocar nada.</p></details><details><summary>¿Cuánto tarda?</summary><p>La tienda se arma en un día, una vez que tengo tus productos, tus fotos y tus datos de envío y pago.</p></details><details><summary>¿Y si después quiero cambiar algo?</summary><p>Tenés 30 días conmigo. Corregimos errores y cambiamos lo que no te guste.</p></details><details><summary>¿Qué no entra en el precio?</summary><p>Las fotos, la publicidad, las micro apps y el mantenimiento después de los 30 días van aparte. El plan de Tiendanube lo pagás directo a ellos.</p></details><details><summary>¿Te tengo que pasar mi contraseña?</summary><p>No, nunca. Me agregás como usuario a tu tienda y me sacás cuando quieras.</p></details></div></div></section>
 </main>
 <section id="contacto" class="dk"><div class="w"><div><h2>Pasame tu link y lo miramos.</h2><p class="le">En un Meet te digo dónde creo que se te van las ventas y qué le cambiaría. Si no te sirve, no pasa nada.</p><a class="b" href="https://wa.me/5492216914925?text=Hola%20Nahuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20charlar%20por%20mi%20tienda." target="_blank" rel="noopener">Escribime por WhatsApp</a></div></div></section>
-<footer class="w"><span>Nahuel Cerbin. Tiendas online. La Plata, Buenos Aires.</span><div><a href="#trabajos">Mi tienda</a><a href="#mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a></div></footer>
+<footer class="w"><span>Nahuel Cerbin. Tiendas online. La Plata, Buenos Aires.</span><div><a href="#trabajos">Mi tienda</a><a href="#mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a><a class="mov" href="?animada">Ver con movimiento</a></div></footer>
 <script src="js/lenis.min.js"></script><script>{
-const D=document,R=D.documentElement,q=s=>D.querySelector(s),qa=s=>[...D.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D=document,R=D.documentElement,q=s=>D.querySelector(s),qa=s=>[...D.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),calm=R.classList.contains('calm');
 // galería curva: se arrastra, tiene inercia y gira sola despacio
 const gal=q('#gal'),cards=qa('.gc'),N=cards.length;let rot=0,vel=0,drag=null,moved=0,W=0,seenG=true;
 const size=()=>{W=cards[0].offsetWidth};size();addEventListener('resize',size);
