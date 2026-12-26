@@ -52,7 +52,7 @@ ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-presse
 function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
 return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
 <div class="co" ${pinta(p)}>
-<div class="tj lleno pre"><h1>${p.n}</h1>${T.resenas?.puntaje?`<button class="rg" data-ir="opiniones"><span aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google, ${T.resenas.cuantas.replace(" en Google","")}</button>`:""}${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
+<div class="tj lleno pre"><h1>${p.n}</h1>${T.resenas?.puntaje?`<button class="rg" data-ir="opiniones"><span aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google, ${T.resenas.cuantas.replace(" en Google","")}</button>`:""}${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ(T.trans||'Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
 ${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
 ${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p>${armador(p)}${sabores(p)}</div>`:''}
 ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
@@ -102,7 +102,7 @@ function redibujar(foco){const y=scrollY,ab=$('.sale')?.open;if(actual()){pintar
 let ob;function mirar(){ob&&ob.disconnect();const a=$('.add'),f=$('.fija');if(!a)return;ob=new IntersectionObserver(e=>f.classList.toggle('no',e[0].isIntersecting));ob.observe(a)}
 const verEnvios=()=>{pc();const z=$('[data-env]');if(z)z.innerHTML=envios()};
 
-document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset,p=actual(),q=p||P[0];
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;if(d.pre){const [i,k]=d.pre.split(',');sel[i]=+k}const p=actual(),q=p||P[0];
  if(d.op!=null){sel[q.id]=+d.op;if(q.arma)caja(q).splice(tope(q));redibujar(`[data-op="${d.op}"]`)}
  else if(d.sabor!=null){const z=prod(d.de);if(caja(z).length<tope(z)){caja(z).push(+d.sabor);redibujar(`[data-sabor="${d.sabor}"]`)}}
  else if(d.saca!=null){caja(q).splice(+d.saca,1);redibujar()}
