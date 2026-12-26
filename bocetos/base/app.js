@@ -4,7 +4,7 @@ const T=TIENDA,P=T.productos,plata=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const im=(i,a='',l='lazy')=>`<img src="img/${i}.webp" alt="${a}" loading="${l}">`,EJ=t=>`<span class="ej">${t||'Ejemplo'}</span>`;
 const pinta=p=>`style="--c:${p.col};--a:${p.ac}"`,nota=(t,x,c='')=>`<p class="nt ${c}"><b>${t}</b>${x}</p>`,tn=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const prod=id=>P.find(p=>p.id==id),off=q=>T.cantidad.reduce((a,[n,d])=>q>=n?d:a,0);
-let carro=[],cat='todo',sel={},dia=null,cant=1,cupon=false,cajas={},env={cp:0,tab:0,op:0},giro=0,pausa=false,vuelta;
+let carro=[],cat='todo',sel={},dia=null,cant=1,cupon=false,cajas={},env={cp:0,tab:0,op:0},pausa=false;
 const ki=p=>sel[p.id]??p.def;
 
 /* Próximos cinco días hábiles, desde mañana, hora argentina */
@@ -28,14 +28,10 @@ const cierre=p=>{const v=p.v[ki(p)],f=v.u-caja(p).length;return `<div class="cie
 function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>${T.hero.cta||'Agregar la caja de'} ${v.n}</button>`;
 return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${T.hero.prod?`<p class="et hp">${T.hero.prod}</p>`:''}${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}${cta}${nota(...T.hero.nota)}</div>`}
 const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op" id="opiniones"><div class="w">${R.puntaje||R.titulo?`<div class="nota5">${R.puntaje?`<strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>`:`<h2>${R.titulo}</h2>`}${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">${R.leer||"Leerlas en Google"}</a></div>`:''}
-<div class="giro" role="group" aria-label="Opiniones"><div class="riel"><div class="ops-r">${[0,1,2].map(v=>R.lista.map(r=>`<figure ${v?'aria-hidden="true"':''} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')).join('')}</div></div>${R.lista.length>1?`<div class="pun">${R.lista.map((r,i)=>`<button data-giro="${i}" aria-label="Opinión ${i+1}" aria-pressed="${i==giro}"></button>`).join('')}<button class="pau" data-pausa>${pausa?'Seguir':'Pausar'}</button></div>`:''}</div>
+<div class="giro" role="group" aria-label="Opiniones, pasan solas"><div class="ops-r">${Array.from({length:Math.ceil(16/R.lista.length)},(_,v)=>R.lista.map(r=>`<figure ${v?'aria-hidden="true"':''} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')).join('')}</div></div><button class="pau" data-pausa>${pausa?'Seguir':'Pausar'}</button>
 ${nota(...R.nota)}</div></section>`};
-/* carrusel: la lista está repetida tres veces y, al terminar la primera, vuelve al principio sin que se note */
-function correr(n,suave){const r=$('.ops-r');if(!r)return;const f=r.children;r.style.transition=suave?'':'none';r.style.transform=`translateX(${f[0].offsetLeft-f[n].offsetLeft}px)`}
-function girar(n){const L=T.resenas?.lista;if(!L)return;if(n>giro&&giro==0)correr(0);const r=$('.ops-r');r&&r.offsetWidth;correr(n,true);giro=n%L.length;$$('[data-giro]').forEach((b,i)=>b.setAttribute('aria-pressed',i==giro));
- if(n==L.length){clearTimeout(vuelta);vuelta=setTimeout(()=>giro==0&&correr(0),650)}}
-let pasa;(function sigue(){pasa=setTimeout(()=>{const g=$('.giro');if(g&&!pausa&&!g.matches(':hover')&&!document.hidden&&!g.querySelector(':focus-visible'))girar(giro+1);sigue()},innerWidth>820?2000:3000)})();
-addEventListener('resize',()=>correr(giro));
+/* las opiniones corren sin parar, a unos 50 px por segundo: se lee cada una sin tocar nada */
+let corre=0,antes=0;(function paso(t){const r=$('.ops-r');if(r){const n=T.resenas.lista.length,f=r.children,largo=f[n].offsetLeft-f[0].offsetLeft;if(!pausa&&antes)corre+=Math.min(t-antes,60)*(innerWidth>820?.05:.04);if(largo)corre%=largo;r.style.transform=`translate3d(${-corre}px,0,0)`}antes=t;requestAnimationFrame(paso)})(0);
 
 const home=()=>`<div class="hero ${P[0].arma?'con-caja':''}" id="hero" ${pinta(P[0])}>${hero()}</div><div class="cinta"></div>
 ${P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</h2><p class="baj">${T.bSabores}</p>${nota(...T.nSabores)}<div id="gs">${sabores(P[0])+cierre(P[0])}</div></div></section>`:''}
@@ -96,7 +92,7 @@ const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir
 
 /* ---- navegación ---- */
 const actual=()=>P.find(p=>location.hash=='#/p/'+p.id);
-function pintar(arriba){$('nav').classList.remove('ab');$('#mn').setAttribute('aria-expanded',false);const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):otra()||home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;correr(giro);if(arriba)scrollTo(0,0);pc();mirar()}
+function pintar(arriba){$('nav').classList.remove('ab');$('#mn').setAttribute('aria-expanded',false);const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):otra()||home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar()}
 function redibujar(foco){const y=scrollY,ab=$('.sale')?.open;if(actual()){pintar();if(ab)$('.sale').open=true;scrollTo(0,y)}else if($('#hero')){$('#hero').innerHTML=hero();if($('#gs'))$('#gs').innerHTML=sabores(P[0])+cierre(P[0]);scrollTo(0,y)}if(foco)$(foco)?.focus({preventScroll:true})}
 let ob;function mirar(){ob&&ob.disconnect();const a=$('.add'),f=$('.fija');if(!a)return;ob=new IntersectionObserver(e=>f.classList.toggle('no',e[0].isIntersecting));ob.observe(a)}
 const verEnvios=()=>{pc();const z=$('[data-env]');if(z)z.innerHTML=envios()};
@@ -116,7 +112,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(d.dia){dia=dia===+d.dia?null:+d.dia;$$('[data-dia]').forEach((b,i)=>b.setAttribute('aria-pressed',i===dia))}
  else if(d.q){cant=Math.max(1,cant+ +d.q);$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(p.v[ki(p)].p*cant)}
  else if(d.f){$('#gr').innerHTML=im(d.f,p.n,'eager');$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b==t))}
- else if(d.giro)girar(+d.giro);
  else if('pausa' in d){pausa=!pausa;t.textContent=pausa?'Seguir':'Pausar'}
  else if(d.capa!=null){$$('[data-capa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.capa==d.capa));$('#zc').innerHTML=T.capa(+d.capa)}
  else if('cp' in d){env={cp:(env.cp+1)%E.cps.length,tab:env.tab,op:0};verEnvios()}
