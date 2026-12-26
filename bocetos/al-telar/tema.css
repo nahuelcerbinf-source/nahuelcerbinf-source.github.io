@@ -1,0 +1,37 @@
+@font-face{font-family:Young;src:url(f/young.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Karla;src:url(f/karla4.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:Karla;src:url(f/karla7.woff2) format('woff2');font-weight:600 700;font-display:swap}
+/* Al Telar: lana cruda, nogal y arcilla; flecos y costuras */
+:root{--tinta:#3a2e26;--gris:#6e6054;--linea:#d9ccb6;--papel:#f4eee2;--caja:#3a2e26;--guinda:#8a4f35;--oro:#8a5a22;--h:Young,Georgia,serif;--t:Karla,system-ui,sans-serif}
+body{background:#f4eee2;color:var(--tinta)}h1,h2,h3{font-weight:400;letter-spacing:0}h2{font-size:clamp(28px,3.2vw,44px);line-height:1.12}
+header{background:#f4eee2}header .w{height:72px}header img{width:auto;height:62px}header nav{gap:26px}header nav a{white-space:nowrap}
+.cinta{height:24px;background:repeating-linear-gradient(92deg,transparent 0 4px,#c3b08f 4px 6px,transparent 6px 11px);-webkit-mask:linear-gradient(#000 40%,transparent)}
+.btn{border-radius:2px;outline:1px dashed #ffffffb0;outline-offset:-5px;background:var(--caja);color:#fff}.btn.claro{background:#f4eee2;color:var(--tinta);outline-color:#3a2e2680}
+.ops button{border-radius:2px}
+.hero{display:block;background:#e9ddc8;color:var(--tinta)}
+.trama{position:relative;height:calc(100vh - 106px);min-height:500px;max-height:720px;overflow:hidden}.trama>img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.eti{position:absolute;right:max(24px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:390px;background:#f8f3e9;padding:26px 28px;display:flex;flex-direction:column;gap:11px;outline:2px dashed #a98d68;outline-offset:-9px;box-shadow:0 18px 44px #3a2e2640}
+.eti h1{font-size:33px;line-height:1.1}.hero .eti p{color:var(--gris)}.hero .eti .et{color:var(--tinta)}.eti .et{margin-bottom:6px}
+.eti .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.hero .eti .ops button{min-height:44px;min-width:0;padding:6px 2px;border-color:#b9a584;color:var(--tinta);font-size:15px}.hero .eti .ops button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.hero .eti .precio{color:var(--tinta);margin:2px 0;align-self:flex-start;font:400 36px var(--h)}.eti .precio small{display:block;font:400 14px var(--t);color:var(--gris)}
+.hero .eti .btn{border-radius:2px;background:var(--guinda);color:#fff;width:100%}
+.trama>.nt{position:absolute;left:20px;bottom:16px}
+.med{background:#e7dcc6}.med .w>p{margin:6px 0 18px}.mue,.talles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mue button,.talles button{min-height:44px;padding:8px 18px;background:#f8f3e9;border:1px solid #b9a584;border-radius:2px;color:var(--tinta)}.mue button{border-radius:99px}.mue button[aria-pressed=true],.talles button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+#capa{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:center;margin-top:8px}.pl svg{width:100%;display:block}.pl{border:10px solid #f8f3e9;box-shadow:0 10px 30px #3a2e2626}
+.cota{font:700 12px var(--t);fill:#3a2e26;paint-order:stroke;stroke:#f8f3e9;stroke-width:4px}
+.ft{display:grid;gap:12px;justify-items:start}.ft h3{font-size:40px}.dice{font-size:19px;line-height:1.35}.pl-pr{font:400 34px var(--h)}.ft .ay{font-size:13px}
+.fm .dice{margin-top:10px;font-size:17px}
+/* tarjetas: la foto sin marco y sus flecos colgando */
+.gr-limpia .g{grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.gr-limpia .p,.g.rel .p{background:none;color:var(--tinta);border:0;border-radius:0}
+.p .im{aspect-ratio:4/5;margin:0;position:relative}.p .im img{width:100%;height:100%;object-fit:cover}
+.p .tx{padding:0 2px;background:none}.p .tx:before{content:"";display:block;height:14px;margin:0 -2px 8px;background:repeating-linear-gradient(93deg,transparent 0 3px,#bba783 3px 5px,transparent 5px 9px)}
+.p h3{font-size:21px;color:var(--tinta)}.p .c{color:var(--gris)}.p .pr{color:var(--guinda);font-size:19px}
+.hecho{background:#3a2e26;color:#f4eee2}.hecho ol{list-style:none;align-items:start;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:26px 0}.hecho li img{display:block;height:auto;width:100%;aspect-ratio:4/5;object-fit:cover}.hecho li:nth-child(2){margin-top:34px}.hecho h3{font-size:24px;margin:14px 0 6px}.hecho p{color:#e4d8c4}.hecho .lk{color:#f4eee2}
+.ev{background:#8a4f35}.ev .w{grid-template-columns:1.1fr 1fr}.ev p{color:#fbeede}
+.tj,.datos p{border-radius:3px}.hero.ph{display:grid;background:var(--c);color:#fff}.hero.ph p:not(.precio,.nt){color:#fff}.hero.ph .f img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){header .w{height:62px}header img{height:50px;width:auto}
+.trama{height:auto;max-height:none;min-height:0}.trama>img{height:250px;object-position:35% 50%}.eti{position:relative;transform:none;top:0;right:0;width:auto;margin:-28px 12px 14px;padding:20px 18px;gap:9px}.eti h1{font-size:27px}.trama>.nt{position:static;margin:0 12px 12px}
+#capa{grid-template-columns:1fr;gap:18px}.ft h3{font-size:30px}.gr-limpia .g{grid-template-columns:repeat(2,1fr);gap:26px 12px}.p h3{font-size:17px}.hecho ol{grid-template-columns:1fr}.hecho li:nth-child(2){margin-top:0}.ev .w{grid-template-columns:1fr}.ev .f{height:230px}.hero.ph{grid-template-columns:1fr}.hero.ph .f{height:230px}}
+.hecho .w>.lk{display:inline-block;position:static;margin:0}.hecho li{position:static}
