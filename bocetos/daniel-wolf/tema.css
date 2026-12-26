@@ -1,0 +1,48 @@
+@font-face{font-family:Sch;src:url(f/s400.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:Sch;src:url(f/s600.woff2) format('woff2');font-weight:600 700;font-display:swap}
+/* la pared de una sala, negro de cédula y el naranja de su logo */
+:root{--tinta:#141414;--gris:#5d5a54;--linea:#d8d4ca;--papel:#fff;--caja:#141414;--guinda:#141414;--oro:#8a5a00;--oro2:#f09c00;--h:Sch,system-ui,sans-serif;--t:Sch,system-ui,sans-serif}
+body{background:#efede7;color:var(--tinta)}h1,h2,h3{font-weight:400;letter-spacing:-.025em}h2{font-size:clamp(28px,3.4vw,46px);line-height:1.08}
+header{background:#efede7;border-bottom:1px solid var(--linea)}header .w{height:68px}header img{width:178px;height:auto}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:#f09c00}
+.cinta{display:none}
+.btn,.co .btn,.fija .btn{border-radius:0}
+/* portada */
+#hero.hero{overflow:hidden;display:block;background:#efede7;color:var(--tinta)}
+.sala{overflow:hidden;display:grid;grid-template-columns:300px 1fr 250px;grid-template-areas:"ced obra museo" "compra obra museo";grid-template-rows:auto 1fr;column-gap:30px;max-width:1310px;margin:0 auto;padding:14px 24px 10px;min-height:486px;align-content:start}
+.ced{grid-area:ced}.sala h1{font-size:32px;line-height:1.08;margin:0 0 8px}.hero .sala p:not(.precio,.nt){color:var(--gris);margin:0;font-size:15px;line-height:1.4}.hero .sala .ficha-obra b{color:var(--tinta);font-weight:600}
+.compra{grid-area:compra;align-self:end;display:grid;gap:7px}.compra .et{font-size:14px;margin:0 0 5px}
+.hero .sala .precio{color:var(--tinta);font-size:32px;margin:4px 0 0;line-height:1}.hero .sala .precio s{font-size:17px;color:var(--gris)}
+.hero .sala .tr-p{margin-top:-2px}.hero .sala .ent{font-size:14px}
+.hero .sala .ops{gap:6px}.hero .sala .ops button{color:var(--tinta);border:1px solid #a9a498;border-radius:0;background:none;font-size:13px;padding:4px 9px;min-height:34px}.hero .sala .ops button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.hero .sala .btn{background:#f09c00;color:#141414;border-radius:0;width:100%}.hero .sala .btn:hover{background:#141414;color:#fff}
+.obra{grid-area:obra;margin:0;position:relative;align-self:center;justify-self:center;width:min(100%,465px);aspect-ratio:776/690}
+.obra:after{content:"";position:absolute;left:4%;right:4%;top:91%;border-top:1.5px solid #141414}
+.mece{position:absolute;left:0;top:1.5%;width:100%;aspect-ratio:776/652;transform-origin:50% 90%;transform:rotate(-11deg);animation:mece 5.6s ease-in-out infinite}
+.mece img{position:absolute;inset:0;width:100%;height:100%}
+.hueco{position:absolute;inset:0;clip-path:polygon(9% 11%,91% 11%,93% 30%,93.5% 48%,94.5% 63%,91% 69%,73% 76%,50% 78%,28% 76%,10% 69%,5% 62%,6% 47%,8% 28%)}
+.liq{position:absolute;inset:0;transform-origin:50% 90%;transform:rotate(11deg);animation:nivel 5.6s ease-in-out infinite}
+.liq i{position:absolute;left:-40%;right:-40%;top:54%;bottom:-40%;background:linear-gradient(#e8a02a,#c9700c 16%,#a75305 40%)}
+.liq:after{content:"";position:absolute;left:4%;right:4%;top:50.5%;height:7%;border-radius:50%;background:radial-gradient(#ffd47a,#eeaa36 70%,#d8871a);box-shadow:inset 0 0 0 2px #fff6}
+.bola{position:absolute;left:35%;top:37%;width:30%;aspect-ratio:1;border-radius:50%;z-index:2;background:radial-gradient(circle at 36% 30%,#fff,#e9f3f6b0 34%,#cfe0e566 62%,#ffffffc0);box-shadow:inset 0 -14px 26px #c9700c80}
+@keyframes mece{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}@keyframes nivel{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-11deg)}}
+.nivel{position:absolute;left:-6%;right:-6%;top:49.6%;border-top:1.5px dashed #141414;z-index:2;pointer-events:none}.nivel span{position:absolute;right:0;bottom:4px;font-size:13px;max-width:8.5em;text-align:right;line-height:1.2}
+@media (prefers-reduced-motion:reduce){.mece,.liq{animation:none}}
+.pergaminos{grid-area:museo;align-self:center;border-left:1px solid var(--linea);padding-left:22px}.pergaminos h2{font-size:17px;font-weight:600;letter-spacing:0;margin-bottom:6px}.pergaminos ol{list-style:none;padding:0;margin:0}.pergaminos li{padding:10px 0;border-top:1px solid var(--linea);display:grid;gap:2px;font-size:14px;line-height:1.3}.pergaminos time{font-size:26px;line-height:1;letter-spacing:-.02em}
+/* regalo */
+.rg-s{background:#141414;color:#fff;padding-block:56px}.rg-s .baj{color:#cfcac0;margin:8px 0 22px}
+.rg-t{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:1px solid #444}.rg-t button{color:#cfcac0;background:none;padding:12px 0;border-bottom:3px solid transparent;font-size:17px;min-height:44px}.rg-t button[aria-pressed=true]{color:#fff;border-color:#f09c00}
+#capa{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;margin-top:28px}.vit{background:#fff;height:430px}.vit img{width:100%;height:100%;object-fit:contain}
+#capa h3{font-size:34px;line-height:1.1}.txr>p{color:#cfcac0;margin:8px 0 18px}#capa ul{list-style:none;margin:0;padding:0}#capa a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-top:1px solid #444;color:#fff;text-decoration:none;font-size:18px}#capa a small{display:block;color:#cfcac0;font-size:14px}#capa a b{color:#f09c00;font-weight:600;white-space:nowrap}#capa a:hover span{text-decoration:underline}
+/* colección: piezas en blanco sobre la pared, la primera en grande */
+#productos .p,.g.rel .p{background:none;color:var(--tinta);border-radius:0}.p .im{background:#fff;border-radius:0;aspect-ratio:1}.p .im img{width:100%;height:100%;object-fit:contain}.p .tx{padding:12px 0 8px}.p .c{color:var(--gris)}.p .pr{color:var(--tinta)}.p h3{font-size:19px;line-height:1.2}
+@media (min-width:821px){#productos .g{grid-template-columns:repeat(4,1fr)}header nav{flex-wrap:nowrap;gap:22px}header nav a{white-space:nowrap}#productos .g .p:first-child{grid-column:span 2;grid-row:span 2}#productos .g .p:first-child .im{aspect-ratio:auto;flex:1}#productos .g .p:first-child .im img{position:absolute;inset:0}#productos .g .p:first-child h3{font-size:30px}}
+.gal .gr{background:#fff}.gal .gr img{object-fit:contain}.co .tj,.op,.tj{border-radius:0}
+@media (max-width:1100px) and (min-width:821px){.sala{grid-template-columns:270px 1fr;grid-template-areas:"ced obra" "compra obra" "museo museo"}.pergaminos{border:0;padding:20px 0 0}.pergaminos ol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}}
+@media (max-width:820px){header .w{height:60px}header img{width:128px}
+.sala{display:flex;flex-direction:column;padding:14px 16px 22px;min-height:0;gap:0}.sala h1{font-size:28px;margin:0}.ficha-obra{display:none}.obra{width:min(84%,330px);align-self:center;margin:4px 0 2px}.nivel{left:-9%;right:-9%}.nivel span{font-size:11px;max-width:7em}
+.compra{align-self:stretch}.compra .et{display:none}.pergaminos{border:0;padding:26px 0 0}.pergaminos li{grid-template-columns:62px 1fr;gap:10px;align-items:center}.pergaminos time{font-size:21px}
+.rg-s{padding-block:38px}.rg-t{gap:0 18px}.rg-t button{font-size:15px}#capa{grid-template-columns:1fr;gap:20px}.vit{height:300px}#capa h3{font-size:27px}
+#productos .g .p:first-child{grid-column:span 2}.p h3{font-size:16px}}
+.precio,.p .pr,#capa a b,.pergaminos time{font-variant-numeric:normal;font-feature-settings:"tnum" 0}
+@media (min-width:821px){.compra{gap:5px}.hero .sala .precio{font-size:30px;margin-top:0}.hero .sala .btn{min-height:46px}}
