@@ -31,7 +31,7 @@ const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section cla
 <div class="giro" role="group" aria-label="Opiniones"><div class="riel"><div class="ops-r">${[0,1,2].map(v=>R.lista.map(r=>`<figure ${v?'aria-hidden="true"':''} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')).join('')}</div></div>${R.lista.length>1?`<div class="pun">${R.lista.map((r,i)=>`<button data-giro="${i}" aria-label="Opinión ${i+1}" aria-pressed="${i==giro}"></button>`).join('')}<button class="pau" data-pausa>${pausa?'Seguir':'Pausar'}</button></div>`:''}</div>
 ${nota(...R.nota)}</div></section>`};
 /* carrusel: la lista está repetida tres veces y, al terminar la primera, vuelve al principio sin que se note */
-function correr(n,suave){const r=$('.ops-r');if(!r)return;const f=r.children;r.style.transition=suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'':'none';r.style.transform=`translateX(${f[0].offsetLeft-f[n].offsetLeft}px)`}
+function correr(n,suave){const r=$('.ops-r');if(!r)return;const f=r.children;r.style.transition=suave?'':'none';r.style.transform=`translateX(${f[0].offsetLeft-f[n].offsetLeft}px)`}
 function girar(n){const L=T.resenas?.lista;if(!L)return;if(n>giro&&giro==0)correr(0);const r=$('.ops-r');r&&r.offsetWidth;correr(n,true);giro=n%L.length;$$('[data-giro]').forEach((b,i)=>b.setAttribute('aria-pressed',i==giro));
  if(n==L.length){clearTimeout(vuelta);vuelta=setTimeout(()=>giro==0&&correr(0),650)}}
 let pasa;(function sigue(){pasa=setTimeout(()=>{const g=$('.giro');if(g&&!pausa&&!g.matches(':hover')&&!document.hidden&&!g.querySelector(':focus-visible'))girar(giro+1);sigue()},innerWidth>820?2000:3000)})();
