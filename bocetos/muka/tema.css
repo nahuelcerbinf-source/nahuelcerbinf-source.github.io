@@ -29,3 +29,4 @@ h2{font-size:clamp(28px,3.4vw,44px)}.btn{border-radius:6px 22px 6px 22px}
 #capa{grid-template-columns:1fr;gap:12px}.lienzo{border-radius:8px 24px}.cab h2{font-size:29px}
 #productos .g,.g.rel{grid-template-columns:1fr 1fr;gap:24px 12px}.gr-limpia .p h3{font-size:17px}.ev .w{grid-template-columns:1fr}.ev .f{height:220px}}
 @media (min-width:821px){header nav{flex-wrap:nowrap;gap:22px}header nav a{white-space:nowrap}}
+@media (min-width:821px) and (max-width:1100px){.pal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pal>div{flex-wrap:wrap}}

@@ -143,3 +143,5 @@ $('#car').addEventListener('click',e=>{if(e.target==$('#car'))$('#car').close()}
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#/')||!location.hash){cant=1;pintar(true)}});
 if(T.cupon)addEventListener('scroll',()=>{if(!cupon&&modo=='nueva'&&!location.hash.slice(2)&&scrollY>innerHeight*1.6&&$('#av').hidden){cupon=true;$('#cup').hidden=false}},{passive:true});
 pintar();
+function cabecera(){const h=$('header'),n=$('nav'),g=h.querySelector('img');if(!g)return;h.classList.remove('hc');g.style.maxHeight=(h.querySelector('.w').clientHeight-(innerWidth<821?12:18))+'px';if(innerWidth<821||!n.lastElementChild)return;if(n.lastElementChild.getBoundingClientRect().right>g.getBoundingClientRect().left-26)h.classList.add('hc')}
+cabecera();addEventListener('resize',cabecera);document.fonts&&document.fonts.ready.then(cabecera);$('header img')?.addEventListener('load',cabecera);
