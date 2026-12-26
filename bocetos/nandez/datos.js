@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={hoy:'los Surtidos x12',
  "nombre": "Nández Alfajores",
  "real": "https://nandezalfajores.mitiendanube.com/",
  "transferencia": 5,

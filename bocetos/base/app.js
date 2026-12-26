@@ -92,7 +92,14 @@ const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir
 
 /* ---- navegación ---- */
 const actual=()=>P.find(p=>location.hash=='#/p/'+p.id);
-function pintar(arriba){$('nav').classList.remove('ab');$('#mn').setAttribute('aria-expanded',false);const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):otra()||home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar()}
+/* ---- los tres modos de la barra: tienda original, renovada y renovada con los cambios marcados ---- */
+let modo='nueva',hoja=null,nc=-1;const alturas={};
+const original=()=>{const h=hoja||(actual()?'producto':'inicio');return `<div class="orig"><div class="og"><p>Así está hoy la tienda, sin cambios. Captura del 26/12/2026.${h=='producto'?` Se muestra ${T.hoy} como ejemplo.`:''}</p><div><button data-hoja="inicio" aria-pressed="${h=='inicio'}">Portada</button><button data-hoja="producto" aria-pressed="${h=='producto'}">Un producto</button></div></div><picture><source media="(max-width:820px)" srcset="img/hoy/cel-${h}.webp"><img src="img/hoy/pc-${h}.webp" alt="${h=='inicio'?'Portada':'Página de producto'} original de ${T.nombre}"></picture></div>`};
+const cambios=()=>modo=='cambios'?$$('#vista .nt').filter(n=>n.offsetParent):[];
+function barra(){document.body.classList.toggle('orig-on',modo=='original');document.body.classList.toggle('notas',modo=='cambios');$$('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo==modo));const n=cambios().length;$('#sig').hidden=!n;$('.mj-b').hidden=!!n;$('#sig').textContent=nc<0?`Ver los ${n} cambios`:`Siguiente (${nc+1} de ${n})`}
+function cambiar(m){if(m==modo)return;alturas[modo]=scrollY;modo=m;hoja=null;nc=-1;if(m=='original')$('#cup').hidden=$('#av').hidden=true;if(location.hash=='#/mejoras'){location.hash='#/';return}pintar();scrollTo(0,m=='original'?0:alturas[m=='nueva'?'cambios':'nueva']||0)}
+function siguiente(){const l=cambios();nc=(nc+1)%l.length;l.forEach((n,i)=>n.classList.toggle('este',i==nc));l[nc].scrollIntoView({block:'center'});barra()}
+function pintar(arriba){if(location.hash=='#/mejoras'&&modo=='original')modo='nueva';if(arriba){nc=-1;hoja=null}$('nav').classList.remove('ab');$('#mn').setAttribute('aria-expanded',false);const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=modo=='original'?original():location.hash=='#/compra'?compra():p?ficha(p):otra()||home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar();barra()}
 function redibujar(foco){const y=scrollY,ab=$('.sale')?.open;if(actual()){pintar();if(ab)$('.sale').open=true;scrollTo(0,y)}else if($('#hero')){$('#hero').innerHTML=hero();if($('#gs'))$('#gs').innerHTML=sabores(P[0])+cierre(P[0]);scrollTo(0,y)}if(foco)$(foco)?.focus({preventScroll:true})}
 let ob;function mirar(){ob&&ob.disconnect();const a=$('.add'),f=$('.fija');if(!a)return;ob=new IntersectionObserver(e=>f.classList.toggle('no',e[0].isIntersecting));ob.observe(a)}
 const verEnvios=()=>{pc();const z=$('[data-env]');if(z)z.innerHTML=envios()};
@@ -119,8 +126,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(d.eo){env.op=+d.eo;verEnvios()}
  else if(d.b){const [i,n]=d.b.split(',').map(Number);carro[i].q+=n;if(carro[i].q<1)carro.splice(i,1);pc()}
  else if(d.ir){e.preventDefault();const f=()=>$('#'+d.ir)?.scrollIntoView();if($('#'+d.ir))f();else{location.hash='#/';setTimeout(f,80)}}
- else if(t.id=='ver'){document.body.classList.add('notas');$('#oc').hidden=false;location.hash='#/'}
- else if(t.id=='oc'){document.body.classList.remove('notas');t.hidden=true}
+ else if(d.modo)cambiar(d.modo);
+ else if(d.hoja){hoja=d.hoja;pintar();scrollTo(0,0)}
+ else if(t.id=='sig')siguiente();
+ else if(t.id=='ver'){modo='cambios';location.hash='#/'}
  else if(t.id=='mn'){$('#av').hidden=true;const on=$('nav').classList.toggle('ab');t.setAttribute('aria-expanded',on)}
  else if(t.id=='ab'||t.id=='ver-c'||'ver' in d)abrir();
  else if('xa' in d)$('#av').hidden=true;
@@ -130,5 +139,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
 });
 $('#car').addEventListener('click',e=>{if(e.target==$('#car'))$('#car').close()});
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#/')||!location.hash){cant=1;pintar(true)}});
-if(T.cupon)addEventListener('scroll',()=>{if(!cupon&&!location.hash.slice(2)&&scrollY>innerHeight*1.6&&$('#av').hidden){cupon=true;$('#cup').hidden=false}},{passive:true});
+if(T.cupon)addEventListener('scroll',()=>{if(!cupon&&modo=='nueva'&&!location.hash.slice(2)&&scrollY>innerHeight*1.6&&$('#av').hidden){cupon=true;$('#cup').hidden=false}},{passive:true});
 pintar();

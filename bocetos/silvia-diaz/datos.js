@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={hoy:'la Tableta Dubai',
  nombre:'Silvia Díaz Chocolatier',real:'https://silviadiazchocolatierr.mitiendanube.com/',
  transferencia:5,/* ejemplo: unidades en el carrito y % de descuento */
  cantidad:[[2,5],[3,10],[4,15]],

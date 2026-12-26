@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={hoy:'el Passion Fruit',
  "nombre": "Peregrino Coffee Roasters",
  "real": "https://peregrinocoffeeroasters.mitiendanube.com/",
  "transferencia": 5,
