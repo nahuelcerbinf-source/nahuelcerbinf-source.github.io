@@ -1,0 +1,43 @@
+@font-face{font-family:Zilla;src:url(f/z6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Zilla;src:url(f/z7.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Karla;src:url(f/k4.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:Karla;src:url(f/k7.woff2) format('woff2');font-weight:600 700;font-display:swap}
+/* Boulevard: cuero curtido, costura a la vista y el bordó del logo */
+:root{--tinta:#2a1712;--gris:#6b564b;--linea:#d9c9b4;--papel:#f7f1e7;--caja:#6e0f15;--guinda:#7a0f16;--oro:#8a5510;--h:Zilla,Georgia,serif;--t:Karla,system-ui,sans-serif}
+body{background:var(--papel);color:var(--tinta)}h1,h2,h3{font-weight:700;letter-spacing:-.005em}h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08}
+header{background:var(--papel);border-bottom:1px solid var(--linea)}header .w{height:78px}header img{width:158px;height:auto}.cinta{display:none}
+.btn{background:var(--guinda);color:#fff;border-radius:4px;outline:1px dashed #ffffff8c;outline-offset:-5px;font-weight:700}.btn.claro{background:#f4ecdf;color:var(--tinta);outline-color:#2a171280}
+.ops button{border-radius:4px}
+/* portada: la mesa del taller y la etiqueta colgando */
+.hero.h-propia{display:block;background:radial-gradient(120% 100% at 30% 0,#4a2a1c,#22110c 75%)}
+.bv{max-width:1270px;margin:auto;padding:14px 24px 20px;display:grid;grid-template-columns:1fr 368px;gap:14px 28px;align-items:start}
+.bv h1{grid-column:1/-1;color:#f7ecda;font-size:clamp(30px,3.65vw,50px);line-height:1.08;text-align:center;margin:0}.bv h1 em{font-style:normal;color:#e8b98a}
+.mesa{margin:0;position:relative;height:398px;border-radius:6px;overflow:hidden;box-shadow:0 14px 34px #0008}.mesa img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}.mesa:after{content:"";position:absolute;inset:9px;border:2px dashed #f7ecdaaa;border-radius:4px;pointer-events:none}.mesa figcaption{position:absolute;left:0;bottom:22px;background:var(--guinda);color:#fff;font:600 17px var(--h);padding:8px 22px 8px 24px;z-index:1}
+.eti{position:relative;background:#f4e6cd;color:var(--tinta);height:398px;box-sizing:border-box;padding:30px 24px 14px;clip-path:polygon(13% 0,87% 0,100% 8%,100% 100%,0 100%,0 8%);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.eti:after{content:"";position:absolute;inset:34px 9px 7px;border:1.5px dashed #8a5a35;pointer-events:none}.ojal{position:absolute;top:9px;left:calc(50% - 8px);width:16px;height:16px;border-radius:99px;background:#2a1712;box-shadow:0 0 0 4px #b98a5a}
+.eti>*{position:relative;z-index:1}.quien{display:flex;gap:14px;align-items:center;margin-top:6px}.quien img{width:104px;height:104px;object-fit:cover;border-radius:4px;display:block}.quien b{display:block;font:700 21px/1.15 var(--h)}.quien span{font-size:14px;color:var(--gris)}
+.eti .et{font-size:14px;margin-bottom:4px}.eti .ops{display:flex;gap:6px;flex-wrap:nowrap}.eti .ops button{min-height:40px;padding:4px 12px;border:1px solid #8a5a35;background:transparent;color:var(--tinta)}.eti .ops button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.eti .precio{font:700 34px/1 var(--h);color:var(--tinta)}.eti .precio s{font:400 16px var(--t);color:var(--gris)}.eti .tr{font-size:14px;margin:0}.eti .btn{width:100%;min-height:48px}
+.bv .nt{grid-column:1/-1}
+.datos{gap:0}.datos p{background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;text-align:center}.datos b{font:700 21px var(--h)}
+/* qué le entra */
+.entra{background:#e9ddc9}.cual,.cosas{display:flex;flex-wrap:wrap;gap:8px}.cual{margin-bottom:12px}.cual button{font:700 22px var(--h);color:var(--tinta);background:none;border-bottom:4px solid transparent;border-radius:0;padding:4px 6px;margin-right:14px;min-height:44px}.cual button[aria-pressed=true]{border-color:var(--guinda);color:var(--guinda)}
+.cosas button{min-height:44px;padding:6px 18px;border:1.5px solid var(--tinta);border-radius:4px;color:var(--tinta);font-weight:700;background:transparent}.cosas button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.caja{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-top:18px}.lienzo{background:#f7f1e7;border-radius:8px;padding:10px;background-image:linear-gradient(#2a171210 1px,transparent 1px),linear-gradient(90deg,#2a171210 1px,transparent 1px);background-size:22px 22px}.lienzo svg{display:block;width:100%;max-height:440px}
+svg .bolso{fill:#8a5232;stroke:#4a2a1c;stroke-width:3}svg .cos{fill:none;stroke:#f4dcc0;stroke-width:1.6;stroke-dasharray:7 5}svg .asa{fill:none;stroke:#4a2a1c;stroke-width:11;stroke-linecap:round}svg .obj{fill:#f7f1e7;stroke:#2a1712;stroke-width:2.5}svg .obj .in{fill:none;stroke-width:1.5}svg .obj.no{fill:#ffd9d2;stroke:#a3121a;stroke-dasharray:8 5}svg .cota{stroke:#2a1712;stroke-width:1.5;fill:none}svg text{fill:#2a1712;font:700 15px var(--t);text-anchor:middle}
+@media (prefers-reduced-motion:no-preference){svg .obj{animation:cae .45s ease-out}@keyframes cae{from{transform:translateY(-60px);opacity:0}}}
+.resp{display:grid;gap:14px}.resp .si{font:700 clamp(46px,5vw,68px)/1 var(--h);color:#2f5a2a}.resp .si.no{color:#a3121a}.resp .ir{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--tinta);border-top:1px solid #2a171240;padding-top:16px}.ir img{width:110px;height:110px;object-fit:cover;border-radius:6px}.ir span{font-weight:700;text-decoration:underline}.ir b{display:block;font:700 24px var(--h)}
+.enf svg{width:100%;max-width:380px;display:block;margin:6px auto 0}
+/* muestrario */
+.cueros{background:#22110c;color:#f7ecda}.cueros .w>p{margin:8px 0 24px}.mu{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.mu button{display:grid;gap:10px;justify-items:center;background:none;padding:0;color:#f7ecda;font:600 19px var(--h)}
+.mu i{position:relative;display:block;width:100%;aspect-ratio:4/3;clip-path:polygon(4% 9%,30% 2%,66% 7%,95% 0,100% 40%,94% 72%,98% 95%,62% 100%,33% 93%,3% 98%,7% 58%,0 33%);transition:transform .25s}.mu i img{width:100%;height:100%;object-fit:cover}.mu i:after{content:"";position:absolute;inset:13%;border:2px dashed #ffffff8c;border-radius:6px}.mu button:hover i{transform:rotate(-3deg)}.mu button[aria-pressed=true] i{transform:translateY(-8px) rotate(-2deg)}.mu button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px;text-decoration-color:#e8b98a}
+#capa{margin-top:30px}#capa h3{font-size:30px;color:#f7ecda}#capa>p{color:#d8c4ae;margin:0 0 14px}#capa ul{list-style:none;padding:0 0 8px;margin:0;display:flex;gap:16px;overflow-x:auto}#capa li{flex:0 0 184px}#capa a{display:grid;gap:4px;color:#f7ecda;text-decoration:none;line-height:1.25}#capa a img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}#capa a:hover span{text-decoration:underline}#capa a b{font:700 19px var(--h);color:#e8b98a}
+/* grilla: foto sobre cuero claro, nombre en slab */
+.gr-limpia .p .im{aspect-ratio:1;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--linea)}.gr-limpia .p .im img{width:100%;height:100%;object-fit:cover}.gr-limpia .p h3{font-size:21px;line-height:1.2}.gr-limpia .p .pr{font:700 20px var(--h);color:var(--guinda)}
+.filtros button{border-radius:4px}
+.ev{background:#6e0f15}.ev p{color:#fff}.ev .f img{border-radius:6px}
+.tj{border-radius:6px}.fi .precio{font-family:var(--h)}
+@media (max-width:820px){header .w{height:66px}header img{width:112px}.bv{grid-template-columns:1fr;padding:10px 14px 18px;gap:10px}.bv h1{font-size:28px}.mesa{height:196px}.mesa figcaption{font-size:14px;bottom:14px;padding:5px 14px}.eti{height:auto;padding:28px 20px 16px;gap:8px}.quien img{width:80px;height:80px}.mu{grid-template-columns:repeat(3,1fr);gap:14px 10px}.mu button{font-size:16px}.caja{grid-template-columns:1fr;gap:16px}#capa li{flex-basis:150px}.cual button{font-size:20px}}
+.hero .eti p,.hero .eti .et,.hero .eti .tr{color:var(--tinta)}.hero .eti .precio{color:var(--tinta)}.hero .eti .btn{background:var(--guinda);color:#fff}
+@media (min-width:821px){header .w{height:70px}.bv{padding-top:10px;padding-bottom:16px;row-gap:10px}.bv h1{font-size:42px}.mesa,.eti{height:374px}.eti{padding-top:28px;gap:4px}.quien img{width:88px;height:88px}.eti .precio{font-size:30px}}
+@media (max-width:820px){.bv{gap:8px;padding-top:8px}.bv h1{font-size:25px}.mesa{height:168px}.eti{padding-top:26px;gap:6px}.quien img{width:66px;height:66px}}
