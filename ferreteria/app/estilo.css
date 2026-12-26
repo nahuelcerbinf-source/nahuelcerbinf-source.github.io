@@ -21,7 +21,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px))
 .clavo{animation:clava 6.800s step-end infinite}@keyframes clava{0%{transform:none}15.500%{transform:translateY(9px)}40.500%{transform:translateY(18px)}65.500%{transform:translateY(27px)}90.500%{transform:translateY(36px)}}
 .noche{background:var(--amar);color:var(--tinta);overflow:hidden}.firma{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:700 26px var(--t)}
 /* Quien pidió menos movimiento en su equipo lo ve trabajar bien despacio. */
-@media(prefers-reduced-motion:reduce){.poste{animation:none}.mar,.chis{animation-duration:8.500s}.clavo{animation-duration:34s}.tuer{animation-duration:24s!important}}
+@media(prefers-reduced-motion:reduce){.poste{animation:none}.mar,.chis{animation-duration:2.400s}.clavo{animation-duration:9.600s}.tuer{animation-duration:7s!important}}
 .techo{background:var(--amar);color:var(--tinta)}.techo a{color:inherit}.techo>div{max-width:1040px;margin:auto;padding:34px 16px 30px}.techo.noche>div{display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;gap:clamp(12px,4vw,48px);padding-bottom:0}.techo.noche>div>div{padding-bottom:28px}.techo.noche .golpe{align-self:end}.techo h1{font-size:clamp(38px,8vw,64px);font-weight:700}.techo p{margin-top:8px;max-width:56ch}.enlaces{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}.enlaces a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 .cuerpo{max-width:1040px;margin:auto;padding:28px 16px 60px;display:grid;gap:26px}.angosto{max-width:560px}
 .reserva{display:grid;gap:28px;align-items:start}@media(min-width:860px){.reserva{grid-template-columns:minmax(0,1fr) 330px}.resumen{position:sticky;top:20px}}
