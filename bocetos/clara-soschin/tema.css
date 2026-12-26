@@ -1,0 +1,51 @@
+@font-face{font-family:EG;src:url(f/eg4.woff2) format('woff2');font-weight:300 400;font-display:swap}
+@font-face{font-family:EG;src:url(f/eg4i.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:EG;src:url(f/eg5.woff2) format('woff2');font-weight:500 700;font-display:swap}
+/* Galería: pared casi blanca, letra de catálogo, negro tinta, nada de color fuera de las obras */
+:root{--tinta:#1d1c1a;--gris:#66625b;--linea:#dcd8cf;--papel:#f4f2ed;--caja:#1d1c1a;--guinda:#1d1c1a;--oro:#1d1c1a;--h:EG,serif;--t:EG,Georgia,serif}
+body{background:#fbfaf7;font-size:18px}header,header .w{background:#fbfaf7}header{border-bottom:1px solid var(--linea)}header .w{height:72px}header img{width:118px;height:auto}
+.cinta{display:none}.btn,.hero .btn,.co .btn,.fija .btn{border-radius:0;background:var(--tinta);color:#fff;font-weight:500;letter-spacing:.02em}.hero .btn:hover{background:#000;color:#fff}
+.filtros button,.ops button,.tj,.cant,#ver-c,.aviso button{border-radius:0}.filtros{gap:26px}.filtros button{border:0;border-radius:0;padding:6px 0;background:none;font-size:18px;color:var(--gris)}.filtros button[aria-pressed=true]{background:none;color:var(--tinta);border-bottom:1px solid var(--tinta)}
+.ej{border-radius:0;background:transparent}
+/* la sala */
+.hero.h-sala{display:grid;grid-template-columns:minmax(0,1fr) 390px;background:#fbfaf7;color:var(--tinta);height:clamp(486px,calc(100vh - 119px),640px)}
+.pared{container-type:size;position:relative;overflow:hidden;background:var(--pared);transition:background-color .5s;height:100%}
+.pared>*{--u:min(100cqh/var(--alto),100cqw/214)}
+.pared:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at 50% 30%,#ffffff75,#ffffff00 70%),linear-gradient(#00000014,#0000 22%)}
+.piso{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*16);background:repeating-linear-gradient(90deg,#0000 0 119px,#00000024 119px 120px),#a98a66}
+.sillon{position:absolute;left:50%;bottom:calc(var(--u)*9);width:calc(var(--u)*200);height:calc(var(--u)*85);transform:translateX(-50%);filter:drop-shadow(0 8px 8px #0005)}
+.colgada{position:absolute;left:50%;width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));bottom:calc(var(--u)*var(--b));transform:translateX(-50%)}
+.colgada img{width:100%;height:100%;object-fit:fill;box-shadow:0 1px 0 #0003,6px 14px 22px #0000004a}
+.colgada.rd img{box-shadow:none;border-radius:50%;box-shadow:6px 14px 24px #0000004a}
+.tonos{position:absolute;left:18px;top:16px;display:flex;gap:9px}.tonos button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0006}.tonos button[aria-pressed=true]{outline:2px solid #1d1c1a;outline-offset:2px}.noche .tonos button[aria-pressed=true]{outline-color:#fff}
+.escala{position:absolute;right:16px;top:20px;font-size:14px;color:#1d1c1a;background:#ffffffc7;padding:1px 9px}
+.cartela{padding:18px 34px 14px;display:flex;flex-direction:column;justify-content:center;gap:11px;border-left:1px solid var(--linea);min-width:0}
+.cartela h1{font-size:31px;line-height:1.08;text-wrap:balance}.ficha-m{border-top:1px solid var(--tinta);padding-top:11px}.ob{font:italic 400 27px/1.15 var(--h)}.ob a{text-decoration:none}.tc,.md{font-size:16px;line-height:1.35;color:var(--gris)!important}.hero .cartela p:not(.precio,.nt){color:var(--gris)}.hero .cartela .ob{color:var(--tinta)}.hero .cartela .precio{color:var(--tinta);font-weight:500}
+.pasa{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--gris)}.pasa button{min-height:40px;text-decoration:underline;text-underline-offset:4px;color:var(--tinta)}
+@media (prefers-reduced-motion:no-preference){.colgada img{animation:cuelga .6s ease-out}@keyframes cuelga{from{opacity:0;transform:translateY(-10px)}}}
+/* sala de exposición: columnas, cada obra en su proporción */
+.gr-limpia .g{display:block;columns:3;column-gap:56px}.g.rel{display:grid;align-items:end;grid-template-columns:repeat(4,1fr)}.rel .p:nth-child(4){display:flex}
+.gr-limpia .g .p{break-inside:avoid;display:block;margin:0 0 54px}.p,.gr-limpia .p{background:none;color:var(--tinta);border-radius:0;overflow:visible}.p .im,.gr-limpia .p .im{aspect-ratio:auto;background:none;border-radius:0;overflow:visible;margin:0}.p .im img{height:auto;object-fit:contain;filter:drop-shadow(4px 9px 11px #0003)}.p:hover .im img{transform:translateY(-4px)}
+.p .tx,.gr-limpia .p .tx{padding:14px 0 0;border:0}.p h3{font:italic 400 21px/1.2 var(--h)}.p .c,.gr-limpia .p .c{color:var(--gris);font-size:15px;margin:2px 0}.p .pr,.gr-limpia .p .pr{color:var(--tinta);font-size:18px;font-weight:500}
+.it .f img,#av img,.suma img,.gal img{object-fit:contain}
+/* ficha */
+.gal .gr{border-radius:0;background:var(--papel);padding:26px}.gal .gr img{filter:drop-shadow(4px 10px 14px #0004)}.gal .m button{border-radius:0;background:var(--papel)}
+.co .pre{text-align:left;background:none;color:var(--tinta);border:0;border-top:1px solid var(--tinta);padding:14px 0}.co h1{font-style:italic}.pre .precio{font-size:36px;font-weight:500}.pas{background:none;color:var(--tinta);padding:0}.lleno .pago{color:var(--gris)}
+.lleno,.co .lleno{background:none;color:var(--tinta);border-color:var(--linea)}.lleno h2{color:var(--tinta)}.fic dt{color:var(--gris)}.fic div{border-color:var(--linea)}.dato{border-left-width:1px;border-left-color:var(--linea)}
+.co .tj:has(.lv),.add .cant,.it .cant span,.it [data-b$=",1"]{display:none}.it .cant{border:0}.it .cant button{width:auto;font-size:0;height:32px}.it .cant button:after{content:"Quitar";font-size:15px;text-decoration:underline}.add{grid-template-columns:1fr}
+.ensala .pared{height:330px}.ensala .escala{display:none}
+.suma{background:var(--papel);color:var(--tinta);border-radius:0}.suma s{color:var(--gris)}.suma strong{color:var(--tinta)}.suma button{background:var(--tinta);color:#fff;border-radius:0}
+.datos p{border:0;border-top:1px solid var(--tinta);border-radius:0;padding:12px 0}
+.artista{background:var(--papel)}.artista .w{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center}.artista figure{margin:0}.artista img{height:auto}.artista figcaption{font-size:15px;font-style:italic;color:var(--gris);margin-top:8px}.artista p{margin:14px 0;max-width:52ch;font-size:21px}
+.hero.ph{background:var(--papel);color:var(--tinta)}.hero.ph p:not(.precio,.nt){color:var(--gris)}.ph .f{background:var(--papel)}.ph .f img{object-fit:contain;padding:28px}.ph .btn{background:var(--tinta);color:#fff}
+.frase{background:var(--tinta)}.par .f{border-radius:0}.par .f img{object-fit:contain}.par .f{background:none}
+footer{background:var(--papel)}
+@media (max-width:820px){header .w{height:58px}header img{width:88px}
+.hero.h-sala{grid-template-columns:1fr;height:auto}.pared{height:292px}.escala{display:none}.tonos{left:12px;top:10px}.tonos button{width:28px;height:28px}
+.cartela{border:0;padding:12px 16px 18px;gap:8px}.cartela h1{font-size:23px}.ob{font-size:23px}.ficha-m{padding-top:8px}.cartela .precio{font-size:28px}.cartela .btn{width:100%;min-height:48px}
+.gr-limpia .g{columns:2;column-gap:18px}.gr-limpia .g .p{margin-bottom:30px}.g.rel{grid-template-columns:1fr 1fr}.filtros{gap:20px}
+.artista .w{grid-template-columns:1fr;gap:24px}.ensala .pared{height:250px}}
+.hero .pared p.escala{color:#1d1c1a!important;max-width:none}
+
+/* la Garamond se ve chica: todo un paso más grande */
+body{font-size:18px}.p .c{font-size:16.5px!important}.p h3{font-size:23px!important}.p .pr{font-size:19px!important}nav,.bolsa{font-size:17px!important}
