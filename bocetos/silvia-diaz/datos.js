@@ -1,8 +1,25 @@
 const TIENDA={
  nombre:'Silvia Díaz Chocolatier',real:'https://silviadiazchocolatierr.mitiendanube.com/',
- maps:'https://www.google.com/maps/search/?api=1&query=Silvia+D%C3%ADaz+Chocolatier+La+Plata',
- transferencia:5,/* ejemplo: unidades en la bolsa y % de descuento */
- cantidad:[[2,5],[3,10],[4,15]],feriados:['12-25','01-01'],
+ transferencia:5,/* ejemplo: unidades en el carrito y % de descuento */
+ cantidad:[[2,5],[3,10],[4,15]],
+ cupon:true,pagos:'Efectivo, tarjeta, transferencia o billetera virtual',
+ coordina:'Entregas coordinadas en La Plata, City Bell y alrededores.',
+ suCantidad:'Para varios regalos. Podés combinar productos distintos.',
+ decidis:'El descuento por transferencia, los de cantidad y los días de entrega son ejemplos. Se cargan los tuyos, y si no querés alguno, se saca.',
+ sumar:{id:'bombones',k:0,off:10},
+ hero:{h1:'Bombones pintados a mano, con cacao de origen',p:'Hechos por Silvia Díaz en La Plata. Elegí el tamaño de tu caja.',nota:['La portada ya vende','Hoy el primer producto aparece casi tres pantallas más abajo en el celular. Acá se elige la caja y se compra desde el primer momento.']},
+ datos:[['Entregas en la zona','La Plata, City Bell y alrededores'],['Pagás como quieras','Efectivo, tarjeta, transferencia o billetera virtual'],['Cacao de origen','República del Cacao y Valrhona']],
+ tProductos:'Elegí qué regalar',nProductos:['Todo junto y con filtro','Mostramos los productos que tenés cargados, con el precio de hoy y los nombres corregidos. Las cuatro cajas de bombones pasan a ser una, con tamaños.'],
+ tMas:'También para regalar',
+ dos:[['Cómo guardarlo','En un lugar fresco y seco, fuera de la heladera. El plazo está en el envase.'],['Para regalo','Hay distintas presentaciones. Consultanos y la armamos a tu gusto.']],
+ resenas:{puntaje:'4,8',cuantas:'17 reseñas en Google',url:'https://www.google.com/maps/search/?api=1&query=Silvia+D%C3%ADaz+Chocolatier+La+Plata',
+  lista:[{cita:'Los mejores chocolates del planeta, mucha variedad y excelente atención',de:'Valentina Bucci, testimonio publicado en la tienda',col:'#4d1230',ac:'#ecc987'},
+   {t:'Valora el trato cordial, los precios y que atienda alguien que sabe de chocolate.',de:'Resumen del testimonio de Sergio Carioli, publicado en la tienda',col:'#2f4420',ac:'#dfe29a'},
+   {t:'Destaca la calidad, el packaging y las opciones para regalos de empresa.',de:'Resumen del testimonio de Antonella Milito, publicado en la tienda',col:'#5a2c1a',ac:'#f0c29c'},
+   {t:'16 de sus 17 reseñas en Google son de 5 estrellas.',de:'Visto en Google el 26/12/2026',col:'#1c1b20',ac:'#f3b9c1'}],
+  nota:['Las opiniones van pasando solas','El 4,8 y las 17 reseñas son reales, vistas el 26/12/2026. En tu tienda se conectan con Google y entran con el nombre de quien escribió, sus palabras exactas y el link.']},
+ franja:{img:['evento1','evento2'],h:'Bodas, cumpleaños y regalos de empresa',p:'Sabores, formas y presentación a tu medida. Contás qué festejás y te armamos el presupuesto.',b:'Pedir presupuesto',url:'https://silviadiazchocolatierr.mitiendanube.com/eventos-y-presupuestos/',nota:['Eventos con lugar propio','Hoy están mezclados entre los productos, sin precio. Acá tienen su espacio y llevan directo a pedir presupuesto.']},
+ faq:[['¿Hacen envíos?','Sí, en La Plata, City Bell y alrededores.'],['¿Cuánto duran y cómo los guardo?','Son artesanales: el plazo está en cada envase. Guardalos en un lugar fresco y seco, fuera de la heladera.'],['¿Puedo elegir la presentación para regalo?','Sí, hay distintas presentaciones. Consultanos y la armamos a tu gusto.'],['¿Cómo puedo pagar?','Con efectivo, tarjeta de débito o crédito, transferencia o billetera virtual.']],
  cats:[['todo','Todo'],['bombones','Bombones'],['tabletas','Tabletas y barritas'],['degustacion','Cajas degustación'],['latas','Latas y al peso']],
  productos:[
  {id:'bombones',col:'#4d1230',ac:'#ecc987',cat:'bombones',n:'Caja de bombones pintados a mano',corta:'De 2 a 16 piezas surtidas',op:'Tamaño',

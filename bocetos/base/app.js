@@ -1,0 +1,128 @@
+/* Motor de los bocetos. Cada tienda trae su datos.js (TIENDA) y su tema.css. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T=TIENDA,P=T.productos,plata=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const im=(i,a='',l='lazy')=>`<img src="img/${i}.webp" alt="${a}" loading="${l}">`,EJ=t=>`<span class="ej">${t||'Ejemplo'}</span>`;
+const pinta=p=>`style="--c:${p.col};--a:${p.ac}"`,nota=(t,x,c='')=>`<p class="nt ${c}"><b>${t}</b>${x}</p>`,tn=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const prod=id=>P.find(p=>p.id==id),off=q=>T.cantidad.reduce((a,[n,d])=>q>=n?d:a,0);
+let carro=[],cat='todo',sel={},dia=null,cant=1,cupon=false,cajas={},env={cp:0,tab:0,op:0},giro=0;
+const ki=p=>sel[p.id]??p.def;
+
+/* Próximos cinco días hábiles, desde mañana, hora argentina */
+const D=(()=>{const a=new Date(Date.now()-3*36e5),d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())),o=[];
+ while(o.length<5){d.setUTCDate(d.getUTCDate()+1);const k=d.toISOString().slice(5,10);if(d.getUTCDay()%6&&!['12-25','01-01'].includes(k))o.push({s:['dom','lun','mar','mié','jue','vie','sáb'][d.getUTCDay()],n:d.getUTCDate()+'/'+(d.getUTCMonth()+1)})}return o})();
+
+const ops=(p,k)=>p.op?`<div><p class="et">${p.op}${p.ej?EJ('Propuesta'):''}</p><div class="ops">${p.v.map((v,i)=>`<button data-op="${i}" aria-pressed="${i==k}">${v.t}</button>`).join('')}</div></div>`:'';
+const card=p=>`<article class="p" ${pinta(p)}><div class="im">${im(p.img[0],p.n)}</div><div class="tx"><h3><a href="#/p/${p.id}">${p.n}</a></h3><p class="c">${p.corta}</p><p class="pr">${p.v.length>1&&p.v[0].p!=p.v[1].p?'Desde ':''}${plata(Math.min(...p.v.map(v=>v.p)))}</p></div></article>`;
+
+/* ---- armador de caja: sabores uno por uno ---- */
+const caja=p=>cajas[p.id]??=[],tope=p=>p.v[ki(p)].u;
+function armador(p){const c=caja(p),u=tope(p),f=u-c.length;return `<div class="arma" data-arma="${p.id}">
+<div class="bandeja" style="--n:${u/2}">${Array.from({length:u},(_,i)=>c[i]!=null?`<button data-saca="${i}" aria-label="Sacar ${T.sabores[c[i]].n}">${im(T.sabores[c[i]].i)}</button>`:'<span></span>').join('')}</div>
+<p class="falta" aria-live="polite">${f?`Te ${f==1?'falta':'faltan'} ${f} ${f==1?'alfajor':'alfajores'}`:'Caja completa'}<span><button class="lk" data-azar>Sorprendeme</button>${c.length?' <button class="lk" data-vacia>Vaciar</button>':''}</span></p></div>`}
+const sabores=p=>`<div class="sabores">${T.sabores.map((s,i)=>{const n=caja(p).filter(x=>x==i).length;return `<button data-sabor="${i}" data-de="${p.id}" class="${n?'si':''}" style="--s:${s.col}"><span class="fo">${im(s.i,'')}${n?`<i>${n}</i>`:''}</span><b>${s.n}</b><small>${s.d}</small></button>`}).join('')}<button data-azar style="--s:var(--caja)"><span class="fo sor">¡Sorpresa!</span><b>Elegí por mí</b><small>Completa lo que falta</small></button></div>`;
+const cierre=p=>{const v=p.v[ki(p)],f=v.u-caja(p).length;return `<div class="cierre"><b>${f?`Caja ${v.t}: te ${f==1?'falta':'faltan'} ${f}`:`Caja ${v.t} completa`}</b><button class="btn" data-hadd ${f?'disabled':''}>Agregar al carrito, ${plata(v.p)}</button></div>`};
+
+/* ---- portada ---- */
+function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>Agregar la caja de ${v.n}</button>`;
+return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${cta}${nota(...T.hero.nota)}</div>`}
+const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op"><div class="w">${R.puntaje?`<div class="nota5"><strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">Leerlas en Google</a></div>`:''}
+<div class="giro" role="group" aria-label="Opiniones"><div class="ops-r">${R.lista.map((r,i)=>`<figure ${i==giro?'':'hidden'} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')}</div>${R.lista.length>1?`<div class="pun">${R.lista.map((r,i)=>`<button data-giro="${i}" aria-label="Opinión ${i+1}" aria-pressed="${i==giro}"></button>`).join('')}</div>`:''}</div>
+${nota(...R.nota)}</div></section>`};
+function girar(n){const L=T.resenas?.lista;if(!L)return;giro=(n+L.length)%L.length;$$('.giro figure').forEach((f,i)=>f.hidden=i!=giro);$$('[data-giro]').forEach((b,i)=>b.setAttribute('aria-pressed',i==giro))}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const g=$('.giro');if(g&&!g.matches(':hover,:focus-within')&&!document.hidden)girar(giro+1)},6000);
+
+const home=()=>`<div class="hero ${P[0].arma?'con-caja':''}" id="hero" ${pinta(P[0])}>${hero()}</div><div class="cinta"></div>
+${P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</h2><p class="baj">${T.bSabores}</p>${nota(...T.nSabores)}<div id="gs">${sabores(P[0])+cierre(P[0])}</div></div></section>`:''}
+<div class="w datos">${T.datos.map(d=>`<p><b>${d[0]}</b><span>${d[1]}</span></p>`).join('')}</div>
+<section id="productos" style="padding-top:26px"><div class="w"><h2>${T.tProductos}</h2>${nota(...T.nProductos,'sep')}<div class="filtros">${T.cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')}</div><div class="g">${P.filter(p=>cat=='todo'||p.cat==cat).map(card).join('')}</div></div></section>
+${resena()}
+<section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}" target="_blank" rel="noopener">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>
+<section id="preguntas"><div class="w"><h2 style="margin-bottom:14px">Antes de comprar</h2>${T.faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
+
+/* ---- envíos, como en Para Campeones ---- */
+const E=T.envio,zona=()=>E.cps[env.cp],opcion=()=>zona().tabs[env.tab][env.op];
+const envios=()=>`<div class="env"><div class="cp"><span>Entregas para el CP: <b>${zona().cp}</b> ${EJ('Ejemplo')}</span><button class="lk" data-cp>Cambiar CP</button></div>
+<div class="tabs"><button data-tab="0" aria-pressed="${env.tab==0}">🏠 Envío a domicilio</button><button data-tab="1" aria-pressed="${env.tab==1}">📦 Retiro o sucursal</button></div>
+${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-pressed="${env.op==i}"><i></i><span><b>${o.n}</b><small>${o.d}</small></span><b>${o.p?plata(o.p):'Gratis'}</b></button>`).join('')}<p class="ay">${E.aclara}</p></div>`;
+
+/* ---- ficha ---- */
+function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!p.arma||caja(p).length==v.u;
+return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
+<div class="co" ${pinta(p)}>
+<div class="tj lleno pre"><h1>${p.n}</h1><p class="precio">${plata(v.p)}</p><p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
+${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
+${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p>${armador(p)}${sabores(p)}</div>`:''}
+${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
+<div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${lleno?'Agregar al carrito':'Completá la caja'}</button></div>
+<div class="tj lleno"><h2>Llevá más y pagá menos ${EJ()}</h2><p class="su">${T.suCantidad}</p><div class="lv">${T.cantidad.map(([n,d],i,a)=>`<div class="${i==a.length-1?'mj':''}"><span>Llevando ${n}${i==a.length-1?' o más':''}</span><strong>${d}% OFF</strong><span>Total ${n} u.</span><b>${plata(v.p*n*(1-d/100))}</b><s>${plata(v.p*n)}</s><button data-lv="${n}" ${lleno?'':'disabled'} aria-label="Agregar ${n} unidades">Agregar ${n}</button></div>`).join('')}</div></div>
+${E?`<details class="tj sale"><summary>🚚 ¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>📦 ¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
+${nota('Qué cambia en este producto',p.nota)}${nota('Lo que decidís vos',T.decidis)}
+<div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p></div>
+<div class="tj dato"><b>Qué trae</b><p>${p.trae}</p></div>
+<div class="dos">${T.dos.map(d=>`<div class="tj dato"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('')}</div></div></div></div>
+${resena()}<section><div class="w"><h2 style="margin-bottom:24px">${T.tMas}</h2><div class="g rel">${P.filter(x=>x!=p).slice(0,4).map(card).join('')}</div></div></section>
+<div class="fija" ${pinta(p)}><b>${plata(v.p*cant)}</b><button class="btn" data-add ${lleno?'':'disabled'}>${lleno?'Agregar al carrito':'Completá la caja'}</button></div>`}
+
+/* ---- cuentas del carrito ---- */
+const precio=b=>prod(b.id).v[b.k].p*(b.promo?1-T.sumar.off/100:1),unidades=()=>carro.reduce((a,b)=>a+b.q,0);
+function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.reduce((a,b)=>a+(b.promo?0:precio(b)*b.q),0),sub=carro.reduce((a,b)=>a+precio(b)*b.q,0),o=off(n),des=Math.round(base*o/100),en=E?opcion().p:0;return {o,sub,des,en,tot:sub-des+en}}
+const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):'Gratis'):'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
+const detalle=b=>{const p=prod(b.id),v=p.v[b.k];return `${v.n?`<small>${v.n}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
+const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
+function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
+const s=T.sumar,sp=prod(s.id),sv=sp.v[s.k||0],ya=carro.some(b=>b.promo);
+$('#li').innerHTML=n?carro.map((b,i)=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${prod(b.id).n}${detalle(b)}<div class="cant"><button data-b="${i},-1" aria-label="Quitar uno">−</button><span>${b.q}</span><button data-b="${i},1" aria-label="Sumar uno">+</button></div></div><b>${plata(precio(b)*b.q)}</b></div>`).join('')
++(ya?'':`<div class="suma" ${pinta(sp)}><p>🔥 ¡Descuento exclusivo para vos! ${EJ()}</p><div><div class="f">${im(sv.i)}</div><div><b>${sp.n}</b>${sv.n?`<small>${sv.n}</small>`:''}<p><s>${plata(sv.p)}</s> <strong>${plata(sv.p*(1-s.off/100))}</strong></p><button data-promo>Agregar al carrito</button></div></div></div>`)
++(E?envios():''):'<p style="padding:28px 0">Todavía no agregaste nada.</p>';
+$('#cu').innerHTML=n?filas(cuentas()):''}
+function sumar(p,k,q){const d=E||dia==null?'':D[dia].n,s=p.arma?[...caja(p)].sort((a,b)=>a-b):null,x=carro.find(b=>b.id==p.id&&b.k==k&&b.d==d&&!b.promo&&''+b.s==''+s);x?x.q+=q:carro.push({id:p.id,k,q,d,s});if(p.arma)cajas[p.id]=[];pc();aviso(p,k,q);if(p.arma)redibujar()}
+let tt;function aviso(p,k,q){const v=p.v[k];$('#cup').hidden=true;$('#av').innerHTML=`<div class="f">${im(v.i,'','eager')}</div><div>${p.n}<small>${q} x ${plata(v.p)}</small><p><b>¡Agregado al carrito!</b> <button data-ver>Ver carrito</button></p></div><button class="x" data-xa aria-label="Cerrar">×</button>`;$('#av').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#av').hidden=true,7000)}
+const abrir=()=>{$('#av').hidden=true;pc();$('#car').open||$('#car').showModal()};
+
+/* ---- resumen antes de pagar ---- */
+const compra=()=>{if(!carro.length)return `<div class="w" style="padding:60px 0"><h1>Tu carrito está vacío</h1><p style="margin:14px 0 22px">Agregá algo para ver cómo sigue la compra.</p><a class="btn" href="#/">Ver productos</a></div>`;
+const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir comprando</a></p><h1>Revisá tu pedido</h1><div class="cq"><div>
+<div class="tj"><h2>Tu compra</h2>${carro.map(b=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${b.q} x ${prod(b.id).n}${detalle(b)}</div><b>${plata(precio(b)*b.q)}</b></div>`).join('')}</div>
+<div class="tj"><h2>Entrega</h2>${E?`<p><b>${opcion().n}</b><br>${opcion().d}. CP ${zona().cp}.</p>`:`<p>${T.coordina}</p>`}</div>
+<div class="tj"><h2>Pago</h2><p>${T.pagos}.</p></div></div>
+<div class="tj re"><h2>Total</h2>${filas(c)}${T.resenas?.puntaje?`<p class="conf"><span class="est" aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google</p>`:''}<div class="fin"><b>Hasta acá llega el boceto.</b> No se compró nada. En la tienda de verdad, acá se completan los datos y se paga con Tiendanube, como siempre.</div><a class="lk" href="${T.real}" target="_blank" rel="noopener">Ir a la tienda real</a></div></div></div>`};
+
+/* ---- navegación ---- */
+const actual=()=>P.find(p=>location.hash=='#/p/'+p.id);
+function pintar(arriba){const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar()}
+function redibujar(foco){const y=scrollY,ab=$('.sale')?.open;if(actual()){pintar();if(ab)$('.sale').open=true;scrollTo(0,y)}else if($('#hero')){$('#hero').innerHTML=hero();if($('#gs'))$('#gs').innerHTML=sabores(P[0])+cierre(P[0]);scrollTo(0,y)}if(foco)$(foco)?.focus({preventScroll:true})}
+let ob;function mirar(){ob&&ob.disconnect();const a=$('.add'),f=$('.fija');if(!a)return;ob=new IntersectionObserver(e=>f.classList.toggle('no',e[0].isIntersecting));ob.observe(a)}
+const verEnvios=()=>{pc();const z=$('[data-env]');if(z)z.innerHTML=envios()};
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset,p=actual(),q=p||P[0];
+ if(d.op!=null){sel[q.id]=+d.op;if(q.arma)caja(q).splice(tope(q));redibujar(`[data-op="${d.op}"]`)}
+ else if(d.sabor!=null){const z=prod(d.de);if(caja(z).length<tope(z)){caja(z).push(+d.sabor);redibujar(`[data-sabor="${d.sabor}"]`)}}
+ else if(d.saca!=null){caja(q).splice(+d.saca,1);redibujar()}
+ else if('azar' in d){const c=caja(q);let i=Math.floor(Math.random()*T.sabores.length);while(c.length<tope(q))c.push(i++%T.sabores.length);redibujar('[data-hadd],.add .btn')}
+ else if('vacia' in d){cajas[q.id]=[];redibujar()}
+ else if('ircaja' in d)$('#sabores').scrollIntoView();
+ else if('hadd' in d)sumar(P[0],ki(P[0]),1);
+ else if('add' in d){sumar(p,ki(p),cant)}
+ else if(d.lv)sumar(p,ki(p),+d.lv);
+ else if('promo' in d){carro.push({id:T.sumar.id,k:T.sumar.k||0,q:1,d:'',s:null,promo:1});pc()}
+ else if(d.cat){cat=d.cat;const y=scrollY;pintar();scrollTo(0,y);$(`[data-cat="${cat}"]`).focus({preventScroll:true})}
+ else if(d.dia){dia=dia===+d.dia?null:+d.dia;$$('[data-dia]').forEach((b,i)=>b.setAttribute('aria-pressed',i===dia))}
+ else if(d.q){cant=Math.max(1,cant+ +d.q);$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(p.v[ki(p)].p*cant)}
+ else if(d.f){$('#gr').innerHTML=im(d.f,p.n,'eager');$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b==t))}
+ else if(d.giro)girar(+d.giro);
+ else if('cp' in d){env={cp:(env.cp+1)%E.cps.length,tab:env.tab,op:0};verEnvios()}
+ else if(d.tab){env.tab=+d.tab;env.op=0;verEnvios()}
+ else if(d.eo){env.op=+d.eo;verEnvios()}
+ else if(d.b){const [i,n]=d.b.split(',').map(Number);carro[i].q+=n;if(carro[i].q<1)carro.splice(i,1);pc()}
+ else if(d.ir){e.preventDefault();const f=()=>$('#'+d.ir)?.scrollIntoView();if($('#'+d.ir))f();else{location.hash='#/';setTimeout(f,80)}}
+ else if(t.id=='ver'){const on=document.body.classList.toggle('notas');t.setAttribute('aria-pressed',on);t.textContent=on?'Ocultar cambios':'Ver qué cambié'}
+ else if(t.id=='ab'||t.id=='ver-c'||'ver' in d)abrir();
+ else if('xa' in d)$('#av').hidden=true;
+ else if(t.id=='pagar'){$('#car').close();location.hash='#/compra'}
+ else if('x' in d){t.closest('dialog').close();if('mas' in d)location.hash='#/'}
+ else if('xc' in d)$('#cup').hidden=true;
+});
+$('#car').addEventListener('click',e=>{if(e.target==$('#car'))$('#car').close()});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#/')||!location.hash){cant=1;pintar(true)}});
+if(T.cupon)addEventListener('scroll',()=>{if(!cupon&&!location.hash.slice(2)&&scrollY>innerHeight*1.6&&$('#av').hidden){cupon=true;$('#cup').hidden=false}},{passive:true});
+pintar();
