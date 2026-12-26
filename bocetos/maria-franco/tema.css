@@ -1,0 +1,19 @@
+@font-face{font-family:Yes;src:url(f/yeseva.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Mu;src:url(f/mu4.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:Mu;src:url(f/mu7.woff2) format('woff2');font-weight:600 800;font-display:swap}
+/* María Franco: el carmín y el dorado del logo, el crema de la tienda y la cúpula del pan dulce en su molde */
+:root{--tinta:#3a1420;--gris:#6d5058;--linea:#e2d3b4;--papel:#fbf7ea;--caja:#a8043a;--guinda:#7c022a;--oro:#8a6410;--oro2:#e8cf7a;--h:Yes,serif;--t:Mu,system-ui,sans-serif}
+body{background:#f4f0e0;color:var(--tinta)}h1,h2,h3,h4{font-weight:400;letter-spacing:0}h2{font-size:clamp(27px,3.1vw,40px);line-height:1.15}
+header{background:#a8043a;color:#fff;border-bottom:4px double #e8cf7a}header .w{height:88px}header a,header button{color:#fff}header img{width:78px;height:auto}header .bolsa b{background:#f6df8d;color:#3a1420}
+/* el borde plisado del molde de papel */
+.cinta{height:22px;background:radial-gradient(circle at 50% 0,#a8043a 0 14px,transparent 15px) 0 0/34px 22px repeat-x}
+.hero{background:var(--c)}.hero{--c:#8c0330!important;--a:#f6df8d!important}.hero h1{font-size:clamp(32px,3.6vw,50px);line-height:1.12}.hero .f{position:relative;overflow:hidden;height:auto;max-height:none;margin:22px 0 0 max(22px,calc((100vw - 1240px)/2));border-radius:300px 300px 0 0;border:4px solid #e8cf7a;border-bottom:0}.hero .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}.hero p:not(.precio,.nt){color:#fff}
+.btn{border-radius:8px;box-shadow:0 0 0 2px #f4f0e0,0 0 0 4px #c9a53f}.hero .btn{box-shadow:none;background:#f6df8d;color:#3a1420}.hero .t{gap:12px;padding-block:18px}
+.p{border-radius:140px 140px 12px 12px;border:3px solid #e8cf7a}.p .im{aspect-ratio:1/1.1}.p h3{font-size:21px;line-height:1.25}.p .tx{text-align:center}.p .num,.p .ago{display:none}
+.mesa{background:#fbf7ea}.mesa .w>p{margin:8px 0 20px}.nm{display:flex;gap:14px;flex-wrap:wrap}.nm button{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #e8cf7a;font:400 24px var(--h);color:var(--tinta)}.nm button[aria-pressed=true]{background:#a8043a;border-color:#a8043a;color:#fff;box-shadow:0 0 0 3px #e8cf7a}
+#capa h3{font-size:26px;margin:24px 0 12px}.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ms article{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid #e8cf7a;border-radius:14px;padding:18px}.ms h4{margin:0;font-size:20px;color:#a8043a}.ms ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ms a{display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center;text-decoration:none;color:var(--tinta);font-weight:700;line-height:1.25}.ms a img{width:68px;height:68px;object-fit:cover;border-radius:34px 34px 8px 8px}.ms a small{display:block;font-weight:400;color:var(--gris)}.ms a:hover span{text-decoration:underline}.ms p{margin:auto 0 0;border-top:1px dashed #c9a53f;padding-top:10px;display:grid}.ms p b{font:400 26px var(--h)}.ms p span{font-size:14px;color:var(--gris)}
+.op{background:#f4f0e0}.nota5 strong{font-weight:400}.datos p{background:#fbf7ea}.giro figure,.datos p,.tj{border-radius:12px}
+.ev{background:#4a2a1d}.ev .w{grid-template-columns:1fr 1.4fr}.ev p{color:#fff}.ev .f img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media (max-width:820px){header .w{height:66px}header img{width:56px}.hero{grid-template-columns:1fr}.hero .f{height:250px;margin:14px 16px 0;border-radius:180px 180px 0 0}.hero h1{font-size:30px}.p{border-radius:80px 80px 12px 12px}.p h3{font-size:17px}.ms{grid-template-columns:1fr}.nm{gap:10px}.nm button{width:56px;height:56px}.ev .w{grid-template-columns:1fr}.ev .f{height:300px}}
+@media (min-width:821px){header nav{flex-wrap:nowrap;gap:22px}header nav a{white-space:nowrap;font-size:16px}}
+.f img[src$="premio.webp"]{object-position:50% 0!important}
