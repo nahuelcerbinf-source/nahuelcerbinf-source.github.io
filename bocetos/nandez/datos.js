@@ -143,8 +143,8 @@ const TIENDA={
   ],
   "h": "El alfajor que se llevan de San Rafael",
   "p": "Elaborados de forma artesanal, con ingredientes de calidad y combinaciones propias, como el malbec o el mendocino de nuez y miel.",
-  "b": "Verlos en Instagram",
-  "url": "https://instagram.com/nandezalfajores",
+  "b": "Conocer a Nández",
+  "url": "#/historia",
   "nota": [
    "De dónde sos, bien a la vista",
    "El que viajó a San Rafael quiere volver a comerlos en su casa. Ese es tu cliente online, y esta parte le habla a él."

@@ -27,7 +27,7 @@ const cierre=p=>{const v=p.v[ki(p)],f=v.u-caja(p).length;return `<div class="cie
 /* ---- portada ---- */
 function hero(){const p=P[0],k=ki(p),v=p.v[k];const cta=p.arma?(caja(p).length<v.u?`<button class="btn" data-ircaja>Elegí tus sabores</button>`:`<button class="btn" data-hadd>Agregar la caja al carrito</button>`):`<button class="btn" data-hadd>${T.hero.cta||'Agregar la caja de'} ${v.n}</button>`;
 return `<div class="f">${im(T.hero.img||v.i,'','eager')}</div><div class="t"><h1>${T.hero.h1}</h1><p>${T.hero.p}</p>${T.hero.prod?`<p class="et hp">${T.hero.prod}</p>`:''}${ops(p,k)}${p.arma?armador(p):''}<p class="precio">${plata(v.p)}${p.arma?`<small>${plata(v.p/v.u)} cada alfajor</small>`:''}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}${cta}${nota(...T.hero.nota)}</div>`}
-const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op"><div class="w">${R.puntaje?`<div class="nota5"><strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">Leerlas en Google</a></div>`:''}
+const resena=()=>{if(!T.resenas)return '';const R=T.resenas;return `<section class="op" id="opiniones"><div class="w">${R.puntaje||R.titulo?`<div class="nota5">${R.puntaje?`<strong>${R.puntaje}</strong><span class="est" aria-hidden="true">★★★★★</span><br>`:`<h2>${R.titulo}</h2>`}${R.cuantas}<br><a class="lk" href="${R.url}" target="_blank" rel="noopener">${R.leer||"Leerlas en Google"}</a></div>`:''}
 <div class="giro" role="group" aria-label="Opiniones"><div class="ops-r">${R.lista.map((r,i)=>`<figure ${i==giro?'':'hidden'} style="--c:${r.col};--a:${r.ac}"><blockquote class="${r.cita?'':'res'}">${r.cita?`“${r.cita}”`:r.t}</blockquote><figcaption>${r.de}</figcaption></figure>`).join('')}</div>${R.lista.length>1?`<div class="pun">${R.lista.map((r,i)=>`<button data-giro="${i}" aria-label="Opinión ${i+1}" aria-pressed="${i==giro}"></button>`).join('')}</div>`:''}</div>
 ${nota(...R.nota)}</div></section>`};
 function girar(n){const L=T.resenas?.lista;if(!L)return;giro=(n+L.length)%L.length;$$('.giro figure').forEach((f,i)=>f.hidden=i!=giro);$$('[data-giro]').forEach((b,i)=>b.setAttribute('aria-pressed',i==giro))}
@@ -39,7 +39,7 @@ ${P[0].arma?`<section id="sabores" class="zs"><div class="w"><h2>${T.tSabores}</
 ${T.extra?T.extra():''}
 <section id="productos" style="padding-top:26px"><div class="w"><h2>${T.tProductos}</h2>${nota(...T.nProductos,'sep')}<div class="filtros">${T.cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('')}</div><div class="g">${P.filter(p=>cat=='todo'||p.cat==cat).map(card).join('')}</div></div></section>
 ${resena()}
-<section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}" target="_blank" rel="noopener">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>
+<section class="ev" id="franja"><div class="w">${T.franja.img.map(i=>`<div class="f">${im(i,'')}</div>`).join('')}<div class="t"><h2>${T.franja.h}</h2><p>${T.franja.p}</p><a class="btn claro" href="${T.franja.url}">${T.franja.b}</a>${nota(...T.franja.nota)}</div></div></section>
 <section id="preguntas"><div class="w"><h2 style="margin-bottom:14px">Antes de comprar</h2>${T.faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
 
 /* ---- envíos, como en Para Campeones ---- */
@@ -52,7 +52,7 @@ ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-presse
 function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
 return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
 <div class="co" ${pinta(p)}>
-<div class="tj lleno pre"><h1>${p.n}</h1>${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
+<div class="tj lleno pre"><h1>${p.n}</h1>${T.resenas?.puntaje?`<button class="rg" data-ir="opiniones"><span aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google, ${T.resenas.cuantas.replace(" en Google","")}</button>`:""}${gustos(p)}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<p class="pas"><b>${plata(v.p*(1-T.transferencia/100))}</b> con transferencia</p>${EJ('Ejemplo con '+T.transferencia+'%')}<p class="pago">${T.pagos}</p></div>
 ${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
 ${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p>${armador(p)}${sabores(p)}</div>`:''}
 ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
@@ -92,7 +92,7 @@ const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir
 
 /* ---- navegación ---- */
 const actual=()=>P.find(p=>location.hash=='#/p/'+p.id);
-function pintar(arriba){const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar()}
+function pintar(arriba){$('nav').classList.remove('ab');$('#mn').setAttribute('aria-expanded',false);const p=actual();document.body.classList.toggle('ficha',!!p);$('#vista').innerHTML=location.hash=='#/compra'?compra():p?ficha(p):otra()||home();document.title=(p?p.n+' | ':'')+'Propuesta para '+T.nombre;if(arriba)scrollTo(0,0);pc();mirar()}
 function redibujar(foco){const y=scrollY,ab=$('.sale')?.open;if(actual()){pintar();if(ab)$('.sale').open=true;scrollTo(0,y)}else if($('#hero')){$('#hero').innerHTML=hero();if($('#gs'))$('#gs').innerHTML=sabores(P[0])+cierre(P[0]);scrollTo(0,y)}if(foco)$(foco)?.focus({preventScroll:true})}
 let ob;function mirar(){ob&&ob.disconnect();const a=$('.add'),f=$('.fija');if(!a)return;ob=new IntersectionObserver(e=>f.classList.toggle('no',e[0].isIntersecting));ob.observe(a)}
 const verEnvios=()=>{pc();const z=$('[data-env]');if(z)z.innerHTML=envios()};
@@ -119,7 +119,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(d.eo){env.op=+d.eo;verEnvios()}
  else if(d.b){const [i,n]=d.b.split(',').map(Number);carro[i].q+=n;if(carro[i].q<1)carro.splice(i,1);pc()}
  else if(d.ir){e.preventDefault();const f=()=>$('#'+d.ir)?.scrollIntoView();if($('#'+d.ir))f();else{location.hash='#/';setTimeout(f,80)}}
- else if(t.id=='ver'){const on=document.body.classList.toggle('notas');t.setAttribute('aria-pressed',on);t.textContent=on?'Ocultar cambios':'Ver qué cambié'}
+ else if(t.id=='ver'){document.body.classList.add('notas');$('#oc').hidden=false;location.hash='#/'}
+ else if(t.id=='oc'){document.body.classList.remove('notas');t.hidden=true}
+ else if(t.id=='mn'){const on=$('nav').classList.toggle('ab');t.setAttribute('aria-expanded',on)}
  else if(t.id=='ab'||t.id=='ver-c'||'ver' in d)abrir();
  else if('xa' in d)$('#av').hidden=true;
  else if(t.id=='pagar'){$('#car').close();location.hash='#/compra'}

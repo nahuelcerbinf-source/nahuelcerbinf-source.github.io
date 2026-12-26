@@ -146,10 +146,10 @@ const TIENDA={
   "h": "Una cata guiada para tu equipo",
   "p": "Llevan todo el equipamiento a la empresa: charlas, catas y talleres de barismo, armados a medida.",
   "b": "Ver la experiencia",
-  "url": "https://peregrinocoffeeroasters.mitiendanube.com/productos/experiencia-sensorial-de-cafe-corporativa/",
+  "url": "#/experiencias",
   "nota": [
    "Tu servicio más grande, escondido",
-   "Hoy está mezclado entre las cajas de café y sin precio. Acá tiene su lugar, y el botón puede llevar directo a tu WhatsApp."
+   "Hoy está mezclado entre las cajas de café y sin precio. Acá tiene su lugar y su propia página."
   ]
  },
  "faq": [

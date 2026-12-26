@@ -29,7 +29,13 @@ const TIENDA={
  tProductos:'O llevate una ya armada',nProductos:['Cada caja cuenta qué trae','Hoy la lista muestra el nombre cortado y el precio. Acá se entiende qué hay adentro sin abrir el producto.'],
  tMas:'Otras cajas',
  dos:[['Envíos','A todo el país, con Andreani. También hay retiro gratis en Rafael Castillo.'],['Quién los hace','Una empresa familiar, con elaboración artesanal.']],
- franja:{img:['a03'],h:'Detrás de cada caja hay una familia',p:'Empezaron de a poco a fines de 2022 y hoy hacen miles de alfajores en 11 sabores.',b:'Conocer la historia',url:'https://juanote.mitiendanube.com/quienes-somos/',nota:['Tu historia, a la vista','Hoy está en una página aparte que casi nadie abre. En la portada le da confianza al que compra por primera vez.']},
+ franja:{img:['a03'],h:'Detrás de cada caja hay una familia',p:'Empezaron de a poco a fines de 2022 y hoy hacen miles de alfajores en 11 sabores.',b:'Conocer la historia',url:'#/historia',nota:['Tu historia, a la vista','Hoy está en una página aparte que casi nadie abre. En la portada le da confianza al que compra por primera vez.']},
+ resenas:{titulo:'Lo que dicen los que ya los probaron',cuantas:'8 opiniones en una guía de alfajores argentinos',url:'http://www.alfajor-argentino.com.ar/p-42_juanote',leer:'Leerlas todas',lista:[
+  {t:'Dice que el de frutos del bosque es su preferido, por lo esponjoso.',de:'Resumen de la opinión de Mariana, en alfajor-argentino.com.ar, abril de 2025',col:'#8f0f68',ac:'#ffcdee'},
+  {t:'No conocía la marca, los probó y le gustaron mucho. Les desea que lleguen lejos.',de:'Resumen de la opinión de José, en alfajor-argentino.com.ar, junio de 2025',col:'#94400d',ac:'#ffe0b5'},
+  {t:'Los pone entre los más ricos que comió, y cuenta que a los nietos les encantan.',de:'Resumen de la opinión de Teresa, en alfajor-argentino.com.ar, agosto de 2023',col:'#3f6b17',ac:'#e4f7b8'},
+  {t:'Probó el premium y el de chocolate semiamargo. Le gustaron los dos, con buena cobertura.',de:'Resumen de la opinión de Marcelo Gabriel, en alfajor-argentino.com.ar, mayo de 2024',col:'#7d1a25',ac:'#f6cfa4'}],
+  nota:['Opiniones reales que hoy no usás','Están publicadas en una guía de alfajores y tu tienda no las muestra. No encontré tu ficha de Google: crearla es gratis, y con eso las reseñas nuevas entran directo acá.']},
  faq:[['¿Hacen envíos?','Sí, a todo el país. Podés recibirlo en tu casa o buscarlo en un punto de retiro.'],['¿Cuándo sale mi pedido?','Los pedidos pueden demorar de 3 a 5 días hábiles y se despachan los viernes.'],['¿Puedo retirar?','Sí, gratis, en Carlos Casares 1317, Rafael Castillo, de lunes a viernes de 9 a 13.'],['¿Puedo repetir sabores en la caja?','Sí. Armás la caja como quieras, hasta completar 8 o 12.']],
  cats:[['todo','Todas'],['surtidas','Surtidas'],['un-sabor','De un sabor'],['conitos','Conitos']],
  productos:[
