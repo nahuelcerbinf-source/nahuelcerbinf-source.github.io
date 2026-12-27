@@ -46,3 +46,7 @@ header{background:#000;color:#fff}header .w{height:104px}header img{height:88px;
 @media (min-width:821px){header nav{flex-wrap:nowrap;gap:22px}header nav a{white-space:nowrap;font-size:16px}.otra .g.rel{grid-template-columns:repeat(3,1fr)}}@media (max-width:820px){.otra .g.rel .p:first-child{grid-column:1/-1}}
 .hero#hero .btn,.hero#hero .btn:hover,.co .btn,.co .btn:hover,.fija .btn,.fija .btn:hover{background:linear-gradient(#f7dc9c,#d5a755 55%,#a9792f);color:#241705;border-radius:0}
 .btn:hover{filter:brightness(1.07)}#productos .p .im,.g.rel .p .im{overflow:visible}.p:hover .im img{transform:none}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
+#productos .p .im,.g.rel .p .im{aspect-ratio:358/471}

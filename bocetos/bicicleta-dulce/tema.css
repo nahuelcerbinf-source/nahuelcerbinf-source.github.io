@@ -52,3 +52,6 @@ header{border-bottom:1px solid var(--linea)}
 @media (min-width:821px) and (max-width:1000px){.bd{grid-template-columns:minmax(0,390px) minmax(0,1fr);column-gap:22px}}
 @media (min-width:821px) and (max-height:700px){.bd{padding-top:14px}.bd h1{font-size:44px}.bd-foto{max-width:320px}.bd-via img{max-width:250px}}
 @media (min-width:821px) and (max-height:430px){.bd{padding-top:12px}.bd h1{font-size:32px}#hero .bd p.bd-s{display:none}.bd-oc{gap:5px;margin-top:6px}.bd-oc button{min-height:32px;padding:2px 10px}.bd-n{margin-top:6px;display:flex;gap:8px;align-items:center}.bd-n span{margin:0;white-space:nowrap}.bd-n input{min-height:34px;font-size:21px;padding:2px 10px}.bd-c{margin-top:6px}#hero .bd .btn{min-height:40px;padding-top:6px;padding-bottom:6px}.bd-foto{max-width:250px}.bd-via img{max-width:180px}}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

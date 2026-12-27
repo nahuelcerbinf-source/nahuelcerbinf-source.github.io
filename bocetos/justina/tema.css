@@ -51,3 +51,6 @@ header{background:#f7f1e6}header .w{height:80px}header img{width:196px;height:au
 @media (max-width:820px){.jFoto{aspect-ratio:1/.7}.jTx .jBt a{white-space:nowrap}.hero .jTx h1{position:absolute;left:14px;top:calc(70vw - 46px);margin:0;width:100%;font-size:23px}.jTira{padding-top:4px}.jTira img{width:46px;height:46px}.jTx{padding:8px 16px 18px;gap:6px}.jNom span,.hero .jTx .et,.jMed{display:none}.jNom a{font-size:18px}.hero .jTx .ops button{min-height:36px;padding:4px 10px}.hero .jTx .precio{font-size:27px}.hero .jTx .precio small{font-size:12px}}
 .gg .p,.g.rel .p{background:none;color:var(--tinta);border-radius:0;overflow:visible}.g.rel .p .c,.gr-limpia .p .c{color:var(--gris)}.g.rel .p .pr,.gr-limpia .p .pr{color:var(--tinta)}.g.rel .p .tx,.gr-limpia .p .tx{padding:12px 2px 0}
 @media (max-width:820px){section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

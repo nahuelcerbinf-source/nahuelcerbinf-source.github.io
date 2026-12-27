@@ -73,3 +73,6 @@ dialog,.cup,#av{background:#17100b;color:var(--tinta)}dialog .suma{color:var(--t
 details p,footer,footer a{color:#cdbfb0}.nt{background:#20160f;color:#ffcf9a}.sabores button{color:var(--tinta)}
 @media (max-width:820px){.hz .foto{height:250px}.ascuas{height:250px}.hz h1{font-size:39px}.hz p.que{display:none}.hz .tx{gap:7px;margin-top:-30px}.hz .precio{font-size:42px}}
 .ej{color:#f0c79a;border-color:#f0c79a}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

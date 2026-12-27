@@ -60,3 +60,6 @@ header{background:#f4f0e4}header .w{height:80px}header img{width:80px;height:aut
 .f-niven .gal:not(:has(.m)){grid-template-columns:1fr}
 .co .fic>div{display:grid;grid-template-columns:110px 1fr;gap:10px;background:none;padding:7px 0;border-bottom:1px solid var(--linea)}.co .fic{display:block}.co .fic dt{color:var(--gris)}.co .fic dd{margin:0;color:var(--tinta)}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

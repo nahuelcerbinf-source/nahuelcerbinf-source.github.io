@@ -57,3 +57,6 @@ header{background:#fff}header .w{height:88px}header img{width:80px;height:80px}
 .datos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:24px 0 0}.datos p{padding:12px;gap:3px;box-shadow:inset 0 0 0 4px #f6efdf,inset 0 0 0 5px #c9ae7a}.datos b{font-size:13px}.datos span{font-size:11px;line-height:1.2}
 .gr-estantes .g,.gr-estantes .fila{grid-template-columns:1fr 1fr;gap:24px 0}.gr-estantes .p .im{margin:0 7px}.gr-estantes .p h3{font-size:16px}.gr-estantes .p .tx{padding-inline:6px}
 .ev .w{grid-template-columns:1fr}.ev .f{height:230px}}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

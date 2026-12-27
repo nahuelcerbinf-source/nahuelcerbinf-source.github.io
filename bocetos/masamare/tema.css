@@ -67,3 +67,6 @@ header{background:#e4d5b6;border-bottom:4px solid #3f4c35}header .w{height:84px}
 .ev .w{grid-template-columns:1fr}.ev .f{height:240px}}
 .btn.claro{background:none;color:#241a10}
 .hero.ph p:not(.precio,.nt){color:var(--tinta)}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}

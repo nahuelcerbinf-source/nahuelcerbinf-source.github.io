@@ -56,3 +56,6 @@ header{background:#8e0000;color:#fff9f2}header .w{height:92px}header img{height:
 .kt-fila{display:grid;grid-template-columns:repeat(4,1fr)}.kt[data-g="2"] .kt-fila{display:none}}
 @media (min-width:821px) and (max-width:1100px){.kt-fila{gap:10px}.kt-fila button span{font-size:10.5px}}
 .hero.ph p:not(.precio,.nt){color:#6b3a3a}
+
+/* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
+.p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
