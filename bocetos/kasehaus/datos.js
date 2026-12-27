@@ -68,217 +68,217 @@ const TIENDA={
   "cuantas": "48 reseñas en Google",
   "url": "https://www.google.com/maps/place/K%C3%A4sehaus/@-34.5666762,-58.4624027,17z",
   "lista": [
- [
-  "Luli Scarlata",
-  "Le encantaron la atención, los panes, los quesos, los jamones y el sándwich.",
-  "",
-  5
- ],
- [
-  "Juan Roma",
-  "Destaca la selección, y más todavía cuánto saben y lo amables que son.",
-  "",
-  5
- ],
- [
-  "Vero Barrios",
-  "Para Vero es el mejor lugar de Belgrano para quesos y fiambres. También arman picadas.",
-  "",
-  5
- ],
- [
-  "Nora Jeansalle",
-  "Mucha variedad para una buena picada, y dan a probar.",
-  "",
-  5
- ],
- [
-  "Esteban Chinetti",
-  "Un lugar especial, con atención personal y productos de mucha calidad.",
-  "",
-  5
- ],
- [
-  "Luciano Bischoff",
-  "En su primera compra quedó muy conforme con la atención y los quesos.",
-  "",
-  5
- ],
- [
-  "Micaela Gareis",
-  "Le prepararon cervezas para regalo en una caja, con tarjeta para dedicar.",
-  "",
-  5
- ],
- [
-  "Ariel Gonzalo Guillermo Romano",
-  "Embutidos y quesos de calidad, a precios acordes.",
-  "",
-  5
- ],
- [
-  "Valentino Lionel Bang",
-  "Muy rica la comida y muy buen servicio.",
-  "",
-  5
- ],
- [
-  "Hernan Salamanco",
-  "Se nota la pasión por lo que venden. Quería llevarse todo.",
-  "",
-  5
- ],
- [
-  "Alexander T",
-  "Productos excelentes y atención muy cálida.",
-  "",
-  4
- ],
- [
-  "Valeria Moore",
-  "Quesos que no se consiguen en cualquier lado.",
-  "",
-  5
- ],
- [
-  "Miriam Pichioni",
-  "Calidad, variedad y una atención que da ganas de volver.",
-  "",
-  5
- ],
- [
-  "Wendy Hampton",
-  "Para Wendy, los mejores sándwiches. Y hay muchísima variedad.",
-  "",
-  5
- ],
- [
-  "flor harari",
-  "Los dueños ayudan a elegir y dan a probar.",
-  "",
-  5
- ],
- [
-  "Leonardo Angeloro",
-  "Apasionados por los quesos, con muy buenas recomendaciones.",
-  "",
-  5
- ],
- [
-  "FEDERICO DE FLORIO",
-  "La mejor quesería de Belgrano, dice, y elogia a Mario.",
-  "",
-  5
- ],
- [
-  "Martina Lujan Perez Tain",
-  "Atención personalizada y variedad nacional e importada.",
-  "",
-  5
- ],
- [
-  "Samuel Torres",
-  "Muy buena casa de quesos, variada y bien atendida.",
-  "",
-  5
- ],
- [
-  "Eduardo Leston",
-  "Felices de encontrar calidez y buenos productos en el mismo lugar.",
-  "",
-  5
- ],
- [
-  "enrique enrique",
-  "Muy buena atención de Mario, buen precio y calidad.",
-  "",
-  5
- ],
- [
-  "Tobías Vernet",
-  "Un sándwich muy bueno a buen precio.",
-  "",
-  5
- ],
- [
-  "Luisina Varela",
-  "Local muy limpio y la mejor atención.",
-  "",
-  5
- ],
- [
-  "Silvia Fransoy",
-  "Muy buenos productos y muy buena atención.",
-  "",
-  5
- ],
- [
-  "misfuegos",
-  "Muy buena calidad y atención.",
-  "",
-  5
- ],
- [
-  "Carlos Segovia",
-  "Cosas ricas y buen trato.",
-  "",
-  5
- ],
- [
-  "Emily Miller",
-  "La mejor selección de quesos que vio en Buenos Aires.",
-  "",
-  5
- ],
- [
-  "Alina Kropachova",
-  "",
-  "",
-  5
- ],
- [
-  "Mauro Pires",
-  "",
-  "",
-  5
- ],
- [
-  "Octavio Breciano",
-  "",
-  "",
-  5
- ],
- [
-  "Andres Pineyro",
-  "",
-  "",
-  5
- ],
- [
-  "cata jau",
-  "",
-  "",
-  5
- ],
- [
-  "Lorenzo Nastri",
-  "",
-  "",
-  5
- ],
- [
-  "Juan",
-  "",
-  "",
-  5
- ],
- [
-  "Santino",
-  "",
-  "",
-  5
- ]
-],
+   [
+    "Luli Scarlata",
+    "Le encantaron la atención, los panes, los quesos, los jamones y el sándwich.",
+    "",
+    5
+   ],
+   [
+    "Juan Roma",
+    "Destaca la selección, y más todavía cuánto saben y lo amables que son.",
+    "",
+    5
+   ],
+   [
+    "Vero Barrios",
+    "Para Vero es el mejor lugar de Belgrano para quesos y fiambres. También arman picadas.",
+    "",
+    5
+   ],
+   [
+    "Nora Jeansalle",
+    "Mucha variedad para una buena picada, y dan a probar.",
+    "",
+    5
+   ],
+   [
+    "Esteban Chinetti",
+    "Un lugar especial, con atención personal y productos de mucha calidad.",
+    "",
+    5
+   ],
+   [
+    "Luciano Bischoff",
+    "En su primera compra quedó muy conforme con la atención y los quesos.",
+    "",
+    5
+   ],
+   [
+    "Micaela Gareis",
+    "Le prepararon cervezas para regalo en una caja, con tarjeta para dedicar.",
+    "",
+    5
+   ],
+   [
+    "Ariel Gonzalo Guillermo Romano",
+    "Embutidos y quesos de calidad, a precios acordes.",
+    "",
+    5
+   ],
+   [
+    "Valentino Lionel Bang",
+    "Muy rica la comida y muy buen servicio.",
+    "",
+    5
+   ],
+   [
+    "Hernan Salamanco",
+    "Se nota la pasión por lo que venden. Quería llevarse todo.",
+    "",
+    5
+   ],
+   [
+    "Alexander T",
+    "Productos excelentes y atención muy cálida.",
+    "",
+    4
+   ],
+   [
+    "Valeria Moore",
+    "Quesos que no se consiguen en cualquier lado.",
+    "",
+    5
+   ],
+   [
+    "Miriam Pichioni",
+    "Calidad, variedad y una atención que da ganas de volver.",
+    "",
+    5
+   ],
+   [
+    "Wendy Hampton",
+    "Para Wendy, los mejores sándwiches. Y hay muchísima variedad.",
+    "",
+    5
+   ],
+   [
+    "flor harari",
+    "Los dueños ayudan a elegir y dan a probar.",
+    "",
+    5
+   ],
+   [
+    "Leonardo Angeloro",
+    "Apasionados por los quesos, con muy buenas recomendaciones.",
+    "",
+    5
+   ],
+   [
+    "FEDERICO DE FLORIO",
+    "La mejor quesería de Belgrano, dice, y elogia a Mario.",
+    "",
+    5
+   ],
+   [
+    "Martina Lujan Perez Tain",
+    "Atención personalizada y variedad nacional e importada.",
+    "",
+    5
+   ],
+   [
+    "Samuel Torres",
+    "Muy buena casa de quesos, variada y bien atendida.",
+    "",
+    5
+   ],
+   [
+    "Eduardo Leston",
+    "Felices de encontrar calidez y buenos productos en el mismo lugar.",
+    "",
+    5
+   ],
+   [
+    "enrique enrique",
+    "Muy buena atención de Mario, buen precio y calidad.",
+    "",
+    5
+   ],
+   [
+    "Tobías Vernet",
+    "Un sándwich muy bueno a buen precio.",
+    "",
+    5
+   ],
+   [
+    "Luisina Varela",
+    "Local muy limpio y la mejor atención.",
+    "",
+    5
+   ],
+   [
+    "Silvia Fransoy",
+    "Muy buenos productos y muy buena atención.",
+    "",
+    5
+   ],
+   [
+    "misfuegos",
+    "Muy buena calidad y atención.",
+    "",
+    5
+   ],
+   [
+    "Carlos Segovia",
+    "Cosas ricas y buen trato.",
+    "",
+    5
+   ],
+   [
+    "Emily Miller",
+    "La mejor selección de quesos que vio en Buenos Aires.",
+    "",
+    5
+   ],
+   [
+    "Alina Kropachova",
+    "",
+    "",
+    5
+   ],
+   [
+    "Mauro Pires",
+    "",
+    "",
+    5
+   ],
+   [
+    "Octavio Breciano",
+    "",
+    "",
+    5
+   ],
+   [
+    "Andres Pineyro",
+    "",
+    "",
+    5
+   ],
+   [
+    "cata jau",
+    "",
+    "",
+    5
+   ],
+   [
+    "Lorenzo Nastri",
+    "",
+    "",
+    5
+   ],
+   [
+    "Juan",
+    "",
+    "",
+    5
+   ],
+   [
+    "Santino",
+    "",
+    "",
+    5
+   ]
+  ],
   "fuente": "Google",
   "pie": "35 opiniones de 4 y 5 estrellas, contadas en pocas palabras. Todas, también las críticas, en Google.",
   "pal": [
@@ -1367,12 +1367,57 @@ const TIENDA={
    "trae": "100 g de salame Milancito.",
    "nota": "Lo más fácil de sumar a un queso. Por eso aparece en el carrito."
   }
- ]
+ ],
+ "orden": [
+  "productos",
+  "resenas",
+  "franja",
+  "preguntas"
+ ],
+ "grilla": "limpia",
+ "ficha": "clara"
 };
-/* De suave a fuerte: cinco escalones de queso. La intensidad sale de saber general y va como Propuesta */
-TIENDA.pasos=[['Muy suave','Para los que recién empiezan, los chicos y el sándwich.'],['Suave','Con más sabor, sin sorpresas.'],['Con carácter','Aroma marcado: se notan en la tabla.'],['Intenso','Salados y persistentes. Con poco alcanza.'],['Azules','Los más fuertes. El gorgonzola dolce es la puerta de entrada.']];
-TIENDA.cuna=i=>{const f=['#f8f1d6','#f4e3a1','#e9c65c','#c9932f','#e6e1c8'][i];let o=`<path d="M8 62L112 14L112 62Z" fill="${f}"/><path d="M8 62H112V84H8Z" fill="${f}"/><path d="M8 62H112" stroke="#2d3e46" stroke-opacity=".25" stroke-width="2"/>`;
- for(let k=0;k<(i==4?14:i*3);k++){const x=40+(k*29)%66,y=50+(k*17)%30;o+=i==4?`<path d="M${x} ${y}q4 -5 8 -1t-2 6z" fill="#3c5a78"/>`:`<circle cx="${x}" cy="${y}" r="${i==3?1.6:3.2}" fill="#2d3e46" fill-opacity=".28"/>`}
- return `<svg viewBox="0 0 120 92" aria-hidden="true">${o}</svg>`};
-TIENDA.capa=i=>{const [n,t]=TIENDA.pasos[i],L=TIENDA.productos.filter(p=>p.niv==i+1);return `<div id="capa"><div class="cab"><h3>${n}</h3><p>${t}</p></div><ul>${L.map(p=>`<li><a href="#/p/${p.id}" data-pre="${p.id},${p.def}">${im(p.v[p.def].i,'')}<span>${p.n}</span><b>${plata(p.v[p.def].p)}</b></a></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="esc"><div class="w"><h2>¿Cuán fuerte te gusta el queso?</h2><p>Elegí un escalón y mirá cuáles entran. ${EJ('Propuesta')}</p><div class="pasos">${TIENDA.pasos.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${TIENDA.cuna(i)}<b>${i+1}</b><span>${n}</span></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+/* El corte: la horma vista desde arriba. El cuchillo marca cuántas porciones se llevan, de a una de las que se venden. Los dibujos son ilustrativos */
+TIENDA.pasos=[['Muy suave','Para empezar y para los chicos.'],['Suave','Con más sabor, sin sorpresas.'],['Con carácter','Aroma marcado: se notan en la tabla.'],['Intenso','Salados y persistentes. Con poco alcanza.'],['Azules','Los más fuertes.']];
+TIENDA.kt={id:'oveja',n:1};
+TIENDA.ASPECTO={cremoso:['#e9d58f','#fbf0c4'],portsalut:['#d9a441','#f7e6a6'],danbo:['#c9902f','#f3d67c','ojitos'],gouda:['#c4532a','#f2c554','ojitos'],pategras:['#a9301f','#f2d36b','ojos'],brie:['#ece7d8','#f8ebbc'],fontina:['#a5622a','#f0c862','ojitos'],gruyere:['#a9772f','#efd27c','ojos'],camembert:['#e6e0cd','#f6e3a0'],tomme:['#8d7a5c','#f0d58c','ojitos'],morbier:['#b98a4a','#f4e2a8','ceniza'],reblochon:['#d97f2b','#f8e5ad'],tambo:['#5a2a14','#e8b24e'],oveja:['#211c1a','#ecd08a','grano'],provolone:['#b9802a','#f1d27a'],parmesano:['#a8792f','#ecc765','grano'],pecorino:['#54422a','#efdca6','grano'],gorgonzola:['#b9a27a','#f5eccb','azul'],couly:['#a89870','#efe9cc','azul'],toro:['#9c9377','#eeeacf','azul'],patagonzola:['#d07a2c','#f1e2b6','azul'],sangre:['#b4561f','#efb85c','azul']};
+const kPt=(g,r)=>[200+r*Math.cos(g*Math.PI/180),200+r*Math.sin(g*Math.PI/180)].map(x=>x.toFixed(1)).join(' ');
+const kSec=(a,b,r=168)=>`M200 200L${kPt(a,r)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${kPt(b,r)}Z`;
+TIENDA.disco=id=>{const [cas,pasta,tipo]=TIENDA.ASPECTO[id];let s=3+[...id].reduce((a,c)=>a*7+c.charCodeAt(0),0)%997;const az=()=>(s=(s*83+29)%1009)/1009;
+ let o=`<circle cx="200" cy="200" r="164" fill="${cas}"/><circle cx="200" cy="200" r="150" fill="${pasta}"/><circle cx="200" cy="200" r="146" fill="none" stroke="${cas}" stroke-opacity=".22" stroke-width="9"/>`;
+ const punto=()=>{const g=az()*360,r=Math.sqrt(az())*136;return kPt(g,r).split(' ').map(Number)};
+ const n={ojos:30,ojitos:44,grano:90,azul:46,ceniza:0}[tipo]||0;
+ /* reparto parejo en espiral para que no se amontonen */
+ for(let k=0;k<n;k++){const g=k*137.5+az()*18,r=138*Math.sqrt((k+.6)/n),[x,y]=kPt(g,r).split(' ').map(Number);
+  if(tipo=='grano')o+=`<circle cx="${x}" cy="${y}" r="${(1+az()*1.4).toFixed(1)}" fill="#8a6418" fill-opacity=".32"/>`;
+  else if(tipo=='azul'){const t=4+az()*8;o+=`<path transform="translate(${x} ${y}) rotate(${(az()*360)|0})" d="M${-t} 0q${t*.3} ${-t*.8} ${t} ${-t*.3}t${t*.8} ${t*.5}q${-t*.6} ${t*.5} ${-t} ${t*.1}t${-t*.8} ${-t*.3}z" fill="${k%3?'#3f6478':'#5e7f62'}" fill-opacity="${(.55+az()*.4).toFixed(2)}"/>`}
+  else{const t=(tipo=='ojos'?5+az()*9:2+az()*3.5);o+=`<circle cx="${x}" cy="${y}" r="${t.toFixed(1)}" fill="#8a5a10" fill-opacity=".36"/><circle cx="${x+t*.18}" cy="${y+t*.2}" r="${(t*.72).toFixed(1)}" fill="#fff3c4" fill-opacity=".55"/>`}}
+ if(tipo=='ceniza')o+=`<path d="M52 176Q140 150 205 186T350 214" fill="none" stroke="#4d4740" stroke-width="7" stroke-linecap="round"/>`;
+ return o};
+TIENDA.horma=()=>{const {id,n}=TIENDA.kt,p=prod(id),g=n*45,d=TIENDA.disco(id),[dx,dy]=kPt(g/2,20).split(' ').map((v,i)=>v-200),[lx,ly]=kPt(g/2+180,80).split(' ').map(Number),[fx,fy]=kPt(g/2,108).split(' ').map(Number),gr=parseInt(p.v[p.def].n)*n+' g';
+ return `<svg viewBox="-22 -22 444 444" role="img" aria-label="Horma de ${p.n} vista desde arriba, con ${gr} cortados"><defs><clipPath id="kr"><path d="${kSec(g,360,172)}"/></clipPath><clipPath id="kc"><path d="${kSec(0,g,172)}"/></clipPath></defs>
+<circle cx="205" cy="208" r="164" fill="#4a3c14" fill-opacity=".16"/>
+<g clip-path="url(#kr)">${d}</g><path d="${kSec(g,360,164)}" fill="none" stroke="#2d3e46" stroke-opacity=".3" stroke-width="2"/>
+<g class="k-sello" transform="translate(${lx} ${ly})"><circle r="56" fill="#fbf8ee"/><circle r="50" fill="none" stroke="#7a5c14" stroke-width="1.5"/><text y="-17" class="s1">KÄSEHAUS</text><text y="9" class="s2">${(p.n.split(' de ')[0].replace(/^(Queso|Añejo|Petit|Blue) /,'').split(' ')[0]).replace('Añejo','Oveja')}</text><text y="30" class="s1">BELGRANO R</text></g>
+<g class="k-cuna" style="--x:${dx.toFixed(1)}px;--y:${dy.toFixed(1)}px"><path d="${kSec(0,g,164)}" transform="translate(5 8)" fill="#4a3c14" fill-opacity=".18"/><g clip-path="url(#kc)">${d}</g><path d="${kSec(0,g,164)}" fill="none" stroke="#2d3e46" stroke-opacity=".34" stroke-width="2"/>
+<g transform="translate(${fx} ${fy})"><path d="M-30 14L0 0" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round"/><circle r="3.5" fill="#4a3410"/><path d="M-32 14V-30" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round"/><path d="M-32 -34H58L46 -17L58 0H-32Z" fill="#6e2f22" stroke="#fbf8ee" stroke-width="2"/><text x="9" y="-10" class="fl">${gr}</text></g></g>
+<g class="k-cuchillo" transform="rotate(${g} 200 200)"><path d="M214 196H352V212Q270 214 214 196Z" fill="#dfe4e6" stroke="#56646b" stroke-width="1.5"/><rect x="350" y="194" width="66" height="20" rx="8" fill="#5a3a1e"/><circle cx="366" cy="204" r="3" fill="#d9b96a"/><circle cx="398" cy="204" r="3" fill="#d9b96a"/><circle class="k-asa" cx="383" cy="204" r="34" fill="transparent"/></g></svg>`};
+TIENDA.quesos=()=>{const p=prod(TIENDA.kt.id);return TIENDA.productos.filter(x=>x.niv==p.niv&&TIENDA.ASPECTO[x.id]).map(x=>`<button data-kq="${x.id}" aria-pressed="${x.id==p.id}">${x.n}</button>`).join('')};
+TIENDA.gramos=()=>{const {id,n}=TIENDA.kt,p=prod(id),u=parseInt(p.v[p.def].n);return [1,2,3,4].map(i=>`<button data-kn="${i}" aria-pressed="${i==n}">${u*i} g</button>`).join('')};
+TIENDA.ticket=()=>{const {id,n}=TIENDA.kt,p=prod(id),v=p.v[p.def],g=parseInt(v.n)*n;return `<div class="k-foto">${im(v.i,p.n,'eager')}</div><p class="k-n">${p.n}</p><p class="k-c">${p.corta}. ${TIENDA.pasos[p.niv-1][0]}.</p><p class="precio">${plata(v.p*n)}</p><p class="k-u">${n==1?'1 porción':n+' porciones'} de ${v.n}</p><button class="btn" data-hadd>Agregar ${g} g</button><a href="#/p/${p.id}" data-pre="${p.id},${p.def}">Ver este queso</a>`};
+TIENDA.portadaHtml=()=>{const p=prod(TIENDA.kt.id);return `<div class="k"><div class="k-t"><h1>${TIENDA.hero.h1}</h1><p class="k-baj">Elegí la intensidad y mové el cuchillo.</p><div class="k-q" id="k-quesos" role="group" aria-label="Quesos de este escalón" data-corte="libre">${TIENDA.quesos()}</div></div>
+<div class="k-m"><div class="k-esc" role="group" aria-label="De suave a fuerte">${TIENDA.pasos.map(([n],i)=>`<button data-kp="${i+1}" aria-pressed="${i+1==p.niv}"><i></i>${n}</button>`).join('')}</div><div id="k-horma">${TIENDA.horma()}</div><div class="k-gr" id="k-gr" role="group" aria-label="Cuánto llevás">${TIENDA.gramos()}</div></div>
+<div class="k-tk" id="k-tk" aria-live="polite">${TIENDA.ticket()}</div></div>`};
+if(typeof window!='undefined')(()=>{const $1=s=>document.querySelector(s);
+const pinta=(que)=>{if(!$1('#k-horma'))return;const p=prod(TIENDA.kt.id);$1('#k-horma').innerHTML=TIENDA.horma();$1('#k-tk').innerHTML=TIENDA.ticket();$1('#k-gr').innerHTML=TIENDA.gramos();if(que){$1('#k-quesos').innerHTML=TIENDA.quesos();document.querySelectorAll('[data-kp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kp==p.niv))}};
+window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kp],[data-kq],[data-kn],#hero [data-hadd]');if(!t)return;e.stopPropagation();const d=t.dataset;
+ if(d.kp){TIENDA.kt.id=TIENDA.productos.find(x=>x.niv==d.kp&&TIENDA.ASPECTO[x.id]).id;if(d.kp==4)TIENDA.kt.id='oveja';if(d.kp==5)TIENDA.kt.id='gorgonzola';pinta(1)}
+ else if(d.kq){TIENDA.kt.id=d.kq;const x=$1('#k-quesos').scrollLeft;pinta(1);$1('#k-quesos').scrollLeft=x;$1(`[data-kq="${d.kq}"]`).focus({preventScroll:true})}
+ else if(d.kn){TIENDA.kt.n=+d.kn;pinta();$1(`[data-kn="${d.kn}"]`).focus({preventScroll:true})}
+ else{const p=prod(TIENDA.kt.id);sumar(p,p.def,TIENDA.kt.n)}},true);
+/* arrastrar el cuchillo: el ángulo del dedo se redondea a porciones enteras */
+let agarrado=false;
+const mover=e=>{const r=$1('#k-horma svg').getBoundingClientRect();let g=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;if(g<0)g+=360;const n=g>292?1:Math.min(4,Math.max(1,Math.round(g/45)));if(n!=TIENDA.kt.n){TIENDA.kt.n=n;pinta()}};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.k-cuchillo,.k-cuna'))return;agarrado=true;e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(agarrado&&$1('#k-horma'))mover(e)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>agarrado=false));})();
