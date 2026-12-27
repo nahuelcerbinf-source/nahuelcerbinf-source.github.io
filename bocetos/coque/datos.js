@@ -2,23 +2,15 @@ const TIENDA={
  "nombre": "Coque Florería",
  "real": "https://coquefloreria.mitiendanube.com/",
  "hoy": "el Ramo Coque",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   10
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
  "pagos": "Con tarjeta, hasta en 24 cuotas, como muestra hoy la ficha",
- "suCantidad": "Para regalos de empresa o varias mesas. Hoy la tienda no publica descuentos por cantidad.",
- "decidis": "El descuento por transferencia, los de cantidad y el retiro en el local son ejemplos. Los precios de envío son los de tu tienda.",
+ "suCantidad": "",
+ "decidis": "El retiro en el local es un ejemplo. Los precios de envío son los de tu tienda.",
  "sumar": {
   "id": "chocolate",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "coque-rosado",
@@ -1154,3 +1146,5 @@ c.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*41+7)%97}%;--x:${
 document.body.append(c);setTimeout(()=>c.remove(),2600)});
 TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
 TIENDA.contacto={h:'Escribinos',p:'Para un ramo, un pedido especial o tu evento.',datos:[['WhatsApp','11 2871-7064'],['El local','Videla 276, Quilmes.'],['Correo','coque.tiendaonline@gmail.com'],['Envíos','En el día, según la zona.']]};
+;TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+{const o=(TIENDA.orden||['extra','productos','resenas','datos','franja','preguntas']).filter(x=>x!='porque'),i=o.indexOf('preguntas');o.splice(i<0?o.length:i,0,'porque');TIENDA.orden=o}
