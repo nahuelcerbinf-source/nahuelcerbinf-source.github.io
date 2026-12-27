@@ -1457,5 +1457,24 @@ TIENDA.aromas=[{"n": "Generosidad", "d": "Lima, limón y alcanfor", "l": "Cocina
  {"n": "Épico", "d": "Sándalo, patchouli, cedro y vainilla", "l": "", "f": "Maderas y especias", "c": "#3c2a20", "a": "#f0cfa6"},
  {"n": "Corazón salvaje", "d": "Maderas, rosas, vainilla y cuero", "l": "", "f": "Maderas y especias", "c": "#3c2a20", "a": "#f0cfa6"},
  {"n": "Corazón valiente", "d": "Cítricos, pimienta, sándalo y patchouli", "l": "", "f": "Maderas y especias", "c": "#3c2a20", "a": "#f0cfa6"}];
-TIENDA.capa=i=>{const x=TIENDA.aromas[i];return `<div id="capa" style="--c:${x.c};--a:${x.a}"><p class="fam">${x.f}</p><h3>${x.n}</h3><p class="huele">${x.d}</p>${x.l?`<p class="lug">Va bien en: ${x.l.toLowerCase()}</p>`:''}<ul>${TIENDA.productos.map(p=>[p,p.v.findIndex(v=>v.n==x.n&&!v.no)]).filter(([p,k])=>k>=0).map(([p,k])=>`<li><a href="#/p/${p.id}" data-pre="${p.id},${k}"><span>${p.n}</span><b>${plata(p.v[k].p)}</b></a></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>{const fs=[...new Set(TIENDA.aromas.map(x=>x.f))];return `<section class="aro"><div class="w"><div class="lis"><h2>¿A qué querés que huela tu casa?</h2><p>Tocá un aroma y mirá en qué productos viene.</p>${fs.map(f=>`<div class="fa"><h3>${f}</h3><div>${TIENDA.aromas.map((x,i)=>x.f==f?`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${x.n}" style="--c:${x.c}">${x.n}</button>`:'').join('')}</div></div>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`};
+/* Portada: la mesa del perfumista. Las tiras de papel son los aromas de la vela; la etiqueta del frasco cambia con la que tocás. */
+TIENDA.portada='mesa';TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','franja','preguntas'];
+const huele=n=>TIENDA.aromas.find(x=>x.d==n||x.n==n);
+TIENDA.portadaHtml=(p,k,v)=>{
+ if(v.no){k=sel[p.id]=p.def;v=p.v[k]}
+ const ren=(t=>{if(t.length<17)return [t];const w=t.split(' '),m=w.reduce((a,x)=>a[0].length<t.length/2-2?[(a[0]+' '+x).trim(),a[1]]:[a[0],(a[1]+' '+x).trim()],['','']);return m})(v.n.toUpperCase());
+ const otro=TIENDA.aromas.find(x=>x.d==v.n);
+ const en=TIENDA.productos.slice(1).map(q=>[q,q.v.findIndex(x=>x.n==v.n&&!x.no)]).filter(x=>x[1]>=0);
+ return `<div class="mesa ar${k}">
+<div class="tt"><h1>¿A qué querés que huela tu casa?</h1><p>Vela de soja vertida a mano en la Patagonia. 200 g, de 40 a 50 horas.</p></div>
+<div class="fr"><svg viewBox="180 40 500 850" role="img" aria-label="Vela Romanella, aroma ${v.n}">
+<defs><clipPath id="vaso"><path d="M198 336C200 290 305 265 428 265S656 290 659 336L639 803C636 845 545 864 430 864S224 845 220 803Z"/></clipPath></defs>
+<ellipse class="sombra" cx="452" cy="846" rx="262" ry="34"/>
+<g class="humo" fill="none" stroke-linecap="round"><path d="M430 300C360 240 470 200 405 130S420 70 395 50"/><path d="M455 305C520 250 430 215 490 150S500 90 520 62"/><path d="M405 310C330 275 350 215 295 185S270 120 290 95"/></g>
+<image href="img/vela2.webp" width="860" height="1075" clip-path="url(#vaso)"/>
+<rect x="265" y="651" width="182" height="45" fill="#eee6d8"/>
+<g class="rot" text-anchor="middle">${ren.map((t,i)=>`<text x="355" y="${ren.length>1?668+i*20:680}">${t}</text>`).join('')}</g></svg></div>
+<div class="cp"><p class="ar">${v.n}</p>${otro?`<p class="ap">En difusor y spray se llama ${otro.n}.</p>`:''}<p class="precio">${plata(v.p)}<small>${plata(v.p*(1-TIENDA.transferencia/100))} con transferencia</small></p><button class="btn" data-hadd>Llevar esta vela</button>
+${en.length?`<p class="tb">También en ${en.map(([q,i])=>`<a href="#/p/${q.id}" data-pre="${q.id},${i}">${q.id=='wax-melts'?'wax melts':'refill'}</a>`).join(' y ')}</p>`:''}<p class="tb"><a href="#/aromas">Los aromas de difusor y spray</a></p>${nota(...TIENDA.hero.nota)}</div>
+<div class="ti">${p.v.reduce((h,x,i)=>x.no?h.replace(`data-op="${i}"`,`data-op="${i}" disabled`):h,ops(p,k))}</div></div>`};
+TIENDA.enFicha=(p,k)=>{const n=p.v[k].n,x=huele(n);return x&&x.n==n?`<div class="tj huele"><h2>A qué huele ${x.n}</h2><p class="notas-a">${x.d}</p>${x.l?`<p>Va bien en: ${x.l.toLowerCase()}.</p>`:''}<a class="lk" href="#/aromas">Ver todos los aromas</a></div>`:''};
