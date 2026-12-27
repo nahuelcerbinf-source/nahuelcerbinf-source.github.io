@@ -2143,3 +2143,21 @@ const TIENDA={
 TIENDA.anios=[["1966", "pet-sounds", "#0c6b48"], ["1969", "in-the-court", "#a3132f"], ["1973", "larks", "#8a4b0f"], ["1974", "invisible-escher", "#3b3f45"], ["1975", "wish-you", "#1b5560"], ["1977", "peliculas", "#1c3f86"], ["1979", "unknown-pleasures", "#17181a"], ["1981", "discipline", "#a3132f"], ["1983", "clics-modernos", "#4b2a63"], ["1985", "gulp", "#9c3a12"], ["1989", "bang-bang", "#33261f"], ["1991", "acariciando", "#2d4a3a"]];
 TIENDA.capa=i=>{const [a,id,c]=TIENDA.anios[i],p=prod(id),v=p.v[0],[b,d]=p.n.split(', ');return `<div id="capa" style="--c:${c}"><div class="an"><h3>${a}</h3></div><img src="img/${v.i}.webp" alt="Remera de ${p.n}"><div class="tx"><p class="bn">${b}</p><p class="ds">${p.ficha[0][1]}</p><p>${p.d}</p><p class="pr">${plata(v.p)}</p><a class="btn" href="#/p/${id}">Ver la remera</a></div></div>`};
 TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>¿De qué año es tu disco?</h2><div class="pz">${TIENDA.anios.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==8}" aria-label="${n}">${n}</button>`).join('')}</div></div><div id="zc" aria-live="polite">${TIENDA.capa(8)}</div></section>`;
+
+/* Portada: elegís la tapa y la plancha la estampa sobre la remera lisa */
+{const L9=[['cou','in-the-court'],['wis','wish-you'],['joy','unknown-pleasures'],['mon','monk'],['pia','piazzolla'],['jar','jardin'],['esn','invisible-escher'],['aln','alma-de-diamante']],T9='S M L XL XXL 3XL 4XL 5XL'.split(' ');
+let i9=0,t9=0,oc=0;const Q9=()=>prod(L9[i9][1]);
+const kk=(p,t)=>p.v.findIndex(v=>v.n==t||v.t==t||v.n=='Negra, '+t||v.t=='Negra, '+t);
+const txt=()=>{const p=Q9(),[b,d]=p.n.split(', ');return `<b>${b}</b><span>${p.ficha[0][0]=='Disco'?p.ficha[0][1]+', '+p.ficha[1][1]:d||'Jazz en amarillo'}</span>`};
+const tal=()=>T9.map((t,i)=>kk(Q9(),t)<0?'':`<button data-t9="${i}" aria-pressed="${i==t9}">${t}</button>`).join('');
+const pie=()=>{const p=Q9(),v=p.v[kk(p,T9[t9])];return `<p class="pp9"><strong class="precio">${plata(v.p)}</strong><span>${plata(Math.round(v.p*.9))} por transferencia</span></p><button class="btn" ${i9||t9?'data-mia':'data-hadd'}>Llevar en ${T9[t9]}</button>`};
+TIENDA.portadaHtml=()=>`<div class="ta9"><div class="tx9"><h1>Planchá tu disco</h1><p class="di9" id="di9" aria-live="polite">${txt()}</p><div class="tt9" id="tt9" role="group" aria-label="Talle">${tal()}</div><div class="pi9" id="pi9">${pie()}</div></div><div class="es9" id="es9"><div class="me9"></div><img id="re9" src="img/r-${L9[i9][0]}.webp" alt="Remera negra con la tapa elegida"><div class="va9"><i></i><i></i><i></i><i></i></div><div class="pl9" aria-hidden="true"><u></u><b>Chungas</b></div></div><div class="ca9" role="group" aria-label="Elegí la tapa">${L9.map(([k,id],i)=>`<button data-d9="${i}" aria-pressed="${i==i9}" aria-label="${prod(id).n}"><img src="img/d-${k}.webp" alt=""></button>`).join('')}</div></div>`;
+const Z=q=>document.querySelector(q),nu=()=>{Z('#di9').innerHTML=txt();Z('#tt9').innerHTML=tal();Z('#pi9').innerHTML=pie()};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d9]'),t=e.target.closest('[data-t9]');
+if(d){const i=+d.dataset.d9;if(i==i9)return;i9=i;if(kk(Q9(),T9[t9])<0)t9=0;nu();document.querySelectorAll('[data-d9]').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+const n=++oc,r=Z('#re9'),s=Z('#es9'),u='img/r-'+L9[i][0]+'.webp',im=new Image;im.src=u;if(matchMedia('(prefers-reduced-motion:reduce)').matches){r.src=u;return}
+r.src='img/r-lisa.webp';s.classList.remove('sa9');s.classList.add('ba9');const y=()=>{if(n!=oc||!r.isConnected)return;r.src=u;setTimeout(()=>{if(n!=oc)return;s.classList.remove('ba9');s.classList.add('sa9')},180)};
+setTimeout(()=>im.complete?y():(im.onload=im.onerror=y),620)}
+else if(t){t9=+t.dataset.t9;nu()}
+else if(e.target.closest('[data-mia]'))sumar(Q9(),kk(Q9(),T9[t9]),1)});
+new Image().src='img/r-lisa.webp'}

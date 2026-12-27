@@ -146,6 +146,62 @@ const TIENDA={
  ],
  "productos": [
   {
+   "id": "rosa",
+   "n": "Trama rosa",
+   "col": "#b02c5f",
+   "ac": "#ffeb70",
+   "cat": "agendas",
+   "corta": "Agenda y tres cuadernos",
+   "op": "Formato",
+   "v": [
+    {
+     "t": "Cuaderno grande rayado",
+     "n": "Cuaderno grande rayado",
+     "p": 14000,
+     "i": "r16"
+    },
+    {
+     "t": "Agenda pocket 2027",
+     "n": "Agenda pocket 2027",
+     "p": 17500,
+     "i": "p11"
+    },
+    {
+     "t": "Cuaderno grande liso",
+     "n": "Cuaderno grande liso",
+     "p": 11000,
+     "i": "l06"
+    },
+    {
+     "t": "Cuaderno chico",
+     "n": "Cuaderno chico",
+     "p": 7000,
+     "i": "c01"
+    }
+   ],
+   "def": 0,
+   "img": [
+    "r16",
+    "rin",
+    "p11",
+    "l06",
+    "c01"
+   ],
+   "d": "Un cuadriculado dibujado a mano, con sus líneas torcidas y todo.",
+   "trae": "Con elástico de cierre y espiral. 70 hojas en los cuadernos, y todo 2027 en la agenda.",
+   "nota": "Un nombre en vez de \"#16\" hace que la clienta lo pueda pedir y contar.",
+   "ficha": [
+    [
+     "Formatos",
+     "4, con el mismo estampado"
+    ],
+    [
+     "Hojas",
+     "Lisas, salvo el rayado"
+    ]
+   ]
+  },
+  {
    "id": "celeste",
    "n": "Florcita celeste",
    "col": "#2d6385",
@@ -257,62 +313,6 @@ const TIENDA={
     [
      "Formatos",
      "6, con el mismo estampado"
-    ],
-    [
-     "Hojas",
-     "Lisas, salvo el rayado"
-    ]
-   ]
-  },
-  {
-   "id": "rosa",
-   "n": "Trama rosa",
-   "col": "#b02c5f",
-   "ac": "#ffeb70",
-   "cat": "agendas",
-   "corta": "Agenda y tres cuadernos",
-   "op": "Formato",
-   "v": [
-    {
-     "t": "Cuaderno grande rayado",
-     "n": "Cuaderno grande rayado",
-     "p": 14000,
-     "i": "r16"
-    },
-    {
-     "t": "Agenda pocket 2027",
-     "n": "Agenda pocket 2027",
-     "p": 17500,
-     "i": "p11"
-    },
-    {
-     "t": "Cuaderno grande liso",
-     "n": "Cuaderno grande liso",
-     "p": 11000,
-     "i": "l06"
-    },
-    {
-     "t": "Cuaderno chico",
-     "n": "Cuaderno chico",
-     "p": 7000,
-     "i": "c01"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "r16",
-    "rin",
-    "p11",
-    "l06",
-    "c01"
-   ],
-   "d": "Un cuadriculado dibujado a mano, con sus líneas torcidas y todo.",
-   "trae": "Con elástico de cierre y espiral. 70 hojas en los cuadernos, y todo 2027 en la agenda.",
-   "nota": "Un nombre en vez de \"#16\" hace que la clienta lo pueda pedir y contar.",
-   "ficha": [
-    [
-     "Formatos",
-     "4, con el mismo estampado"
     ],
     [
      "Hojas",
@@ -1154,3 +1154,18 @@ TIENDA.nf={p:'Agenda pocket',r:'Grande rayado',l:'Grande liso',a:'Apaisado',c:'C
 TIENDA.est=['puntitos','celeste','rosa','lila','amarillo','azul','verde','rombos'];
 TIENDA.capa=i=>{const p=prod(TIENDA.est[i]);return `<div id="capa" style="--c:${p.col}"><ul>${p.v.map((v,k)=>{const f=v.i[0],[a]=TIENDA.cm[f];return `<li style="--w:${a}"><a href="#/p/${p.id}" data-pre="${p.id},${k}"><img src="img/e-${v.i}.webp" alt="${p.n}, ${v.t}"><b>${TIENDA.nf[f]}</b><span>${plata(v.p)}</span></a></li>`}).join('')}</ul><div class="tb"></div><div class="pi"><h3>${p.n}</h3><p>${p.d}</p></div></div>`};
 TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>Un dibujo, todos sus tamaños</h2><div class="pz">${TIENDA.est.map((id,i)=>{const p=prod(id);return `<button data-capa="${i}" aria-pressed="${i==0}" aria-label="${p.n}"><i style="background-image:url(img/e-${p.v[0].i}.webp)"></i>${p.n}</button>`}).join('')}</div></div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></section>`;
+
+/* Portada: una tajada con la pulpa estampada; cada semilla es un dibujo */
+{const S9=['rosa','celeste','amarillo','verde','lila','puntitos','azul','rombos'],G9=[[12,17],[24.5,46],[41,65],[59,65],[75.5,46],[88,17],[37,24],[63,24]];
+let i9=0,f9=0;const Q=()=>prod(S9[i9]),Z=q=>document.querySelector(q);
+const cua=()=>{const v=Q().v[f9],c=TIENDA.cm[v.i[0]];return `<img src="img/k-${v.i}.webp" alt="${Q().n}, ${v.t}" style="--w:${c[0]};--h9:${c[1]}">`};
+const fo=()=>Q().v.map((v,k)=>`<button data-f9="${k}" aria-pressed="${k==f9}">${TIENDA.nf[v.i[0]]}</button>`).join('');
+const pie=()=>{const v=Q().v[f9];return `<p><strong class="precio">${plata(v.p)}</strong><span>${plata(Math.round(v.p*.95))} por transferencia</span></p><button class="btn" ${i9||f9?'data-mia':'data-hadd'}>Llevar este</button>`};
+TIENDA.portadaHtml=()=>`<div class="sa9"><div class="tx9"><h1>Elegí tu semilla</h1><p class="no9" id="no9" aria-live="polite">${Q().n}</p><div class="fo9" id="fo9" role="group" aria-label="Formato">${fo()}</div><div class="pi9" id="pi9">${pie()}</div></div><div class="ta9" id="ta9"><div class="gi9"><div class="r1"></div><div class="r2"></div><div class="pu9" id="pu9"><i style="background-image:url(img/s-${S9[i9]}.webp)"></i></div><div class="mo9"><i></i><i></i><i></i></div>${S9.map((id,i)=>{const[x,y]=G9[i],a=Math.atan2(50-x,(y+14)/2)*57.3;return `<button class="se9" data-s9="${i}" aria-pressed="${i==i9}" aria-label="${prod(id).n}" style="left:${x}%;top:${y}%;--a:${a.toFixed(0)}deg"><svg viewBox="0 0 50 62" aria-hidden="true"><defs><clipPath id="cs${i}"><path d="M25 5C33 17 43 27 43 40A18 18 0 0 1 7 40C7 27 17 17 25 5Z"/></clipPath></defs><path d="M25 0C35 14 48 25 48 40A23 22 0 0 1 2 40C2 25 15 14 25 0Z" fill="#1f2224"/><image href="img/s-${id}.webp" x="-22" y="0" width="100" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#cs${i})"/></svg></button>`}).join('')}</div></div><div class="cu9" id="cu9">${cua()}</div></div>`;
+const nu=()=>{Z('#no9').textContent=Q().n;Z('#fo9').innerHTML=fo();Z('#pi9').innerHTML=pie();Z('#cu9').innerHTML=cua()};
+const mor=()=>{const m=Z('#ta9');if(m)m.classList.add('mor9')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s9]'),b=e.target.closest('[data-f9]');
+if(a){i9=+a.dataset.s9;f9=0;nu();Z('#ta9').classList.remove('mor9');document.querySelectorAll('[data-s9]').forEach((x,j)=>x.setAttribute('aria-pressed',j==i9));const p=Z('#pu9'),n=document.createElement('i'),[x,y]=G9[i9];n.style.cssText=`background-image:url(img/s-${S9[i9]}.webp);--x:${x}%;--y:${y}%`;n.className='nu9';p.append(n);while(p.children.length>2)p.firstChild.remove()}
+else if(b){f9=+b.dataset.f9;nu()}
+else if(e.target.closest('[data-mia]')){sumar(Q(),f9,1);mor()}
+else if(e.target.closest('.sa9 [data-hadd]'))mor()})}
