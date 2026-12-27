@@ -16,9 +16,9 @@ packs:{img:'variedad',col:'#9a4200',ac:'#ffe0a3',h1:'Packs con tu logo',p:'Para 
  {h:'Cómo se pide',lista:[['1','Contás por WhatsApp qué querés adentro y cuántos packs.'],['2','Te pasan el precio.']]},
  {h:'Para completar',lista:[['Propuesta','Sumar acá la cantidad mínima, los plazos y fotos de packs ya hechos.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
-['Comprar desde la portada','Se entra a un carrusel de productos, sin una frase que diga qué es Julieta.','Dice qué vendés y el mix con maní se agrega desde la primera pantalla.','Quien llega desde Instagram entiende y compra sin buscar.','#/'],
+['Comprar desde la portada','Se entra a un carrusel de productos, sin una frase que diga qué es Julieta.','La portada es tu bolsa de mix y se agrega desde la primera pantalla.','Quien llega desde Instagram entiende y compra sin buscar.','#/'],
 ['Una ficha por producto','El mix energizante está repartido en ocho fichas, por versión y peso.','Una sola ficha donde se elige la versión.','Comparar en un solo lugar hace que se decida antes.','#/p/mix'],
-['Sacale lo que no comés','Para saber qué mix no lleva pasas o maní hay que abrirlos uno por uno.','Se toca una opción y quedan los que sirven, con el precio cada 100 g.','La duda se resuelve sola, sin preguntar por WhatsApp.','#/'],
+['Sacale lo que no comés','Para saber qué mix no lleva pasas o maní hay que abrirlos uno por uno.','En la portada se saca el ingrediente y la bolsa cambia al mix que no lo lleva, con el precio cada 100 g.','La duda se resuelve sola, sin preguntar por WhatsApp.','#/'],
 ['Los 29 años a la vista','La historia está en letra chica a mitad de la portada.','Está en la portada y tiene su página.','Una marca familiar con años da confianza para pedir por primera vez.','#/historia'],
 ['Envío gratis claro','La lista de zonas está en un bloque negro, abajo de los destacados.','Se avisa en la primera pantalla y en cada compra.','Saber que no se paga envío decide la compra en Córdoba.','#/envios'],
 ['Tu 4,5 de Google','La portada tiene algunos testimonios abajo y las fichas ninguno.','El puntaje está junto al precio y antes de pagar.','Con comida envasada, la opinión de otros pesa.','#/'],

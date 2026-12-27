@@ -26,12 +26,12 @@ const TIENDA={
  },
  "hero": {
   "img": "plato",
-  "h1": "Frutos secos y mixes, del local a casa",
-  "p": "Almacén natural con marca propia en Recta Martinolli. Envío gratis en Córdoba Capital y alrededores.",
+  "h1": "Sacá lo que no comés y quedate con tu mix",
+  "p": "Marca propia, en Recta Martinolli. Envío gratis en Córdoba Capital y alrededores.",
   "cta": "Agregar el mix",
   "nota": [
    "Se compra desde la portada",
-   "Hoy se entra a un carrusel de productos sin título que diga qué es Julieta. Acá se entiende y se compra en la primera pantalla."
+   "Hoy hay que abrir los mix uno por uno para saber qué traen. Acá se saca lo que no se come y se compra en la primera pantalla."
   ]
  },
  "datos": [
@@ -1144,10 +1144,48 @@ const TIENDA={
   }
  ]
 };
-/* "Sacale lo que no comés": filtra los mix según los ingredientes que declara cada ficha */
-TIENDA.filtros=[['Sin pasas',['pasas']],['Sin maní',['maní']],['Sin pasas ni maní',['pasas','maní']],['Sin castañas',['castañas']],['Sin nueces',['nuez','nueces']]];
-/* producto, opción, gramos, ingredientes */
-TIENDA.bolsas=[['mix',0,500,'nueces, almendras, castañas, pasas, maní'],['mix',2,500,'nueces, almendras, castañas, pasas'],['mix',3,500,'nueces, almendras, castañas, maní'],['mix',4,500,'nueces, almendras, pasas, maní'],['mix',5,500,'nueces, almendras, castañas, arándanos, maní'],['mix',6,500,'nueces, almendras, castañas'],['tropical',0,500,'nueces, almendras, maní, pasas, ananá, banana'],['patagonico',0,500,'nueces, almendras, maní, coco, arándanos'],['desayuno',0,500,'copos azucarados, arroz inflado, pasas, maní, girasol, nuez'],['desayuno',2,500,'copos integrales, arroz inflado, maní, girasol, nuez'],['granola',0,500,'copos, maní, girasol, avena, coco'],['granola',2,500,'arroz inflado, copos, miel, coco, pasas, maní, avena'],['cervecero',0,300,'maní, maíz frito, girasol']];
-TIENDA.capa=i=>{const [n,f]=TIENDA.filtros[i],L=TIENDA.bolsas.filter(b=>!f.some(x=>b[3].includes(x))).map(([id,k,g,t])=>{const p=prod(id),v=p.v[k];return [p,v,k,g,t,v.p/g*100]}).sort((a,b)=>a[5]-b[5]);
-return `<div id="capa"><h3>${n}</h3><p class="cu">${L.length} bolsas, de la más barata a la más cara cada 100 g.</p><ul>${L.map(([p,v,k,g,t,c])=>`<li><a href="#/p/${p.id}" data-pre="${p.id},${k}">${im(v.i,'')}<span><em>${p.n}${p.v.length>1?', '+v.n:''}</em><small>${t}</small></span><b>${plata(v.p)}<small>${plata(Math.round(c))} los 100 g</small></b></a></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="sin"><div class="w"><h2>Sacale lo que no comés</h2><p>Tocá una opción y quedan solo las bolsas que no lo llevan.</p><div class="mu">${TIENDA.filtros.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div><p class="al">Según los ingredientes que declara cada ficha. Si es por alergia, consultá antes por WhatsApp: puede haber trazas.</p></div></section>`;
+/* La portada es la bolsa real del mix. Se toca lo que no comés, salta del platito y la bolsa pasa a ser el mix que no lo lleva.
+   Opciones del mix (datos.js): 0 con maní, 1 con maní 300 g, 2 clásico, 3 sin pasas, 4 sin castañas, 5 con arándanos, 6 y 7 sin pasas ni maní */
+TIENDA.fruta={
+ mani:['Maní','el maní'],pasas:['Pasas','las pasas'],cast:['Castañas','las castañas'],
+ aran:['Arándanos'],alm:['Almendras'],nuez:['Nueces']};
+/* cada fruto se dibuja centrado en 0,0 y mide unas 30 unidades */
+TIENDA.dib={
+ mani:'<path d="M-13 1C-13-8-3-11 5-9s10 6 8 11-9 9-16 7-10-4-10-8Z" fill="#e2b276" stroke="#8a5a2a" stroke-width="1.4"/><path d="M-10 1C-3-1 4 1 12 0" fill="none" stroke="#a8743c" stroke-width="1.2"/><path d="M-8-4C-3-7 3-7 7-5" fill="none" stroke="#f8e2bd" stroke-width="2.2" stroke-linecap="round"/>',
+ alm:'<path d="M-16 0C-9-12 9-12 14-3c2 3 2 4 0 6C8 12-9 11-16 0Z" fill="#a65a26" stroke="#5c2c0e" stroke-width="1.4"/><path d="M-11-1C-3-4 5-4 12-1M-10 3C-3 2 4 3 10 3M-7-5C0-8 6-7 9-5" fill="none" stroke="#7a3b14" stroke-width="1" stroke-linecap="round"/><path d="M-8-6C-3-9 3-9 6-7" fill="none" stroke="#e0a06a" stroke-width="1.8" stroke-linecap="round"/>',
+ pasas:'<path d="M-11-3c1-6 7-7 10-5 4-3 10 0 10 4 4 2 4 8 0 10-1 4-7 6-10 3-5 3-11-1-10-5-3-2-3-5 0-7Z" fill="#4a2130" stroke="#24090f" stroke-width="1.4"/><path d="M-7-1c3 2 4-2 7 0s5 0 6-2M-5 4c3-1 4 3 7 1M0-5c-1 2 2 2 1 4" fill="none" stroke="#1f070c" stroke-width="1.2" stroke-linecap="round"/><path d="M-6-4q2-2 4-1M4 3q2 0 3-2" fill="none" stroke="#a8687a" stroke-width="1.6" stroke-linecap="round"/>',
+ cast:'<path d="M-13 3C-13-8-1-13 8-9c6 3 8 10 4 13-3 2-6 0-7-2-2-3-7-2-7 2 0 5-3 7-6 5s-5-4-5-8Z" fill="#f1d59c" stroke="#8d6428" stroke-width="1.4"/><path d="M-9-2C-5-8 2-9 7-6" fill="none" stroke="#fff3d4" stroke-width="2.4" stroke-linecap="round"/><path d="M-9 5C-9-2 0-6 8-2" fill="none" stroke="#c99e56" stroke-width="1.1"/>',
+ nuez:'<path d="M0-9C3-15 13-13 13-7c5 2 4 9 0 10 1 6-7 10-13 6-6 4-14 0-13-6-4-1-5-8 0-10 0-6 10-8 13-2Z" fill="#c4915a" stroke="#6b4318" stroke-width="1.4"/><path d="M0-9C-2-4 2 1 0 9M-9-6c4 0 2 5 6 5M-10 3c3-2 5 0 6 3M9-6c-4 0-2 5-6 5M10 3c-3-2-5 0-6 3" fill="none" stroke="#7d5022" stroke-width="1.3" stroke-linecap="round"/><path d="M-8-9q3-2 5 0M4-10q3-1 5 1" fill="none" stroke="#efc996" stroke-width="1.8" stroke-linecap="round"/>',
+ aran:'<path d="M-10-2c0-6 6-8 10-6 5-2 11 1 10 7 1 6-4 10-9 9-6 2-12-3-11-10Z" fill="#a50f2c" stroke="#58030f" stroke-width="1.4"/><path d="M-6 0q4 2 6-2t6 0M-4 4q3-1 5 1M1-6q-1 2 2 3" fill="none" stroke="#6c0517" stroke-width="1.2" stroke-linecap="round"/><path d="M-6-4q3-3 6-1" fill="none" stroke="#f08a96" stroke-width="1.8" stroke-linecap="round"/>'};
+TIENDA.monton=t=>`<svg viewBox="-40 -40 80 80" aria-hidden="true">${[[-13,-11,-28,1],[14,-9,38,.96],[-11,13,22,.98],[13,13,-52,1],[1,1,6,1.08]].map(([x,y,r,s],i)=>`<g class="f${i}"><g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${TIENDA.dib[t]}</g></g>`).join('')}</svg>`;
+
+const JU={aviso:'',salta:'',entra:1};
+const SIN=[[],[],['mani'],['pasas'],['cast'],['pasas'],['mani','pasas'],['mani','pasas']],gramos=k=>k==1||k==7?300:500;
+TIENDA.cambiar=x=>{const k=ki(P[0]);let s=[...SIN[k]],n,a='';
+ if(x=='aran'){n=k==5?0:5;a=n==5?'El mix con arándanos viene sin pasas.':''}
+ else{const saca=!s.includes(x);
+  if(k==5){s=x=='pasas'?[]:[x];a=x=='pasas'?'Volvieron las pasas. Con pasas no hay mix con arándanos.':'Salieron los arándanos: con ellos no hay mix sin '+TIENDA.fruta[x][0].toLowerCase()+'.'}
+  else if(saca){s.push(x);
+   if(s.includes('cast')&&s.length>1){const v=s.filter(y=>y!=x).map(y=>TIENDA.fruta[y][1]).join(' y ');a='Volvieron '+v+'. No hay Mix energizante sin castañas y sin '+(x=='cast'?v.replace(/(el|las) /g,'').replace(' y ',' ni '):TIENDA.fruta[x][0].toLowerCase())+'.';
+    if(s.includes('pasas')&&!s.includes('mani'))a+=' <a href="#/p/patagonico">El Mix patagónico no lleva ninguna.</a>';s=[x]}}
+  else s=s.filter(y=>y!=x);
+  n={'':0,mani:2,pasas:3,cast:4,'mani,pasas':6}[s.sort().join()]}
+ if(gramos(k)==300&&(n==0||n==6))n++;
+ JU.salta=x;JU.aviso=a;sel.mix=n;redibujar(`[data-fr="${x}"]`)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(b)TIENDA.cambiar(b.dataset.fr);else if(e.target.closest('#hero [data-op]'))JU.aviso=''},true);
+
+TIENDA.portadaHtml=(p,k,v)=>{const sin=SIN[k],g=gramos(k),F=TIENDA.fruta,sal=JU.salta,ent=JU.entra;JU.salta='';JU.entra=0;
+ const plato=(t,cl,abajo,boton,etq)=>{const c=`fr ${cl}${sal==t?' salta':''}`,d=`<span class="pl">${TIENDA.monton(t)}</span><b>${etq||F[t][0]}</b><small>${abajo}</small>`;return boton?`<button class="${c}" data-fr="${t}" aria-pressed="${cl=='fuera'}" aria-label="${boton}">${d}</button>`:`<div class="${c}">${d}</div>`};
+ const quita=t=>{const f=sin.includes(t);return plato(t,f?'fuera':'',f?'tocá y vuelve':'tocá y sale',(f?'Volver a poner ':'Sacar ')+F[t][1],f?'Sin '+F[t][0].toLowerCase():'')};
+ const nombre=p.v[k].t.replace(/ \d+ g$/,''),par=[[0,1],[6,7]].find(x=>x.includes(k));
+ return `<div class="ju${ent?' entra':''}"><div class="ti"><h1>${T.hero.h1}</h1><p class="ba">${T.hero.p}</p></div>
+<div class="esc"><div class="col">${quita('mani')}${quita('pasas')}${quita('cast')}</div>
+<div class="bolsaz"><img src="img/b${k}.webp" alt="Bolsa de Mix energizante ${v.n}" class="${sal?'cae':''}"></div>
+<div class="col">${plato('aran',k==5?'':'aparte',k==5?'tocá y salen':'tocá y entran',k==5?'Sacar los arándanos':'Sumar arándanos')}${plato('alm','fijo','van siempre')}${plato('nuez','fijo','van siempre')}</div></div>
+<div class="cartel"><div class="ch">Mix energizante<strong>${nombre}</strong></div><div class="cc">
+${par?`<div class="ops" role="group" aria-label="Tamaño">${par.map(i=>`<button data-op="${i}" aria-pressed="${i==k}">${gramos(i)} g</button>`).join('')}</div>`:`<p class="peso">Bolsa de ${g} g</p>`}
+<div class="pre2"><p class="precio">${plata(v.p)}</p><p class="cien"><b>${plata(Math.round(v.p/g*100))}</b> los 100 g</p></div>
+<button class="btn" data-hadd>Agregar esta bolsa</button>
+<p class="av2" aria-live="polite">${JU.aviso||'Si es por alergia, consultá antes: puede haber trazas.'}</p><a class="lk" href="#/p/mix">Ver todas las versiones</a></div></div>${nota(...T.hero.nota)}</div>`};
+TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','datos','franja','preguntas'];
+
