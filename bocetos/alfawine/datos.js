@@ -250,11 +250,23 @@ const TIENDA={
   }
  ]
 };
-/* ¿Qué vas a destapar?: se elige la botella de la mesa y sale el alfajor que la acompaña (el maridaje es una propuesta) */
-TIENDA.botellas=[['Un tinto','#4a0d12','#6e1519','malbec','Va con el de Malbec','El mismo vino en la copa y en el corazón del alfajor, con chocolate semiamargo.'],
-['Un blanco','#8d9632','#d9d27a','torrontes','Va con el de Torrontés','Torrontés adentro y chocolate blanco por fuera.'],
-['Un rosado','#b23a62','#e89aae','frambuesa','Va con el de frambuesas','Tapas de brownie y frambuesas al Malbec, para una copa fresca.'],
-['Todavía no sé','#2b2320','#c9a96a','caja','Llevate los tres','Uno de cada sabor en una caja, y decidís con la botella abierta.']];
-TIENDA.botella=(c,et)=>`<svg viewBox="0 0 60 170" aria-hidden="true"><path fill="${c}" d="M23 4h14v40c0 9 15 15 15 33v82q0 8-8 8H16q-8 0-8-8V77c0-18 15-24 15-33z"/><path fill="${et}" d="M22 4h16v18H22z"/><rect x="11" y="94" width="38" height="44" fill="#f6f1e4"/><circle cx="30" cy="116" r="11" fill="none" stroke="${et}" stroke-width="3"/></svg>`;
-TIENDA.capa=i=>{const [n,,,id,h,t]=TIENDA.botellas[i],p=prod(id);return `<div id="capa" style="--c:${p.col};--a:${p.ac}"><div class="fo">${im(p.v[0].i,p.n)}</div><div><h3>${n}</h3><p class="va">${h}</p><p>${t}</p><p class="pr">${plata(p.v[0].p)}</p><a class="btn claro" href="#/p/${id}" data-pre="${id},0">Ver ${id=='caja'?'la caja':'el alfajor'}</a></div></div>`};
-TIENDA.extra=()=>`<section class="bot"><div class="w"><h2>¿Qué vas a destapar?</h2><p>Tocá la botella de tu mesa. ${EJ('Propuesta')}</p><div class="bs">${TIENDA.botellas.map(([n,c,et],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${TIENDA.botella(c,et)}<span>${n}</span></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+/* Cata a la vista: la portada es la barra. Se toca la botella que se va a abrir, cae el vino y aparece su alfajor */
+TIENDA.cepas=[
+ {id:'malbec',n:'Malbec',v:'#8c1c28',foto:'corte',t:'Tapas de cacao, dulce de leche y reducción de Malbec, con chocolate semiamargo.',b:'Agregar el de Malbec'},
+ {id:'torrontes',n:'Torrontés',v:'#c6bd4a',foto:'torrontes-corte',t:'Dulce de leche y reducción de Torrontés, con chocolate blanco.',b:'Agregar el de Torrontés'},
+ {id:'frambuesa',n:'Frambuesa',v:'#cc2f62',foto:'',t:'Tapas de brownie, dulce de leche y frambuesas al Malbec, con chocolate semiamargo.',b:'Agregar el de frambuesa'},
+ {id:'caja',n:'Los tres',v:'#c9a35c',foto:'caja',t:'Uno de cada sabor en una caja, y decidís con la botella abierta.',b:'Agregar la caja de 3'}];
+TIENDA.cata=0;
+TIENDA.botella=i=>{const vidrio=['#2a0b10','#8f8a2c','#571028'][i],cap=['#8c1c28','#d9c36a','#cc2f62'][i];
+ const forma=['M23 6h14v36c0 8 14 10 14 24v96q0 6-6 6H15q-6 0-6-6V66c0-14 14-16 14-24z','M25 6h10v34c0 22 14 30 14 54v68q0 6-6 6H17q-6 0-6-6V94c0-24 14-32 14-54z','M24 6h12v32c0 20 17 28 17 50v74q0 6-6 6H13q-6 0-6-6V88c0-22 17-30 17-50z'][i];
+ const marca=(x,y)=>`<g fill="none" stroke="#2b2320" stroke-width="1.4" stroke-linecap="round"><path d="M${x-7} ${y}h14q0 10-7 10t-7-10zM${x} ${y+10}v9M${x-5} ${y+19}h10"/></g>`;
+ if(i==3)return `<svg viewBox="0 0 60 170" aria-hidden="true">${[[8,'#2a0b10','#8c1c28'],[24,'#8f8a2c','#d9c36a'],[40,'#571028','#cc2f62']].map(([x,c,k])=>`<path fill="${c}" d="M${x+2} 52h8v34q4 4 4 12v20H${x-2}V98q0-8 4-12z"/><path fill="${k}" d="M${x+2} 52h8v17h-8z"/>`).join('')}<path fill="#a87442" d="M2 108h56v60H2z"/><path fill="#c08a52" d="M2 108h56v9H2z"/><path stroke="#7c5029" stroke-width="1.5" d="M2 134h56M2 151h56"/><rect x="13" y="124" width="34" height="34" fill="#f6eedb"/>${marca(30,131)}</svg>`;
+ return `<svg viewBox="0 0 60 170" aria-hidden="true"><path fill="${vidrio}" d="${forma}"/><path fill="${cap}" d="M${i==1?25:i?24:23} 6h${i==1?10:i?12:14}v22H${i==1?25:i?24:23}z"/><rect x="${[13,15,11][i]}" y="100" width="${[34,30,38][i]}" height="42" fill="#f6eedb"/><rect x="${[13,15,11][i]}" y="135" width="${[34,30,38][i]}" height="3" fill="${cap}"/>${marca(30,108)}<path stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" d="M${[15,17,13][i]} 72v22M${[15,17,13][i]} 148v12"/></svg>`};
+/* la marca que deja la copa apoyada */
+TIENDA.mancha='<svg class="mancha" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="47" stroke-width="1.8" stroke-dasharray="120 3 70 6 40 2 30 9"/><circle cx="50.8" cy="49.4" r="48.3" stroke-width=".6" opacity=".6"/><circle cx="49.4" cy="50.5" r="45.8" stroke-width=".5" opacity=".5" stroke-dasharray="60 30 90 20"/><path stroke-width="3.2" opacity=".55" stroke-linecap="round" d="M14 80q5 6 12 10M88 26q4 6 6 13"/></svg>';
+TIENDA.capa=i=>{TIENDA.cata=i;const c=TIENDA.cepas[i],p=prod(c.id),v=p.v[ki(p)];return `<div id="capa" style="--v:${c.v}"><div class="fo"><i class="chorro" aria-hidden="true"></i>${TIENDA.mancha}<div class="disco">${c.foto?im(c.foto,p.n,'eager'):`<p class="sinf"><b>Falta la foto</b>del alfajor de frambuesa cortado</p>`}</div></div>
+<div class="in"><h3>${c.n}</h3><p class="rel">${c.t}</p><p class="precio">${plata(v.p)} <small>${c.id=='caja'?'la caja de '+(ki(p)?v.t.split(' ')[1].replace(',',''):3)+' '+EJ('Propuesta'):'cada uno'}</small></p><div class="ac"><button class="btn" data-hadd data-id="${c.id}">${c.id=='caja'?'Agregar la caja':c.b}</button><a class="lk" href="#/p/${c.id}">${c.id=='caja'?'Ver la caja':'Ver el alfajor'}</a></div></div></div>`};
+TIENDA.portadaHtml=()=>`<div class="cata"><h1>Alfajores con corazón de vino</h1><div class="barra"><p>Tocá la botella que vas a abrir</p><div class="bs">${TIENDA.cepas.map((c,i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.cata}" aria-label="${c.n}" style="--v:${c.v}">${TIENDA.botella(i)}<span>${c.n}</span></button>`).join('')}</div></div><div id="zc" aria-live="polite">${TIENDA.capa(TIENDA.cata)}</div></div>`;
+/* el botón de la portada agrega la botella elegida, no siempre el primero */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd][data-id]');if(!b)return;e.stopPropagation();const p=prod(b.dataset.id);sumar(p,ki(p),1)},true);
+TIENDA.grilla='carta';TIENDA.ficha='clara';TIENDA.orden=['productos','franja','preguntas'];

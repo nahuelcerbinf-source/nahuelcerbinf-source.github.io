@@ -11,9 +11,9 @@ regalos:{img:'caja',col:'#2b2320',ac:'#e3c78f',h1:'Para regalar',p:'Alfajores co
  {h:'Cómo se pide',img:'armado',p:['Elegís en la tienda o escribís por WhatsApp.','Contás para qué día es y cómo querés recibirlo.']},
  {h:'Para un evento o un negocio',lista:[['Propuesta','Sumar precio por cantidad para vinotecas, casamientos y regalos de empresa.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus sabores y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
-['Se compra desde la portada','Primero aparece un párrafo de bienvenida y para ver un precio hay que bajar.','El alfajor de Malbec abierto, el precio y el botón están en la primera pantalla.','Quien llega desde Instagram ve qué es y ya puede llevarlo.','#/'],
+['Se compra desde la portada','Primero aparece un párrafo de bienvenida y para ver un precio hay que bajar.','El alfajor abierto, el precio y el botón están en la primera pantalla.','Quien llega desde Instagram ve qué es y ya puede llevarlo.','#/'],
 ['El vino, explicado','Cada ficha tiene un renglón.','Cada sabor muestra su relleno, su corazón y su baño, y hay una página que los compara.','El vino es lo que te diferencia de cualquier otro alfajor.','#/sabores'],
-['¿Qué vas a destapar?','Nada ayuda a elegir entre los tres.','Se toca una botella y aparece el alfajor que la acompaña. El maridaje es una propuesta tuya para confirmar.','Elegir se vuelve un juego y termina en un botón de compra.','#/'],
+['¿Qué botella vas a abrir?','Nada ayuda a elegir entre los sabores.','La portada es una barra: se toca una botella, cae el vino y aparece su alfajor con relleno, precio y botón.','Elegir se vuelve un juego y termina en un botón de compra.','#/'],
 ['Cajas para regalar','Se vende de a un alfajor y no hay ninguna caja armada.','Hay una caja de 3, 6 o 12 como propuesta.','Cada pedido puede pasar de $3.500 a $10.500 o más.','#/p/caja'],
 ['Precio por cantidad','No hay ningún motivo para llevar varios.','Cada ficha muestra el total llevando 6 o 12, como ejemplo.','Quien iba a probar uno puede llevar media docena.','#/p/malbec'],
 ['La foto que falta','El alfajor de frambuesas se ve como un ícono de cámara.','Le dejé un lugar marcado hasta que cargues la foto.','Nadie compra algo de comer que no puede ver.','#/p/frambuesa'],
