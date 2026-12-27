@@ -20,3 +20,8 @@ header{background:#fffcf6}header img{height:60px;width:auto}.cinta{display:none}
 @media (max-width:820px){.fo7{height:auto;display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;padding:12px 14px 18px}.sa7{width:92%;margin:0 auto -52px}.hero h1{font-size:36px}.pa7{display:flex;overflow-x:auto;gap:7px}.pa7 button{flex:0 0 74px}.pf7{gap:10px}.hero .btn{padding:15px 14px}.hero .precio{font-size:30px}.mee .w,.hi7 .w{grid-template-columns:minmax(0,1fr)}.hi7 img{height:300px}.gua{height:138px;background-size:auto 138px}.gr-limpia .p h3{font-size:20px}.gr-limpia .p .pr{font-size:18px}header img{height:50px}}
 
 @media (min-width:821px) and (max-width:1120px){.tj .env{grid-template-columns:minmax(0,1fr)!important}#franja .w{grid-template-columns:1fr 1.25fr!important}}
+
+.hero.ph.ph{background:var(--c)!important;color:#fff}.hero.ph.ph h1,.hero.ph.ph p{color:#fff!important}.hero.ph.ph .btn{background:#fff!important;color:#1c1c1c!important;width:auto;align-self:flex-start}.hero.ph.ph .btn:hover{background:#ffffffd9!important}
+@media (max-width:820px){.hero.ph.ph .btn{width:100%}}
+@media (min-width:821px) and (max-height:560px){.hero.ph.ph .f{min-height:300px;height:max(300px,calc(100vh - 118px))}.hero.ph.ph .t{padding-block:14px;gap:12px}.hero.ph.ph h1{font-size:34px;margin:0}}
+@media (max-width:820px){.hero.ph.ph h1{text-align:left;margin:0}}
