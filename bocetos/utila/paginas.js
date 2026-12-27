@@ -7,7 +7,7 @@ fabrica:{img:'d3',col:'#6b3f24',ac:'#f1e2d3',h1:'Los hacemos nosotros',p:'Diseñ
  bloques:[
  {h:'Materiales',img:'d2',p:['Madera envejecida, natural o pintada.','Chapa y metal en los marcos y en los detalles.']},
  {frase:'Dan más que la hora.'},
- {h:'Por mayor y menor',img:'r40',inv:1,p:['Si querés relojes para revender, para un local o para varios ambientes, escribinos por WhatsApp.']}]},
+ {h:'¿Necesitás varios?',img:'r40',inv:1,p:['Si buscás relojes para un local o para varios ambientes, escribinos por WhatsApp.']}]},
 envios:{img:'r33',col:'#161616',ac:'#ece7df',h1:'Envíos y pagos',p:'A todo el país, o retiro sin costo en UTILA.',cta:['Elegir un reloj','#/'],nota:['Todo junto','El costo y el retiro aparecían recién al cargar el código postal.'],
  bloques:[
  {h:'Cómo llega',lista:[['Envío','A todo el país. El costo y la fecha salen con tu código postal.'],['Retiro en UTILA','Sin costo. Lunes a viernes de 9 a 18, sábado de 9 a 12.']]},

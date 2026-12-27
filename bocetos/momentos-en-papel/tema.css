@@ -72,3 +72,4 @@ header,header .w{background:#fff}header .w{height:88px}header img{width:auto;hei
 .libro:not(.abierta) .dorso span{visibility:hidden}
 @media (max-width:820px){.mesa{padding-top:14px;gap:7px}}
 @media (min-width:821px) and (max-height:430px){#hero{zoom:.74}.mesa{--al:235px}}
+@media (min-width:821px) and (max-height:430px){.mesa{padding-top:22px}}
