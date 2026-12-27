@@ -52,3 +52,6 @@ header,header .w{background:#fff}header .w{height:88px}header img{width:auto;hei
 @media (prefers-reduced-motion:reduce){.cosa.cae img{animation:none}}
 @media (min-width:821px){#ver-c{left:auto;right:18px}}
 @media (min-width:821px) and (max-width:1100px){header nav a{font-size:14px}header img{height:42px}header nav{gap:16px}}
+
+/* en la ventana baja, los dos renglones de tamaños entran y dicen qué son */
+@media (min-width:821px) and (max-height:430px){.mesa{--alto:142px}.ctl{padding-top:23px}.ctl .ren{padding-bottom:3px}.ctl .cu span{font-size:13px}.tams{gap:4px}.tams>div{gap:4px}.tams span{display:block;width:66px;flex:0 0 66px;font-size:12px}.tams button{min-width:42px;padding:0 6px;font-size:13px}}

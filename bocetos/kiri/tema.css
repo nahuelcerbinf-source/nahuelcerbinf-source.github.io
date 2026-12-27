@@ -62,3 +62,6 @@ header,header .w{background:var(--papel)}header .w{height:80px}header img{width:
 .co .esc{padding:18px 18px 10px}.co .pz{padding:4px 0 4px 16px!important}
 .piezas{grid-auto-rows:max-content}.piezas a{display:flex;flex-direction:column}.piezas img{flex:none;height:168px;aspect-ratio:auto}
 @media (max-width:820px){.piezas img{height:124px}}
+
+/* en la ventana baja, las maderas entran sin bajar */
+@media (min-width:821px) and (max-height:430px){.kiri{--al:264px;grid-template-rows:264px 58px}.dato{gap:5px;padding-block:4px}}
