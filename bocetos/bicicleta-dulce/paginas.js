@@ -21,3 +21,22 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Elegir el día','El día se arregla después, por mensaje.','En la ficha se marca el día y ya se sabe cómo sigue.','Es un regalo con fecha: es lo primero que se piensa.','#/p/clasico'],
 ['Sumar a la sorpresa','Los adicionales están en otra sección y se llega con un link dentro del texto.','Al agregar un desayuno se ofrece un globo.','Cada venta puede sumar algo más.','#/p/premium'],
 ['Para revisar','Hay productos del Día de la Madre 2026 destacados en diciembre.','Los dejé afuera de la muestra.','Una portada al día da sensación de negocio activo.','#/']]};
+
+/* Portada: la bicicleta del logo lleva la tarjeta con el nombre hasta el desayuno elegido.
+   El nombre vive solo en esta variable: no se guarda ni se manda a ningún lado. */
+const BD={oc:[['Cumpleaños','premium','¡Feliz cumple,','prem2'],['Aniversario','amor','Feliz aniversario,','amor1'],['Para los chicos','infantil','¡Sorpresa,','inf1'],['Un mimo porque sí','clasico','Un mimo para','clas2']],i:0,nom:'',rueda:false};
+const bdEsc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+TIENDA.portadaHtml=()=>{const [,id,frase,foto]=BD.oc[BD.i],p=prod(id),v=p.v[0],r=BD.rueda;BD.rueda=false;
+return `<div class="bd w${r?' rueda':''}"><div class="bd-t"><h1>${T.hero.h1}</h1><p class="bd-s">Con tu dedicatoria, en Capital y GBA. Se reservan con 48 horas.</p>
+<div class="bd-oc" role="group" aria-label="¿Para qué ocasión?">${BD.oc.map((o,i)=>`<button data-oc="${i}" aria-pressed="${i==BD.i}">${o[0]}</button>`).join('')}</div>
+<label class="bd-n"><span>¿Cómo se llama?</span><input id="bd-nom" maxlength="14" autocomplete="off" placeholder="Escribí su nombre" value="${bdEsc(BD.nom)}"></label></div>
+<div class="bd-e"><div class="bd-via" data-corte="libre"><div class="bd-tj"><i class="bd-broche" aria-hidden="true"></i><small>${frase}</small><b id="bd-tn">${bdEsc(BD.nom)||'vos'}</b></div>${im('bici','La bicicleta de Bicicleta Dulce','eager')}</div>
+<a class="bd-foto" href="#/p/${id}" data-pre="${id},0">${im(foto,p.n,'eager')}</a></div>
+<div class="bd-c"><div><p class="bd-p">${p.n}</p><p class="precio">${plata(v.p)}</p></div><button class="btn" data-hadd>Regalar este desayuno</button><p class="bd-m">${p.corta}. <a href="#/p/${id}" data-pre="${id},0">Ver qué trae</a></p></div>
+${nota(...T.hero.nota)}</div>`};
+document.addEventListener('click',e=>{const t=e.target.closest('#hero [data-oc],#hero [data-hadd]');if(!t)return;e.stopPropagation();
+ if('hadd' in t.dataset)sumar(prod(BD.oc[BD.i][1]),0,1);else{BD.i=+t.dataset.oc;BD.rueda=true;redibujar(`[data-oc="${BD.i}"]`)}},true);
+document.addEventListener('input',e=>{if(e.target.id!='bd-nom')return;BD.nom=e.target.value;$('#bd-tn').textContent=BD.nom.trim()||'vos'});
+TIENDA.orden=['productos','extra','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
+TIENDA.hero.nota=['La portada ya vende','Hoy la portada es un banner y el primer precio aparece bajando. Acá se elige la ocasión, se ve la tarjeta con su nombre, el desayuno y cuánto sale.'];
+TIENDA.mejoras.puntos[0][2]='Se elige la ocasión, la tarjeta muestra su nombre y están el desayuno, el precio y el botón.';
