@@ -2,24 +2,15 @@ const TIENDA={
  "nombre": "Cerámicas del Patio",
  "real": "https://ceramicasdelpatio.mitiendanube.com/",
  "hoy": "el tazón",
- "transferencia": 5,
- "cantidad": [
-  [
-   4,
-   5
-  ],
-  [
-   6,
-   8
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
  "pagos": "El pago se coordina con la tienda, como hoy",
- "suCantidad": "Para armar el juego de la casa o un regalo doble.",
- "decidis": "La tienda no anuncia descuentos por transferencia ni por cantidad. Los que ves acá son ejemplos: se ponen, se cambian o se sacan.",
+ "suCantidad": "",
+ "decidis": "La tienda no anuncia descuentos por transferencia ni por cantidad.",
  "sumar": {
   "id": "mini",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "pila",
@@ -46,7 +37,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "La tienda hoy no calcula el costo del envío: coordinan la entrega. Falta cargar el precio.",
+  "aclara": "El costo del envío no está en la tienda: se coordina después de la compra.",
   "cuando": "Después de la compra se comunican para coordinar la entrega.",
   "cps": [
    {
@@ -62,7 +53,7 @@ const TIENDA={
      [
       {
        "n": "Retiro en la tienda",
-       "d": "Armenia 1285, Palermo. Confirmar al comprar",
+       "d": "Armenia 1285, Palermo. Se coordina al comprar",
        "p": null
       }
      ]
@@ -2004,7 +1995,8 @@ const TIENDA={
    "trae": "Un sahumador.",
    "nota": "En la tienda su dirección dice \"florero\". Acá se llama como lo que es."
   }
- ]
+ ],
+ "sinlv": true
 };
 /* La mesa del desayuno en el patio: se elige el diseño y se toca cada pieza para sumarla o sacarla */
 TIENDA.disenos=['pe','ar','po','pr','pi','sl','ce','pin'];
@@ -2031,3 +2023,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-pieza],[da
  if(t.dataset.pieza){const id=t.dataset.pieza;fuera[id]=!fuera[id];entra=id;document.querySelector('#zc').innerHTML=TIENDA.capa(dis);document.querySelector(`[data-pieza="${id}"]`).focus({preventScroll:true})}
  else van(TIENDA.disenos[dis]).forEach(x=>sumar(prod(x.p.id),x.k,1))});
 TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
+
+/* recuadro del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=TIENDA.orden.filter(x=>x!='preguntas').concat('porque','preguntas');

@@ -2,7 +2,7 @@ TIENDA.contacto={h:'Hablemos',p:'Para consultar un diseño, un regalo o las clas
 TIENDA.paginas={taller:{img:'pilab',col:'#276b3c',ac:'#d5efd0',h1:'Tienda y taller en Palermo',p:'En Armenia 1285 se pueden ver las piezas y también aprender a hacerlas.',cta:['Preguntar por las clases','#/contacto'],nota:['Una página para el taller','Hoy la tienda online no dice nada de las clases.'],
  bloques:[
  {h:'Lo que cuentan en Google',img:'pila',p:['Las reseñas nombran talleres y workshops, y destacan a las profes y el clima del lugar.']},
- {h:'Para completar',lista:[['Días y horarios','Propuesta: cargar acá cuándo hay clases.'],['Precio','Propuesta: el valor de cada taller y qué incluye.'],['Cómo anotarse','Por WhatsApp al 11 2769-0795.']]}]},
+ {h:'Para anotarte',lista:[['Días y horarios','Se consultan por WhatsApp.'],['Precio','El valor de cada taller y qué incluye, por WhatsApp.'],['Cómo anotarse','Por WhatsApp al 11 2769-0795.']]}]},
 regalos:{img:'pilam',col:'#8f4f2f',ac:'#f6dcc8',h1:'Para regalar',p:'Piezas chicas, pintadas en los mismos diseños que la vajilla.',cta:['Ver todas las piezas','#/'],nota:['Ideas por precio','Quien busca un regalo elige primero cuánto quiere gastar.'],
  bloques:[
  {h:'Hasta $8.000',img:'mini-ar',lista:[['Maceta mini','$5.000'],['Sahumador','$7.000'],['Porta té','$8.000'],['Maceta con patitas','$8.000']]},
