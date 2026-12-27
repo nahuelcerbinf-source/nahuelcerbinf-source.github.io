@@ -1,25 +1,18 @@
 const TIENDA={
+ "capt": "27/12/2026",
  "nombre": "Keik",
  "real": "https://keikpasteleriavegana.mitiendanube.com/",
  "hoy": "la Lemon Red",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   4,
-   8
-  ]
- ],
- "pagos": "Pago Nube o transferencia, como hoy en la tienda",
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
+ "pagos": "Pago Nube o transferencia",
  "coordina": "Se coordina el día por WhatsApp. Las tortas, con 3 días de anticipación como mínimo.",
- "suCantidad": "Para una mesa dulce o para llevar a la oficina.",
- "decidis": "El 5% por transferencia, los descuentos por cantidad y los días para elegir son ejemplos. Se cargan los tuyos o se sacan.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "roll",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "p6_0",
@@ -189,10 +182,6 @@ const TIENDA={
   [
    "gluten",
    "Sin gluten"
-  ],
-  [
-   "fiestas",
-   "Fiestas"
   ]
  ],
  "productos": [
@@ -1343,92 +1332,6 @@ const TIENDA={
    ],
    "gusto": [
     "Apta celíacos"
-   ]
-  },
-  {
-   "id": "pandulce",
-   "n": "Pan dulce",
-   "col": "#8e0000",
-   "ac": "#f6d9d3",
-   "cat": "fiestas",
-   "corta": "Chocolate y frutos secos",
-   "op": "Peso",
-   "v": [
-    {
-     "t": "400 g",
-     "n": "400 g",
-     "p": 20000,
-     "i": "p1_1",
-     "g": ""
-    },
-    {
-     "t": "750 g",
-     "n": "750 g",
-     "p": 35000,
-     "i": "p1_1",
-     "g": ""
-    }
-   ],
-   "def": 0,
-   "img": [
-    "p1_1"
-   ],
-   "d": "Pan dulce con chocolate y frutos secos, glaseado y garrapiñadas arriba. La tienda lo ofrece para retirar el 30 o el 31/12.",
-   "trae": "Un pan dulce del peso elegido.",
-   "nota": "Hoy la primera imagen es un cartel. Puse la foto del pan dulce cortado.",
-   "ficha": [
-    [
-     "Retiro",
-     "30/12 de 10 a 13 o de 15 a 19, o 31/12 de 10 a 13"
-    ],
-    [
-     "Otra fecha",
-     "Consultar por WhatsApp"
-    ],
-    [
-     "Receta",
-     "Vegana"
-    ]
-   ]
-  },
-  {
-   "id": "casita",
-   "n": "Casita navideña",
-   "col": "#8e0000",
-   "ac": "#f6d9d3",
-   "cat": "fiestas",
-   "corta": "Caja para dos personas",
-   "op": "",
-   "v": [
-    {
-     "t": "Caja",
-     "n": "",
-     "p": 48000,
-     "i": "p0_1",
-     "g": ""
-    }
-   ],
-   "def": 0,
-   "img": [
-    "p0_1",
-    "p0_2"
-   ],
-   "d": "Caja con forma de casita: pan dulce de 400 g, mantecol, garrapiñadas, galletitas decoradas, maní con chocolate y tarjeta. Rinde para dos.",
-   "trae": "La caja completa.",
-   "nota": "La caja se ve abierta, con lo que trae, en lugar del cartel.",
-   "ficha": [
-    [
-     "Rinde",
-     "Unas 2 personas"
-    ],
-    [
-     "Retiro",
-     "30/12 o 31/12"
-    ],
-    [
-     "Receta",
-     "Vegana"
-    ]
    ]
   }
  ]
