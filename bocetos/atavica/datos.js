@@ -2,37 +2,15 @@ const TIENDA={
  "nombre": "Atavica",
  "real": "https://shopatavica.mitiendanube.com/",
  "grilla": "limpia",
- "orden": [
-  "carta",
-  "productos",
-  "manos",
-  "curso",
-  "preguntas"
- ],
+ "orden": ["carta", "productos", "manos", "curso", "porque", "preguntas"],
  "hoy": "la cochinilla",
  "transferencia": 0,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "sinlv": 1,
+ "cantidad": [],
  "pagos": "Tarjeta de crédito y débito, como hoy en la tienda",
- "suCantidad": "Para teñir más, sin quedarte corto.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "alumbre",
-  "k": 0,
-  "off": 10
- },
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "alumbre", "k": 0, "off": 0},
  "hero": {
   "img": "co1",
   "h1": "¿De qué color la teñís?",
@@ -50,7 +28,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "No encontré un calculador de envío en tu ficha. Conviene activarlo.",
+  "aclara": "El costo del envío se confirma antes de pagar.",
   "cuando": "Hacemos envíos a todo el país.",
   "cps": [
    {
@@ -1535,3 +1513,5 @@ else if((b=q('[data-carta]'))){const [t,i]=b.dataset.carta.split(',');O9().t=t;O
 else if(q('[data-resto]'))rec().slice(1).forEach(p=>sumar(p,0,1));
 else if(q('[data-receta]'))rec().forEach(p=>sumar(p,0,1));
 else if((b=q('[data-llevar]')))sumar(prod(b.dataset.llevar),0,1)});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.hadd=3;

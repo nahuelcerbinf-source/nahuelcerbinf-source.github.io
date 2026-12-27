@@ -6,6 +6,7 @@ const TIENDA={
   "productos",
   "talle",
   "bond",
+  "porque",
   "preguntas"
  ],
  "hoy": "la remera de Metallica",
@@ -26,12 +27,12 @@ const TIENDA={
   ]
  ],
  "pagos": "Hasta 24 cuotas con tarjeta",
- "suCantidad": "Combiná las bandas que quieras. Son tus promos de hoy.",
- "decidis": "Las tres promos son las de tu cartel. En talles más grandes, el descuento se ajusta como lo tengas cargado.",
+ "suCantidad": "Combiná las bandas que quieras.",
+ "decidis": "",
  "sumar": {
   "id": "gorra-acdc",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "justice",
@@ -3335,3 +3336,5 @@ if(q('[data-fest]')||q('#hero [data-hadd]')){TIENDA.fe.filter(i=>i!='justice').f
 TIENDA.secciones={
 talle:()=>`<section class="tal"><div class="w"><div><h2>Medí una remera tuya</h2><p>Apoyala en la mesa y medí de axila a axila. Te decimos qué talle es acá.</p><div class="ge1" role="group" aria-label="Corte"><button data-mj="0" aria-pressed="${!TIENDA.mj}">Unisex</button><button data-mj="1" aria-pressed="${!!TIENDA.mj}">Mujer</button></div><label for="cm">Mide <b id="cmn">${TIENDA.cm} cm</b></label><input id="cm" type="range" min="${TIENDA.mj?41:47}" max="${TIENDA.mj?55:72}" value="${TIENDA.cm}"><p class="ch1">Puede variar medio centímetro.</p></div><div id="med" aria-live="polite">${med()}</div></div></section>`,
 bond:()=>`<section class="bon"><div class="fo1"><img src="img/local1.webp" alt="Remera de Metallica en el local" loading="lazy"><img src="img/local2.webp" alt="Buzo de Ramones en el local" loading="lazy"><img src="img/local3.webp" alt="Remera de Iron Maiden en el local" loading="lazy"></div><div class="w"><h2>En Bond Street desde 2004</h2><div><p>Diseñamos cada estampa nosotros. Podés pasar a verlas o retirar tu compra sin pagar envío.</p><p class="di1">Av. Santa Fe 1670, planta baja, local 38</p><a class="btn" href="#/local">Cómo llegar</a></div></div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};

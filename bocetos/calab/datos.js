@@ -2,37 +2,16 @@ const TIENDA={
  "nombre": "Calab Swim",
  "real": "https://calabswim.mitiendanube.com/",
  "grilla": "limpia",
- "orden": [
-  "medir",
-  "productos",
-  "cuidado",
-  "preguntas"
- ],
+ "orden": ["medir", "productos", "cuidado", "porque", "preguntas"],
  "hoy": "la bikini",
  "transferencia": 20,
- "trans": "Como hoy en tus fichas",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "trans": "Como hoy en la tienda",
+ "sinlv": 1,
+ "cantidad": [],
  "pagos": "3 cuotas sin interés, 6 desde $200.000, o 20% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Una puesta y otra secándose.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "gemma",
-  "k": 2,
-  "off": 10
- },
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "gemma", "k": 2, "off": 0},
  "hero": {
   "img": "mc1",
   "h1": "Armá la valija",
@@ -50,7 +29,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Probé tu calculador con el código 1900 y no mostró opciones. Conviene revisarlo.",
+  "aclara": "El costo del envío se confirma antes de pagar.",
   "cuando": "Los talles XXL y XXXL se hacen a pedido: 7 días hábiles.",
   "cps": [
    {
@@ -148,1812 +127,1711 @@ const TIENDA={
   ]
  ],
  "productos": [
-  {
-   "id": "malizia-cielo",
-   "n": "Malizia Cielo",
-   "col": "#1c5f8f",
-   "ac": "#dcecf7",
-   "cat": "enc",
-   "corta": "Bikini de encaje",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 98999,
-     "i": "mc1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 98999,
-     "i": "mc1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 98999,
-     "i": "mc1"
-    }
+ {
+  "id": "malizia-cielo",
+  "n": "Malizia Cielo",
+  "col": "#1c5f8f",
+  "ac": "#dcecf7",
+  "cat": "enc",
+  "corta": "Bikini de encaje",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 98999,
+    "i": "mc1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 98999,
+    "i": "mc1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 98999,
+    "i": "mc1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "mc1",
+   "mc2"
+  ],
+  "d": "Encaje blanco calado sobre lycra celeste. Las tiras son elásticas y se acomodan a tu cuerpo.",
+  "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
+  "nota": "La descripción es buena, pero estaba abajo de todo, después de dos botones.",
+  "ficha": [
+   [
+    "Tela",
+    "Encaje calado y lycra importada"
    ],
-   "def": 1,
-   "img": [
-    "mc1",
-    "mc2"
+   [
+    "Tazas",
+    "Desmontables"
    ],
-   "d": "Encaje blanco calado sobre lycra celeste. Las tiras son elásticas y se acomodan a tu cuerpo.",
-   "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
-   "nota": "La descripción es buena, pero estaba abajo de todo, después de dos botones.",
-   "ficha": [
-    [
-     "Tela",
-     "Encaje calado y lycra importada"
-    ],
-    [
-     "Tazas",
-     "Desmontables"
-    ],
-    [
-     "Tiras",
-     "Elásticas"
-    ]
+   [
+    "Tiras",
+    "Elásticas"
    ]
-  },
-  {
-   "id": "malizia-green",
-   "n": "Malizia Green",
-   "col": "#1f6a34",
-   "ac": "#e0f0da",
-   "cat": "enc",
-   "corta": "Bikini de encaje",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 98999,
-     "i": "mg1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 98999,
-     "i": "mg1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 98999,
-     "i": "mg1"
-    }
+  ]
+ },
+ {
+  "id": "malizia-green",
+  "n": "Malizia Green",
+  "col": "#1f6a34",
+  "ac": "#e0f0da",
+  "cat": "enc",
+  "corta": "Bikini de encaje",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 98999,
+    "i": "mg1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 98999,
+    "i": "mg1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 98999,
+    "i": "mg1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "mg1",
+   "mg2"
+  ],
+  "d": "El mismo encaje, en verde. Con bolitas doradas en las puntas de las tiras.",
+  "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
+  "nota": "Cuatro colores del mismo modelo: conviene mostrarlos juntos.",
+  "ficha": [
+   [
+    "Tela",
+    "Encaje calado y lycra importada"
    ],
-   "def": 1,
-   "img": [
-    "mg1",
-    "mg2"
+   [
+    "Tazas",
+    "Desmontables"
    ],
-   "d": "El mismo encaje, en verde. Con bolitas doradas en las puntas de las tiras.",
-   "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
-   "nota": "Cuatro colores del mismo modelo: conviene mostrarlos juntos.",
-   "ficha": [
-    [
-     "Tela",
-     "Encaje calado y lycra importada"
-    ],
-    [
-     "Tazas",
-     "Desmontables"
-    ],
-    [
-     "Tiras",
-     "Elásticas"
-    ]
+   [
+    "Tiras",
+    "Elásticas"
    ]
-  },
-  {
-   "id": "malizia-purple",
-   "n": "Malizia Purple",
-   "col": "#4b3a94",
-   "ac": "#ebe5f8",
-   "cat": "enc",
-   "corta": "Bikini de encaje",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 98999,
-     "i": "mp1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 98999,
-     "i": "mp1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 98999,
-     "i": "mp1"
-    }
+  ]
+ },
+ {
+  "id": "malizia-purple",
+  "n": "Malizia Purple",
+  "col": "#4b3a94",
+  "ac": "#ebe5f8",
+  "cat": "enc",
+  "corta": "Bikini de encaje",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 98999,
+    "i": "mp1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 98999,
+    "i": "mp1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 98999,
+    "i": "mp1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "mp1",
+   "mp2"
+  ],
+  "d": "Violeta con encaje amarillo. La más jugada de las cuatro.",
+  "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
+  "nota": "Cuatro colores del mismo modelo: conviene mostrarlos juntos.",
+  "ficha": [
+   [
+    "Tela",
+    "Encaje calado y lycra importada"
    ],
-   "def": 1,
-   "img": [
-    "mp1",
-    "mp2"
+   [
+    "Tazas",
+    "Desmontables"
    ],
-   "d": "Violeta con encaje amarillo. La más jugada de las cuatro.",
-   "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
-   "nota": "Cuatro colores del mismo modelo: conviene mostrarlos juntos.",
-   "ficha": [
-    [
-     "Tela",
-     "Encaje calado y lycra importada"
-    ],
-    [
-     "Tazas",
-     "Desmontables"
-    ],
-    [
-     "Tiras",
-     "Elásticas"
-    ]
+   [
+    "Tiras",
+    "Elásticas"
    ]
-  },
-  {
-   "id": "malizia-black-nude",
-   "n": "Malizia Black Nude",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "enc",
-   "corta": "Bikini de encaje",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 98999,
-     "i": "mn1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 98999,
-     "i": "mn1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 98999,
-     "i": "mn1"
-    }
+  ]
+ },
+ {
+  "id": "malizia-black-nude",
+  "n": "Malizia Black Nude",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "enc",
+  "corta": "Bikini de encaje",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 98999,
+    "i": "mn1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 98999,
+    "i": "mn1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 98999,
+    "i": "mn1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "mn1",
+   "mn2"
+  ],
+  "d": "Encaje negro sobre fondo piel, con tiras negras.",
+  "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
+  "nota": "La primera foto es un dibujo. Una foto real va a vender más.",
+  "ficha": [
+   [
+    "Tela",
+    "Encaje calado y lycra importada"
    ],
-   "def": 1,
-   "img": [
-    "mn1",
-    "mn2"
+   [
+    "Tazas",
+    "Desmontables"
    ],
-   "d": "Encaje negro sobre fondo piel, con tiras negras.",
-   "trae": "Corpiño triangular con tazas desmontables y bombacha para atar.",
-   "nota": "La primera foto es un dibujo. Una foto real va a vender más.",
-   "ficha": [
-    [
-     "Tela",
-     "Encaje calado y lycra importada"
-    ],
-    [
-     "Tazas",
-     "Desmontables"
-    ],
-    [
-     "Tiras",
-     "Elásticas"
-    ]
+   [
+    "Tiras",
+    "Elásticas"
    ]
-  },
-  {
-   "id": "capri-red",
-   "n": "Capri Red",
-   "col": "#b3261e",
-   "ac": "#fde4dd",
-   "cat": "arm",
-   "corta": "Bikini con breteles",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "cr1",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "cr1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "cr1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "cr1",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "cr1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "cr1",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 71200,
-     "i": "cr1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "capri-red",
+  "n": "Capri Red",
+  "col": "#b3261e",
+  "ac": "#fde4dd",
+  "cat": "arm",
+  "corta": "Bikini con breteles",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "cr1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 71200,
+    "i": "cr1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "cr1",
+   "cr2"
+  ],
+  "d": "A cuadritos rojos y blancos, con aire de verano italiano.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 2,
-   "img": [
-    "cr1",
-    "cr2"
-   ],
-   "d": "A cuadritos rojos y blancos, con aire de verano italiano.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "bruna-butter",
-   "n": "Bruna Butter Yellow",
-   "col": "#6d6410",
-   "ac": "#f6f3c4",
-   "cat": "tri",
-   "corta": "Triangular",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 62700,
-     "i": "by1"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 62700,
-     "i": "by1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 62700,
-     "i": "by1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 62700,
-     "i": "by1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 62700,
-     "i": "by1"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 62700,
-     "i": "by1"
-    }
+  ]
+ },
+ {
+  "id": "bruna-butter",
+  "n": "Bruna Butter Yellow",
+  "col": "#6d6410",
+  "ac": "#f6f3c4",
+  "cat": "tri",
+  "corta": "Triangular",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 62700,
+    "i": "by1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 62700,
+    "i": "by1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 62700,
+    "i": "by1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 62700,
+    "i": "by1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 62700,
+    "i": "by1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 62700,
+    "i": "by1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "by1",
+   "by2"
+  ],
+  "d": "Amarillo manteca. Triangular, minimalista y con tirantes ajustables.",
+  "trae": "Corpiño triangular y bombacha para atar.",
+  "nota": "La foto de la prenda sola muestra el color real: va primera.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra importada"
    ],
-   "def": 2,
-   "img": [
-    "by1",
-    "by2"
+   [
+    "Forro",
+    "Por dentro"
    ],
-   "d": "Amarillo manteca. Triangular, minimalista y con tirantes ajustables.",
-   "trae": "Corpiño triangular y bombacha para atar.",
-   "nota": "La foto de la prenda sola muestra el color real: va primera.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra importada"
-    ],
-    [
-     "Forro",
-     "Por dentro"
-    ],
-    [
-     "Tirantes",
-     "Ajustables"
-    ]
+   [
+    "Tirantes",
+    "Ajustables"
    ]
-  },
-  {
-   "id": "bruna-baby",
-   "n": "Bruna Baby",
-   "col": "#a8326a",
-   "ac": "#fbe1ec",
-   "cat": "tri",
-   "corta": "Triangular",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 62700,
-     "i": "bb2"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 62700,
-     "i": "bb2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 62700,
-     "i": "bb2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 62700,
-     "i": "bb2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 62700,
-     "i": "bb2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 62700,
-     "i": "bb2"
-    }
+  ]
+ },
+ {
+  "id": "bruna-baby",
+  "n": "Bruna Baby",
+  "col": "#a8326a",
+  "ac": "#fbe1ec",
+  "cat": "tri",
+  "corta": "Triangular",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 62700,
+    "i": "bb2"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 62700,
+    "i": "bb2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 62700,
+    "i": "bb2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 62700,
+    "i": "bb2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 62700,
+    "i": "bb2"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 62700,
+    "i": "bb2"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "bb2",
+   "bb1"
+  ],
+  "d": "A cuadritos rosas, con moño. Viene en su bolsita de tela.",
+  "trae": "Corpiño triangular y bombacha para atar.",
+  "nota": "La única con todos los talles listos. Merece estar arriba.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra importada"
    ],
-   "def": 2,
-   "img": [
-    "bb2",
-    "bb1"
+   [
+    "Forro",
+    "Por dentro"
    ],
-   "d": "A cuadritos rosas, con moño. Viene en su bolsita de tela.",
-   "trae": "Corpiño triangular y bombacha para atar.",
-   "nota": "La única con todos los talles listos. Merece estar arriba.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra importada"
-    ],
-    [
-     "Forro",
-     "Por dentro"
-    ],
-    [
-     "Tirantes",
-     "Ajustables"
-    ]
+   [
+    "Tirantes",
+    "Ajustables"
    ]
-  },
-  {
-   "id": "bruna-cielo",
-   "n": "Bruna Cielo",
-   "col": "#1c5f8f",
-   "ac": "#dcecf7",
-   "cat": "tri",
-   "corta": "Triangular",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 62700,
-     "i": "bc1",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 62700,
-     "i": "bc1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 62700,
-     "i": "bc1",
-     "no": 1
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 62700,
-     "i": "bc1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 62700,
-     "i": "bc1"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 62700,
-     "i": "bc1"
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 62700,
-     "i": "bc1"
-    }
+  ]
+ },
+ {
+  "id": "bruna-cielo",
+  "n": "Bruna Cielo",
+  "col": "#1c5f8f",
+  "ac": "#dcecf7",
+  "cat": "tri",
+  "corta": "Triangular",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 62700,
+    "i": "bc1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 62700,
+    "i": "bc1"
+   }
+  ],
+  "def": 3,
+  "img": [
+   "bc1",
+   "bc2"
+  ],
+  "d": "Celeste, triangular y minimalista. Con tirantes ajustables.",
+  "trae": "Corpiño triangular y bombacha para atar.",
+  "nota": "Quedan los talles grandes: se dice antes de elegir.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra importada"
    ],
-   "def": 3,
-   "img": [
-    "bc1",
-    "bc2"
+   [
+    "Forro",
+    "Por dentro"
    ],
-   "d": "Celeste, triangular y minimalista. Con tirantes ajustables.",
-   "trae": "Corpiño triangular y bombacha para atar.",
-   "nota": "Quedan los talles grandes: se dice antes de elegir.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra importada"
-    ],
-    [
-     "Forro",
-     "Por dentro"
-    ],
-    [
-     "Tirantes",
-     "Ajustables"
-    ]
+   [
+    "Tirantes",
+    "Ajustables"
    ]
-  },
-  {
-   "id": "gemma",
-   "n": "Gemma",
-   "col": "#b3261e",
-   "ac": "#fde4dd",
-   "cat": "tri",
-   "corta": "Triangular",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 48000,
-     "i": "ge2"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 48000,
-     "i": "ge2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 48000,
-     "i": "ge2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 48000,
-     "i": "ge2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 48000,
-     "i": "ge2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 48000,
-     "i": "ge2"
-    }
+  ]
+ },
+ {
+  "id": "gemma",
+  "n": "Gemma",
+  "col": "#b3261e",
+  "ac": "#fde4dd",
+  "cat": "tri",
+  "corta": "Triangular",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 48000,
+    "i": "ge2"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 48000,
+    "i": "ge2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 48000,
+    "i": "ge2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 48000,
+    "i": "ge2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 48000,
+    "i": "ge2"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 48000,
+    "i": "ge2"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "ge2",
+   "ge1"
+  ],
+  "d": "La de siempre, lisa y para atar. En rojo, negro, celeste o marrón.",
+  "trae": "Corpiño triangular y bombacha para atar.",
+  "nota": "Es la más accesible: ideal para sumar otra.",
+  "ficha": [
+   [
+    "Colores",
+    "Rojo, negro, celeste y marrón"
    ],
-   "def": 2,
-   "img": [
-    "ge2",
-    "ge1"
-   ],
-   "d": "La de siempre, lisa y para atar. En rojo, negro, celeste o marrón.",
-   "trae": "Corpiño triangular y bombacha para atar.",
-   "nota": "Es la más accesible: ideal para sumar otra.",
-   "ficha": [
-    [
-     "Colores",
-     "Rojo, negro, celeste y marrón"
-    ],
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ]
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ]
-  },
-  {
-   "id": "luna-di-miele-retro",
-   "n": "Luna di Miele Retro",
-   "col": "#b3261e",
-   "ac": "#fde4dd",
-   "cat": "enc",
-   "corta": "Con puntilla",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 78000,
-     "i": "lr1"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 78000,
-     "i": "lr1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 78000,
-     "i": "lr1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 78000,
-     "i": "lr1",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 78000,
-     "i": "lr1"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 78000,
-     "i": "lr1",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 78000,
-     "i": "lr1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "luna-di-miele-retro",
+  "n": "Luna di Miele Retro",
+  "col": "#b3261e",
+  "ac": "#fde4dd",
+  "cat": "enc",
+  "corta": "Con puntilla",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 78000,
+    "i": "lr1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 78000,
+    "i": "lr1",
+    "no": 1
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 78000,
+    "i": "lr1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 78000,
+    "i": "lr1",
+    "no": 1
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 78000,
+    "i": "lr1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 78000,
+    "i": "lr1",
+    "no": 1
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 78000,
+    "i": "lr1",
+    "no": 1
+   }
+  ],
+  "def": 2,
+  "img": [
+   "lr1",
+   "lr2"
+  ],
+  "d": "Escocesa en rojo y blanco, con volado de puntilla. Con aro, y se ata en la espalda.",
+  "trae": "Corpiño con aro y less entera.",
+  "nota": "El cuidado de la tela estaba perdido en el texto: ahora es un dato.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra pesada importada, forrada"
    ],
-   "def": 2,
-   "img": [
-    "lr1",
-    "lr2"
+   [
+    "Espalda",
+    "Se ata a tu gusto"
    ],
-   "d": "Escocesa en rojo y blanco, con volado de puntilla. Con aro, y se ata en la espalda.",
-   "trae": "Corpiño con aro y less entera.",
-   "nota": "El cuidado de la tela estaba perdido en el texto: ahora es un dato.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra pesada importada, forrada"
-    ],
-    [
-     "Espalda",
-     "Se ata a tu gusto"
-    ],
-    [
-     "Cuidado",
-     "Sin cremas ni aceites sobre la tela"
-    ]
+   [
+    "Cuidado",
+    "Sin cremas ni aceites sobre la tela"
    ]
-  },
-  {
-   "id": "luna-di-miele",
-   "n": "Luna di Miele",
-   "col": "#6d6410",
-   "ac": "#f6f3c4",
-   "cat": "enc",
-   "corta": "Con puntilla",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 78000,
-     "i": "lm2",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 78000,
-     "i": "lm2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 78000,
-     "i": "lm2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 78000,
-     "i": "lm2",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 78000,
-     "i": "lm2",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 78000,
-     "i": "lm2"
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 78000,
-     "i": "lm2",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "luna-di-miele",
+  "n": "Luna di Miele",
+  "col": "#6d6410",
+  "ac": "#f6f3c4",
+  "cat": "enc",
+  "corta": "Con puntilla",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 78000,
+    "i": "lm2",
+    "no": 1
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 78000,
+    "i": "lm2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 78000,
+    "i": "lm2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 78000,
+    "i": "lm2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 78000,
+    "i": "lm2",
+    "no": 1
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 78000,
+    "i": "lm2"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 78000,
+    "i": "lm2",
+    "no": 1
+   }
+  ],
+  "def": 2,
+  "img": [
+   "lm2",
+   "lm1"
+  ],
+  "d": "Amarilla con puntilla blanca. Con aro, y se ata en la espalda.",
+  "trae": "Corpiño con aro y less entera.",
+  "nota": "El cuidado de la tela estaba perdido en el texto: ahora es un dato.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra pesada importada, forrada"
    ],
-   "def": 2,
-   "img": [
-    "lm2",
-    "lm1"
+   [
+    "Espalda",
+    "Se ata a tu gusto"
    ],
-   "d": "Amarilla con puntilla blanca. Con aro, y se ata en la espalda.",
-   "trae": "Corpiño con aro y less entera.",
-   "nota": "El cuidado de la tela estaba perdido en el texto: ahora es un dato.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra pesada importada, forrada"
-    ],
-    [
-     "Espalda",
-     "Se ata a tu gusto"
-    ],
-    [
-     "Cuidado",
-     "Sin cremas ni aceites sobre la tela"
-    ]
+   [
+    "Cuidado",
+    "Sin cremas ni aceites sobre la tela"
    ]
-  },
-  {
-   "id": "capri-black",
-   "n": "Capri Black",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "arm",
-   "corta": "Bikini con breteles",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "cb1",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "cb1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "cb1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "cb1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "cb1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "cb1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "capri-black",
+  "n": "Capri Black",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "arm",
+  "corta": "Bikini con breteles",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "cb1",
+    "no": 1
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "cb1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "cb1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "cb1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "cb1",
+    "no": 1
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "cb1",
+    "no": 1
+   }
+  ],
+  "def": 2,
+  "img": [
+   "cb1",
+   "cb2"
+  ],
+  "d": "A cuadritos negros y blancos, con breteles y para atar.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 2,
-   "img": [
-    "cb1",
-    "cb2"
-   ],
-   "d": "A cuadritos negros y blancos, con breteles y para atar.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "capri-total-black",
-   "n": "Capri Total Black",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "arm",
-   "corta": "Bikini con breteles",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "ct1"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "ct1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "ct1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "ct1",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "ct1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "ct1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "capri-total-black",
+  "n": "Capri Total Black",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "arm",
+  "corta": "Bikini con breteles",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "ct1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "ct1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "ct1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "ct1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "ct1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "ct1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "ct1"
+  ],
+  "d": "Negra, lisa, con breteles anchos. La que no falla.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 2,
-   "img": [
-    "ct1"
-   ],
-   "d": "Negra, lisa, con breteles anchos. La que no falla.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "serena-cherry",
-   "n": "Serena Cherry",
-   "col": "#b3261e",
-   "ac": "#fde4dd",
-   "cat": "arm",
-   "corta": "Strapless",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "sh2",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "sh2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "sh2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "sh2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "sh2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "sh2",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 71200,
-     "i": "sh2",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "serena-cherry",
+  "n": "Serena Cherry",
+  "col": "#b3261e",
+  "ac": "#fde4dd",
+  "cat": "arm",
+  "corta": "Strapless",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "sh2",
+    "no": 1
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "sh2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "sh2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "sh2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "sh2"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "sh2"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 71200,
+    "i": "sh2"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "sh2",
+   "sh1"
+  ],
+  "d": "Roja, sin breteles y con la bombacha para atar.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 2,
-   "img": [
-    "sh2",
-    "sh1"
-   ],
-   "d": "Roja, sin breteles y con la bombacha para atar.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "serena-print",
-   "n": "Serena Print",
-   "col": "#6b3d2a",
-   "ac": "#f3e4d8",
-   "cat": "arm",
-   "corta": "Bikini armada",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "sp1",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "sp1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "sp1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "sp1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "sp1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "sp1",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 71200,
-     "i": "sp1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "serena-print",
+  "n": "Serena Print",
+  "col": "#6b3d2a",
+  "ac": "#f3e4d8",
+  "cat": "arm",
+  "corta": "Bikini armada",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "sp1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 71200,
+    "i": "sp1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "sp1"
+  ],
+  "d": "Animal print, con breteles finos y la bombacha para atar.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 2,
-   "img": [
-    "sp1"
-   ],
-   "d": "Animal print, con breteles finos y la bombacha para atar.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "serena-chocolate",
-   "n": "Serena Chocolate",
-   "col": "#6b3d2a",
-   "ac": "#f3e4d8",
-   "cat": "arm",
-   "corta": "Bikini armada",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 71200,
-     "i": "sc2",
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 71200,
-     "i": "sc2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 71200,
-     "i": "sc2",
-     "no": 1
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 71200,
-     "i": "sc2",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 71200,
-     "i": "sc2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 71200,
-     "i": "sc2",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 71200,
-     "i": "sc2",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "serena-chocolate",
+  "n": "Serena Chocolate",
+  "col": "#6b3d2a",
+  "ac": "#f3e4d8",
+  "cat": "arm",
+  "corta": "Bikini armada",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 71200,
+    "i": "sc2"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 71200,
+    "i": "sc2"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "sc2",
+   "sc1"
+  ],
+  "d": "Color chocolate, el que mejor va con piel dorada.",
+  "trae": "Corpiño y bombacha.",
+  "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
+  "ficha": [
+   [
+    "Más grande",
+    "XXL y XXXL, a pedido: 7 días hábiles"
    ],
-   "def": 1,
-   "img": [
-    "sc2",
-    "sc1"
-   ],
-   "d": "Color chocolate, el que mejor va con piel dorada.",
-   "trae": "Corpiño y bombacha.",
-   "nota": "Esta ficha hoy no tiene descripción: falta que cuentes la tela y el calce.",
-   "ficha": [
-    [
-     "Más grande",
-     "XXL y XXXL, a pedido: 7 días hábiles"
-    ],
-    [
-     "Cambio",
-     "Hasta 7 días desde que la recibís"
-    ]
+   [
+    "Cambio",
+    "Hasta 7 días desde que la recibís"
    ]
-  },
-  {
-   "id": "ponti-black",
-   "n": "Ponti Black",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "arm",
-   "corta": "Corpiño plisado",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 85000,
-     "i": "pb1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 85000,
-     "i": "pb1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 85000,
-     "i": "pb1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 85000,
-     "i": "pb1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 85000,
-     "i": "pb1",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 85000,
-     "i": "pb1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "ponti-black",
+  "n": "Ponti Black",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "arm",
+  "corta": "Corpiño plisado",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 85000,
+    "i": "pb1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 85000,
+    "i": "pb1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 85000,
+    "i": "pb1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 85000,
+    "i": "pb1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 85000,
+    "i": "pb1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 85000,
+    "i": "pb1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "pb1"
+  ],
+  "d": "Negra, con tazas plisadas y breteles anchos que se regulan.",
+  "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
+  "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
+  "ficha": [
+   [
+    "Tazas",
+    "Con detalle plisado"
    ],
-   "def": 1,
-   "img": [
-    "pb1"
+   [
+    "Breteles",
+    "Anchos y ajustables"
    ],
-   "d": "Negra, con tazas plisadas y breteles anchos que se regulan.",
-   "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
-   "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
-   "ficha": [
-    [
-     "Tazas",
-     "Con detalle plisado"
-    ],
-    [
-     "Breteles",
-     "Anchos y ajustables"
-    ],
-    [
-     "Less",
-     "Para atar o entera: la elegís vos"
-    ]
+   [
+    "Less",
+    "Para atar o entera: la elegís vos"
    ]
-  },
-  {
-   "id": "ponti-white",
-   "n": "Ponti White",
-   "col": "#1c5f8f",
-   "ac": "#dcecf7",
-   "cat": "arm",
-   "corta": "Corpiño plisado",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 85000,
-     "i": "pw2"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 85000,
-     "i": "pw2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 85000,
-     "i": "pw2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 85000,
-     "i": "pw2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 85000,
-     "i": "pw2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 85000,
-     "i": "pw2",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "ponti-chocolate",
+  "n": "Ponti Chocolate",
+  "col": "#6b3d2a",
+  "ac": "#f3e4d8",
+  "cat": "arm",
+  "corta": "Corpiño plisado",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 85000,
+    "i": "pc1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 85000,
+    "i": "pc1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "pc1"
+  ],
+  "d": "Chocolate, con tazas plisadas y breteles anchos que se regulan.",
+  "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
+  "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
+  "ficha": [
+   [
+    "Tazas",
+    "Con detalle plisado"
    ],
-   "def": 2,
-   "img": [
-    "pw2",
-    "pw1"
+   [
+    "Breteles",
+    "Anchos y ajustables"
    ],
-   "d": "Blanca, texturada, con breteles anchos.",
-   "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
-   "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
-   "ficha": [
-    [
-     "Tazas",
-     "Con detalle plisado"
-    ],
-    [
-     "Breteles",
-     "Anchos y ajustables"
-    ],
-    [
-     "Less",
-     "Para atar o entera: la elegís vos"
-    ]
+   [
+    "Less",
+    "Para atar o entera: la elegís vos"
    ]
-  },
-  {
-   "id": "ponti-chocolate",
-   "n": "Ponti Chocolate",
-   "col": "#6b3d2a",
-   "ac": "#f3e4d8",
-   "cat": "arm",
-   "corta": "Corpiño plisado",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 85000,
-     "i": "pc1"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 85000,
-     "i": "pc1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 85000,
-     "i": "pc1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 85000,
-     "i": "pc1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 85000,
-     "i": "pc1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 85000,
-     "i": "pc1",
-     "no": 1
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 85000,
-     "i": "pc1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "ponti-benetton",
+  "n": "Ponti Benetton",
+  "col": "#1f6a34",
+  "ac": "#e0f0da",
+  "cat": "arm",
+  "corta": "Corpiño plisado",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 85000,
+    "i": "pt1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 85000,
+    "i": "pt1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 85000,
+    "i": "pt1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 85000,
+    "i": "pt1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 85000,
+    "i": "pt1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 85000,
+    "i": "pt1",
+    "no": 1
+   }
+  ],
+  "def": 1,
+  "img": [
+   "pt1"
+  ],
+  "d": "Verde intenso, con tazas plisadas.",
+  "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
+  "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
+  "ficha": [
+   [
+    "Tazas",
+    "Con detalle plisado"
    ],
-   "def": 2,
-   "img": [
-    "pc1"
+   [
+    "Breteles",
+    "Anchos y ajustables"
    ],
-   "d": "Chocolate, con tazas plisadas y breteles anchos que se regulan.",
-   "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
-   "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
-   "ficha": [
-    [
-     "Tazas",
-     "Con detalle plisado"
-    ],
-    [
-     "Breteles",
-     "Anchos y ajustables"
-    ],
-    [
-     "Less",
-     "Para atar o entera: la elegís vos"
-    ]
+   [
+    "Less",
+    "Para atar o entera: la elegís vos"
    ]
-  },
-  {
-   "id": "ponti-benetton",
-   "n": "Ponti Benetton",
-   "col": "#1f6a34",
-   "ac": "#e0f0da",
-   "cat": "arm",
-   "corta": "Corpiño plisado",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 85000,
-     "i": "pt1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 85000,
-     "i": "pt1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 85000,
-     "i": "pt1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 85000,
-     "i": "pt1",
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 85000,
-     "i": "pt1"
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 85000,
-     "i": "pt1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "lace-up",
+  "n": "Lace Up",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "arm",
+  "corta": "Con ojalillos",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 79999,
+    "i": "lu2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 79999,
+    "i": "lu2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 79999,
+    "i": "lu2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 79999,
+    "i": "lu2"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 79999,
+    "i": "lu2"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 79999,
+    "i": "lu2"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "lu2",
+   "lu1"
+  ],
+  "d": "Negra, con cordón pasado por ojalillos. Se regula arriba y abajo.",
+  "trae": "Top que se ata atrás y bombacha tanga regulable.",
+  "nota": "El consejo de talle estaba solo en esta ficha. Lo sumé a la guía.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra premium"
    ],
-   "def": 1,
-   "img": [
-    "pt1"
+   [
+    "Regulable",
+    "Top y bombacha"
    ],
-   "d": "Verde intenso, con tazas plisadas.",
-   "trae": "Corpiño con breteles anchos ajustables y la bombacha que elijas.",
-   "nota": "Hoy hay que aclarar en las notas si la less va para atar o entera. Acá está en la ficha.",
-   "ficha": [
-    [
-     "Tazas",
-     "Con detalle plisado"
-    ],
-    [
-     "Breteles",
-     "Anchos y ajustables"
-    ],
-    [
-     "Less",
-     "Para atar o entera: la elegís vos"
-    ]
+   [
+    "¿Dudás?",
+    "Entre dos talles, el más grande"
    ]
-  },
-  {
-   "id": "lace-up",
-   "n": "Lace Up",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "arm",
-   "corta": "Con ojalillos",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 79999,
-     "i": "lu2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 79999,
-     "i": "lu2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 79999,
-     "i": "lu2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 79999,
-     "i": "lu2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 79999,
-     "i": "lu2"
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 79999,
-     "i": "lu2"
-    }
+  ]
+ },
+ {
+  "id": "luce",
+  "n": "Luce",
+  "col": "#1c5f8f",
+  "ac": "#dcecf7",
+  "cat": "tri",
+  "corta": "Texturada",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 65000,
+    "i": "lc2"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 65000,
+    "i": "lc2"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 65000,
+    "i": "lc2"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 65000,
+    "i": "lc2"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 65000,
+    "i": "lc2",
+    "no": 1
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 65000,
+    "i": "lc2",
+    "no": 1
+   }
+  ],
+  "def": 2,
+  "img": [
+   "lc2",
+   "lc1"
+  ],
+  "d": "Blanca, en tela texturada. El corpiño es fijo y la less se regula.",
+  "trae": "Corpiño fijo y less regulable.",
+  "nota": "Con todos los talles: buena para mostrar primero.",
+  "ficha": [
+   [
+    "Tela",
+    "Texturada premium"
    ],
-   "def": 1,
-   "img": [
-    "lu2",
-    "lu1"
-   ],
-   "d": "Negra, con cordón pasado por ojalillos. Se regula arriba y abajo.",
-   "trae": "Top que se ata atrás y bombacha tanga regulable.",
-   "nota": "El consejo de talle estaba solo en esta ficha. Lo sumé a la guía.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra premium"
-    ],
-    [
-     "Regulable",
-     "Top y bombacha"
-    ],
-    [
-     "¿Dudás?",
-     "Entre dos talles, el más grande"
-    ]
+   [
+    "Less",
+    "Regulable"
    ]
-  },
-  {
-   "id": "luce",
-   "n": "Luce",
-   "col": "#1c5f8f",
-   "ac": "#dcecf7",
-   "cat": "tri",
-   "corta": "Texturada",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 65000,
-     "i": "lc2"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 65000,
-     "i": "lc2"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 65000,
-     "i": "lc2"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 65000,
-     "i": "lc2"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 65000,
-     "i": "lc2"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 65000,
-     "i": "lc2"
-    }
+  ]
+ },
+ {
+  "id": "antonina",
+  "n": "Antonina",
+  "col": "#1c5f8f",
+  "ac": "#dcecf7",
+  "cat": "enc",
+  "corta": "Hecha a mano",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 78000,
+    "i": "an1"
+   },
+   {
+    "t": "XXXL",
+    "n": "XXXL",
+    "p": 78000,
+    "i": "an1"
+   }
+  ],
+  "def": 2,
+  "img": [
+   "an1",
+   "an2"
+  ],
+  "d": "Hecha a mano, con volado de puntilla. En blanco o negro, con corte en V.",
+  "trae": "Corpiño con tiras para atar y less en corte V.",
+  "nota": "Que es hecha a mano se decía en el texto. Es lo primero que hay que contar.",
+  "ficha": [
+   [
+    "Tela",
+    "Lycra importada"
    ],
-   "def": 2,
-   "img": [
-    "lc2",
-    "lc1"
+   [
+    "Hecha",
+    "A mano"
    ],
-   "d": "Blanca, en tela texturada. El corpiño es fijo y la less se regula.",
-   "trae": "Corpiño fijo y less regulable.",
-   "nota": "Con todos los talles: buena para mostrar primero.",
-   "ficha": [
-    [
-     "Tela",
-     "Texturada premium"
-    ],
-    [
-     "Less",
-     "Regulable"
-    ]
+   [
+    "Colores",
+    "Blanco y negro"
    ]
-  },
-  {
-   "id": "antonina",
-   "n": "Antonina",
-   "col": "#1c5f8f",
-   "ac": "#dcecf7",
-   "cat": "enc",
-   "corta": "Hecha a mano",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 78000,
-     "i": "an1"
-    },
-    {
-     "t": "XXXL",
-     "n": "XXXL",
-     "p": 78000,
-     "i": "an1"
-    }
+  ]
+ },
+ {
+  "id": "trikini-dolce",
+  "n": "Trikini Dolce Uva",
+  "col": "#a8326a",
+  "ac": "#fbe1ec",
+  "cat": "tri",
+  "corta": "Trikini",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "XS",
+    "n": "XS",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400,
+    "no": 1
+   },
+   {
+    "t": "S",
+    "n": "S",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400,
+    "no": 1
+   },
+   {
+    "t": "XL",
+    "n": "XL",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400,
+    "no": 1
+   },
+   {
+    "t": "XXL",
+    "n": "XXL",
+    "p": 65000,
+    "i": "du2",
+    "an": 85400,
+    "no": 1
+   }
+  ],
+  "def": 2,
+  "img": [
+   "du2",
+   "du1"
+  ],
+  "d": "Color uva, con escote profundo y tiras largas para atar.",
+  "trae": "Una pieza, con avío metálico.",
+  "nota": "El precio anterior es el que mostraba tu tienda.",
+  "ficha": [
+   [
+    "Tela",
+    "100% lycra"
    ],
-   "def": 2,
-   "img": [
-    "an1",
-    "an2"
-   ],
-   "d": "Hecha a mano, con volado de puntilla. En blanco o negro, con corte en V.",
-   "trae": "Corpiño con tiras para atar y less en corte V.",
-   "nota": "Que es hecha a mano se decía en el texto. Es lo primero que hay que contar.",
-   "ficha": [
-    [
-     "Tela",
-     "Lycra importada"
-    ],
-    [
-     "Hecha",
-     "A mano"
-    ],
-    [
-     "Colores",
-     "Blanco y negro"
-    ]
+   [
+    "Corte",
+    "Una pieza, para atar"
    ]
-  },
-  {
-   "id": "trikini-dolce",
-   "n": "Trikini Dolce Uva",
-   "col": "#a8326a",
-   "ac": "#fbe1ec",
-   "cat": "tri",
-   "corta": "Trikini",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "XS",
-     "n": "XS",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400,
-     "no": 1
-    },
-    {
-     "t": "S",
-     "n": "S",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400,
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400,
-     "no": 1
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 65000,
-     "i": "du2",
-     "an": 85400,
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "vestido-zebre",
+  "n": "Vestido Zebre",
+  "col": "#26211f",
+  "ac": "#eee9e3",
+  "cat": "ves",
+  "corta": "Entrega inmediata",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 120000,
+    "i": "ze1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 120000,
+    "i": "ze1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 120000,
+    "i": "ze1",
+    "no": 1
+   }
+  ],
+  "def": 1,
+  "img": [
+   "ze1",
+   "ze2"
+  ],
+  "d": "Mini, con estampado de cebra y encaje negro. El busto va forrado: no se transparenta.",
+  "trae": "Un vestido, listo para salir.",
+  "nota": "Que no se transparenta es la duda de todas: va en la primera línea.",
+  "ficha": [
+   [
+    "Busto",
+    "Forrado"
    ],
-   "def": 2,
-   "img": [
-    "du2",
-    "du1"
-   ],
-   "d": "Color uva, con escote profundo y tiras largas para atar.",
-   "trae": "Una pieza, con avío metálico.",
-   "nota": "El precio anterior es el que mostraba tu tienda.",
-   "ficha": [
-    [
-     "Tela",
-     "100% lycra"
-    ],
-    [
-     "Corte",
-     "Una pieza, para atar"
-    ]
+   [
+    "Entrega",
+    "Inmediata"
    ]
-  },
-  {
-   "id": "vestido-zebre",
-   "n": "Vestido Zebre",
-   "col": "#26211f",
-   "ac": "#eee9e3",
-   "cat": "ves",
-   "corta": "Entrega inmediata",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 120000,
-     "i": "ze1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 120000,
-     "i": "ze1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 120000,
-     "i": "ze1",
-     "no": 1
-    }
+  ]
+ },
+ {
+  "id": "vestido-elise-aqua",
+  "n": "Vestido Elise Aqua",
+  "col": "#1f6a34",
+  "ac": "#e0f0da",
+  "cat": "ves",
+  "corta": "Pieza única",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 110990,
+    "i": "ea1",
+    "no": 1
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 110990,
+    "i": "ea1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 110990,
+    "i": "ea1"
+   }
+  ],
+  "def": 1,
+  "img": [
+   "ea1",
+   "ea2"
+  ],
+  "d": "De lentejuelas color aqua, con puntilla blanca. Forrado por dentro.",
+  "trae": "Un vestido, listo para salir.",
+  "nota": "No tiene cambio: conviene que se lea antes de pagar.",
+  "ficha": [
+   [
+    "Tela",
+    "Lentejuelas, con forro"
    ],
-   "def": 1,
-   "img": [
-    "ze1",
-    "ze2"
+   [
+    "Detalle",
+    "Puntilla"
    ],
-   "d": "Mini, con estampado de cebra y encaje negro. El busto va forrado: no se transparenta.",
-   "trae": "Un vestido, listo para salir.",
-   "nota": "Que no se transparenta es la duda de todas: va en la primera línea.",
-   "ficha": [
-    [
-     "Busto",
-     "Forrado"
-    ],
-    [
-     "Entrega",
-     "Inmediata"
-    ]
+   [
+    "Cambio",
+    "No tiene: son piezas únicas"
    ]
-  },
-  {
-   "id": "vestido-elise-aqua",
-   "n": "Vestido Elise Aqua",
-   "col": "#1f6a34",
-   "ac": "#e0f0da",
-   "cat": "ves",
-   "corta": "Pieza única",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 110990,
-     "i": "ea1",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 110990,
-     "i": "ea1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 110990,
-     "i": "ea1"
-    }
+  ]
+ },
+ {
+  "id": "vestido-elise-rose",
+  "n": "Vestido Elise Rose Baby",
+  "col": "#a8326a",
+  "ac": "#fbe1ec",
+  "cat": "ves",
+  "corta": "Pieza única",
+  "op": "Talle",
+  "v": [
+   {
+    "t": "S",
+    "n": "S",
+    "p": 110990,
+    "i": "er1"
+   },
+   {
+    "t": "M",
+    "n": "M",
+    "p": 110990,
+    "i": "er1"
+   },
+   {
+    "t": "L",
+    "n": "L",
+    "p": 110990,
+    "i": "er1",
+    "no": 1
+   }
+  ],
+  "def": 1,
+  "img": [
+   "er1",
+   "er2"
+  ],
+  "d": "De lentejuelas rosas, con puntilla al tono. Forrado por dentro.",
+  "trae": "Un vestido, listo para salir.",
+  "nota": "No tiene cambio: conviene que se lea antes de pagar.",
+  "ficha": [
+   [
+    "Tela",
+    "Lentejuelas, con forro"
    ],
-   "def": 1,
-   "img": [
-    "ea1",
-    "ea2"
+   [
+    "Detalle",
+    "Puntilla"
    ],
-   "d": "De lentejuelas color aqua, con puntilla blanca. Forrado por dentro.",
-   "trae": "Un vestido, listo para salir.",
-   "nota": "No tiene cambio: conviene que se lea antes de pagar.",
-   "ficha": [
-    [
-     "Tela",
-     "Lentejuelas, con forro"
-    ],
-    [
-     "Detalle",
-     "Puntilla"
-    ],
-    [
-     "Cambio",
-     "No tiene: son piezas únicas"
-    ]
+   [
+    "Cambio",
+    "No tiene: son piezas únicas"
    ]
-  },
-  {
-   "id": "vestido-elise-rose",
-   "n": "Vestido Elise Rose Baby",
-   "col": "#a8326a",
-   "ac": "#fbe1ec",
-   "cat": "ves",
-   "corta": "Pieza única",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 110990,
-     "i": "er1"
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 110990,
-     "i": "er1"
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 110990,
-     "i": "er1",
-     "no": 1
-    }
-   ],
-   "def": 1,
-   "img": [
-    "er1",
-    "er2"
-   ],
-   "d": "De lentejuelas rosas, con puntilla al tono. Forrado por dentro.",
-   "trae": "Un vestido, listo para salir.",
-   "nota": "No tiene cambio: conviene que se lea antes de pagar.",
-   "ficha": [
-    [
-     "Tela",
-     "Lentejuelas, con forro"
-    ],
-    [
-     "Detalle",
-     "Puntilla"
-    ],
-    [
-     "Cambio",
-     "No tiene: son piezas únicas"
-    ]
-   ]
-  }
- ]
+  ]
+ }
+]
 };
 /* Portada: una valija que se llena. El talle filtra lo que hay de verdad y la etiqueta cuenta cuánto falta para el envío gratis */
 const TL=['XS','S','M','L','XL','XXL','XXXL'];
@@ -1985,3 +1863,4 @@ else if((b=q('[data-tl]')))talle9(b.dataset.tl);
 else if((b=q('[data-usar]'))){talle9(b.dataset.usar);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 else if(q('[data-primera]')){TIENDA.val=[P.find(p=>kT(p)>=0).id];pinta9()}
 else if((b=q('[data-valija]')))ropa().forEach(p=>sumar(p,kT(p),1))});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};

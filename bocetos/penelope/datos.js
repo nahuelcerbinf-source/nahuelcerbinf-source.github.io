@@ -2,38 +2,16 @@ const TIENDA={
  "nombre": "Penélope Handmade",
  "real": "https://penelopehandmadearg.mitiendanube.com/",
  "grilla": "limpia",
- "orden": [
-  "quiz",
-  "productos",
-  "manos",
-  "medida",
-  "preguntas"
- ],
+ "orden": ["quiz", "productos", "manos", "medida", "porque", "preguntas"],
  "hoy": "el cardigan",
  "transferencia": 20,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "sinlv": 1,
+ "cantidad": [],
  "pagos": "6 cuotas sin interés, o 20% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Una para vos, otra para la que te acompaña a todos los recitales.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "bufanda-all-too-well",
-  "k": 0,
-  "off": 10
- },
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "bufanda-all-too-well", "k": 0, "off": 0},
  "hero": {
   "img": "fo1",
   "h1": "¿Cuál es tu era?",
@@ -51,7 +29,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tus cardigans hoy se venden con envío gratis.",
+  "aclara": "Los cardigans tienen envío gratis.",
   "cuando": "Se teje a pedido: hoy la demora es de 15 días a un mes.",
   "cps": [
    {
@@ -1479,3 +1457,4 @@ manos:()=>`<section class="man"><img src="img/lo2.webp" alt="Cardigan Lover pues
 medida:()=>`<section class="mdd"><div class="w"><div><h2>¿Qué talle pido?</h2><p>Medí el contorno de un abrigo que te guste cómo te queda.</p></div><label><span>Contorno</span><b id="cto">${TIENDA.cto} cm</b><input type="range" min="80" max="145" value="${TIENDA.cto}" data-cto></label><div class="tl9" id="tl9" aria-live="polite">${tll()}</div></div></section>`};
 document.addEventListener('input',e=>{if('cto' in e.target.dataset){TIENDA.cto=+e.target.value;document.querySelector('#cto').textContent=TIENDA.cto+' cm';document.querySelector('#tl9').innerHTML=tll()}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if((b=q('[data-era]')))ponEra(+b.dataset.era);else if((b=q('[data-llevar]')))sumar(prod(b.dataset.llevar),0,1);else if((b=q('[data-qz]'))){if(b.dataset.qz=='x')TIENDA.qz=[];else TIENDA.qz.push(+b.dataset.qz);document.querySelector('#qz').innerHTML=quiz();(document.querySelector('#qz button')).focus({preventScroll:true})}});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};

@@ -2,7 +2,7 @@ TIENDA.contacto={h:'Hablá con La Negra',p:'Para preguntar por un número, un co
 const tabla=k=>Object.entries(CM[k]).map(([t,c])=>[t,c+' cm']);
 TIENDA.paginas={talle:{img:'c8',col:'#2b1f18',ac:'#f0d9a0',h1:'Tu número, en centímetros',p:'Medí tu pie y compará con el largo de la plantilla de cada línea.',cta:['Elegir mi número','#/'],nota:['Las tablas, juntas','Hoy cada tabla está perdida al final de una publicación distinta.'],
  bloques:[
- {h:'Cómo medirte',img:'c41',p:['Apoyá el pie sobre una hoja, marcá el talón y la punta del dedo más largo, y medí la distancia con una regla.','Las medidas de abajo son las que publica la tienda para el interior de cada plantilla. Si dudás entre dos números, escribí antes de comprar.']},
+ {h:'Cómo medirte',img:'c41',p:['Apoyá el pie sobre una hoja, marcá el talón y la punta del dedo más largo, y medí la distancia con una regla.','Las medidas de abajo son del interior de cada plantilla. Si dudás entre dos números, escribí antes de comprar.']},
  {h:'Línea Rolling',lista:tabla('rolling')},
  {h:'Sandalia Cóndor y pancha Cauquén',lista:tabla('monos')},
  {h:'Línea Dedos',lista:tabla('dedos')}]},

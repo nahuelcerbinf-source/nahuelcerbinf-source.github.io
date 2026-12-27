@@ -15,7 +15,7 @@ envios:{img:'d2',col:'#8a3f1f',ac:'#f3d6c0',h1:'Entregas y pagos',p:'Sin cargo e
  bloques:[
  {h:'Cómo llega',lista:[['Capital Federal','Entrega sin cargo.'],['Todo el país','Envío. El costo se confirma antes de pagar.']]},
  {h:'Cuándo',img:'k7',p:['Hay sillones con stock para entrega inmediata.','Si querés un cuero en particular, se hace a pedido.']},
- {h:'Cómo se paga',lista:[['Cuotas','Hasta 24, como anuncia hoy la tienda.'],['Por cantidad','Hay promociones. Se consultan.']]}]}};
+ {h:'Cómo se paga',lista:[['Cuotas','Hasta 24.'],['Por cantidad','Hay promociones. Se consultan.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia para que alguien se decida por un sillón de medio millón sin verlo en persona.',puntos:[
 ['El cliente arma su sillón','La portada son siete fotos que rotan, sin precio ni botón.','Elige funda, color y armazón y lo ve, con el precio al lado.','Quien ve su sillón armado pregunta menos y compra más seguro.','#/'],
 ['Cada color se ve','Los doce colores de cordura comparten una sola foto.','Cada uno se ve sobre tu sillón.','Nadie elige un púrpura sin verlo.','#/p/cordura'],

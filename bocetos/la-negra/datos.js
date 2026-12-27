@@ -2,24 +2,20 @@ const TIENDA={
  "nombre": "Los Zapatos de La Negra",
  "real": "https://loszapatosdelanegra.mitiendanube.com/",
  "hoy": "la Rolling amarilla",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ]
- ],
- "pagos": "3 cuotas sin interés, como anuncia hoy la tienda",
- "suCantidad": "Para llevarte dos pares. Es una propuesta: hoy la tienda no la ofrece.",
- "decidis": "El descuento por transferencia, el del segundo par y la oferta del carrito son ejemplos. Los precios, los talles y las rebajas son los de tu tienda.",
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": true,
+ "pagos": "3 cuotas sin interés",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "dedos",
   "k": 0,
-  "off": 5
+  "off": 0
  },
  "envio": {
-  "aclara": "La tienda muestra envío gratis en sus productos. Los envíos salen por Correo Argentino.",
-  "cuando": "Sale por Correo Argentino. Falta cargar en cuántos días se despacha.",
+  "aclara": "Envío gratis. Los pedidos salen por Correo Argentino.",
+  "cuando": "Sale por Correo Argentino.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -27,14 +23,14 @@ const TIENDA={
      [
       {
        "n": "Correo Argentino a domicilio",
-       "d": "Envío gratis, como figura hoy en la tienda. La fecha la calcula la tienda.",
+       "d": "Envío gratis. La fecha se ve al finalizar la compra",
        "p": 0
       }
      ],
      [
       {
        "n": "Retiro en sucursal",
-       "d": "Falta confirmar el costo",
+       "d": "El costo se ve al finalizar la compra",
        "p": null
       }
      ]
@@ -114,7 +110,7 @@ const TIENDA={
   ],
   [
    "¿Hacen envíos?",
-   "Sí, por Correo Argentino, y la tienda los muestra gratis."
+   "Sí, gratis, por Correo Argentino."
   ],
   [
    "¿Se puede cambiar?",
@@ -122,7 +118,7 @@ const TIENDA={
   ],
   [
    "¿Cómo puedo pagar?",
-   "Con tarjeta en 3 cuotas sin interés, y con los demás medios que ofrece la tienda."
+   "Con tarjeta en 3 cuotas sin interés, y con los demás medios que ves al finalizar la compra."
   ],
   [
    "¿De qué son?",
@@ -156,6 +152,7 @@ const TIENDA={
   "extra",
   "productos",
   "resenas",
+  "porque",
   "preguntas"
  ],
  "productos": [
@@ -1232,7 +1229,7 @@ TIENDA.secciones={productos:()=>{const enCat=x=>cat=='todo'||x.cat==cat;
 
 /* ficha: color y número juntos, y la medida de la plantilla */
 const matriz=(p,k)=>{const cols=[...new Set(p.v.map(v=>v.col))],v=p.v[k],cm=CM[p.linea]?.[v.tl];return `<div class="tj matriz"><p class="et">Color y número: quedan estos</p>${cols.map(c=>{const F=p.v.map((x,i)=>[x,i]).filter(([x])=>x.col==c);return `<div class="fc ${c==v.col?'si':''}">${im(F[0][0].i,'')}<span>${c}</span><div class="ops">${F.map(([x,i])=>`<button data-op="${i}" aria-pressed="${i==k}" aria-label="${x.n}" class="${x.tl==NUM&&elegido?'mio':''}">${x.tl}</button>`).join('')}</div></div>`}).join('')}
-<p class="medida">${cm?`Elegiste <b>${v.col.toLowerCase()} en ${v.tl}</b>: la plantilla mide <b>${cm} cm</b>.`:`Elegiste <b>${v.col.toLowerCase()} en ${v.tl}</b>. Falta cargar la medida de la plantilla de este modelo.`}${v.suelto?' Es par suelto.':''}${v.cambio?' No se cambia por el mismo modelo, sí por otro.':''}</p></div>`};
+<p class="medida">${cm?`Elegiste <b>${v.col.toLowerCase()} en ${v.tl}</b>: la plantilla mide <b>${cm} cm</b>.`:`Elegiste <b>${v.col.toLowerCase()} en ${v.tl}</b>. Para la medida de la plantilla, escribinos por WhatsApp.`}${v.suelto?' Es par suelto.':''}${v.cambio?' No se cambia por el mismo modelo, sí por otro.':''}</p></div>`};
 TIENDA.enFicha=(p,k)=>{const n=p.v[k].tl,o=orden(n).filter(x=>x.p!=p).slice(0,6);return o.length?`<div class="tj otros"><h2>También hay en ${n}</h2><div>${o.map(x=>`<a href="#/p/${x.p.id}" data-pre="${x.p.id},${x.t[n]}">${im(x.p.v[x.t[n]].i,'')}<span>${x.p.n}, ${x.col.toLowerCase()}</span></a>`).join('')}</div></div>`:''};
 
 addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
@@ -1250,3 +1247,5 @@ addEventListener('touchend',e=>{if(toque==null)return;const x=e.changedTouches[0
 setInterval(()=>{if(quieto||matchMedia('(prefers-reduced-motion:reduce)').matches||!$('.escena')||scrollY>300||document.hidden)return;dir=1;paso++;mover()},3500);
 /* la tabla de color y número va arriba, donde la tienda pone las opciones */
 addEventListener('DOMContentLoaded',()=>{const pone=()=>{const p=actual(),pre=$('.co .pre');if(p&&pre&&!$('.co .matriz'))pre.insertAdjacentHTML('afterend',matriz(p,ki(p)))};new MutationObserver(pone).observe($('#vista'),{childList:true});pone()});
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};

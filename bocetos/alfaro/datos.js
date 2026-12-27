@@ -4,28 +4,12 @@ const TIENDA={
  "hoy": "el skate completo",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "sinlv": 1,
+ "cantidad": [],
  "pagos": "3 cuotas sin interés, o 10% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Para la familia o los pibes de la plaza: llevando más, baja el precio de cada uno.",
- "decidis": "Los descuentos por cantidad son ejemplos. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "llave-t",
-  "k": 0,
-  "off": 10
- },
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "llave-t", "k": 0, "off": 0},
  "hero": {
   "img": "com",
   "h1": "Tu skate, armado por skaters",
@@ -51,7 +35,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Con los códigos 1900 y 5000, tu tienda hoy ofrece solo el retiro. Quien vive lejos no puede comprar.",
+  "aclara": "Podés retirar gratis en Luis Guillón. Si estás lejos, consultanos el envío por WhatsApp antes de comprar.",
   "cuando": "Hacemos envíos: consultanos el costo por WhatsApp antes de pagar.",
   "cps": [
    {
@@ -1047,13 +1031,7 @@ const TIENDA={
    ]
   }
  ],
- "orden": [
-  "extra",
-  "productos",
-  "datos",
-  "franja",
-  "preguntas"
- ]
+ "orden": ["extra", "productos", "datos", "franja", "porque", "preguntas"]
 };
 /* Armá tu skate: cada pieza se elige o se saca ("ya la tengo") y el total se hace solo */
 TIENDA.piezas=[['Tabla',['tabla-alfaro','tabla-letras','west-frankie']],['Trucks',['trucks']],['Ruedas',['ruedas-54','ruedas-53']],['Rulemanes',['rulemanes']],['Lija',['lija','lija-hongos']]];
@@ -1073,3 +1051,4 @@ TIENDA.ac=null;TIENDA.gp=(cu,fr,du,vol)=>{const a=TIENDA.ac;if(!a)return;const n
 TIENDA.truco=k=>{const [n,s,g]=TIENDA.tru[k],q=x=>document.querySelector(x),S=q('.sal'),G=q('.gir');if(!S)return;S.getAnimations().forEach(a=>a.cancel());G.getAnimations().forEach(a=>a.cancel());S.animate([{transform:'none'},{transform:'translateY(8px) rotateZ(5deg)',offset:.12},{transform:s,offset:.5},{transform:'translateY(6px)',offset:.92},{transform:'none'}],{duration:760,easing:'cubic-bezier(.3,.1,.4,1)'});G.animate([{transform:'rotateX(0) rotateZ(0)'},{transform:'rotateX(0) rotateZ(0)',offset:.14},{transform:g.includes('rotateX')&&g.includes('rotateZ')?g:g.includes('rotateX')?g+' rotateZ(0)':'rotateX(0) '+g,offset:.84},{transform:g.includes('rotateX')&&g.includes('rotateZ')?g:g.includes('rotateX')?g+' rotateZ(0)':'rotateX(0) '+g}],{duration:760});q('.smb').animate([{transform:'none',opacity:1},{transform:'scale(.7)',opacity:.45,offset:.5},{transform:'none',opacity:1}],{duration:760});TIENDA.ulti=n;const r=q('#rec');r.innerHTML=TIENDA.recorte(n);r.setAttribute('aria-label',n);try{TIENDA.ac??=new (window.AudioContext||window.webkitAudioContext)();TIENDA.ac.resume();TIENDA.gp(.08,1900,.07,2.2);TIENDA.gp(.08,520,.1,1.6);TIENDA.gp(.68,320,.14,2.4);TIENDA.gp(.7,1300,.06,1)}catch(_){}};
 {let a=null;document.addEventListener('pointerdown',e=>{a=e.target.closest('#zon')?[e.clientX,e.clientY]:null});document.addEventListener('pointerup',e=>{if(!a)return;const x=e.clientX-a[0],y=e.clientY-a[1];a=null;const m=Object.keys(TIENDA.tru);if(Math.hypot(x,y)<24)return TIENDA.truco(m[TIENDA.cta9++%5]);if(Math.abs(x)>30&&Math.abs(y)>30)return TIENDA.truco('tre');TIENDA.truco(Math.abs(x)>Math.abs(y)?(x<0?'kick':'heel'):(y<0?'ollie':'shov'))})}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-tr]'))TIENDA.truco(b.dataset.tr);else if(b=q('[data-md]')){sel[P[0].id]=+b.dataset.md;document.querySelector('#pist').innerHTML=TIENDA.pist()}});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};

@@ -8,7 +8,7 @@ talles:{img:'urbanos',col:'#1c1716',ac:'#f3e3d3',h1:'Talles, pagos y cambios',p:
  bloques:[
  {h:'Cómo consultar tu talle',lista:[['1','Entrá al modelo que te gustó.'],['2','Marcá el talle que usás.'],['3','Mandá el mensaje ya escrito y esperá la confirmación.']]},
  {h:'Cómo se paga',lista:[['Cuotas','3 sin interés.'],['Efectivo o transferencia','10% off.']]},
- {h:'Cambios y entregas',lista:[['Cambios','Si no te gusta, podés cambiarlo por otro o devolverlo, según publica la tienda.'],['Envíos','La tienda no publica costos ni plazos. Falta cargarlos.']]}]}};
+ {h:'Cambios y entregas',lista:[['Cambios','Si no te gusta, podés cambiarlo por otro o devolverlo.'],['Envíos','El costo y el plazo se confirman antes de pagar.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus modelos y tus precios de hoy. Esto es lo que cambia para que quien mira una bota se anime a pedirla.',puntos:[
 ['Elegir como en el mostrador','La portada son fotos que rotan, sin precio ni botón.','Se elige caña, taco y cuero y aparece el par, con precio y botón.','Encuentra lo suyo sin recorrer 41 fichas.','#/'],
 ['La consulta de talle, armada','La ficha deja elegir color y el talle hay que preguntarlo por tu cuenta.','Marca su talle y ve el mensaje ya escrito con modelo y color.','Te llega una consulta completa y contestás una sola vez.','#/p/urbano-suela'],

@@ -4,18 +4,14 @@ const TIENDA={
  "hoy": "el Parrillero C33",
  "transferencia": 17,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ]
- ],
- "pagos": "6 cuotas sin interés, como anuncia hoy la tienda",
- "suCantidad": "Una idea para regalar de a dos. Hoy la tienda ofrece llevar 9 y pagar 8.",
- "decidis": "El 5% llevando dos es un ejemplo. Lo demás sale de tu tienda.",
+ "cantidad": [],
+ "sinlv": true,
+ "pagos": "6 cuotas sin interés",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "cub",
-  "off": 10
+  "off": 0
  },
  "portada": "tabla",
  "ficha": "clara",
@@ -25,6 +21,7 @@ const TIENDA={
   "extra",
   "productos",
   "franja",
+  "porque",
   "preguntas"
  ],
  "hero": {
@@ -61,34 +58,34 @@ const TIENDA={
      [
       {
        "n": "Correo Argentino clásico",
-       "d": "Llega entre el viernes 1/1 y el miércoles 6/1",
+       "d": "En general, de 4 a 10 días hábiles",
        "p": 10085
       },
       {
        "n": "Andreani",
-       "d": "Llega entre el miércoles 30/12 y el lunes 4/1",
+       "d": "Más rápido que el correo clásico",
        "p": 12121
       },
       {
        "n": "Correo Argentino expreso",
-       "d": "Llega entre el miércoles 30/12 y el viernes 1/1",
+       "d": "La opción más rápida",
        "p": 13827
       }
      ],
      [
       {
        "n": "Sucursal de Correo Argentino",
-       "d": "Retirás entre el viernes 1/1 y el miércoles 6/1",
+       "d": "En general, de 4 a 10 días hábiles",
        "p": 6680
       },
       {
        "n": "Sucursal, expreso",
-       "d": "Retirás entre el miércoles 30/12 y el viernes 1/1",
+       "d": "La opción más rápida",
        "p": 9151
       },
       {
        "n": "Punto Andreani",
-       "d": "Retirás entre el miércoles 30/12 y el lunes 4/1",
+       "d": "Más rápido que el correo clásico",
        "p": 9318
       }
      ]
@@ -118,7 +115,7 @@ const TIENDA={
    "terra1"
   ],
   "h": "Para el que ya tiene parrilla",
-  "p": "Un juego de cocina en caja o una hachuela con funda de cuero. Llevando 9 pagás 8, como hoy en la tienda.",
+  "p": "Un juego de cocina en caja o una hachuela con funda de cuero. Llevando 9 pagás 8.",
   "b": "Ver los de regalo",
   "url": "#/p/kit",
   "nota": [
@@ -145,7 +142,7 @@ const TIENDA={
   ],
   [
    "¿Queda stock?",
-   "Trabajan con pocas cantidades. Antes de pagar, conviene preguntar."
+   "Trabajan con pocas cantidades. En cada ficha ves cuántos quedan."
   ]
  ],
  "cats": [
@@ -927,6 +924,11 @@ TIENDA.trabajos=[['Cortar en la tabla',['c33','asakh','siria'],'Para servir el a
  ['Picar y trozar',['g32','liv31','kitch','terra'],'Hachuelas de hoja ancha. Para hueso grueso, preguntá antes.'],
  ['Regalar uno criollo',['fort','fuego','trop','chas'],'Con vaina de cuero. Son los que se guardan para siempre.']];
 const LARGO={c33:[30,18],asakh:[28,16],siria:[25.5,14.4],aguij:[28.3,17],turco:[27,13],g32:[32,22.5],liv31:[31,18],kitch:[31.5,20],terra:[28,16],fort:[40,24]};
-TIENDA.capa=i=>{const [n,ids,txt]=TIENDA.trabajos[i];return `<div id="capa"><h3>${n}</h3><p>${txt}</p><ul>${ids.map(id=>{const p=prod(id),l=LARGO[id];return `<li><a href="#/p/${id}"><span class="fo">${im(p.img[0],'')}</span><span class="tx"><b>${p.n}</b>${l?`<span class="barra" aria-hidden="true" style="width:${l[0]/40*100}%"><i style="width:${l[1]/l[0]*100}%"></i></span><small>${num(l[0])} cm de largo, ${num(l[1])} de hoja</small>`:`<small>Falta la medida exacta</small>`}</span><strong>${plata(p.v[0].p)}</strong></a></li>`}).join('')}</ul></div>`};
+TIENDA.capa=i=>{const [n,ids,txt]=TIENDA.trabajos[i];return `<div id="capa"><h3>${n}</h3><p>${txt}</p><ul>${ids.map(id=>{const p=prod(id),l=LARGO[id];return `<li><a href="#/p/${id}"><span class="fo">${im(p.img[0],'')}</span><span class="tx"><b>${p.n}</b>${l?`<span class="barra" aria-hidden="true" style="width:${l[0]/40*100}%"><i style="width:${l[1]/l[0]*100}%"></i></span><small>${num(l[0])} cm de largo, ${num(l[1])} de hoja</small>`:`<small>Consultá la medida exacta</small>`}</span><strong>${plata(p.v[0].p)}</strong></a></li>`}).join('')}</ul></div>`};
 TIENDA.extra=()=>`<section class="trab"><div class="w"><h2>¿Qué va a hacer con él?</h2><p>Elegí el trabajo y compará las hojas por tamaño.</p><div class="rem">${TIENDA.trabajos.map((t,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${t[0]}">${t[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.enFicha=p=>{const l=LARGO[p.id];return l?`<div class="tj esc-f"><h2>A escala</h2><div class="barra g" aria-hidden="true" style="width:${l[0]/42*100}%"><i style="width:${l[1]/l[0]*100}%"></i></div>${regla(42)}<p>Hoja de ${num(l[1])} cm y ${num(l[0])} cm en total. Con una regla en la mesa te das la idea.</p></div>`:''};
+
+/* compra mínima de $15.000, como publica la tienda */
+addEventListener('DOMContentLoaded',()=>setTimeout(()=>{const o=window.pc;window.pc=()=>{o();const s=carro.reduce((a,b)=>a+precio(b)*b.q,0),f=15000-s,li=document.getElementById('li'),bt=document.getElementById('pagar');if(bt)bt.disabled=!!s&&f>0;if(li&&s&&f>0)li.insertAdjacentHTML('afterbegin',`<p class="minimo">Te faltan <b>${plata(f)}</b> para la compra mínima de $15.000.</p>`)}}));
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};

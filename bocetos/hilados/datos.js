@@ -16,7 +16,7 @@ const TIENDA={
    0
   ]
  ],
- "pagos": "Hoy el precio se consulta por WhatsApp",
+ "pagos": "El precio se consulta por WhatsApp",
  "suCantidad": "",
  "decidis": "Los números de color son una propuesta, en el orden de tus fotos. Si ya tenés un código, va el tuyo.",
  "sumar": {
@@ -41,7 +41,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tus fichas todavía no muestran envío. Acá aparece cuando lo configures.",
+  "aclara": "El envío se coordina al confirmar el precio.",
   "cuando": "Se coordina al confirmar el precio.",
   "cps": [
    {
@@ -2596,3 +2596,7 @@ else if((b=q('[data-hil9]'))){T.h=+b.dataset.hil9;const m=HX[HI[T.h][0]].length;
 else if((b=q('[data-dos9]')))T.l!=T.f&&sumar(prod(HI[0][1]),T.l,1);
 else if((b=q('[data-tres9]'))){const p=prod(HI[T.h][1]);sumar(p,T.f,1);T.l!=T.f&&sumar(p,T.l,1)}
 else if((b=q('[data-ag]'))){TIENDA.ag=+b.dataset.ag;document.getElementById('ag9').innerHTML=agu();document.querySelector(`[data-ag="${TIENDA.ag}"]`).focus({preventScroll:true})}});
+
+TIENDA.secciones={...TIENDA.secciones,porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden=['agujas','productos','local','porque','preguntas'];
+TIENDA.hadd=2;

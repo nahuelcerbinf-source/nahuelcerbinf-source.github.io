@@ -4,26 +4,14 @@ const TIENDA={
  "hoy": "la vela clásica",
  "transferencia": 5,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   10
-  ],
-  [
-   4,
-   15
-  ]
- ],
- "pagos": "3 cuotas sin interés, como anuncia hoy la tienda",
- "suCantidad": "Para regalar o para tener un aroma en cada ambiente. Podés combinar.",
+ "cantidad": [],
+ "sinlv": true,
+ "pagos": "3 cuotas sin interés",
+ "suCantidad": "",
  "decidis": "Los descuentos por cantidad son ejemplos. Se cargan los tuyos, y si no querés alguno, se saca.",
  "sumar": {
   "id": "difusor-auto",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "vela2",
@@ -50,8 +38,8 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "La tienda ofrece envío a todo el país y no muestra cuánto sale. Falta cargar el costo.",
-  "cuando": "Una vez despachado, la tienda calcula entre 3 y 4 días hábiles.",
+  "aclara": "Envíos a todo el país. El costo se confirma antes de pagar.",
+  "cuando": "Una vez despachado, llega entre 3 y 4 días hábiles.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -66,7 +54,7 @@ const TIENDA={
      [
       {
        "n": "Retiro en persona",
-       "d": "Propuesta: lo define Romanella",
+       "d": "Consultá si está disponible",
        "p": null
       }
      ]
@@ -1478,3 +1466,6 @@ TIENDA.portadaHtml=(p,k,v)=>{
 ${en.length?`<p class="tb">También en ${en.map(([q,i])=>`<a href="#/p/${q.id}" data-pre="${q.id},${i}">${q.id=='wax-melts'?'wax melts':'refill'}</a>`).join(' y ')}</p>`:''}<p class="tb"><a href="#/aromas">Los aromas de difusor y spray</a></p>${nota(...TIENDA.hero.nota)}</div>
 <div class="ti">${p.v.reduce((h,x,i)=>x.no?h.replace(`data-op="${i}"`,`data-op="${i}" disabled`):h,ops(p,k))}</div></div>`};
 TIENDA.enFicha=(p,k)=>{const n=p.v[k].n,x=huele(n);return x&&x.n==n?`<div class="tj huele"><h2>A qué huele ${x.n}</h2><p class="notas-a">${x.d}</p>${x.l?`<p>Va bien en: ${x.l.toLowerCase()}.</p>`:''}<a class="lk" href="#/aromas">Ver todos los aromas</a></div>`:''};
+
+TIENDA.secciones={...TIENDA.secciones,porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden=['productos','resenas','franja','porque','preguntas'];

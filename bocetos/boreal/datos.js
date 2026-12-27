@@ -2,37 +2,16 @@ const TIENDA={
  "nombre": "Boreal Bikinis",
  "real": "https://indumentariaboreal.mitiendanube.com/",
  "grilla": "limpia",
- "orden": [
-  "talle",
-  "looks",
-  "productos",
-  "marca",
-  "preguntas"
- ],
+ "orden": ["talle", "looks", "productos", "marca", "porque", "preguntas"],
  "hoy": "el corpiño",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
- "pagos": "Con tarjeta o transferencia, como hoy en la tienda",
- "suCantidad": "Dos arriba y dos abajo son cuatro bikinis distintas.",
- "decidis": "Los descuentos por cantidad y transferencia son ejemplos. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "less-negro",
-  "k": 1,
-  "off": 10
- },
+ "transferencia": 10,
+ "trans": "Como hoy en la tienda",
+ "sinlv": 1,
+ "cantidad": [],
+ "pagos": "Con tarjeta, o 10% menos por transferencia, como hoy en la tienda",
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "less-negro", "k": 1, "off": 0},
  "hero": {
   "img": "a01",
   "h1": "Armá tu bikini",
@@ -50,7 +29,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tus productos hoy se venden con envío gratis.",
+  "aclara": "Todos los productos tienen envío gratis.",
   "cuando": "El plazo te lo confirmamos con el pedido.",
   "cps": [
    {
@@ -1270,3 +1249,5 @@ else if(q('[data-mez]')){const r=i=>{let n;do n=Math.floor(Math.random()*LST(i).
 else if((b=q('[data-conj]'))){if(!('hadd' in b.dataset))sumar(pz(0),kz(0),1);sumar(pz(1),kz(1),1)}
 else if(q('[data-usar]')){TIENDA.tl=[tal(0,TIENDA.cu[0]),tal(1,TIENDA.cu[1])];document.querySelector('#pz').innerHTML=panel();document.querySelector('.hero').scrollIntoView({block:'end',behavior:'smooth'})}
 else if((b=q('[data-look]'))){LOOK[b.dataset.look].slice(0,2).forEach((id,i)=>{const p=prod(id),k=p.v.findIndex(v=>v.t==TIENDA.tl[i]);sumar(p,k<0?0:k,1)})}});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.hadd=2;

@@ -8,30 +8,17 @@ const TIENDA={
  "orden": [
   "productos",
   "firma",
-  "preguntas"
+  "porque", "preguntas"
  ],
  "hoy": "Kamikaze",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
- "pagos": "6 cuotas sin interés en compras de más de $200.000, o 6% menos por transferencia, como hoy en la tienda",
+ "cantidad": [],
+ "pagos": "6 cuotas sin interés en compras de más de $200.000, o 6% menos por transferencia",
  "suCantidad": "",
  "decidis": "",
  "sumar": {
   "id": "d60",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "r-kam",
@@ -50,7 +37,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Precios y plazos del Correo Argentino que da hoy la tienda.",
+  "aclara": "Precios y plazos de Correo Argentino.",
   "cuando": "Llega entre 4 y 9 días, a tu casa o a la sucursal del correo.",
   "cps": [
    {
@@ -1168,3 +1155,4 @@ else if(b=q('[data-oi]')){const k=b.dataset.oi;if(sn&&on.has(k)){suena(false);on
 else if(q('[data-todos]'))TD.filter(t=>on.has(t[0])).forEach(t=>sumar(pp(t[1]),0,1));
 else if(q('.pd9 [data-hadd]')){e.preventDefault();e.stopImmediatePropagation();sumar(id9(se),0,1)}},true);
 }
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};

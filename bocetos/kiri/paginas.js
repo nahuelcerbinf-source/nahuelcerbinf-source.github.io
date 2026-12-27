@@ -7,7 +7,7 @@ maderas:{img:'7-2',col:'#2a231c',ac:'#eadfce',h1:'Maderas y terminaciones',p:'Mu
  {h:'Otras maderas y medidas',lista:[['Madera','En varias mesas se puede consultar otra especie.'],['Medida','La ratona Maki se puede pedir en otras.'],['Tapa','La Maki también se puede pedir entera, sin vidrio.']]}]},
 pedido:{img:'18-2',col:'#6d3d20',ac:'#f2e3d2',h1:'Plazos, pagos y envío',p:'Los muebles se hacen a pedido.',cta:['Elegir una mesa','#/'],nota:['Junto y claro','El plazo, las cuotas y el retiro estaban en tres lugares distintos.'],
  bloques:[
- {h:'Cuánto tarda',lista:[['Mesas de comedor','45 a 60 días, según el modelo.'],['Racks','45 a 60 días.'],['Ratonas','40 a 50 días.'],['Mesa de luz','40 a 45 días.'],['Tablas','La tienda no publica plazo.']]},
+ {h:'Cuánto tarda',lista:[['Mesas de comedor','45 a 60 días, según el modelo.'],['Racks','45 a 60 días.'],['Ratonas','40 a 50 días.'],['Mesa de luz','40 a 45 días.'],['Tablas','Consultar plazo.']]},
  {h:'Cómo se paga',img:'1-0',p:['3 cuotas sin interés en todos los productos.','10% de descuento por transferencia.']},
  {h:'Cómo llega',lista:[['A domicilio','Se coordina con el taller. El costo depende del destino.'],['Retiro','En el taller, de lunes a viernes de 9 a 18.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia para que alguien se anime a encargar una mesa sin verla en persona.',puntos:[
