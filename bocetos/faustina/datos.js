@@ -1,24 +1,19 @@
 const TIENDA={
  "nombre": "Faustina",
  "real": "https://faustinamueblesyobjetos.mitiendanube.com/",
- "hoy": "la biblioteca",
+ "hoy": "la Biblioteca XL Sofie",
  "transferencia": 20,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ]
- ],
+ "cantidad": [],
  "pagos": "6 cuotas sin interés, como hoy en la tienda",
- "suCantidad": "Propuesta: llevando dos iguales, 5% menos. Sirve para hermanos o para la otra casa.",
+ "suCantidad": "",
  "decidis": "El 20% por transferencia es el que hoy calcula la tienda. Tus textos hablan además de 10% y 15% en efectivo: conviene dejar uno solo.",
  "sumar": {
   "id": "silla",
-  "off": 5
+  "off": 0
  },
  "hero": {
-  "img": "p1a",
+  "img": "p23a",
   "h1": "Muebles a la altura de tu hijo",
   "p": "",
   "nota": [
@@ -142,30 +137,22 @@ const TIENDA={
  "productos": [
   {
    "id": "biblioteca",
-   "n": "Biblioteca XL Sofie",
+   "n": "Biblioteca XL Sofie olmo",
    "col": "#5b3f26",
    "ac": "#f6d9a8",
    "cat": "cuarto",
    "corta": "74 x 28 x 100 cm",
-   "op": "Terminación",
+   "op": "",
    "v": [
     {
-     "t": "Sofie",
-     "n": "Sofie",
-     "p": 270300,
-     "i": "p1a"
-    },
-    {
-     "t": "Sofie olmo",
-     "n": "Sofie olmo",
+     "t": "Única",
+     "n": "",
      "p": 272800,
      "i": "p23a"
     }
    ],
    "def": 0,
    "img": [
-    "p1a",
-    "p1b",
     "p23a"
    ],
    "d": "Los cuentos se ven de tapa y quedan a la altura de la mano, para que los elija solo.",
@@ -376,12 +363,11 @@ const TIENDA={
      "t": "Única",
      "n": "Única",
      "p": 142000,
-     "i": "p7a"
+     "i": "p7b"
     }
    ],
    "def": 0,
    "img": [
-    "p7a",
     "p7b"
    ],
    "d": "Se trepa de un lado y se hamaca del otro.",
@@ -408,7 +394,7 @@ const TIENDA={
      "Lo paga el comprador y se coordina después de la compra. El embalaje no se cobra."
     ]
    ],
-   "nota": "Con la foto del nene trepando, se entiende el tamaño sin leer. Falta el plazo de fabricación."
+   "nota": "El alto y el largo van arriba: se entiende el tamaño. Falta el plazo de fabricación."
   },
   {
    "id": "silla",
@@ -641,8 +627,7 @@ const TIENDA={
    ],
    "def": 0,
    "img": [
-    "p18a",
-    "p18b"
+    "p18a"
    ],
    "d": "Para guardar, jugar y decorar, con rampa incluida.",
    "trae": "El garage con su rampa. Los autitos no van.",
@@ -668,7 +653,7 @@ const TIENDA={
      "Lo paga el comprador y se coordina después de la compra. El embalaje no se cobra."
     ]
    ],
-   "nota": "La foto con una nena jugando vende más que el mueble solo. Falta cargar las medidas y el material. Falta el plazo de fabricación."
+   "nota": "Cargado de autitos se entiende para qué es. Falta cargar las medidas y el material. Falta el plazo de fabricación."
   },
   {
    "id": "triangulo",
@@ -830,7 +815,7 @@ const TIENDA={
     "p9b"
    ],
    "d": "Varias piezas para trepar, hamacarse y deslizarse, pensadas para que se muevan a su ritmo.",
-   "trae": "El conjunto. Confirmá qué piezas entran.",
+   "trae": "El conjunto. Consultá por WhatsApp qué piezas entran.",
    "ficha": [
     [
      "Medidas",
@@ -855,7 +840,8 @@ const TIENDA={
    ],
    "nota": "La ficha explica el método y no dice qué piezas vienen. Falta cargar las medidas y el material. Falta el plazo de fabricación."
   }
- ]
+ ],
+ "sinlv": true
 };
 /* Portada: la foto con sus cotas, como un plano. Idea: el mueble a escala al lado de un chico de la edad que se elija */
 const cota=(c,t)=>`<span class="cota ${c}" aria-hidden="true"><em>${t}</em></span>`;
@@ -863,7 +849,7 @@ TIENDA.portadaHtml=(p,k,v)=>`<div class="pl"><div class="pl-t"><h1>${TIENDA.hero
 <figure class="pl-f">${k?'':cota('al','100 cm de alto')+cota('an','74 cm de ancho')}${im(v.i,p.n+' de Faustina, de 100 cm de alto','eager')}</figure>
 <div class="pl-d"><h2>Antes de comprarlo</h2><dl><div><dt>Ocupa en el piso</dt><dd>74 x 28 cm</dd></div><div><dt>Llega</dt><dd>Desarmada, con instructivo</dd></div><div><dt>Envío</dt><dd>Aparte, se coordina</dd></div></dl><a href="#/p/biblioteca">Ver la ficha completa</a>${nota(...TIENDA.hero.nota)}</div></div>`;
 /* medidas reales, en cm: ancho o largo que se ve, alto, y cuánto ocupa en el piso */
-TIENDA.med=[['biblioteca','Biblioteca XL',74,100,'74 x 28 cm'],['balancin','Balancín',87,55,'87 cm de largo'],['carrito','Carrito',57,45,'57 x 36 cm'],['librero','Librero',58,28,'58 x 35 cm']];
+TIENDA.med=[['biblioteca','Biblioteca XL olmo',74,100,'74 x 28 cm'],['balancin','Balancín',87,55,'87 cm de largo'],['carrito','Carrito',57,45,'57 x 36 cm'],['librero','Librero',58,28,'58 x 35 cm']];
 TIENDA.edades=[[1,75],[2,87],[3,96],[4,103],[5,110],[6,116]];
 TIENDA.edad=2;TIENDA.mu=0;
 TIENDA.dib=(i,e)=>{const [id,n,a,h]=TIENDA.med[i],[an,al]=TIENDA.edades[e],S=150,x=78,y=S-h,
@@ -881,3 +867,6 @@ TIENDA.extra=()=>`<section class="cuarto"><div class="w"><h2>¿Entra en su cuart
 <div class="sel"><div role="group" aria-label="Mueble">${TIENDA.med.map((m,i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.mu}" aria-label="${m[1]}">${m[1]}</button>`).join('')}</div><div role="group" aria-label="Edad">${TIENDA.edades.map(([a],e)=>`<button data-edad="${e}" onclick="faEdad(${e})" aria-pressed="${e==TIENDA.edad}">${a} ${a>1?'años':'año'}</button>`).join('')}</div></div>
 <div id="zc" aria-live="polite">${TIENDA.capa(TIENDA.mu)}</div><p class="ay">${EJ('Propuesta')} Las alturas por edad son promedios aproximados. Cada chico crece a su ritmo.</p></div></section>`;
 TIENDA.enFicha=p=>{const i=TIENDA.med.findIndex(m=>m[0]==p.id),d=['silla','biblioteca','librero'].includes(p.id)?'<i class="con-dos" hidden></i>':'';return d+(i<0?'':`<div class="tj en-e"><p class="et">A escala, al lado de un chico de 3 años ${EJ('Propuesta')}</p>${TIENDA.dib(i,2)}</div>`)};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas')<0?TIENDA.orden.length:TIENDA.orden.indexOf('preguntas'),0,'porque');
