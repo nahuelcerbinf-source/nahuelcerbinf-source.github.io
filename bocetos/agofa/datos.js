@@ -1126,10 +1126,33 @@ const TIENDA={
   }
  ]
 };
-/* Elegí por presupuesto: cada regalo con su peso dibujado en cuadraditos de chocolate (uno cada 25 g) */
-TIENDA.montos=[['Hasta $21.000',0,21000],['$21.000 a $31.000',21000,31000],['$31.000 a $50.000',31000,50000],['Más de $50.000',50000,9e9]];
-TIENDA.pesos={'corazon':[80,150],'regalo':[350,500],'visor':[140,170,250,150,500],'estuche':[170,150,170,0],'alargado':[120,170],'turrones':[250]};
-TIENDA.regalos=([a,d,h])=>TIENDA.productos.filter(p=>p.cat=='regalos').flatMap(p=>p.v.map((v,j)=>({p,v,j,g:(TIENDA.pesos[p.id]||[])[j]||0}))).filter(x=>x.v.p>d&&x.v.p<=h).sort((x,y)=>x.v.p-y.v.p);
-TIENDA.cuadros=g=>g?`<span class="cq" role="img" aria-label="${g} gramos">${'<i></i>'.repeat(Math.round(g/25))}</span><small>${g} g de chocolate</small>`:'';
-TIENDA.capa=i=>{const m=TIENDA.montos[i],L=TIENDA.regalos(m);return `<div id="capa"><h3>${m[0]}</h3><ul>${L.map(x=>`<li><a href="#/p/${x.p.id}" data-pre="${x.p.id},${x.j}">${im(x.v.i,'')}<span><b>${x.p.n}</b><em>${x.p.v.length>1?x.v.t:x.p.corta}</em>${TIENDA.cuadros(x.g)||`<small>${x.p.id=='canasta'?'Los chocolates los elegís vos':x.p.id=='combo'?'Caja de madera armada':'Frutos secos bañados'}</small>`}</span><strong>${plata(x.v.p)}</strong></a></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="pre-r"><div class="w"><h2>¿Cuánto querés regalar?</h2><p>Tocá un monto. Cada cuadradito son 25 g de chocolate.</p><div class="mo">${TIENDA.montos.map((m,i)=>`<button data-capa="${i}" aria-pressed="${i==1}" aria-label="${m[0]}">${m[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(1)}</div></div></section>`;
+/* El regalo se desata: se desliza cuánto gastar y cambia la caja real. [producto, variante, peso grande, renglón, encuadre] */
+TIENDA.pasos=[
+ ['corazon',0,'80 g','de bombones surtidos',48],
+ ['visor',1,'170 g','de bombones de fruta',55],
+ ['turrones',0,'250 g','de turrones rellenos',50],
+ ['visor',2,'250 g','de bombones y tabletas',72],
+ ['combo',0,'300 g','de confituras, con champagne',45],
+ ['regalo',0,'350 g','de bombones surtidos',72],
+ ['regalo',1,'500 g','de bombones surtidos',72],
+ ['combo',3,'Caja de madera','con champagne y pan dulce',62]];
+TIENDA.paso=6;
+TIENDA.elegido=()=>{const [id,k,g,que,y]=TIENDA.pasos[TIENDA.paso],p=prod(id),v=p.v[k];return {p,k,v,g,que,y,n:id=='combo'?'Combo '+v.n.toLowerCase():p.n+(p.v.length>1?', '+v.n.toLowerCase():'')}};
+/* otros regalos que entran en el mismo monto, los más cercanos */
+TIENDA.tambien=e=>TIENDA.productos.filter(p=>p.cat=='regalos'&&p!=e.p).map(p=>{const v=p.v.map((v,k)=>({p,v,k})).filter(x=>x.v.p<=e.v.p).sort((a,b)=>b.v.p-a.v.p)[0];return v}).filter(Boolean).sort((a,b)=>b.v.p-a.v.p).slice(0,3)
+ .map(x=>`<a href="#/p/${x.p.id}" data-pre="${x.p.id},${x.k}">${im(x.v.i,'')}<span>${x.p.n}<b>${plata(x.v.p)}</b></span></a>`).join('');
+TIENDA.portadaHtml=()=>{const e=TIENDA.elegido(),T_=TIENDA.tambien(e),n=TIENDA.pasos.length;return `
+<div class="ag-t"><h1>${TIENDA.hero.h1}</h1><p class="ag-b">Elegí cuánto gastar y mirá qué caja te llevás.</p><p class="ag-sello"><img src="img/mazorca.webp" alt=""><span>desde <b>1982</b></span></p></div>
+<figure class="ag-caja"><img id="ag-foto" src="img/${e.v.i}.webp" alt="${e.n}" style="object-position:50% ${e.y}%"></figure>
+<div class="ag-d" aria-live="polite"><p class="ag-n" id="ag-n">${e.n}</p><p class="ag-g" id="ag-g"><b>${e.g}</b> <span>${e.que}</span></p><p class="precio" id="ag-p">${plata(e.v.p)}</p><p class="ag-c">Hasta 12 cuotas con tarjeta</p>
+<div class="ag-tb" id="ag-tb" ${T_?'':'hidden'}><p>También entra</p><div>${T_}</div></div></div>
+<div class="ag-raso"><div class="ag-s"><label for="ag-r">¿Cuánto querés gastar?</label><input id="ag-r" type="range" min="0" max="${n-1}" step="1" value="${TIENDA.paso}" aria-valuetext="${plata(e.v.p)}, ${e.n}"><p><span>${plata(prod('corazon').v[0].p)}</span><span>${plata(prod('combo').v[3].p)}</span></p></div>
+<button class="btn" data-hadd>Agregar al carrito</button></div>${nota(...TIENDA.hero.nota)}`};
+document.addEventListener('input',ev=>{if(ev.target.id!='ag-r')return;TIENDA.paso=+ev.target.value;const e=TIENDA.elegido(),f=$('#ag-foto'),T_=TIENDA.tambien(e);
+ f.src=`img/${e.v.i}.webp`;f.alt=e.n;f.style.objectPosition=`50% ${e.y}%`;f.classList.remove('abre');void f.offsetWidth;f.classList.add('abre');
+ $('#ag-n').textContent=e.n;$('#ag-g').innerHTML=`<b>${e.g}</b> <span>${e.que}</span>`;$('#ag-p').textContent=plata(e.v.p);ev.target.setAttribute('aria-valuetext',plata(e.v.p)+', '+e.n);$('#ag-tb').hidden=!T_;$('#ag-tb div').innerHTML=T_});
+/* el botón de la portada agrega la caja que se está viendo */
+document.addEventListener('click',ev=>{if(!ev.target.closest('#hero [data-hadd]'))return;ev.stopPropagation();const e=TIENDA.elegido();sumar(e.p,e.k,1)},true);
+TIENDA.orden=['productos','franja','resenas','preguntas'];
+TIENDA.grilla='limpia';
+TIENDA.ficha='clara';

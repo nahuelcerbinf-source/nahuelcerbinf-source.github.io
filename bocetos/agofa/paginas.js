@@ -19,7 +19,7 @@ empresas:{img:'combo3',col:'#4a2618',ac:'#f0cf9d',h1:'Regalos empresariales',p:'
  {h:'Cómo pedir por cantidad',lista:[['Propuesta','Contás cuántas cajas y para qué fecha.'],['Propuesta','Se arma el presupuesto y se coordina la entrega.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['Se compra desde la portada','La portada es un carrusel sin precios.','La caja de regalo, su precio y el botón están en la primera pantalla.','Quien llega desde Instagram ya puede elegir.','#/'],
-['Regalar según el presupuesto','Hay que abrir ficha por ficha para saber qué entra en cada monto.','Se toca un monto y aparecen los regalos con su peso dibujado.','Quien busca un regalo decide por precio y tamaño.','#/'],
+['Regalar según el presupuesto','Hay que abrir ficha por ficha para saber qué entra en cada monto.','Se desliza el monto y cambia la caja, con su foto, su peso y su precio.','Quien busca un regalo decide por precio y tamaño.','#/'],
 ['Menos fichas repetidas','Los bombones rellenos son más de veinte fichas casi iguales, con un renglón cada una.','Una ficha con foto por relleno.','Comparar en un solo lugar hace decidir más rápido.','#/p/relleno'],
 ['La canasta se entiende','Las variedades están escritas adentro de fotos.','Tienen su página, con texto que se lee en el celular.','La canasta es el regalo más armado a gusto.','#/canastas'],
 ['Tu 4,7 de Google','La tienda no muestra opiniones.','El puntaje está en la portada y en cada ficha.','Un regalo se compra con confianza.','#/'],
