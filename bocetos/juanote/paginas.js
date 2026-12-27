@@ -16,3 +16,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['El carrito también vende','Muestra lo que cargaste y nada más.','Avisa cuando agregás algo y ofrece los conitos con un descuento especial.','Es el momento justo para sumar un producto: el cliente ya decidió comprarte.','#/p/conitos'],
 ['Cada producto cuenta qué trae','Nombres en mayúsculas como "BOX A ELECCION JUANOTE X 8 UNIDADES".','Nombre corto, qué trae la caja y el color de su sabor.','Se entiende sin abrir uno por uno, sobre todo en el celular.','#/'],
 ['Tu historia da ganas de comprar','Cinco párrafos sin fotos, en una página aparte.','Una página con tus fotos, tus once sabores y un botón a los productos.','La gente le compra a una familia, no a un catálogo.','#/historia']]};
+
+/* El alfajor que entra a la caja cae con un rebote; si la completa, se estampa el sello. Escucha antes que el motor y marca después de que redibuja. */
+document.addEventListener('click',e=>{if(!e.target.closest('[data-sabor],[data-azar]'))return;const antes=document.querySelectorAll('.bandeja [data-saca]').length;
+setTimeout(()=>document.querySelectorAll('.bandeja').forEach(b=>{const L=[...b.querySelectorAll('[data-saca]')].slice(antes);L.forEach((x,i)=>{x.classList.add('cae');x.style.animationDelay=Math.min(i*45,300)+'ms'});if(L.length&&!b.querySelector(':scope>span'))b.classList.add('sella')}))},true);
