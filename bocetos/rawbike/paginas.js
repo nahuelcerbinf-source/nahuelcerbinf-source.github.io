@@ -1,0 +1,16 @@
+TIENDA.paginas={
+medida:{img:'30a',col:'#141414',ac:'#efe3cc',h1:'Cuadros a tu medida',p:'Proyectos a pedido, según planos o lo que necesites.',cta:['Ver los cuadros','#/'],nota:['Lo que más vale, escondido','Los proyectos a medida aparecen como fichas con el logo por foto.'],
+ bloques:[{h:'Proyectos custom',lista:[['Bikepacking, 4130 Cromo','$1.700.000'],['Ruta o gravel, 4130 Cromo','$1.450.000'],['Urbano o pista, 4130 Cromo','$1.020.000'],['Bikepacking, acero al carbono','$950.000'],['Ruta o gravel, acero al carbono','$920.000'],['Urbano, acero al carbono','$650.000']]},
+ {frase:'Cuadro y horquilla, según tus planos o especificaciones.'},{h:'Cómo se pide',img:'43c',p:['Escribile al taller con tu altura, para qué la vas a usar y cuánta carga llevás.','El plazo no está publicado: se consulta.']}]},
+aceros:{img:'62c',col:'#141414',ac:'#efe3cc',h1:'Qué significan los nombres',p:'Hi-Ten, 4130, frente integrado, eje pasante: en simple.',cta:['Armar la mía','#/'],nota:['Sin traducir, no se compara','Las fichas usan los nombres técnicos sin explicarlos.'],
+ bloques:[{h:'El acero',img:'46c',p:['Hi-Ten es el acero al carbono tradicional. Es la opción más accesible.','4130 Cromoly es un acero al cromo. Raw lo ofrece como mejora en los tres caños principales, el triángulo de adelante.']},
+ {h:'Para atornillar cosas',img:'62b',inv:1,p:['Las roscas del cuadro sirven para llevar botellas, bolsos y portaequipajes sin abrazaderas.']},
+ {h:'Palabras de la ficha',lista:[['Frente integrado','Los rulemanes de la dirección van dentro del tubo.'],['Ejes pasantes','El eje atraviesa el cuadro de lado a lado.'],['Monoplato','Un solo plato adelante: menos piezas.'],['Soldadura TIG','El tipo de soldadura que nombran las fichas de Raw.']]}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia para que alguien se anime a comprar un cuadro sin verlo en persona.',puntos:[
+['La portada dice qué hacen','Se entra directo a una grilla de cuadros sobre fondo negro, sin título.','Un plano donde se elige el cuadro y se suman piezas, con la suma y el botón.','El que llega desde Instagram entiende en el momento qué hacés y cuánto sale.','#/'],
+['El talle, con tu altura','La tabla de talles es la segunda foto de la ficha, en miniatura.','Se toca la altura y aparece el talle y los cuadros que lo tienen.','El talle es la duda que frena una compra a distancia.','#/'],
+['Los pesos de la transferencia','La ficha dice 5% de descuento, sin el monto.','Al lado está cuánto queda por transferencia.','En un cuadro de casi $900.000 son casi $45.000: conviene que se vea.','#/p/rr29'],
+['Nombres que se entienden','Las tarjetas muestran nombres técnicos y algunos cortados.','Cada uno dice para qué sirve, con el dato real al lado.','Quien no es mecánico también puede elegir.','#/aceros'],
+['Las piezas en la portada','Manubrios y parrillas quedan en categorías aparte.','Se suman sobre el cuadro, cada una en su lugar.','Cada venta puede salir más completa.','#/'],
+['Cada color, anotado','Los colores son cuadraditos, sin el nombre hasta elegirlos.','El color elegido queda escrito en el carrito.','Menos mensajes para confirmar.','#/p/suube'],
+['Para completar','Faltan el costo y el plazo de envío.','Lo dejé avisado donde corresponde.','Con ese dato, se puede cerrar sin escribir.','#/aceros']]};
