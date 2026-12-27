@@ -110,3 +110,7 @@ header,header .w{background:#fff}header .w{height:78px}header img{width:auto;hei
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 
 @media (min-width:821px){.cerros path.c1,.cerros path.c2,.cerros path.c3{transform-origin:0 300px}.cerros .c1{transform:scaleY(.5)}.cerros .c2{transform:scaleY(.42)}.cerros .c3{transform:scaleY(.3)}.cerros .pinos{transform:translateY(40px)}.cerros .pinos path:nth-child(-n+3){display:none}.cerros .sol{transform:translate(-240px,118px)}}
+
+.cerros{overflow:visible}
+@media (min-width:821px) and (max-width:1150px){#hero .cuenta .btn{font-size:16px;letter-spacing:0;padding-inline:6px;white-space:nowrap}}
+@media (max-width:820px){.n3 .b0{--w:47%;left:2%}}
