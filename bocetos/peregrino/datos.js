@@ -994,5 +994,29 @@ const TIENDA={hoy:'el Passion Fruit',
   }
  ]
 };
-/* La subida: los diez cafés, ordenados por la altura en la que crecieron */
-TIENDA.extra=()=>{const L=TIENDA.productos.filter(p=>p.alt).sort((a,b)=>a.alt-b.alt),y=p=>Math.round(24+(p.alt-1500)/700*68);return `<section class="sube"><div class="w"><h2>Cada café, a la altura en la que creció</h2><p class="baj">De 1.500 a 2.200 metros. Tocá uno para conocerlo.</p>${nota('Tus datos, contados de otra forma','La altura de cada finca ya está en tus fichas, en una lista que nadie lee. La ladera sale de tu propia caja.')}<div class="ladera"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="-60,100 -60,88 ${L.map((p,i)=>`${i*10+5},${100-y(p)}`).join(' ')} 110,5 160,-14 160,100"/></svg>${L.map(p=>`<a href="#/p/${p.id}" style="--c:${p.col};--y:${y(p)}%"><b>${p.alt.toLocaleString('es-AR')} m</b><small>${p.n} ${p.num}</small></a>`).join('')}</div></div></section>`};
+/* La portada es la ladera de su caja: cada café a la altura donde creció, y el peregrino camina hasta el que se toca */
+TIENDA.ficha='clara';TIENDA.grilla='renglones';TIENDA.orden=['productos','franja','resenas','preguntas'];
+TIENDA.monte=TIENDA.productos.filter(p=>p.alt).sort((a,b)=>a.alt-b.alt);
+TIENDA.cafe=TIENDA.monte.findIndex(p=>p.id=='n014');
+const pgY=p=>Math.round((86-(p.alt-1500)/700*46)*10)/10,pgM=p=>String(p.alt).replace(/(\d)(\d{3})$/,'$1.$2');
+const pgFicha=(p,c)=>p.ficha.find(f=>f[0]==c)?.[1];
+function pgInfo(){const p=TIENDA.monte[TIENDA.cafe],k=ki(p),v=p.v[k],finca=pgFicha(p,'Finca');
+ return `<div class="pg-que" style="--a:${p.ac}"><p class="pg-alt">${p.num}, a ${pgM(p)} metros</p><h2>${p.n}</h2><p class="pg-or">${finca?'Finca '+finca+', ':''}${pgFicha(p,'Origen')}</p><p class="pg-notas">${p.gusto.join(', ')}</p></div>${ops(p,k)}<div class="pg-compra"><p class="precio">${plata(v.p)}</p><button class="btn" data-hadd ${v.no?'disabled':''}>${v.no?'Sin stock':'Agregar'}</button><a href="#/p/${p.id}">Ver la ficha</a></div>`}
+TIENDA.portadaHtml=()=>{const M=TIENDA.monte,n=M.length,s=M[TIENDA.cafe],x=i=>i*100+50;
+ /* la cresta pasa justo por cada café y entre medio se quiebra un poco, como un cerro */
+ const R=[[0,95],[20,92]];M.forEach((p,i)=>{R.push([x(i),pgY(p)]);if(i<n-1)R.push([x(i)+50,(pgY(p)+pgY(M[i+1]))/2+[2,-1.5,1,-2,2.5,-1,1.5,-2,1][i]])});R.push([975,37],[1000,38]);
+ const linea=(d,a)=>R.map(([X,y],j)=>`${X},${(y+d+(j%3-1)*a).toFixed(1)}`).join(' ');
+ return `<div class="pg-escena"><div class="pg-titulo"><h1>${TIENDA.hero.h1}</h1><p>Tocá un punto: cada café está a la altura en la que creció.</p></div>
+<div class="pg-monte"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,101 ${linea(0,0)} 1000,101"/>${[7,15,24,34,45,57].map((d,i)=>`<polyline points="${linea(d,i%2?1.6:-1.2)}"/>`).join('')}</svg>
+${M.map((p,i)=>`<button class="pg-pto${p.v[0].no?' no':''}" data-cafe="${i}" style="--x:${i*10}%;--y:${pgY(p)}%;--a:${p.ac}" aria-pressed="${i==TIENDA.cafe}" aria-label="${p.n}, a ${pgM(p)} metros${p.v[0].no?', sin stock':''}"><i></i><span>${pgM(p)}</span></button>`).join('')}
+<img id="pg-yo" src="img/peregrino.webp" alt="" style="left:${TIENDA.cafe*10+5}%;top:${pgY(s)}%"></div></div>
+<div class="pg-suelo" id="pg-suelo" aria-live="polite">${pgInfo()}</div>${nota('La portada es tu caja','El peregrino y la ladera ya son tu marca. La altura de cada finca está en tus fichas, y acá sirve para elegir y comprar sin bajar.')}`};
+TIENDA.caminar=i=>{const a=TIENDA.cafe,M=TIENDA.monte,yo=$('#pg-yo');if(i==a)return;
+ const pos=j=>({left:j*10+5+'%',top:pgY(M[j])+'%'}),d=Math.sign(i-a),F=[{left:yo.offsetLeft+'px',top:yo.offsetTop+'px'}];for(let j=a+d;j!=i+d;j+=d)F.push(pos(j));
+ TIENDA.cafe=i;yo.getAnimations().forEach(x=>x.cancel());Object.assign(yo.style,pos(i));
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)yo.animate(F,{duration:250+170*Math.abs(i-a),easing:'ease-in-out'});
+ $$('.pg-pto').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#pg-suelo').innerHTML=pgInfo()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cafe],#hero [data-op],#hero [data-hadd]');if(!t)return;e.stopPropagation();const p=TIENDA.monte[TIENDA.cafe],d=t.dataset;
+ if(d.cafe!=null)TIENDA.caminar(+d.cafe);else if(d.op!=null){sel[p.id]=+d.op;$('#pg-suelo').innerHTML=pgInfo();$(`#hero [data-op="${d.op}"]`).focus({preventScroll:true})}else sumar(p,ki(p),1)},true);
+/* sello de tostado, en cada café */
+TIENDA.enFicha=p=>p.alt?`<div class="pg-sello"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pg-aro" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="35"/><text><textPath href="#pg-aro" textLength="278">TOSTADO EN CÓRDOBA · CAFÉ DE COLOMBIA ·</textPath></text><image href="img/peregrino.webp" x="43" y="33" width="34" height="54"/></svg><p><b>Creció a ${pgM(p)} metros</b>${pgFicha(p,'Finca')?'En la finca '+pgFicha(p,'Finca')+', ':'En '}${pgFicha(p,'Origen')}. Se tuesta en Córdoba.</p></div>`:'';
