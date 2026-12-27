@@ -4,23 +4,64 @@
 @font-face{font-family:Ba;src:url(f/b6.woff2) format('woff2');font-weight:600 700;font-display:swap}
 /* NAVE: el naranja del logo, el gris claro de sus fotos y la pizarra del pie. Las tarjetas son etiquetas de lata */
 :root{--tinta:#2d3e46;--gris:#56666c;--linea:#c3ccca;--papel:#eef1f0;--caja:#2d3e46;--guinda:#94390f;--oro:#8a5200;--h:BC,sans-serif;--t:Ba,system-ui,sans-serif;--nar:#e08214;--foto:#dfe3e2}
-body{background:var(--foto);color:var(--tinta)}h1,h2,h3{font-weight:700;letter-spacing:.005em}h2{font-size:clamp(34px,3.8vw,52px);line-height:1}
+body{background:#f6eedb;color:var(--tinta)}h1,h2,h3{font-weight:700;letter-spacing:.005em}h2{font-size:clamp(34px,3.8vw,52px);line-height:1}
 header{background:#fff;border-bottom:3px solid var(--nar)}header .w{height:82px}header img{width:128px;height:auto}nav a{font:600 19px var(--h)}
-.cinta{height:8px;background:repeating-linear-gradient(90deg,#8f2216 0 70px,#e0a414 70px 104px,#47591f 104px 196px,#4a2d22 196px 220px,#e08214 220px 300px)}
-.hero{background:var(--c)}.hero .f{background:var(--foto)}.hero .f img{width:100%;height:100%;object-fit:contain}
-.hero h1{font-size:clamp(40px,4.4vw,64px);line-height:.98}.hero p:not(.precio,.nt){color:#fff}.hero .t{gap:14px;padding-block:22px}.hero .hp{border-left:4px solid var(--a);padding-left:12px;font-size:16px}
-.btn,.hero .btn,.ops button,.filtros button{border-radius:2px}.btn{font:700 20px var(--h);letter-spacing:.02em}.hero .btn{background:var(--a)}
-.p{border-radius:0;overflow:hidden;background:var(--c);color:#fff;border:0}.p .im{aspect-ratio:1;background:var(--foto)}.p .im img{width:100%;height:100%;object-fit:contain}
-.p .tx{background:var(--c);border-top:6px solid var(--a);padding:12px 16px 16px;text-align:left}.p h3{font-size:28px;line-height:1.02}.p h3 a{color:#fff}.p .c{color:#fff}.p .pr{color:var(--a);font:700 24px var(--h)}
+/* la ruta de las especias: línea punteada con la rosa en el medio */
+.cinta{height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-18 -18 36 36'%3E%3Ccircle r='13' fill='%23f6eedb' stroke='%232d3e46'/%3E%3Cpath d='M0-17L3.5-3.5 17 0 3.5 3.5 0 17-3.5 3.5-17 0-3.5-3.5z' fill='%232d3e46'/%3E%3Cpath d='M0-17L3.5-3.5H-3.5z' fill='%23e08214'/%3E%3C/svg%3E") center/34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='36'%3E%3Cpath d='M0 18Q15 9 30 18T60 18' fill='none' stroke='%2394390f' stroke-width='2.5' stroke-dasharray='8 6'/%3E%3C/svg%3E") repeat-x left center,#f6eedb}
+/* el botón es la etiqueta de arpillera de un saco */
+.btn,.hero .btn,.co .btn,.fija .btn{position:relative;border-radius:0;font:700 20px var(--h);letter-spacing:.02em;color:#24160a;background:repeating-linear-gradient(0deg,#0000 0 2px,#7a52211c 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#7a52211c 2px 3px),#dcb87f;clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 50%);padding-left:30px}
+.btn:before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:99px;background:#f6eedb;box-shadow:0 0 0 1.5px #6b4423}
+.btn:hover,.hero .btn:hover,.co .btn:hover,.fija .btn:hover{background-color:#eac993;color:#24160a}
+.ops button,.filtros button{border-radius:2px}
 .precio,.tj .precio{font-family:var(--h);font-weight:700}
+/* portada: la carta */
+.hero.h-carta{display:block;background:#f6eedb;color:var(--tinta);min-height:0;padding:10px}
+.carta{--g:repeating-linear-gradient(90deg,#2d3e46 0 26px,#fffaf0 26px 52px);--gv:repeating-linear-gradient(0deg,#2d3e46 0 26px,#fffaf0 26px 52px);position:relative;padding:10px 18px 14px;border:1px solid #2d3e46;background:var(--g) top/100% 5px no-repeat,var(--g) bottom/100% 5px no-repeat,var(--gv) left/5px 100% no-repeat,var(--gv) right/5px 100% no-repeat,repeating-conic-gradient(from 0deg at calc(100% - 66px) 56px,#2d3e4620 0 .25deg,#0000 .25deg 22.5deg),radial-gradient(ellipse at 50% 30%,#fbf4e2,#eeddb6)}
+.carta .cab{position:relative;padding-right:110px;max-width:1300px;margin-inline:auto}.carta h1{font-size:clamp(34px,3.6vw,50px);line-height:1;color:var(--tinta)}.carta .cab p{color:var(--tinta)!important;font-size:17px;margin-top:4px;max-width:none}
+.rosa{position:absolute;right:4px;top:-4px;width:88px;height:88px}
+.mar{position:relative;height:150px;max-width:1300px;margin:0 auto}
+.ruta{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#94390f;stroke-width:2.5;stroke-dasharray:8 7}.ruta.cel{display:none}
+.pto{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-13px);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;min-height:52px;background:none;border:0;padding:0 2px;font:700 20px var(--h);color:var(--tinta);white-space:nowrap;cursor:pointer}
+.pto i{width:26px;height:26px;border-radius:99px;background:#fffaf0;border:2px solid #2d3e46;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 13px #2d3e46}
+.pto:hover i{box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 13px #e08214}
+.pto[aria-pressed=true] i{border-color:#94390f;box-shadow:inset 0 0 0 4px #e08214,inset 0 0 0 13px #94390f}.pto[aria-pressed=true]{color:#94390f}
+.barco{position:absolute;left:var(--x);top:var(--y);width:80px;height:67px;transform:translate(-50%,-79px);pointer-events:none;z-index:2}.barco svg{display:block;width:100%;height:100%}.barco.vira svg{transform:scaleX(-1)}
+/* la bodega: a la izquierda la carga, al lado cada especia en su ojo de buey */
+#capa{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;max-width:1300px;margin:0 auto;align-items:stretch}
+.mani{background:#2d3e46;color:#fff;padding:16px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px}.mani h3{font-size:40px;line-height:1}.mani p{color:#fff!important;font-size:16px}.mani .btn{padding-right:12px;line-height:1.1;margin-top:4px}
+#capa ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+#capa li{background:#fffaf0;border:1px solid #2d3e46;outline:1px solid #2d3e46;outline-offset:-5px;padding:10px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+#capa li a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--tinta);flex:1}
+.ojo{width:82px;height:82px;border-radius:99px;overflow:hidden;border:4px solid #b9892f;box-shadow:0 0 0 1.5px #2d3e46;background:var(--foto);margin-bottom:6px}.ojo img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+#capa a b{font:700 21px/1.05 var(--h)}#capa small{font-size:14px;line-height:1.25;color:#4d5d63;margin-top:2px}
+#capa em{font:700 23px/1 var(--h);font-style:normal;color:var(--tinta)}#capa em i{font:400 13px var(--t);color:#4d5d63;margin-left:5px}
+#capa li .btn{min-height:44px;font-size:18px;padding:6px 16px 6px 30px}
+@media (prefers-reduced-motion:no-preference){.barco{transition:left .9s ease-in-out,top .9s ease-in-out}.zarpa #capa li{animation:baja .4s calc(.8s + var(--i)*90ms) both}@keyframes baja{from{opacity:0;transform:translateY(-22px)}}}
+/* la alacena: cada especia en un ojo de buey, sin tarjeta */
+.gr-limpia .p{text-align:center}.gr-limpia .p .im{border-radius:50%;border:6px solid #b9892f;box-shadow:0 0 0 1.5px #2d3e46;background:var(--foto)}.gr-limpia .p .im img{object-fit:cover;transform:scale(1.14)}.gr-limpia .p:hover .im img{transform:scale(1.2)}
+.gr-limpia .p .tx{background:none;border:0;padding:14px 4px 0;text-align:center}.p h3{font-size:27px;line-height:1.02}.p h3 a,.gr-limpia .p .c{color:var(--tinta)}.p .pr,.gr-limpia .p .pr{color:#94390f;font:700 24px var(--h)}
 .gr,.gal .m button{background:var(--foto)}.gr img,.gal .m img{object-fit:contain}
-.giro figure,.tj,.datos p,.ops-r figure{border-radius:2px}.datos p{background:#fff;border-top:4px solid var(--nar)}.op{background:#fff}.nota5 strong{font-family:var(--h)}
-/* qué vas a cocinar: una comanda sobre la pizarra */
-.coc{background:#2d3e46;color:#fff}.coc .sub{margin:8px 0 20px}.pl{display:flex;flex-wrap:wrap;gap:8px}.pl button{min-height:46px;padding:6px 18px;border:1px solid #8fa0a7;color:#fff;background:none;font:600 20px var(--h);border-radius:2px}.pl button[aria-pressed=true]{background:var(--nar);border-color:var(--nar);color:#17232a}
-#capa{display:grid;grid-template-columns:1fr 1.9fr;gap:22px;margin-top:24px;align-items:start}.rc{background:var(--nar);color:#17232a;padding:24px}.rc h3{font-size:44px;line-height:1}.rc p{margin-top:12px}.rc b{display:block;font:700 40px var(--h)}
-#capa ol{list-style:none;margin:0;padding:0;background:#fff;color:var(--tinta)}#capa li{border-bottom:1px dashed var(--linea)}#capa li:last-child{border:0}#capa a{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:8px 18px 8px 8px;color:var(--tinta);text-decoration:none}#capa a:hover{background:var(--papel)}#capa a img{width:76px;height:76px;object-fit:cover;border-radius:99px}#capa a b{display:block;font:700 23px var(--h)}#capa a small{display:block;font-size:15px;color:var(--gris)}#capa em{font-style:normal;font:700 22px var(--h)}
-@media (prefers-reduced-motion:no-preference){#capa li{animation:ent .35s calc(var(--i)*70ms) both}@keyframes ent{from{opacity:0;transform:translateX(16px)}}}
+.giro figure,.tj,.datos p,.ops-r figure{border-radius:2px}.op{background:#fff}.nota5 strong{font-family:var(--h)}
+/* reseñas: hojas de bitácora */
+.op{background:#2d3e46;color:#fff}.op .lk,.op .pau,.op .pie-r{color:#fff}.op .nota5 .est{color:#ffb65c}
+.op .ops-r figure{background:repeating-linear-gradient(0deg,#0000 0 27px,#2d3e461f 27px 28px),#fbf4e2;color:var(--tinta);border:0;outline:1px solid #94390f;outline-offset:-8px}
+.op .ops-r figcaption b,.op .ops-r blockquote,.op .ops-r small{color:var(--tinta)}.op .ops-r figcaption .est{color:#94390f}
 .ev{background:#94390f}.ev .w{grid-template-columns:1fr 1.3fr}.ev p{color:#fff}.ev .f{background:var(--foto)}.ev .f img{width:100%;height:100%;object-fit:contain}
 .par .f{background:var(--foto)}.par .f img{object-fit:contain}
-@media (max-width:820px){header .w{height:62px}header img{width:92px}.hero{grid-template-columns:1fr}.hero .f{height:240px;min-height:0}.hero h1{font-size:38px}.hero .t{padding:18px 18px 24px}.p h3{font-size:22px}.p .tx{padding:10px}.p .c{font-size:14px}#capa{grid-template-columns:1fr;gap:12px}.rc{padding:18px}.rc h3{font-size:34px}#capa a{grid-template-columns:60px 1fr auto;gap:12px;padding-right:12px}#capa a img{width:60px;height:60px}.pl button{font-size:18px;padding:4px 12px}.ev .w{grid-template-columns:1fr}.ev .f{height:240px}}
+@media (max-width:820px){header .w{height:62px}header img{width:92px}
+.hero.h-carta{padding:6px}.carta{padding:12px 10px 12px;background-image:var(--g),var(--g),var(--gv),var(--gv),repeating-conic-gradient(from 0deg at calc(100% - 36px) 40px,#2d3e4618 0 .3deg,#0000 .3deg 22.5deg),radial-gradient(ellipse at 50% 30%,#fbf4e2,#eeddb6)}
+.carta .cab{padding:0}.carta h1{font-size:31px;padding-right:58px}.carta .cab p{font-size:15px}.rosa{width:54px;height:54px;right:-2px;top:-2px}
+.mar{height:204px}.ruta.pc{display:none}.ruta.cel{display:block}.pto{left:var(--mx);top:var(--my);font-size:18px;min-width:64px}.pto i{width:22px;height:22px}
+.barco{left:var(--mx);top:var(--my);width:48px;height:40px;transform:translate(-50%,-50px)}
+#capa{grid-template-columns:minmax(0,1fr);gap:8px}.mani{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;padding:10px 12px}.mani h3{font-size:28px}.mani p{font-size:14px;justify-self:end;text-align:right}.mani .btn{grid-column:1/-1;margin-top:6px;min-height:46px}
+#capa ol{grid-template-columns:minmax(0,1fr);gap:8px}
+#capa li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;text-align:left;gap:4px 8px;padding:10px 12px;align-items:center}
+#capa li a{grid-row:1/3;display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;text-align:left;align-content:center}#capa li a .ojo{grid-row:1/3;width:56px;height:56px;border-width:3px;margin:0;align-self:center}#capa a b{align-self:end}#capa small{align-self:start}
+#capa em{justify-self:end;font-size:20px}#capa em i{display:block;margin:2px 0 0;text-align:right}#capa li .btn{min-height:40px}
+.p h3{font-size:22px}.p .c{font-size:14px}.ev .w{grid-template-columns:1fr}.ev .f{height:240px}}
 @media (min-width:821px){header nav{flex-wrap:nowrap;gap:22px}header nav a{white-space:nowrap}}
+/* la compu de poco alto: cada especia acostada, así precio y botón quedan a la vista */
+@media (min-width:821px) and (max-height:430px){.carta .cab p{margin-top:0}.mar{height:140px}
+.mani{justify-content:flex-start;padding:10px 14px;gap:5px}.mani h3{font-size:34px}
+#capa ol{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+#capa li{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;align-items:center;gap:4px 8px}#capa li a{grid-column:1/-1;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:10px;text-align:left}#capa li a .ojo{grid-row:1/3;width:52px;height:52px;border-width:3px;margin:0}#capa a b{align-self:end}}

@@ -1194,16 +1194,42 @@ const TIENDA={
   }
  ]
 };
-/* "¿Qué vas a cocinar?": se elige el plato y queda escrita la lista de especias, cada una con su momento */
+/* La portada es una carta náutica: cada plato es un puerto, la nave navega hasta ahí y descarga las especias */
 TIENDA.platos=[
-['Asado',[['oregano','En el chimichurri'],['ajo','En el chimichurri o el adobo'],['pimenton','Para el color del adobo'],['romero','Arriba de las brasas o el cordero'],['sal','Al servir']]],
-['Pollo al horno',[['pimenton','Para que quede dorado'],['tomillo','Antes de entrar al horno'],['limon','Con aceite, sobre la piel'],['ajo','En el adobo']]],
-['Pescado',[['eneldo','Al final'],['limon','Antes de servir'],['coriandro','Molido en el momento, antes de cocinar'],['pimienta','Recién molida']]],
-['Guiso o lentejas',[['laurel','Desde el principio'],['comino','Con el sofrito'],['pimenton','Con el sofrito, sin que se queme'],['garam','Sobre el final']]],
-['Verduras al horno',[['ras','Sobre la calabaza, con aceite'],['curcuma','Para la coliflor y las papas'],['tomillo','Con los hongos y las cebollas']]],
-['Arroz o cous cous',[['azafran','Diluido en el agua caliente'],['ras','En el cous cous'],['cardamomo','Dos vainas en el agua']]],
-['Pan, queso y picada',[['zaatar','Con aceite de oliva, sobre el pan o el queso'],['oregano','En la provoleta'],['pimienta','Sobre el queso fresco']]],
-['Algo dulce',[['canela','En compotas y arroz con leche'],['vainilla','En cremas y flanes'],['anis','En el almíbar'],['clavo','Con las peras o las manzanas'],['jengibre','En galletas y budines']]]];
-TIENDA.capa=i=>{const [n,L]=TIENDA.platos[i],I=L.map(([id,c])=>[prod(id),c]),t=I.reduce((a,[p])=>a+Math.min(...p.v.map(v=>v.p)),0);
-return `<div id="capa"><div class="rc"><h3>${n}</h3><p>${I.length} cosas de la alacena. Llevando la presentación más chica de cada una: <b>${plata(t)}</b></p></div><ol>${I.map(([p,c],j)=>{const k=p.v.findIndex(v=>v.p==Math.min(...p.v.map(x=>x.p)));return `<li style="--i:${j}"><a href="#/p/${p.id}" data-pre="${p.id},${k}">${im(p.img[0],'')}<span><b>${p.n}</b><small>${c}</small></span><em>${plata(p.v[k].p)}</em></a></li>`}).join('')}</ol></div>`};
-TIENDA.extra=()=>`<section class="coc"><div class="w"><h2>¿Qué vas a cocinar?</h2><p class="sub">Elegí el plato y te queda la lista. ${EJ('Propuesta')}</p><div class="pl">${TIENDA.platos.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+['Asado',[['oregano','En el chimichurri'],['ajo','En el chimichurri o el adobo'],['pimenton','Para el color del adobo'],['romero','Para el cordero'],['sal','Al servir']]],
+['Pollo',[['pimenton','Para que quede dorado'],['tomillo','Antes de ir al horno'],['limon','Con aceite, sobre la piel'],['ajo','En el adobo']]],
+['Pescado',[['eneldo','Al final'],['limon','Antes de servir'],['coriandro','Molido, antes de cocinar'],['pimienta','Recién molida']]],
+['Guiso',[['laurel','Desde el principio'],['comino','Con el sofrito'],['pimenton','Con el sofrito, sin quemar'],['garam','Sobre el final']]],
+['Verduras',[['ras','Sobre la calabaza'],['curcuma','Para coliflor y papas'],['tomillo','Con hongos y cebollas']]],
+['Cous cous',[['ras','En el cous cous'],['azafran','Diluido en agua caliente'],['cardamomo','Dos vainas en el agua']]],
+['Picada',[['zaatar','Con oliva, sobre pan o queso'],['oregano','En la provoleta'],['pimienta','Sobre el queso fresco']]],
+['Dulce',[['canela','En compotas y arroz con leche'],['vainilla','En cremas y flanes'],['anis','En el almíbar'],['clavo','Con peras o manzanas'],['jengibre','En galletas y budines']]]];
+TIENDA.dest=4;
+const barato=p=>p.v.findIndex(v=>v.p==Math.min(...p.v.map(x=>x.p)));
+/* puertos: x en %, y en px dentro del mar; en compu van en fila, en celular en dos renglones que vuelven */
+const PTO=[0,1,2,3,4,5,6,7].map(i=>({x:6.25+i*12.5,y:i%2?104:82,mx:12.5+(i<4?i:7-i)*25,my:(i<4?60:156)+(i%2?8:0)}));
+const sitio=i=>`--x:${PTO[i].x}%;--y:${PTO[i].y}px;--mx:${PTO[i].mx}%;--my:${PTO[i].my}px`;
+const ruta=(X,Y,h,cl)=>{let d=`M0 ${PTO[0][Y]+14}L${PTO[0][X]} ${PTO[0][Y]}`;for(let i=1;i<8;i++){const a=PTO[i-1],b=PTO[i];
+ d+=cl=='cel'&&i==4?`C100 ${a[Y]} 100 ${b[Y]} ${b[X]} ${b[Y]}`:`C${(a[X]+b[X])/2} ${a[Y]} ${(a[X]+b[X])/2} ${b[Y]} ${b[X]} ${b[Y]}`}
+ return `<svg class="ruta ${cl}" viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`};
+const NAVE=`<svg viewBox="0 0 100 84" aria-hidden="true"><g stroke="#2d3e46" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 6V62M29 20V62" fill="none"/><path d="M52 7l17 5-17 5z" fill="#e08214"/>
+<path d="M54 20C70 22 80 36 76 54L54 52C60 42 60 30 54 20z" fill="#fffaf0"/><path d="M31 27C43 30 49 40 46 54L31 52C35 44 35 36 31 27z" fill="#fffaf0"/>
+<path d="M10 60H90C86 70 79 76 70 77H30C20 76 13 70 10 60z" fill="#8a4a1f"/><path d="M15 66H85" fill="none" stroke="#f1dcae" stroke-width="2"/>
+<path d="M4 79q8-5 16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#3d7282"/></g></svg>`;
+const ROSA=`<svg class="rosa" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="33" fill="none" stroke="#2d3e46"/><circle r="29" fill="none" stroke="#2d3e46" stroke-width=".6" stroke-dasharray="1 3"/>
+<g stroke="#2d3e46" stroke-width=".8" stroke-linejoin="round">${[45,135,225,315].map(a=>`<g transform="rotate(${a})"><path d="M0-30L5-5 0 0z" fill="#2d3e46"/><path d="M0-30L-5-5 0 0z" fill="#fffaf0"/></g>`).join('')}
+${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M0-42L7-7 0 0z" fill="${a?'#2d3e46':'#e08214'}"/><path d="M0-42L-7-7 0 0z" fill="#fffaf0"/></g>`).join('')}</g><text y="-43.5" text-anchor="middle" font-size="9" font-weight="700" fill="#2d3e46" font-family="BC,sans-serif">N</text></svg>`;
+TIENDA.capa=i=>{TIENDA.dest=i;const [n,L]=TIENDA.platos[i],I=L.map(([id,c])=>[prod(id),c]),t=I.reduce((a,[p])=>a+p.v[barato(p)].p,0);
+return `<div id="capa" style="--n:${I.length}"><div class="mani"><h3>${n}</h3><p>${I.length} especias descargadas</p><button class="btn" data-llevar="todo">Llevar las ${I.length}: ${plata(t)}</button></div>
+<ol>${I.map(([p,c],j)=>{const ras=p==P[0],k=ras?ki(p):barato(p),v=p.v[k];return `<li style="--i:${j}"><a href="#/p/${p.id}" data-pre="${p.id},${k}"><span class="ojo">${im(p.img[0],p.n,'eager')}</span><b>${p.n}</b><small>${c}</small></a><em>${plata(v.p)}<i>${v.t}</i></em><button class="btn" ${ras?'data-hadd':`data-llevar="${p.id},${k}"`} aria-label="Agregar ${p.n}">Llevar</button></li>`}).join('')}</ol></div>`};
+TIENDA.portadaHtml=(p,k)=>`<div class="carta"><div class="cab">${ROSA}<h1>${T.hero.h1}</h1><p>Tocá un plato y la nave te trae lo que lleva. ${EJ('Propuesta')}</p>${ops(p,k)}</div>
+<div class="mar">${ruta('x','y',150,'pc')}${ruta('mx','my',204,'cel')}<span class="barco" style="${sitio(TIENDA.dest)}">${NAVE}</span>${TIENDA.platos.map(([n],i)=>`<button class="pto" data-capa="${i}" aria-pressed="${i==TIENDA.dest}" aria-label="${n}" style="${sitio(i)}"><i></i>${n}</button>`).join('')}</div>
+<div id="zc" aria-live="polite">${TIENDA.capa(TIENDA.dest)}</div></div>`;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.capa!=null){const b=$('.barco'),i=+d.capa,x=innerWidth>820?'x':'mx';if(i==TIENDA.dest)return;b.classList.toggle('vira',PTO[i][x]<PTO[TIENDA.dest][x]);b.setAttribute('style',sitio(i));$('#zc').classList.add('zarpa')}
+ else if(d.llevar=='todo'){const L=TIENDA.platos[TIENDA.dest][1];L.forEach(([id])=>{const p=prod(id);sumar(p,p==P[0]?ki(p):barato(p),1)})}
+ else if(d.llevar){const [id,k]=d.llevar.split(',');sumar(prod(id),+k,1)}});
+/* el aviso dice que la carga subió */
+new MutationObserver(()=>{const b=document.querySelector('#av p b');if(b&&b.textContent!='¡Subido a bordo!')b.textContent='¡Subido a bordo!'}).observe(document.getElementById('av'),{childList:true});
+TIENDA.portada='carta';TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','franja','preguntas'];
