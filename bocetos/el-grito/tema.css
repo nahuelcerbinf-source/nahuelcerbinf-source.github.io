@@ -48,3 +48,5 @@ header,header .w{background:#fff}header .w{height:88px}header img{width:auto;hei
 @media (prefers-reduced-motion:reduce){.sill .fun{animation:none}}
 #hero .et{color:#3b352e}#hero .et b{color:#1d1b1a}.btn,.hero .btn,#hero .paga .btn{border-radius:0}
 .mosa figure:nth-child(6) img{object-position:50% 88%}.mosa figure:nth-child(3) img{object-position:50% 85%}
+/* ventana baja con zoom: letra legible */
+@media (min-width:821px) and (max-height:430px){#hero{zoom:.82}.taller{padding:16px 20px 8px;--alto:clamp(225px,calc(121vh - 168px),330px)}.hero .tit .ba{margin-bottom:4px}.eli{gap:5px}.hier button{min-height:30px}.hero .precio{margin-bottom:4px}.hero .paga .btn{min-height:38px;padding-block:6px}}

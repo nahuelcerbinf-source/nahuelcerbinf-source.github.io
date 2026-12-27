@@ -68,3 +68,5 @@ header,header .w{background:#fff}header .w{height:80px}header img{width:auto;hei
 @media (prefers-reduced-motion:reduce){.pz img{animation:none}.env-b u{transition:none}}
 /* ficha compacta: el botón entra en la primera pantalla */
 @media (min-width:821px){.co h1{font-size:34px;margin-bottom:2px}.co .precio{font-size:32px;margin:2px 0 4px}.co .pas{padding:5px 12px;font-size:16px}.co .pas b{font-size:19px}.pl{padding:4px 0}.pl b{font-size:16.5px}.pl small{font-size:14px;line-height:1.2}.pl.loc{padding:5px 12px}.co .pre .rg{margin:0}.fi .co .add{margin-top:6px}}
+/* ventana baja con zoom: letra legible, el botón sigue entrando en la primera pantalla */
+@media (min-width:821px) and (max-height:430px){#hero{zoom:.84}.eq{grid-template-columns:210px minmax(0,1fr) 284px;padding-top:12px;--alto:clamp(250px,calc(119vh - 150px),340px)}.eti li{padding:3px 0;min-height:38px}#hero .tit p{margin-bottom:6px}}
