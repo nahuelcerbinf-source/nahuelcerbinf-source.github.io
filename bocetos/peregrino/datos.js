@@ -51,7 +51,7 @@ const TIENDA={hoy:'el Passion Fruit',
  ],
  "envio": {
   "aclara": "Hoy la tienda no muestra precios de envío, ni en el producto ni en el carrito. Acá van los tuyos, calculados por el correo que conectes.",
-  "cuando": "Lo definís vos. Es de lo primero que pregunta quien compra café online, y hoy la tienda no lo dice.",
+  "cuando": "Consultanos por WhatsApp qué día se despacha.",
   "cps": [
    {
     "cp": "5000, Córdoba",
@@ -1020,3 +1020,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cafe],#her
  if(d.cafe!=null)TIENDA.caminar(+d.cafe);else if(d.op!=null){sel[p.id]=+d.op;$('#pg-suelo').innerHTML=pgInfo();$(`#hero [data-op="${d.op}"]`).focus({preventScroll:true})}else sumar(p,ki(p),1)},true);
 /* sello de tostado, en cada café */
 TIENDA.enFicha=p=>p.alt?`<div class="pg-sello"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pg-aro" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="35"/><text><textPath href="#pg-aro" textLength="278">TOSTADO EN CÓRDOBA · CAFÉ DE COLOMBIA ·</textPath></text><image href="img/peregrino.webp" x="43" y="33" width="34" height="54"/></svg><p><b>Creció a ${pgM(p)} metros</b>${pgFicha(p,'Finca')?'En la finca '+pgFicha(p,'Finca')+', ':'En '}${pgFicha(p,'Origen')}. Se tuesta en Córdoba.</p></div>`:'';
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['productos','franja','resenas','porque','preguntas'];
