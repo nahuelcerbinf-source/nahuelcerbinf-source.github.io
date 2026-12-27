@@ -71,3 +71,5 @@ const TIENDA={hoy:'la Tableta Dubai',
   d:'Chocolate en trozos irregulares, que se vende por peso.',trae:'La cantidad que elijas, en caja.',
   nota:'Hoy se ve "$150.000" porque es el precio del kilo, y asusta. Acá arranca en 100 g, con el mismo precio por kilo.'}
  ]};
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['sabores','datos','extra','productos','resenas','franja','porque','preguntas'];
