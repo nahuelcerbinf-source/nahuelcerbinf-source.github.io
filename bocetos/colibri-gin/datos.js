@@ -797,3 +797,6 @@ ${G[x.g].map(([a,b,r,d],i)=>`<g transform="translate(${a} ${b})"><g class="cae" 
 TIENDA.orden=['datos','productos','franja','preguntas'];
 TIENDA.grilla='estantes';
 TIENDA.ficha='clara';
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['datos','productos','franja','porque','preguntas'];
