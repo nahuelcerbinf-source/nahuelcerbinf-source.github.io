@@ -2,23 +2,15 @@ const TIENDA={
  "nombre": "Muka Home & Deco",
  "real": "https://mukahomedeco.mitiendanube.com/",
  "hoy": "el pie de cama Roma",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
  "pagos": "Tarjeta en hasta 12 cuotas, débito en cuotas sin interés o transferencia, como muestra hoy la tienda",
- "suCantidad": "Para quien viste la cama y el sillón, o regala de a dos.",
- "decidis": "El descuento por llevar más y el de transferencia son ejemplos. Los ponés vos o se sacan.",
+ "suCantidad": "",
+ "decidis": "Falta que confirmes si querés ofrecer descuento por transferencia o por llevar más: hoy la tienda no publica ninguno.",
  "sumar": {
   "id": "posavasos",
-  "off": 10
+  "off": 0
  },
  "portada": "muka",
  "ficha": "fotos",
@@ -54,24 +46,24 @@ const TIENDA={
      [
       {
        "n": "Correo Argentino clásico",
-       "d": "Llega entre el miércoles 30/12 y el lunes 4/1",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 9138
       },
       {
        "n": "Correo Argentino expreso",
-       "d": "Llega entre el martes 29/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 10052
       }
      ],
      [
       {
        "n": "Punto de retiro",
-       "d": "Retirás entre el miércoles 30/12 y el lunes 4/1",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 5679
       },
       {
        "n": "Punto de retiro expreso",
-       "d": "Retirás entre el martes 29/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 6249
       }
      ]
@@ -1240,3 +1232,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if('vestir' in d){[MANTAS[VQ.m],...VQ.al.map(j=>ALM[j])].forEach(id=>sumar(prod(id),0,1))}
  else if(d.vm!=null)VQ.m=+d.vm;
  else if(d.va!=null&&!VQ.al.includes(+d.va)){VQ.al=[...VQ.al.slice(-2),+d.va]}});
+;TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+{const o=(TIENDA.orden||['extra','productos','resenas','datos','franja','preguntas']).filter(x=>x!='porque'),i=o.indexOf('preguntas');o.splice(i<0?o.length:i,0,'porque');TIENDA.orden=o}
