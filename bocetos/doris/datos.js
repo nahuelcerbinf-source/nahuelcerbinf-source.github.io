@@ -51,7 +51,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Son los precios que da hoy el calculador de la tienda. El plazo se suma a los días de producción.",
+  "aclara": "Son los precios del calculador de envío. El plazo se suma a los días de producción.",
   "cuando": "Las agendas se hacen a pedido: de 2 a 6 días hábiles antes de salir.",
   "cps": [
    {
@@ -992,3 +992,6 @@ document.addEventListener('change',e=>{const x=e.target;if(x.id=='d9'){d9=+x.val
 document.addEventListener('input',e=>{const x=e.target;if(x.id!='n9')return;const v=TIENDA.limpio(x.value);if(v!=x.value)x.value=v;n9=v.trim();if(n9){TIENDA.nom=n9;const a=document.querySelector('#nomb'),b=document.querySelector('.tapa .nm');if(a)a.value=n9;if(b)b.textContent=n9}nu(0)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-in9]');if(b){k9=+b.dataset.in9;nu()}else if(e.target.closest('[data-mia]'))sumar(p9('agenda-personalizada'),k9,1)});
 }
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+{const o=TIENDA.orden||['datos','extra','productos','resenas','franja','preguntas'],i=o.indexOf('preguntas');TIENDA.orden=[...o.slice(0,i),'porque',...o.slice(i)]}
