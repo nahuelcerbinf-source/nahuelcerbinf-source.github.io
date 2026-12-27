@@ -2,28 +2,16 @@ const TIENDA={
  "nombre": "Agofa Córdoba",
  "real": "https://agofacordoba.mitiendanube.com/",
  "hoy": "la canasta surtida",
- "transferencia": 5,
- "cantidad": [
-  [
-   4,
-   5
-  ],
-  [
-   6,
-   8
-  ],
-  [
-   10,
-   10
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "Con tarjeta, hasta en 12 cuotas, como hoy en la tienda",
- "suCantidad": "Hoy la tienda no publica descuentos por cantidad. Es una propuesta para regalos de empresa y fiestas.",
- "decidis": "El descuento por transferencia y los de cantidad son ejemplos: los definís vos.",
+ "suCantidad": "",
+ "decidis": "",
  "coordina": "Coordinamos día y horario del envío, o lo retirás en Río de Janeiro 1117, Villa Allende.",
  "sumar": {
   "id": "trufas",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "reg500",
@@ -1156,3 +1144,5 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('#hero [data-hadd]'
 TIENDA.orden=['productos','franja','resenas','preguntas'];
 TIENDA.grilla='limpia';
 TIENDA.ficha='clara';
+/* los combos con bebida llevan el aviso de edad */
+TIENDA.enFicha=p=>p.id=='combo'?'<p class="mayores">Los combos con vino o champagne se venden solo a mayores de 18 años.</p>':'';

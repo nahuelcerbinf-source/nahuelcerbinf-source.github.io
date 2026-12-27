@@ -25,3 +25,6 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Tu 4,7 de Google','La tienda no muestra opiniones.','El puntaje está en la portada y en cada ficha.','Un regalo se compra con confianza.','#/'],
 ['Los combos dicen qué traen','Se llaman Combo 1, 2, 3 y 4.','Cada botón nombra la bebida y la ficha lista el contenido.','Para regalos de empresa se elige sin preguntar.','#/p/combo'],
 ['Para revisar','Hay dos estuches de 500 g a $58.300 y $58.500, y la ficha de la rama no dice el peso.','Los dejé como están.','Un dato claro evita la consulta que frena la compra.','#/p/rama']]};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=[...TIENDA.orden.filter(x=>x!='preguntas'),'porque','preguntas'];
