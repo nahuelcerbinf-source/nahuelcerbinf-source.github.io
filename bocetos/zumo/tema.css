@@ -62,3 +62,4 @@ header,header .w{background:#000}header .w{height:84px}header img{width:auto;hei
 @media (min-width:821px) and (max-width:1080px){header nav{gap:10px!important}header nav a{font-size:13.5px}header img{height:42px}}
 @media (min-width:821px){.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
+.co .tj.que{padding:14px 18px}
