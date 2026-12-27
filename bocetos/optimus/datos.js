@@ -13,7 +13,7 @@ return `<div class="sala"><div class="preg"><h1>${TIENDA.hero.h1}</h1><p class="
 <small class="ref">${alto?'Lámpara de 1,50 m como referencia, no se vende':`Televisor de ${p.med[0]>=140?55:43}" como referencia, no se vende`}</small></div>
 <div class="ficha-p"><h2><a href="#/p/${p.id}">${p.n}</a></h2><p class="md">${p.med.join(' × ')} cm, medida estándar</p><p class="precio">${plata(p.v[0].p)}</p><p class="cu">${p.cu} cuotas sin interés de ${cuota(p)}</p>
 <div class="tran"><p><b>${plata(tr(p))}</b> por transferencia</p><p class="ahorra">Ahorrás ${plata(p.v[0].p-tr(p))}</p></div><button class="btn" data-hadd>Agregar al carrito</button><a class="lk" href="#/p/${p.id}">Ver medidas y fotos</a></div></div>`};
-function escala(){const e=$('.esc');if(!e)return;const M=TIENDA.muro,p=prod(M.id),im=e.querySelector('.mueble img');
+function escala(){if(typeof $!='function')return;const e=$('.esc');if(!e)return;const M=TIENDA.muro,p=prod(M.id),im=e.querySelector('.mueble img');
  const pinta=()=>{if(!e.isConnected)return;const W=e.clientWidth,H=e.clientHeight,piso=innerWidth>820?58:48,arriba=innerWidth>820?54:40,r=im.naturalHeight/im.naturalWidth||.37,alto=p.med[2]>100;
   const hcm=p.med[0]*r+(alto?0:(p.med[0]>=140?73:58));
   const k=Math.min(W*(innerWidth>820?.94:.96)/M.w,(H-piso-arriba)/Math.max(hcm,alto?150:0));

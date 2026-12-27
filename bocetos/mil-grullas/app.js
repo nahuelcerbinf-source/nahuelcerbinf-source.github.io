@@ -145,3 +145,45 @@ if(T.cupon)addEventListener('scroll',()=>{if(!cupon&&modo=='nueva'&&!location.ha
 pintar();
 function cabecera(){const h=$('header'),n=$('nav'),g=h.querySelector('img');if(!g)return;h.classList.remove('hc');g.style.maxHeight=(h.querySelector('.w').clientHeight-(innerWidth<821?12:18))+'px';if(innerWidth<821||!n.lastElementChild)return;if(n.lastElementChild.getBoundingClientRect().right>g.getBoundingClientRect().left-26)h.classList.add('hc')}
 cabecera();addEventListener('resize',cabecera);document.fonts&&document.fonts.ready.then(cabecera);$('header img')?.addEventListener('load',cabecera);
+
+/* ---- efectos: el brillo que cruza el botón, el camión que arranca y el carrito que se sacude ----
+   Toman el color del texto de cada botón, así salen con los colores de cada tienda. En celular van al tocar.
+   Con las animaciones reducidas queda solo el brillo suave y el número del carrito. */
+(()=>{if(!Element.prototype.animate)return;
+const poco=matchMedia('(prefers-reduced-motion:reduce)'),BOT='.btn,[data-hadd],[data-add],[data-lv],[data-promo],[data-ver],#ver-c,.eo,.tabs button',SUMA='[data-hadd],.add [data-add],.fija [data-add]';
+const anim=(e,k,o)=>{try{return e?.animate(k,{composite:'add',...o})}catch(x){}};
+function brillo(b,ms=700){if(!b||b.disabled||b.querySelector(':scope>b-rillo'))return;if(getComputedStyle(b).position=='static')b.style.position='relative';
+ const x=document.createElement('b-rillo'),y=document.createElement('b-luz');x.setAttribute('aria-hidden','true');x.append(y);b.append(x);
+ const a=y.animate({transform:['translateX(-130%) skewX(-18deg)','translateX(330%) skewX(-18deg)']},{duration:poco.matches?ms*1.7:ms,easing:'ease-in-out'});a.onfinish=a.oncancel=()=>x.remove()}
+/* el emoji del camión o la caja se separa del texto para poder moverlo solo */
+const EMO=/^\s*(🚚|🏠|📦)/u;
+function arranca(c){if(poco.matches||!c)return;let s=c.querySelector('.emo');
+ if(!s){const n=[...c.childNodes].find(n=>n.nodeType==3&&EMO.test(n.data));if(!n)return;s=document.createElement('span');s.className='emo';s.textContent=n.data.match(EMO)[1];n.data=n.data.replace(EMO,'');n.before(s)}
+ if(s.getAnimations().length)return;
+ if(s.textContent=='🚚')s.animate({transform:['none','translateX(3px)','translateX(-16px)','translateX(16px)','none'],opacity:[1,1,0,0,1],offset:[0,.2,.55,.56,1]},{duration:750,easing:'ease-in-out'});
+ else s.animate({transform:['none','translateY(-5px) rotate(-7deg)','none','translateY(-2px)','none']},{duration:480,easing:'ease-out'})}
+const pasa=t=>{const b=t.closest(BOT);if(b)brillo(b);arranca(t.closest('.sale>summary,.tabs button'))};
+document.addEventListener('pointerover',e=>{if(e.pointerType=='touch'||!(e.target instanceof Element))return;const c=e.target.closest(BOT+',.sale>summary');if(c&&!c.contains(e.relatedTarget))pasa(e.target)});
+let toque=null;
+document.addEventListener('pointerdown',e=>{if(!(e.target instanceof Element))return;const b=e.target.closest(BOT);if(e.pointerType=='touch')pasa(e.target);if(b&&!b.disabled&&!poco.matches)anim(b,{transform:['none','scale(.965)','none']},{duration:220,easing:'ease-out'})},{passive:true});
+document.addEventListener('click',e=>{if(!(e.target instanceof Element))return;const b=e.target.closest('button,a');toque=b?.getBoundingClientRect();
+ if(b?.matches('.eo,.tabs button')&&!poco.matches)requestAnimationFrame(()=>$$('.eo[aria-pressed=true]>i').forEach(i=>i.animate({transform:['scale(.5)','scale(1.3)','none']},{duration:320,easing:'ease-out'})))},true);
+/* el carrito: cuando sube el número, la foto viaja hasta ahí y se sacude */
+const seVe=e=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};
+const late=()=>{anim($('#n'),{transform:['none','scale(1.45)','scale(.9)','none']},{duration:420,easing:'ease-out'});anim($('#vn'),{transform:['none','scale(1.35)','none']},{duration:380});if(poco.matches)return;
+ anim($('#ab'),{transform:['none','rotate(-9deg)','rotate(8deg)','rotate(-5deg)','rotate(3deg)','none']},{duration:620,easing:'ease-out'});
+ if(seVe($('#ver-c')))anim($('#ver-c'),{transform:['none','translateY(-9px)','none','translateY(-3px)','none']},{duration:560,easing:'ease-out'})};
+let habia=0;
+new MutationObserver(()=>{const n=+$('#n').textContent||0,sube=n>habia;habia=n;if(!sube||modo!='nueva')return;
+ const h=$('header').getBoundingClientRect(),av=$('#av');if(!av.hidden&&h.bottom>0)av.style.top=Math.round(h.bottom+10)+'px';
+ const fin=seVe($('#ab'))?$('#n'):$('#ver-c'),f=av.hidden?null:av.querySelector('.f img');
+ if(poco.matches||$('#car').open||!f||!toque||!seVe(fin)){late();return}
+ const r=fin.getBoundingClientRect(),v=document.createElement('div'),g=f.cloneNode();v.className='vuela';v.setAttribute('aria-hidden','true');v.append(g);document.body.append(v);
+ const x0=toque.left+toque.width/2-28,y0=toque.top+toque.height/2-28,x1=r.left+r.width/2-28,y1=r.top+r.height/2-28;
+ const a=v.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${x0}px,${y0-26}px) scale(1)`,opacity:1,offset:.22},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-14}px) scale(.85)`,opacity:1,offset:.62},{transform:`translate(${x1}px,${y1}px) scale(.25)`,opacity:.5}],{duration:680,easing:'ease-in-out'});
+ a.onfinish=()=>{v.remove();late()};a.oncancel=()=>v.remove()
+}).observe($('#n'),{childList:true,characterData:true,subtree:true});
+/* cada tanto, el botón de comprar que está a la vista vuelve a brillar */
+setInterval(()=>{if(document.hidden||poco.matches||modo!='nueva')return;if($('#car').open){brillo($('#pagar'),900);return}
+ const b=$$(SUMA).find(b=>{if(b.disabled||!b.offsetWidth)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});if(b&&!b.matches(':hover'))brillo(b,900)},5500);
+})();
