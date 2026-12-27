@@ -10,4 +10,4 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus muebles y tus medidas de hoy. No inve
 ['Los anchos, para elegir','Los cuatro anchos del Barcelona están en un párrafo.','Se tocan y el dibujo cambia.','Se pide el tamaño correcto de entrada.','#/p/barcelona'],
 ['Seña, flete y plazo a la vista','Están en la franja de abajo y en preguntas frecuentes.','Se cuentan en cuatro pasos.','Da confianza antes de señar.','#/'],
 ['Quiénes son','No hay página del taller.','Hay una página con lo que la tienda ya cuenta.','Se compra mejor a quien fabrica.','#/taller'],
-['Para revisar','Algunas fotos tienen nombre de imagen hecha con ChatGPT, y hay muebles sin medidas.','No usé esas y marqué lo que falta.','Una foto real y una medida evitan reclamos.','#/p/fiona']]};
+['Para revisar','Hay muebles sin medidas publicadas.','Marqué lo que falta.','Una foto real y una medida evitan reclamos.','#/p/fiona']]};
