@@ -1387,5 +1387,18 @@ TIENDA.pinta=(k,W=1200,H=260)=>{
  if(k=='flores'){for(let y=34,j=0;y<H+40;y+=84,j++)for(let x=(j&1?84:42),i=0;x<W+40;x+=84,i++){const p=Array.from({length:7},(_,a)=>{const t=a*Math.PI*2/7+i,u=t+.38,v=t-.38;return `M${x} ${y}L${x+Math.cos(v)*28} ${y+Math.sin(v)*28}Q${x+Math.cos(t)*42} ${y+Math.sin(t)*42} ${x+Math.cos(u)*28} ${y+Math.sin(u)*28}Z`}).join('');F(p,c(i+j*2),x,y);F(`M${x-9} ${y}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z`,c(i+j*2)=='#fbbc05'?'#e9463f':'#fbbc05',x,y)}}
  if(k=='ondas')for(let j=0,y=0;y<H+60;y+=52,j++)for(let x=(j&1?32:0),i=0;x<W+32;x+=64,i++)F(`M${x} ${y-46}C${x+6} ${y-26} ${x+28} ${y-22} ${x+28} ${y}C${x+28} ${y+22} ${x+6} ${y+26} ${x} ${y+46}C${x-6} ${y+26} ${x-28} ${y+22} ${x-28} ${y}C${x-28} ${y-22} ${x-6} ${y-26} ${x} ${y-46}Z`,c(i+j*2+(j>>1)),x,y);
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round">${o}</svg>`};
-TIENDA.capa=i=>{const [k,n]=TIENDA.dibujos[i],L=TIENDA.productos.flatMap(p=>{const j=p.v.findIndex(v=>v.g==k);return j<0?[]:[[p,j]]});return `<div id="capa"><div class="mant">${TIENDA.pinta(k)}<h3>${n}</h3></div><ul>${L.slice(0,6).map(([p,j])=>`<li><a href="#/p/${p.id}" data-pre="${p.id},${j}">${im(p.v[j].i,'')}<span>${p.n}</span><b>${plata(p.v[j].p)}</b></a></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="dib"><div class="w"><h2>¿Qué dibujo va con tu casa?</h2><p>Tocá uno y mirá las piezas que lo llevan.</p><div class="mu">${TIENDA.dibujos.map(([k,n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}"><i>${TIENDA.pinta(k,260,150)}</i>${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+/* La portada es una mesa puesta: se toca un dibujo pintado y toda la mesa cambia; se toca una pieza y pasa al medio */
+TIENDA.portada='mesa';TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
+TIENDA.mesas={rayas:['i37','i91','i2','i80','i17'],cuadros:['i88','i59','i82','i74','i93'],petalos:['i92','i0','i40','i65','i67'],hojas:['i89','i7','i95','i66','i9'],flores:['i87','i56','i62','i57','i69'],ondas:['i78','i90','i42','i16','i94']};
+TIENDA.dib=1;TIENDA.foco=0;
+TIENDA.capa=(i,f=0,volteo=true)=>{TIENDA.dib=i;TIENDA.foco=f;const [k,n]=TIENDA.dibujos[i];
+ const L=TIENDA.mesas[k].map(f=>{for(const p of TIENDA.productos){const j=p.v.findIndex(v=>v.i==f);if(j>=0)return [p,j]}});
+ const orden=[f,...L.map((_,j)=>j).filter(j=>j!=f)],[p,j]=L[f],v=p.v[j];
+ return `<div id="capa"><div class="mesa${volteo?' volteo':''}"><h3>${n}</h3>${orden.map((x,s)=>{const [q,m]=L[x];return `<button class="pz z${s}" style="--i:${s}" data-mesa="${x}" aria-label="${q.n}, ${q.v[m].t}" aria-pressed="${!s}">${im(q.v[m].i,'','eager')}</button>`}).join('')}</div>
+<div class="sel" aria-live="polite"><p class="nom"><b>${p.n}</b><span>${v.t}</span></p><p class="precio">${plata(v.p)}</p><div class="acc"><button class="btn" data-hadd data-pieza="${p.id},${j}">Agregar al carrito</button><a class="lk" href="#/p/${p.id}" data-pre="${p.id},${j}">Ver la pieza</a></div></div></div>`};
+TIENDA.portadaHtml=()=>`<div class="tit"><h1>Una mesa con mucho color</h1><p>Tocá un dibujo y cambia toda la mesa.</p></div>
+<div class="pal" role="group" aria-label="Elegí el dibujo">${TIENDA.dibujos.map(([k,n],i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.dib}" aria-label="${n}"><i>${TIENDA.pinta(k,150,150)}</i><span>${n}</span></button>`).join('')}</div>
+<div id="zc">${TIENDA.capa(TIENDA.dib,TIENDA.foco,false)}</div>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pieza],[data-mesa]');if(!t)return;e.stopPropagation();
+ if(t.dataset.pieza){const [id,k]=t.dataset.pieza.split(',');sumar(prod(id),+k,1)}
+ else{$('#zc').innerHTML=TIENDA.capa(TIENDA.dib,+t.dataset.mesa,false);$('.mesa .z0').focus({preventScroll:true})}},true);
