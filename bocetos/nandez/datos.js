@@ -16,7 +16,7 @@ const TIENDA={hoy:'los Surtidos x12',
    15
   ]
  ],
- "pagos": "Se paga online, con los medios que ya tiene la tienda",
+ "pagos": "Se paga online, con los medios de pago de la tienda",
  "suCantidad": "Para compartir, regalar o llevar de viaje. Podés combinar cajas.",
  "decidis": "El descuento por transferencia y los de cantidad son ejemplos. Se cargan los tuyos, y si no querés alguno, se saca.",
  "sumar": {
@@ -170,7 +170,7 @@ const TIENDA={hoy:'los Surtidos x12',
   ],
   [
    "¿Cuánto duran?",
-   "Esta respuesta la completás vos. Hoy la tienda no lo dice, y es lo primero que se pregunta quien los compra para regalar."
+   "La tienda todavía no publica cuánto duran. Preguntalo antes de pedir."
   ],
   [
    "¿Dónde están?",
@@ -676,3 +676,6 @@ TIENDA.portadaHtml=(p,k,v)=>`<h1>Seis sabores. <span>Hechos en San Rafael.</span
 <div class="caja" id="cajan">${TIENDA.caja()}</div>
 <p class="pie">4,9 en Google con 127 reseñas. Envíos a todo el país con Andreani.</p>${nota(...TIENDA.hero.nota)}`;
 TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','franja','preguntas'];
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['productos','resenas','franja','porque','preguntas'];
