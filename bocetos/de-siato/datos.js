@@ -2,27 +2,15 @@ const TIENDA={
  "nombre": "De Siato Alfajores",
  "real": "https://desiatoalfajores.mitiendanube.com/",
  "hoy": "la caja mixta",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   4,
-   8
-  ],
-  [
-   6,
-   10
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "Tarjeta, débito, transferencia o Mercado Pago, como hoy en la tienda",
- "suCantidad": "Hoy la tienda no anuncia descuento por llevar más cajas. Sí envío gratis superando los $23.000.",
- "decidis": "El descuento por transferencia, los descuentos por cantidad y el precio de la caja sugerida en el carrito son ejemplos.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "negro",
-  "off": 10
+  "off": 0
  },
  "cupon": true,
  "hero": {
@@ -51,7 +39,7 @@ const TIENDA={
  ],
  "envio": {
   "aclara": "Precios que muestra la tienda para una caja a La Plata. Superando los $23.000 el envío es gratis.",
-  "cuando": "Para La Plata, la tienda muestra que llega entre el lunes 28/12 y el jueves 31/12.",
+  "cuando": "Al cargar tu código postal, la tienda muestra el costo y cuándo llega.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -59,14 +47,14 @@ const TIENDA={
      [
       {
        "n": "Andreani a domicilio",
-       "d": "Llega entre el lunes 28/12 y el jueves 31/12",
+       "d": "A tu domicilio",
        "p": 10540.4
       }
      ],
      [
       {
        "n": "Punto de retiro",
-       "d": "Retirás entre el lunes 28/12 y el jueves 31/12",
+       "d": "Lo retirás en un punto",
        "p": 7506.2
       }
      ]
