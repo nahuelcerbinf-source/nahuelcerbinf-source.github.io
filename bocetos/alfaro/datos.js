@@ -1046,6 +1046,13 @@ const TIENDA={
     ]
    ]
   }
+ ],
+ "orden": [
+  "extra",
+  "productos",
+  "datos",
+  "franja",
+  "preguntas"
  ]
 };
 /* Armá tu skate: cada pieza se elige o se saca ("ya la tengo") y el total se hace solo */
@@ -1057,3 +1064,12 @@ TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>Armá tu skate, pieza 
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-otra],[data-tengo],[data-llevo]');if(!b)return;const e=TIENDA.elegidas,z=TIENDA.piezas,d=b.dataset;
 if(d.otra!=null)e[d.otra]=(e[d.otra]+1)%z[d.otra][1].length;else if(d.tengo!=null)e[d.tengo]=e[d.tengo]<0?0:-1;else{z.forEach(([n,l],i)=>e[i]>=0&&sumar(prod(l[e[i]]),0,1));return}
 const s=d.otra!=null?`[data-otra="${d.otra}"]`:`[data-tengo="${d.tengo}"]`;document.getElementById('taller').innerHTML=TIENDA.taller();document.querySelector(s)?.focus({preventScroll:true})});
+
+TIENDA.tru={ollie:['Ollie','translateY(-120px) rotateZ(-7deg)','rotateX(0)'],kick:['Kickflip','translateY(-105px)','rotateX(-360deg)'],heel:['Heelflip','translateY(-105px)','rotateX(360deg)'],shov:['Shove it','translateY(-70px)','rotateZ(360deg)'],tre:['360 flip','translateY(-125px)','rotateX(-360deg) rotateZ(360deg)']};TIENDA.ulti='Alfaro';TIENDA.cta9=0;
+TIENDA.recorte=s=>{const e=['r','n','b','p','c'];return [...s].map((c,i)=>c==' '?'<i class="es"></i>':`<i class="${e[(i*3+s.length)%5]}" style="--g:${[-6,4,-2,7,-4,3,-7,5][i%8]}deg">${i%3==1?c.toLowerCase():c.toUpperCase()}</i>`).join('')};
+TIENDA.pist=()=>{const p=P[0],k=ki(p),v=p.v[k];return `<div class="qa"><b>${p.n}</b><span>Tabla, trucks, ruedas, rulemanes y lija. Todo armado.</span></div><div class="mda" role="group" aria-label="Medida">${p.v.map((x,i)=>`<button data-md="${i}" aria-pressed="${i==k}">${x.n}</button>`).join('')}</div><p class="precio">${plata(v.p)}</p><button class="btn" data-hadd>Llevar el ${v.n}</button>`};
+TIENDA.portadaHtml=()=>`<div class="pis"><div class="cb"><h1>Movelo con el dedo</h1><div class="trs" role="group" aria-label="Trucos">${Object.entries(TIENDA.tru).map(([k,t])=>`<button data-tr="${k}">${t[0]}</button>`).join('')}</div></div><p class="rec" id="rec" aria-live="polite" aria-label="${TIENDA.ulti}">${TIENDA.recorte(TIENDA.ulti)}</p><div class="zon" id="zon"><div class="sal"><div class="gir"><img class="fr9" src="img/sk9.webp" alt="Skate completo Alfaro, de abajo" draggable="false"><img class="at9" src="img/sk9.webp" alt="" draggable="false"></div></div><i class="smb"></i></div></div><div class="pist" id="pist">${TIENDA.pist()}</div>`;
+TIENDA.ac=null;TIENDA.gp=(cu,fr,du,vol)=>{const a=TIENDA.ac;if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*du,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=1.4;const g=a.createGain();g.gain.value=vol;n.connect(f).connect(g).connect(a.destination);n.start(a.currentTime+cu)};
+TIENDA.truco=k=>{const [n,s,g]=TIENDA.tru[k],q=x=>document.querySelector(x),S=q('.sal'),G=q('.gir');if(!S)return;S.getAnimations().forEach(a=>a.cancel());G.getAnimations().forEach(a=>a.cancel());S.animate([{transform:'none'},{transform:'translateY(8px) rotateZ(5deg)',offset:.12},{transform:s,offset:.5},{transform:'translateY(6px)',offset:.92},{transform:'none'}],{duration:760,easing:'cubic-bezier(.3,.1,.4,1)'});G.animate([{transform:'rotateX(0) rotateZ(0)'},{transform:'rotateX(0) rotateZ(0)',offset:.14},{transform:g.includes('rotateX')&&g.includes('rotateZ')?g:g.includes('rotateX')?g+' rotateZ(0)':'rotateX(0) '+g,offset:.84},{transform:g.includes('rotateX')&&g.includes('rotateZ')?g:g.includes('rotateX')?g+' rotateZ(0)':'rotateX(0) '+g}],{duration:760});q('.smb').animate([{transform:'none',opacity:1},{transform:'scale(.7)',opacity:.45,offset:.5},{transform:'none',opacity:1}],{duration:760});TIENDA.ulti=n;const r=q('#rec');r.innerHTML=TIENDA.recorte(n);r.setAttribute('aria-label',n);try{TIENDA.ac??=new (window.AudioContext||window.webkitAudioContext)();TIENDA.ac.resume();TIENDA.gp(.08,1900,.07,2.2);TIENDA.gp(.08,520,.1,1.6);TIENDA.gp(.68,320,.14,2.4);TIENDA.gp(.7,1300,.06,1)}catch(_){}};
+{let a=null;document.addEventListener('pointerdown',e=>{a=e.target.closest('#zon')?[e.clientX,e.clientY]:null});document.addEventListener('pointerup',e=>{if(!a)return;const x=e.clientX-a[0],y=e.clientY-a[1];a=null;const m=Object.keys(TIENDA.tru);if(Math.hypot(x,y)<24)return TIENDA.truco(m[TIENDA.cta9++%5]);if(Math.abs(x)>30&&Math.abs(y)>30)return TIENDA.truco('tre');TIENDA.truco(Math.abs(x)>Math.abs(y)?(x<0?'kick':'heel'):(y<0?'ollie':'shov'))})}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-tr]'))TIENDA.truco(b.dataset.tr);else if(b=q('[data-md]')){sel[P[0].id]=+b.dataset.md;document.querySelector('#pist').innerHTML=TIENDA.pist()}});
