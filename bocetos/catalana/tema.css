@@ -61,3 +61,9 @@ li [aria-pressed=true]>.fc:before,li [aria-pressed=true]>.fc:after{background:#f
 @media (min-width:821px) and (max-height:430px){.sala{height:560px}.cuenta{padding:8px 20px;gap:5px}#hero h1{font-size:26px}.cuenta ul{order:6}.suma-t{order:5;border:0;padding:0}.hero .precio{font-size:30px}.pg{margin:3px 0 7px;font-size:13.5px}.pg b{font-size:14.5px}.rin button{padding:2px 0}}
 @media (min-width:821px){.fi{grid-template-columns:auto minmax(420px,1fr);gap:44px}.fi .gal{grid-template-columns:72px calc(min(calc(100vh - 150px),720px) * .75)}.fi .gal.una{grid-template-columns:calc(min(calc(100vh - 150px),720px) * .75)}.fi .gal .gr{width:100%;height:auto}.co{max-width:620px}.co .pre h1{margin:8px 0 2px}.co .pre .precio{margin:2px 0 8px;font-size:34px}.pagos div{padding-block:6px}.pagos .ef dd{font-size:22px}.noac{margin-top:5px}.fi{padding-top:0}}
 @media (max-width:820px){.foto{height:clamp(250px,calc(100vh - 480px),360px)}.cuenta{gap:4px}}
+
+/* tilde entera en los dos tamaños del botón */
+#hero [aria-pressed=true]>.fc:after{display:none}#hero [aria-pressed=true]>.fc:before{left:50%;top:50%;right:auto;width:10px;height:5px;background:none;border:solid #25262a;border-width:0 0 2px 2px;transform:translate(-50%,-75%) rotate(-45deg);box-sizing:border-box}#hero li [aria-pressed=true]>.fc:before{border-color:#fff}
+/* ventanas bajas: los dos muebles, el total y el botón entran sin bajar */
+@media (min-width:821px) and (max-height:680px){.sala{height:max(470px,calc(100vh - 132px))}#hero h1{font-size:28px}.cuenta li{padding:6px 0}}
+@media (min-width:821px) and (max-height:430px){.sala{height:324px}#hero h1{font-size:22px}.cuenta{padding:6px 20px;gap:3px}.cuenta li{padding:2px 0}.cuenta li a{font-size:14.5px;line-height:1.15}.cuenta li small{font-size:12.5px}.cuenta li>b{font-size:14.5px}.pg{margin:2px 0 5px}.foto:not(.alta) .lienzo{top:48%}}
