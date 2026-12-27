@@ -7,6 +7,15 @@ const prod=id=>P.find(p=>p.id==id),off=q=>T.cantidad.reduce((a,[n,d])=>q>=n?d:a,
 let carro=[],cat='todo',sel={},dia=null,cant=1,cupon=false,cajas={},env={cp:0,tab:0,op:0},pausa=false;
 const ki=p=>sel[p.id]??p.def;
 
+/* ---- íconos propios: van con el color del texto donde están; en los envíos, sobre un círculo del color del botón de comprar ---- */
+const ICO={carro:'<path class="r" d="M5.7 6.2h15.5l-1.9 7.9a1.6 1.6 0 0 1-1.6 1.2H8.8a1.6 1.6 0 0 1-1.6-1.3z"/><path d="M1.8 3h2.3a1.2 1.2 0 0 1 1.2 1l1.9 10"/><circle class="m" cx="9.6" cy="19.6" r="1.4"/><circle class="m" cx="17" cy="19.6" r="1.4"/>',
+camion:'<path class="r" d="M1.5 5.2h12.6v11.6H1.5z"/><path d="M14.1 9h4.1l4.3 4.3v3.5h-8.4z"/><circle class="m" cx="6.2" cy="17.6" r="2"/><circle class="m" cx="17.6" cy="17.6" r="2"/>',
+caja:'<path class="r" d="M3.4 7.8 12 3.2l8.6 4.6v8.6L12 21l-8.6-4.6z"/><path d="M3.4 7.8 12 12.4l8.6-4.6M12 12.4V21M7.7 5.5l8.6 4.6"/>',
+casa:'<path class="r" d="M4.5 10.2V20h15v-9.8L12 3.8z"/><path d="M2 12.2 12 3.8l10 8.4M9.8 20v-5.6h4.4V20"/>',
+local:'<path class="r" d="M3.2 4h17.6l1.4 5.2H1.8z"/><path d="M4 9.2V20h16V9.2M7.9 9.2 8.6 4M16.1 9.2 15.4 4M13 20v-6.2h4V20"/>',
+oferta:'<path class="r" d="M12.4 2.8h8.8v8.8l-9.6 9.6-8.8-8.8z"/><circle class="m" cx="17" cy="7" r="1.3"/><path d="m9.2 11.6 3.4 3.4"/>'};
+const ico=n=>`<svg class="ico ico-${n}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`,chip=n=>`<span class="chip">${ico(n)}</span>`;
+
 /* Próximos cinco días hábiles, desde mañana, hora argentina */
 const D=(()=>{const a=new Date(Date.now()-3*36e5),d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())),o=[];
  while(o.length<5){d.setUTCDate(d.getUTCDate()+1);const k=d.toISOString().slice(5,10);if(d.getUTCDay()%6&&!['12-25','01-01'].includes(k))o.push({s:['dom','lun','mar','mié','jue','vie','sáb'][d.getUTCDay()],n:d.getUTCDate()+'/'+(d.getUTCMonth()+1)})}return o})();
@@ -51,7 +60,7 @@ ${(T.orden||['sabores','datos','extra','productos','resenas','franja','preguntas
 /* ---- envíos, como en Para Campeones ---- */
 const E=T.envio,zona=()=>E.cps[env.cp],opcion=()=>zona().tabs[env.tab][env.op];
 const envios=()=>`<div class="env"><div class="cp"><span>Entregas para el CP: <b>${zona().cp}</b> ${EJ('Ejemplo')}</span><button class="lk" data-cp>Cambiar CP</button></div>
-<div class="tabs"><button data-tab="0" aria-pressed="${env.tab==0}">🏠 Envío a domicilio</button><button data-tab="1" aria-pressed="${env.tab==1}">📦 Retiro o sucursal</button></div>
+<div class="tabs"><button data-tab="0" aria-pressed="${env.tab==0}">${ico('casa')}Envío a domicilio</button><button data-tab="1" aria-pressed="${env.tab==1}">${ico('local')}Retiro o sucursal</button></div>
 ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-pressed="${env.op==i}"><i></i><span><b>${o.n}</b><small>${o.d}</small></span><b>${o.p?plata(o.p):o.p===0?'Gratis':'A definir'}</b></button>`).join('')}<p class="ay">${E.aclara}</p></div>`;
 
 /* ---- ficha ---- */
@@ -64,7 +73,7 @@ ${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p
 ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
 <div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>
 ${T.sinlv?"":`<div class="tj lleno"><h2>Llevá más y pagá menos ${EJ()}</h2><p class="su">${T.suCantidad}</p><div class="lv">${T.cantidad.map(([n,d],i,a)=>`<div class="${i==a.length-1?'mj':''}"><span>Llevando ${n}${i==a.length-1?' o más':''}</span><strong>${d}% OFF</strong><span>Total ${n} u.</span><b>${plata(v.p*n*(1-d/100))}</b><s>${plata(v.p*n)}</s><button data-lv="${n}" ${lleno?'':'disabled'} aria-label="Agregar ${n} unidades">Agregar ${n}</button></div>`).join('')}</div></div>`}
-${E?`<details class="tj sale"><summary>🚚 ¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>📦 ¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
+${E?`<details class="tj sale"><summary>${chip('camion')}¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>${chip('caja')}¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
 ${nota('Qué cambia en este producto',p.nota)}${nota('Lo que decidís vos',T.decidis)}
 <div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p>${p.ficha?`<dl class="fic">${p.ficha.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</div>
 ${T.enFicha?T.enFicha(p,k):''}<div class="tj dato"><b>Qué trae</b><p>${p.trae}</p></div>
@@ -155,15 +164,12 @@ const anim=(e,k,o)=>{try{return e?.animate(k,{composite:'add',...o})}catch(x){}}
 function brillo(b,ms=700){if(!b||b.disabled||b.querySelector(':scope>b-rillo'))return;if(getComputedStyle(b).position=='static')b.style.position='relative';
  const x=document.createElement('b-rillo'),y=document.createElement('b-luz');x.setAttribute('aria-hidden','true');x.append(y);b.append(x);
  const a=y.animate({transform:['translateX(-130%) skewX(-18deg)','translateX(330%) skewX(-18deg)']},{duration:poco.matches?ms*1.7:ms,easing:'ease-in-out'});a.onfinish=a.oncancel=()=>x.remove()}
-/* el emoji del camión o la caja se separa del texto para poder moverlo solo */
-const EMO=/^\s*(🚚|🏠|📦)/u;
-function arranca(c){if(poco.matches||!c)return;let s=c.querySelector('.emo');
- if(!s){const n=[...c.childNodes].find(n=>n.nodeType==3&&EMO.test(n.data));if(!n)return;s=document.createElement('span');s.className='emo';s.textContent=n.data.match(EMO)[1];n.data=n.data.replace(EMO,'');n.before(s)}
- if(s.getAnimations().length)return;
- if(s.textContent=='🚚')s.animate({transform:['none','translateX(3px)','translateX(-16px)','translateX(16px)','none'],opacity:[1,1,0,0,1],offset:[0,.2,.55,.56,1]},{duration:750,easing:'ease-in-out'});
- else s.animate({transform:['none','translateY(-5px) rotate(-7deg)','none','translateY(-2px)','none']},{duration:480,easing:'ease-out'})}
-const pasa=t=>{const b=t.closest(BOT);if(b)brillo(b);arranca(t.closest('.sale>summary,.tabs button'))};
-document.addEventListener('pointerover',e=>{if(e.pointerType=='touch'||!(e.target instanceof Element))return;const c=e.target.closest(BOT+',.sale>summary');if(c&&!c.contains(e.relatedTarget))pasa(e.target)});
+/* el camión y el carrito arrancan, salen por la derecha y vuelven a entrar; los demás íconos saltan */
+function arranca(c){const s=c?.querySelector('.ico');if(poco.matches||!s||s.getAnimations().length)return;
+ if(s.matches('.ico-camion,.ico-carro')){const x=s.closest('.chip')?30:14;s.animate({transform:['none','translateX(-3px)',`translateX(${x}px)`,`translateX(${-x}px)`,'none'],opacity:[1,1,0,0,1],offset:[0,.2,.55,.56,1]},{duration:750,easing:'ease-in-out'})}
+ else s.animate({transform:['none','translateY(-4px) rotate(-7deg)','none','translateY(-2px)','none']},{duration:480,easing:'ease-out'})}
+const pasa=t=>{const b=t.closest(BOT);if(b)brillo(b);arranca(t.closest('.sale>summary,.tabs button,.dato')||b)};
+document.addEventListener('pointerover',e=>{if(e.pointerType=='touch'||!(e.target instanceof Element))return;const c=e.target.closest(BOT+',.sale>summary,.dato');if(c&&!c.contains(e.relatedTarget))pasa(e.target)});
 let toque=null;
 document.addEventListener('pointerdown',e=>{if(!(e.target instanceof Element))return;const b=e.target.closest(BOT);if(e.pointerType=='touch')pasa(e.target);if(b&&!b.disabled&&!poco.matches)anim(b,{transform:['none','scale(.965)','none']},{duration:220,easing:'ease-out'})},{passive:true});
 document.addEventListener('click',e=>{if(!(e.target instanceof Element))return;const b=e.target.closest('button,a');toque=b?.getBoundingClientRect();
@@ -185,5 +191,38 @@ new MutationObserver(()=>{const n=+$('#n').textContent||0,sube=n>habia;habia=n;i
 }).observe($('#n'),{childList:true,characterData:true,subtree:true});
 /* cada tanto, el botón de comprar que está a la vista vuelve a brillar */
 setInterval(()=>{if(document.hidden||poco.matches||modo!='nueva')return;if($('#car').open){brillo($('#pagar'),900);return}
- const b=$$(SUMA).find(b=>{if(b.disabled||!b.offsetWidth)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});if(b&&!b.matches(':hover'))brillo(b,900)},5500);
+ const b=$$(SUMA).find(b=>{if(b.disabled||!b.offsetWidth)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});if(b&&!b.matches(':hover')){brillo(b,900);arranca(b)}},5500);
+})();
+
+/* ---- el carrito en todos los botones que agregan, y el color del botón de comprar para los íconos de envío ---- */
+(()=>{const AG='[data-hadd],[data-add],[data-lv],[data-promo]',DICE=/^\s*(agregar|sumar|llevar|quiero|l[oa]s? quiero|me l[oa]s? llevo|pedir est|las dos por)/i;
+/* si con el ícono el texto baja de renglón, se achican los costados, después el ícono y por último la letra */
+const PRO=['paddingInline','letterSpacing','fontSize'];
+function entra(b){const s=b.querySelector('.ico');if(!s||!b.offsetWidth)return;const lv=b.matches('[data-lv]'),limpia=()=>{PRO.forEach(k=>b.style[k]='');s.style.cssText=''};limpia();
+ const der=()=>{const r=b.getBoundingClientRect(),q=b.parentElement.getBoundingClientRect();return r.right-Math.min(innerWidth-8,q.right)};
+ s.style.cssText='display:none';const d0=Math.max(0,der()),h0=b.offsetHeight,w0=b.style.whiteSpace;b.style.whiteSpace='nowrap';const h1=b.offsetHeight;b.style.whiteSpace=w0;s.style.cssText='';
+ const c=getComputedStyle(b),p=Math.min(parseFloat(c.paddingLeft),parseFloat(c.paddingRight)),f=parseFloat(c.fontSize),aire=p>4?4:-1;
+ /* primero se busca un solo renglón; si no hay forma, los mismos renglones que tenía sin el ícono */
+ for(const h of new Set([h1,h0])){limpia();const mal=()=>b.offsetHeight>h+2||(lv&&b.scrollWidth>b.clientWidth)||der()>d0+1||s.getBoundingClientRect().left<b.getBoundingClientRect().left+aire;
+  if(!mal())return;
+  for(let q=p-3;q>=8&&mal();q-=3)b.style.paddingInline=q+'px';
+  if(mal())s.style.cssText='width:1.1em;height:1.1em;margin-right:.3em';
+  if(mal()&&parseFloat(c.letterSpacing)>.3)b.style.letterSpacing='.01em';
+  for(let q=f-.5;q>=Math.max(lv?12:12.5,f*.78)&&mal();q-=.5)b.style.fontSize=q+'px';
+  if(!mal())return}
+ if(lv){limpia();s.style.cssText='display:block;margin:0 auto 2px'}}
+const conIcono=()=>$$('button:has(>.ico-carro),.tabs button');
+function carros(){for(const b of $$('button.btn,button[data-hadd],button[data-add],button[data-lv],button[data-promo]')){
+  if(b.querySelector('.ico-carro')||/sin stock/i.test(b.textContent)||!(b.matches(AG)||DICE.test(b.textContent)))continue;b.insertAdjacentHTML('afterbegin',ico('carro'));entra(b)}
+ $$('.tabs button:not([data-ok])').forEach(b=>{if(b.offsetWidth){b.dataset.ok='';entra(b)}});
+ for(const c of [$('#ab'),$('#ver-c')])if(c&&!c.querySelector('.ico'))c.insertAdjacentHTML('afterbegin',ico('carro'));
+ const b=$$('.add .btn,.fija .btn').find(x=>x.offsetWidth)||$('#hero .btn')||$('.btn');if(!b||b.matches(':hover'))return;
+ const s=getComputedStyle(b),f=s.backgroundColor,g=/, 0\)$|transparent/.test(f)&&/gradient/.test(s.backgroundImage)&&!/url/.test(s.backgroundImage)?s.backgroundImage:'',z=document.documentElement.style;
+ if(g||!/, 0\)$|transparent/.test(f)){
+  /* si ese color casi no se distingue del fondo de la ficha, se dan vuelta */
+  const luz=c=>{const [r,v,a]=(c.match(/rgba?\([^)]*\)/)?.[0].match(/[\d.]+/g)||[255,255,255]).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*v+.0722*a};
+  let e=$('.sale'),c='';for(;e&&!c;e=e.parentElement){const x=getComputedStyle(e).backgroundColor;if(!/, 0\)$|transparent/.test(x))c=x}
+  const x=luz(g||f),y=luz(c||'rgb(255,255,255)'),igual=(Math.max(x,y)+.05)/(Math.min(x,y)+.05)<1.5;
+  z.setProperty('--ico-f',igual?s.color:g||f);z.setProperty('--ico-t',igual?(g?g.match(/rgba?\([^)]*\)/)[0]:f):s.color)}else{z.removeProperty('--ico-f');z.removeProperty('--ico-t')}}
+carros();const otra=()=>conIcono().forEach(entra);document.fonts?.ready.then(otra);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;otra()}});new MutationObserver(l=>{if(l.some(m=>[...m.addedNodes].some(n=>n.nodeName!='B-RILLO'&&n.nodeName!='B-LUZ')))carros()}).observe(document.body,{childList:true,subtree:true});
 })();
