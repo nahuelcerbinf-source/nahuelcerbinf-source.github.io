@@ -1,0 +1,15 @@
+TIENDA.contacto={h:'Hablemos',p:'Por el talle, el envío o para llevar varios pares.',datos:[['WhatsApp','+54 9 3446 35-8728'],['Dirección','Avenida del Valle 1261, Gualeguaychú.'],['Instagram','@alpargatasargoficial'],['Correo','consultas@alpargatasargentinas.com.ar']]};
+TIENDA.paginas={talles:{img:'pila',col:'#23395d',ac:'#f4d58d',h1:'Talles',p:'Lo que hoy se sabe de cada producto, y lo que hay que preguntar.',cta:['Consultar','#/contacto'],nota:['La duda que frena la compra','Hoy se puede comprar una alpargata sin elegir talle. Cargá los números y esta página los muestra.'],
+bloques:[{h:'Alpargatas',img:'c-crudo',p:['La tienda todavía no muestra los talles.','Antes de pagar, escribí por WhatsApp con el número que calzás y el color que querés.']},
+{h:'Bombacha de campo',lista:[['Talles','36, 38, 40, 42, 44, 46, 48, 50, 52 y 54'],['Colores','Azul, beige, negro, verde militar y jeans'],['Medidas','Falta cargarlas: cintura y largo por talle']]}]},
+almacen:{img:'c-verde',col:'#2f5d50',ac:'#f4d58d',h1:'Desde Gualeguaychú',p:'Alpargatas y ropa de campo.',cta:['Ver los productos','#/'],nota:['Quiénes son','Hoy la tienda no cuenta quiénes son. Acá falta tu historia, contada por vos.'],
+bloques:[{h:'Dónde encontrarlos',img:'pila',inv:1,p:['Avenida del Valle 1261, Gualeguaychú.','En Instagram son @alpargatasargoficial, con 21.000 seguidores.']},
+{h:'Cómo pedir',lista:[['1','Elegís el color, o el color y el talle de la bombacha.'],['2','Confirmás talle y envío por WhatsApp.'],['3','Pagás en la tienda.']]}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
+['Los colores se ven y se tocan','Lo primero que se ve es un producto sin foto.','Los cinco pares cuelgan en la pared y el que se toca baja al mostrador con su precio.','Quien llega desde Instagram elige color en la primera pantalla.','#/'],
+['Tu nombre, bien escrito','La tienda no tiene logo ni portada.','El nombre va como un cartel de almacén, con su trenza.','Se reconoce y se recuerda.','#/'],
+['Llevar varios pares','Cada color se agrega de a uno.','Se arma un atado con varios colores y se ve el total.','A $5.000 el par, es fácil llevar más de uno.','#/'],
+['La bombacha, ordenada','Aparece con una cámara gris y los talles sueltos.','Un cartel con los colores y una tabla de color y talle. Falta tu foto.','Se encuentra el talle de un vistazo.','#/p/bombacha'],
+['El talle de la alpargata','No se elige talle y no hay aviso.','Se avisa que hay que pedirlo por WhatsApp. Lo mejor es cargarlo en la tienda.','Sin talle, mucha gente no compra.','#/talles'],
+['Envío y pagos','Para el CP 1900 no aparece ningún costo de envío.','Queda dicho que se coordina. Conviene activar un medio de envío.','No saber cuánto sale el envío frena la compra.','#/p/alpargata'],
+['Para revisar','Las alpargatas figuran a $5.000.','Usé ese precio, tal cual está hoy.','Confirmá que esté actualizado antes de publicar.','#/p/alpargata']]};
