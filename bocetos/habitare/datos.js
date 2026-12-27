@@ -32,7 +32,7 @@ function plano(p,v,al,av,uid,ancho){
 <defs><pattern id="cua${uid}" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="cua"/></pattern><pattern id="ray${uid}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V11" class="ray"/></pattern></defs>
 <path class="muro" fill-rule="evenodd" d="M-12 -12H${W+12}V${L+12}H-12ZM0 0V${L}H${W}V0Z"/><rect fill="url(#cua${uid})" width="${W}" height="${L}"/>
 ${alf}<g class="sof ${lado<0?'mal':''}">${s}${t(x+sw/2,(p.forma=='curvo'?d*.48:Math.max(p.prof?d-p.prof:0,0)+(d-(p.prof?d-p.prof:0))/2)+fs*.36,sw+' x '+d,'med')}</g>
-${cot}${cota(0,-m*.62,W,-m*.62,mt(W))}${cota(bx0-m*.55,0,bx0-m*.55,L,mt(L))}${av?t(W/2,ry+rf-fs*.9,'alfombra '+rw+' x '+rf,'chico'):''}</svg>`}
+${cot}${cota(0,-m*.62,W,-m*.62,mt(W))}${cota(bx0-m*.55,0,bx0-m*.55,L,mt(L))}${av?t(W/2,ry+rf-fs*.9,(W/2-fs*4.7<fs*2.3?'':'alfombra ')+rw+' x '+rf,'chico'):''}</svg>`}
 function cabe(p,v,av){const lado=(H.W-v.w)/2,fondo=p.l||v.f,frente=H.L-fondo,out=[];let c='si';
  if(lado<0){c='no';out.push(`<b>No entra en esa pared:</b> le faltan ${-2*lado} cm.`)}
  else if(frente<0){c='no';out.push(`<b>No entra:</b> el ambiente es ${-frente} cm más corto.`)}
