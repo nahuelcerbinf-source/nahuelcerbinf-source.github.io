@@ -6,6 +6,7 @@ const TIENDA={
   "talles",
   "bandas",
   "productos",
+  "porque",
   "preguntas"
  ],
  "hoy": "el disco",
@@ -1388,6 +1389,7 @@ const irDisco=i=>{const n=TIENDA.batea.length;TIENDA.disco=(i+n)%n;document.quer
 const remeras=()=>TIENDA.productos.filter(p=>['nacional','afuera'].includes(p.cat)),conTalle=t=>remeras().filter(p=>p.v.some(v=>v.n==t));
 const perchero=()=>{const t=TIENDA.talle,l=conTalle(t);return `<p class="cu">${l.length==1?'Hay 1 remera':'Hay '+l.length+' remeras'} en ${t}. Mide ${TIENDA.medidas[t]}.</p><div class="per">${l.map(p=>`<a href="#/p/${p.id}"><img src="img/${p.img[0]}.webp" alt="Remera ${p.n}" loading="lazy"><b>${p.corta}</b><span>${p.n}</span></a>`).join('')}</div>`};
 TIENDA.secciones={
+porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span class="par"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></span><span class="tx"><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`,
 talles:()=>`<section class="tall"><div class="w"><h2>Decime tu talle</h2><div class="ts" role="group" aria-label="Talle">${['M','L','XL','XXL'].map(t=>`<button data-tl="${t}" aria-pressed="${t==TIENDA.talle}">${t}</button>`).join('')}</div><div id="pch" aria-live="polite">${perchero()}</div></div></section>`,
 bandas:()=>{const m={};TIENDA.productos.forEach(p=>{const b=p.corta;if(!/Con su|Trucker|Tacha/.test(b))(m[b]=m[b]||[]).push(p)});return `<section class="ban"><div class="w"><h2 class="sr">Elegí tu banda</h2><p>${Object.keys(m).sort((a,b)=>a.localeCompare(b)).map(b=>`<button data-banda="${b}">${b}${m[b].length>1?`<sup>${m[b].length}</sup>`:''}</button>`).join(' ')}</p><div id="bnd" aria-live="polite"></div></div></section>`}};
 TIENDA.enFicha=p=>['nacional','afuera'].includes(p.cat)?`<div class="tj"><b>Medidas, ancho por largo</b><table class="med">${Object.entries(TIENDA.medidas).map(([t,m])=>`<tr class="${p.v.some(v=>v.n==t)?'hay':''}"><th>${t}</th><td>${m}</td><td>${p.v.some(v=>v.n==t)?'Hay':'Agotado'}</td></tr>`).join('')}</table></div>`:'';
