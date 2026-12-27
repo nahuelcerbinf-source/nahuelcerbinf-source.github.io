@@ -9,7 +9,7 @@ cuidados:{img:F('hondo'),col:'#0f6673',ac:'#cdeee9',h1:'Para que duren',p:'Está
  {h:'Qué sí',img:F('bowlxxl'),p:['Se pueden usar en horno y microondas, con esos mismos cuidados.']}]},
 pedidos:{img:F('pinguino'),col:'#234a52',ac:'#f2e3c4',h1:'Con tu logo o tu idea',p:'Trabajos personalizados para empresas y souvenirs.',cta:['Consultar','#/contacto'],nota:['Una página que invita a pedir','Hoy se llama "Venta mayorista" y empieza diciendo que no son mayoristas.'],
  bloques:[{h:'Qué hacemos',img:F('blas'),p:['Regalos para empresas y recuerdos para un evento, con detalles hechos a mano.','No vendemos como mayoristas: cada pieza es artesanal.']},
- {h:'Cómo se pide',lista:[['1','Contanos qué necesitás y cuántas piezas, por WhatsApp.'],['2','Te respondemos con lo que se puede hacer.'],['Propuesta','Sumar acá los plazos, el mínimo y la seña.']]}]}}})();
+ {h:'Cómo se pide',lista:[['1','Contanos qué necesitás y cuántas piezas, por WhatsApp.'],['2','Te respondemos con lo que se puede hacer.'],['3','Los plazos, el mínimo y la seña se acuerdan al consultar.']]}]}}})();
 TIENDA.mejoras={intro:'Usé tus fotos, tus precios y tus medidas de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a quien llega desde Instagram.',puntos:[
 ['La portada dice quiénes son','Arranca con un carrusel de tazas, sin una frase sobre el taller.','Primero se lee quiénes son y dónde están, sobre un estante con piezas reales.','Quien llega por primera vez sabe que es cerámica de autor de Mar del Plata.','#/'],
 ['Se compra desde la portada','Hay que entrar a una ficha para agregar algo.','Se toca una pieza del estante, se elige el dibujo y va al carrito.','Menos pasos entre ver algo lindo y comprarlo.','#/'],

@@ -2,23 +2,14 @@ const TIENDA={
  "nombre": "La Proveeduría",
  "real": "https://laproveeduria.mitiendanube.com/",
  "hoy": "la taza Río",
- "transferencia": 5,
- "cantidad": [
-  [
-   4,
-   5
-  ],
-  [
-   6,
-   8
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
  "pagos": "Hasta 12 cuotas con tarjeta, como hoy en la tienda",
- "suCantidad": "Para regalar o armar el juego. Hoy la tienda no tiene este descuento: los números son de ejemplo.",
- "decidis": "El 5% por transferencia y el descuento por cantidad son ejemplos: hoy la tienda no los anuncia.",
+ "suCantidad": "",
+ "decidis": "La tienda no anuncia descuentos por transferencia ni por cantidad.",
  "sumar": {
   "id": "corazon",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "f058336",
@@ -615,18 +606,11 @@ const TIENDA={
      "n": "zorrito",
      "p": 16800,
      "i": "fi20211122-1"
-    },
-    {
-     "t": "Perro",
-     "n": "perro",
-     "p": 16800,
-     "i": "f20210308-13323"
     }
    ],
    "img": [
     "f20201222-13122",
-    "fi20211122-1",
-    "f20210308-13323"
+    "fi20211122-1"
    ],
    "d": "Con forma de animal y pintado a mano. Los colores pueden variar.",
    "trae": "Un tazón.",
@@ -735,7 +719,7 @@ const TIENDA={
     "f060617"
    ],
    "d": "Mate de cerámica con asa, pintado a mano o con calco vitrificable.",
-   "trae": "Un mate. Confirmar si la bombilla va incluida.",
+   "trae": "Un mate. La bombilla, a consultar.",
    "nota": "Falta cargar cuántos cc entran.",
    "def": 0,
    "ficha": [
@@ -836,13 +820,13 @@ const TIENDA={
     "f009048"
    ],
    "d": "Mate de cerámica pintado a mano o con técnica de marmolado.",
-   "trae": "Un mate. Confirmar si la bombilla va incluida.",
+   "trae": "Un mate. La bombilla, a consultar.",
    "nota": "Falta cargar la capacidad.",
    "def": 0
   },
   {
    "id": "pocillo",
-   "n": "Pocillo o mate",
+   "n": "Taza bombé",
    "col": "#1f5f8b",
    "ac": "#d8ecf7",
    "cat": "mates",
@@ -1404,7 +1388,8 @@ const TIENDA={
     ]
    ]
   }
- ]
+ ],
+ "sinlv": true
 };
 /* La Proveeduría: el estante de la portada y "¿qué servís?" con las piezas cortadas, a escala */
 TIENDA.estante=['chica','mate','rio','tayrona','pinguino'];TIENDA.sel=2;
@@ -1429,8 +1414,12 @@ TIENDA.corte=(p,liq)=>{const [b,h,ba,cc,forma,asa]=p.m,a=ba||b*(forma=='redonda'
  const fuera=vaso(b,a,top,bot),dentro=vaso(b-1,Math.max(a-1,2),top,bot-g),id='c'+p.id+(liq?liq.slice(1):'f');
  const oreja=asa?`<path d="M${cx+b*S/2-3} ${top+h*S*.2}c${3.4*S} -2 ${3*S} ${h*S*.62} ${-Math.abs(b-a)*S*.3} ${h*S*.5}" fill="none" stroke="#163a5c" stroke-width="7" stroke-linecap="round"/>`:'';
  return `<figure class="corte" style="--w:${W}"><svg viewBox="0 0 ${W*S} ${H*S}" role="img" aria-label="${p.n} cortada al medio: ${cm(b)} cm de boca y ${cm(h)} de alto">${oreja}<path d="${fuera}" fill="#163a5c"/><clipPath id="${id}"><path d="${dentro}"/></clipPath><path d="${dentro}" fill="#fffdf8"/><rect clip-path="url(#${id})" class="liq" x="0" y="${top+h*S*.2}" width="${W*S}" height="${h*S}" fill="${liq||'#9fd0d8'}"/><path d="M0 ${bot+4}H${W*S}" stroke="#8a5a2e" stroke-width="5"/></svg>
-<figcaption><b>${p.n}</b><span class="cc">${cc?cc+' cc':'La tienda no dice cuánto entra'}</span><span>${cm(b)} cm de boca, ${cm(h)} de alto</span></figcaption></figure>`};
+<figcaption><b>${p.n}</b><span class="cc">${cc?cc+' cc':'Capacidad a consultar'}</span><span>${cm(b)} cm de boca, ${cm(h)} de alto</span></figcaption></figure>`};
 TIENDA.sirve=[['Un café','#4a2a17',['blas','chica','pocillo']],['Café con leche','#b9844f',['conica','pipa','rio','tokio']],['Merienda grande','#7a4a2b',['lila','animalito','tayrona']],['Sopa o guiso','#d0862b',['tayrona','bowlmedio','cazuela']],['Ensalada','#77993f',['bowlchico','hondo','bowlxxl']]];
 TIENDA.capa=i=>{const [n,c,L]=TIENDA.sirve[i];return `<div id="capa"><h3>${n}</h3><div class="mesada">${L.map(id=>{const p=HP(id),k=ki(p);return `<a href="#/p/${p.id}" data-pre="${p.id},${k}">${TIENDA.corte(p,c)}<span class="et2">${im(p.v[k].i,'')}<b>${plata(p.v[k].p)}</b></span></a>`}).join('')}</div></div>`};
 TIENDA.extra=()=>`<section class="srv" id="servis"><div class="w"><h2>¿Qué vas a servir?</h2><p class="baj">Las piezas, cortadas al medio y todas a la misma escala, con las medidas de la tienda.</p><div class="servs">${TIENDA.sirve.map(([n,c],i)=>`<button data-capa="${i}" aria-pressed="${i==1}" aria-label="${n}" style="--l:${c}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(1)}</div></div></section>`;
 TIENDA.enFicha=p=>p.m?`<div class="tj dato enf"><b>El tamaño, dibujado</b>${TIENDA.corte(p)}</div>`:'';
+
+/* recuadro del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=TIENDA.orden.filter(x=>x!='preguntas').concat('porque','preguntas');
