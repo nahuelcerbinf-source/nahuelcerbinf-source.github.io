@@ -6,6 +6,7 @@ const TIENDA={
   "quien",
   "productos",
   "escapa",
+  "porque",
   "preguntas"
  ],
  "hoy": "el collar",
@@ -1334,3 +1335,4 @@ TIENDA.enFicha=p=>p.id=='cinto-auto'||p.id=='correa-lavanda'?'':`<div class="tj 
 TIENDA.secciones={
 quien:()=>`<section class="qui"><a href="#/" data-va="perro"><img src="img/arg2.webp" alt="Perro con su collar bordado"><b>Tengo perro</b></a><a href="#/" data-va="gato"><img src="img/gne.webp" alt="Gato negro con su collar bordado que dice Chimuelo"><b>Tengo gato</b></a></section>`,
 escapa:()=>`<section class="esa"><img src="img/mna2.webp" alt="Bóxer con un collar martingale" loading="lazy"><div><h2>¿Se saca el collar solo?</h2><p>Entonces necesita un martingale. Si tira, se ajusta suave y no se le escapa por la cabeza. Si afloja, queda cómodo.</p><p class="pq"><b>${plata(prod('mart-naranja').v[0].p)}</b> con nombre y teléfono bordados</p><a class="btn" href="#/" data-va="martingale">Ver los martingale</a></div></section>`};
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
