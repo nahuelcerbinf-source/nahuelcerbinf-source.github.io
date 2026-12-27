@@ -16,7 +16,7 @@ const TIENDA={
   ]
  ],
  "pagos": "3 cuotas sin interés con todas las tarjetas, como anuncia hoy la tienda",
- "suCantidad": "Hoy la tienda hace 5% menos en sus packs. Acá se ofrece también al llevar dos o tres iguales.",
+ "suCantidad": "El 5% menos de los packs, también al llevar dos o tres lámparas iguales.",
  "decidis": "El 20% por transferencia, las 3 cuotas y el retiro gratis son los que anunciás hoy. El 5% por llevar varias es el de tus packs.",
  "sumar": {
   "id": "roma",
@@ -156,7 +156,7 @@ const TIENDA={
     "p30"
    ],
    "d": "Una cúpula ancha con costillas de hierro a la vista. Da la luz hacia abajo, sobre la mesa.",
-   "trae": "La lámpara con porta foco. Confirmá si lleva cable y cadena.",
+   "trae": "La lámpara con porta foco. Consultá si lleva cable y cadena.",
    "nota": "La ficha no decía qué incluye. Ahora las medidas se ven dibujadas sobre una mesa.",
    "ficha": [
     [
@@ -173,11 +173,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Falta cargar la rosca"
+     "Consultar"
     ],
     [
      "Cable",
-     "Falta cargar el largo"
+     "Consultar"
     ]
    ]
   },
@@ -239,11 +239,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido, con cadena. Falta cargar el largo"
+     "Incluido, con cadena"
     ],
     [
      "Florón",
@@ -304,11 +304,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido. Falta cargar el largo"
+     "Incluido"
     ],
     [
      "Florón",
@@ -378,11 +378,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido, con cadena. Falta cargar el largo"
+     "Incluido, con cadena"
     ],
     [
      "Florón",
@@ -448,11 +448,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido. Falta cargar el largo"
+     "Incluido"
     ],
     [
      "Florón",
@@ -499,7 +499,7 @@ const TIENDA={
     "p1"
    ],
    "d": "Media esfera con dibujo de rombos: encendida, el dibujo aparece en el techo.",
-   "trae": "La pantalla. Confirmá si lleva cable y florón.",
+   "trae": "La pantalla. Consultá si lleva cable y florón.",
    "nota": "La foto encendida muestra lo mejor de la pieza. Va primera.",
    "ficha": [
     [
@@ -545,7 +545,7 @@ const TIENDA={
     "p3"
    ],
    "d": "Dos alas tejidas, livianas y bajas. Van bien donde se quiere ancho sin peso.",
-   "trae": "Las dos piezas. Confirmá qué herrajes van.",
+   "trae": "Las dos piezas. Consultá qué herrajes van.",
    "nota": "Los dos diámetros de cada opción se leen en el botón.",
    "ficha": [
     [
@@ -591,7 +591,7 @@ const TIENDA={
     "p5"
    ],
    "d": "Tres piezas superpuestas y giradas. Es una escultura que además alumbra.",
-   "trae": "Las tres piezas. Confirmá qué herrajes van.",
+   "trae": "Las tres piezas. Consultá qué herrajes van.",
    "nota": "Se entiende que el precio es por las tres.",
    "ficha": [
     [
@@ -631,7 +631,7 @@ const TIENDA={
     "p6"
    ],
    "d": "Tres aros tejidos en escalera. Pide techo alto o un rincón protagonista.",
-   "trae": "La lámpara completa. Confirmá qué herrajes van.",
+   "trae": "La lámpara completa. Consultá qué herrajes van.",
    "nota": "Las dos medidas, a la vista.",
    "ficha": [
     [
@@ -677,7 +677,7 @@ const TIENDA={
     "p23"
    ],
    "d": "Una sola lámpara larga que cubre toda la mesa, con dos o tres focos.",
-   "trae": "La lámpara. Confirmá cable y florón.",
+   "trae": "La lámpara. Consultá cable y florón.",
    "nota": "La cantidad de focos se ve al elegir el largo.",
    "ficha": [
     [
@@ -734,11 +734,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido. Falta cargar el largo"
+     "Incluido"
     ],
     [
      "Florón",
@@ -804,11 +804,11 @@ const TIENDA={
     ],
     [
      "Portalámparas",
-     "Incluido. Falta cargar la rosca"
+     "Incluido"
     ],
     [
      "Cable",
-     "Incluido, con cadena. Falta cargar el largo"
+     "Incluido, con cadena"
     ],
     [
      "Florón",
@@ -861,7 +861,7 @@ const TIENDA={
     "p17"
    ],
    "d": "La línea en malla metálica: pliegues livianos que se ven distintos desde cada lado.",
-   "trae": "La lámpara. Confirmá cable y florón.",
+   "trae": "La lámpara. Consultá cable y florón.",
    "nota": "Faltan material de cada color y medidas en la descripción.",
    "ficha": [
     [
@@ -999,7 +999,7 @@ const TIENDA={
     "p38"
    ],
    "d": "Un cilindro tejido que tira rayas de luz sobre la pared.",
-   "trae": "El velador. Confirmá cable, tecla y enchufe.",
+   "trae": "El velador. Consultá cable, tecla y enchufe.",
    "nota": "Falta cargar el alto y si lleva instalación eléctrica.",
    "ficha": [
     [
@@ -1042,7 +1042,7 @@ const TIENDA={
     ],
     [
      "Alto",
-     "Falta cargar"
+     "Consultar"
     ],
     [
      "Material",
@@ -1197,3 +1197,6 @@ TIENDA.enFicha=(p,k)=>{const D=parseInt(p.v[k].t);if(p.cat!='colgantes'||!(D>=30
 TIENDA.secciones={
 taller:()=>`<section class="tal" id="taller"><div class="w"><div class="tt"><h2>No la revendemos: la soldamos acá</h2><p>El armazón se arma y se suelda en el taller de Mendoza, y después se teje a mano. Por eso podés pedir el diámetro, el modelo y el tejido.</p><a class="btn" href="#/taller">Cómo se hace</a>${nota('Tu ventaja, arriba','Las fotos soldando están en tu portada, chicas y entre carteles. Ningún revendedor las puede mostrar.')}</div><figure>${im('taller1','Soldando el armazón de una cúpula')}<figcaption>1. Se suelda el armazón de hierro</figcaption></figure><figure>${im('taller2','Soldando la estructura de una pantalla')}<figcaption>2. Cada estructura, a mano</figcaption></figure></div></section>`,
 casas:()=>`<section class="casas" id="casas"><div class="w"><h2>Colgadas en casas de verdad</h2><p class="baj">Mensajes y fotos que mandan los clientes, como los publica hoy la tienda.</p><div class="cs">${['m1','m3','m4','m5','m6'].map(m=>im(m,'Mensaje y fotos de un cliente')).join('')}</div>${nota('Más grandes y juntas','Hoy se ven chicas al final. Acá faltan sumar tus reseñas de Google.')}</div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas')<0?TIENDA.orden.length:TIENDA.orden.indexOf('preguntas'),0,'porque');
