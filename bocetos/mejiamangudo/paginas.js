@@ -1,0 +1,10 @@
+TIENDA.paginas={
+medida:{img:'o097',col:'#14202b',ac:'#f1ece2',h1:'A la medida y en tu color',p:'La tienda hace apliques del color y la medida que necesites.',cta:['Ver el aplique','#/p/f097'],nota:['',''],
+ bloques:[{h:'Qué se puede pedir',lista:[['Apliques lisos','Medida y color a elección, en chapa, plástico o revoque.'],['Faroles de hierro','Negro satinado o el color que elijas, según sus fichas.'],['Faroles de piso','Negro o a elección. La parte eléctrica va aparte.']]},{h:'Qué mandar en el mensaje',img:'o106',p:['El código del farol, dónde va y una foto del lugar.','El plazo y el costo de envío no están publicados: se consultan.']}]},
+lampara:{img:'o102',col:'#14202b',ac:'#f1ece2',h1:'Antes de colocarlo',p:'Lo que dicen las fichas de la tienda, todo junto.',cta:['Prendé tu frente','#/'],nota:['',''],
+ bloques:[{h:'La lámpara',lista:[['E27','La rosca común. La llevan los faroles de pared y galería.'],['GU10','La llevan los apliques de caño cuadrado.'],['Incluida','Ninguna: se compra aparte.']]},{h:'Afuera',img:'o103',inv:1,p:['Los faroles de hierro van con pintura al horno en polvo, para la intemperie.','Las farolas de piso de varillas no vienen electrificadas.']}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy.',puntos:[
+['Los faroles prendidos en la portada','La portada da la bienvenida y muestra una foto de una puerta.','Una fachada de noche donde se prende cada farol, con su precio.','Se ve dónde va cada uno.','#/'],
+['La foto sin la ficha encima','La foto trae medidas y materiales escritos adentro, en letra chica.','La foto sola, grande, y los datos escritos al lado.','En el celular se lee.','#/p/f103'],
+['Nombres que se entienden','Cada farol se llama por su código.','Un nombre según lo que se ve, con el código al lado.','Se puede elegir y pedir sin confusiones.','#/'],
+['El pedido escrito','La tienda vende por WhatsApp y la ficha dice Agregar al carrito.','El carrito termina en el mensaje armado.','El cliente no tiene que copiar códigos.','#/']]};
