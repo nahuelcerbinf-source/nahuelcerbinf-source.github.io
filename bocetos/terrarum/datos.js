@@ -5,12 +5,12 @@ const TIENDA={
   "productos",
   "resenas",
   "franja",
-  "preguntas"
+  "porque","preguntas"
  ],
  "nombre": "Vinoteca Terrarum",
  "real": "https://vinotecaterrarum.mitiendanube.com/",
  "hoy": "el Zaha Cabernet Franc",
- "transferencia": 5,
+ "transferencia": 0,
  "cantidad": [
   [
    3,
@@ -23,7 +23,7 @@ const TIENDA={
  ],
  "pagos": "3 cuotas sin interés, como anuncia hoy la tienda. También tarjetas de crédito o efectivo",
  "suCantidad": "Propuesta para armar la caja: un descuento al llevar 3 o 6 botellas.",
- "decidis": "Si dar descuento por transferencia y por cantidad, y de cuánto. Los porcentajes son de ejemplo.",
+ "decidis": "Si dar descuento por cantidad, y de cuánto. Los porcentajes son de ejemplo.",
  "sumar": {
   "id": "uxmal",
   "off": 10
@@ -994,3 +994,4 @@ globalThis.document&&document.addEventListener('click',e=>{const t=e.target.clos
  if(d.cava){T.f=d.cava;T.sel=T.estante()[0].id;redibujar(`[data-cava="${d.cava}"]`)}
  else if(d.capa!=null)T.sel=T.productos[d.capa].id;
  else if(d.bot){e.stopImmediatePropagation();sumar(prod(d.bot),0,1)}},true);
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
