@@ -65,3 +65,5 @@ const TIENDA={hoy:'la caja degustación x12',
  {id:'fiestas',col:'#0f4f36',ac:'#ffd0c9',cat:'surtidas',n:'Caja de las fiestas x8',corta:'Surtida, en caja navideña',v:[{t:'',n:'8 alfajores',p:17000,i:'f01'}],def:0,img:['f01'],
   d:'Ocho alfajores surtidos en la caja ilustrada de las fiestas.',trae:'8 alfajores surtidos.',nota:'Navidad ya pasó. Se puede dejar hasta Reyes y después ocultarla con un clic.'}
  ]};
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['sabores','datos','extra','productos','resenas','franja','porque','preguntas'];
