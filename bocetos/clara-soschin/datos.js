@@ -2,11 +2,11 @@ const TIENDA={
  "nombre": "Clara Soschin",
  "real": "https://clarasoschin.mitiendanube.com/",
  "hoy": "Honjok",
- "transferencia": 5,
+ "transferencia": 0,
  "cantidad": [],
  "pagos": "Con tarjeta, hasta 12 cuotas con los recargos que muestra la tienda",
  "suCantidad": "",
- "decidis": "El descuento por transferencia es un ejemplo: hoy la tienda no anuncia ninguno.",
+ "decidis": "",
  "sumar": {
   "id": "laminas",
   "off": 10
@@ -44,8 +44,8 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "La tienda no muestra el costo de envío antes de comprar. Falta cargarlo.",
-  "cuando": "Falta cargar el plazo y cómo se embala cada obra: es lo que pregunta quien compra un cuadro.",
+  "aclara": "El costo del envío se confirma al comprar.",
+  "cuando": "El plazo y el embalaje de cada obra se consultan con Clara por WhatsApp.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -103,7 +103,7 @@ const TIENDA={
   ],
   [
    "¿Cómo puedo pagar?",
-   "Con tarjeta en hasta 12 cuotas, con los recargos que muestra la tienda, y con los otros medios de Tiendanube."
+   "Con tarjeta en hasta 12 cuotas, con recargo, y con los demás medios de pago que aparecen al comprar."
   ]
  ],
  "cats": [
@@ -1174,3 +1174,8 @@ document.querySelector('#vista').addEventListener('click',e=>{const t=e.target.c
 /* cada pintura es una sola: en el carrito no se puede llevar dos veces */
 const unica=()=>{let c=0;carro.forEach(b=>{if(b.q>1&&!prod(b.id).lamina){b.q=1;c=1}});if(c)pc()};
 for(const s of ['#vista','#av','#car'])document.querySelector(s).addEventListener('click',()=>setTimeout(unica,0),true);
+TIENDA.capt="27/12/2026";
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+{const o=TIENDA.orden||['datos','extra','productos','resenas','franja','preguntas'],i=o.indexOf('preguntas');TIENDA.orden=[...o.slice(0,i),'porque',...o.slice(i)]}
+TIENDA.sinlv=true;
