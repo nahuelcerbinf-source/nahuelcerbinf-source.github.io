@@ -23,10 +23,10 @@ const TIENDA={
  "decidis": "Los descuentos salen de tu página \"Quiénes somos\", donde están escritos adentro de una imagen. El 8% de 6 unidades es un ejemplo.",
  "sumar": {
   "id": "florero-iman",
-  "off": 10
+  "off": 0
  },
  "hero": {
-  "img": "i88",
+  "img": "i37",
   "h1": "Una mesa con mucho color",
   "p": "Cerámica modelada y pintada a mano por dos hermanas, en Alta Gracia. Empezá por el pingüino.",
   "cta": "Agregar el pingüino de",
@@ -250,11 +250,11 @@ const TIENDA={
    "op": "Dibujo",
    "v": [
     {
-     "t": "Cuadros",
-     "n": "cuadros",
+     "t": "Rayas amarillas",
+     "n": "rayas amarillas",
      "p": 50700,
-     "i": "i88",
-     "g": "cuadros"
+     "i": "i37",
+     "g": "rayas"
     },
     {
      "t": "Hojas",
@@ -262,26 +262,16 @@ const TIENDA={
      "p": 50700,
      "i": "i89",
      "g": "hojas"
-    },
-    {
-     "t": "Rayas amarillas",
-     "n": "rayas amarillas",
-     "p": 50700,
-     "i": "i37",
-     "g": "rayas"
     }
    ],
    "def": 0,
    "img": [
-    "i88",
-    "i88b",
-    "i88c",
-    "i89",
-    "i37"
+    "i37",
+    "i89"
    ],
    "d": "La jarra de vino de las casas de antes, modelada y pintada a mano. Entra una botella entera.",
    "trae": "Un pingüino de 750 cc.",
-   "nota": "Hoy son tres fichas con el mismo nombre. Acá es una sola y se elige el dibujo. En la tienda figura una pieza de cada uno.",
+   "nota": "Hoy cada dibujo es una ficha aparte con el mismo nombre. Acá es una sola y se elige el dibujo.",
    "ficha": [
     [
      "Capacidad",
@@ -576,7 +566,7 @@ const TIENDA={
     "i39"
    ],
    "d": "Luz cálida y una base que se luce también apagada.",
-   "trae": "Un velador. Confirmá si la lámpara va incluida.",
+   "trae": "Un velador. Consultá si la lámpara va incluida.",
    "nota": "Las medidas estaban en la descripción. Acá se ven al lado del precio.",
    "ficha": [
     [
@@ -1389,8 +1379,8 @@ TIENDA.pinta=(k,W=1200,H=260)=>{
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round">${o}</svg>`};
 /* La portada es una mesa puesta: se toca un dibujo pintado y toda la mesa cambia; se toca una pieza y pasa al medio */
 TIENDA.portada='mesa';TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
-TIENDA.mesas={rayas:['i37','i91','i2','i80','i17'],cuadros:['i88','i59','i82','i74','i93'],petalos:['i92','i0','i40','i65','i67'],hojas:['i89','i7','i95','i66','i9'],flores:['i87','i56','i62','i57','i69'],ondas:['i78','i90','i42','i16','i94']};
-TIENDA.dib=1;TIENDA.foco=0;
+TIENDA.mesas={rayas:['i37','i91','i2','i80','i17'],cuadros:['i35','i59','i82','i74','i93'],petalos:['i92','i0','i40','i65','i67'],hojas:['i89','i7','i95','i66','i9'],flores:['i87','i56','i62','i57','i69'],ondas:['i78','i90','i42','i16','i94']};
+TIENDA.dib=0;TIENDA.foco=0;
 TIENDA.capa=(i,f=0,volteo=true)=>{TIENDA.dib=i;TIENDA.foco=f;const [k,n]=TIENDA.dibujos[i];
  const L=TIENDA.mesas[k].map(f=>{for(const p of TIENDA.productos){const j=p.v.findIndex(v=>v.i==f);if(j>=0)return [p,j]}});
  const orden=[f,...L.map((_,j)=>j).filter(j=>j!=f)],[p,j]=L[f],v=p.v[j];
@@ -1402,3 +1392,7 @@ TIENDA.portadaHtml=()=>`<div class="tit"><h1>Una mesa con mucho color</h1><p>Toc
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pieza],[data-mesa]');if(!t)return;e.stopPropagation();
  if(t.dataset.pieza){const [id,k]=t.dataset.pieza.split(',');sumar(prod(id),+k,1)}
  else{$('#zc').innerHTML=TIENDA.capa(TIENDA.dib,+t.dataset.mesa,false);$('.mesa .z0').focus({preventScroll:true})}},true);
+
+/* recuadro del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=TIENDA.orden.filter(x=>x!='preguntas').concat('porque','preguntas');

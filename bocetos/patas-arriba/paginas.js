@@ -4,7 +4,7 @@ TIENDA.paginas={historia:{img:'manu',col:'#373856',ac:'#ffd15c',h1:'Somos Manu y
  {h:'Aprendimos haciendo',img:'agus',p:['Empezaron solas, probando y equivocándose, y así siguen mejorando cada pieza.','Lo que más hacen es vajilla, con la idea de llenar de color el Valle de Paravachasca.']},
  {frase:'Cada dibujo es único, porque se pinta a mano.'},
  {h:'Para usar todos los días',img:'i92',inv:1,p:['Las piezas van al microondas y al lavavajillas.','Lo que no resisten es el fuego directo ni el horno.']},
- {h:'También hay taller',lista:[['Clases','Dan clases en el taller, y las reseñas de Google hablan muy bien de ellas.'],['Propuesta','Sumar acá los días, los horarios y el valor de las clases.']]}]},
+ {h:'También hay taller',lista:[['Clases','Dan clases en el taller, y las reseñas de Google hablan muy bien de ellas.'],['Días y valor','Se consultan por WhatsApp.']]}]},
 club:{img:'i46',col:'#556b1c',ac:'#fff0b0',h1:'Club de Cerámica',p:'Una pieza y un regalito en tu casa, todos los meses.',cta:['Escribirles','#/contacto'],nota:['Los planes, a la vista','Hoy los precios están en el medio de un texto largo. Acá se comparan de un vistazo.'],
  bloques:[
  {h:'Elegí tu plan',lista:[['Básica','$15.000 por mes'],['Especial','$20.000 por mes'],['Premium','$25.000 por mes'],['Full Premium','$30.000 por mes']]},
