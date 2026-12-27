@@ -760,15 +760,40 @@ const TIENDA={
   }
  ]
 };
-/* La copa que se sirve sola: se elige un gin y la copa se llena con su color */
+/* La barra de noche: se toca una botella y se sirve la copa de ese gin, con lo que dice de él la tienda */
 TIENDA.tragos=[
- {id:'frutos-del-bosque',n:'Frutos del bosque',c:'#8c1f2f',a:'#ffd0c2',l:'#ff8d86',l2:'#d8283f',g:'frutos',q:'Frutado y dulce',con:'Con tónica y unos frutos rojos.'},
- {id:'clasico',n:'Clásico',c:'#1d4b3c',a:'#ffd98a',l:'#e9f3e4',l2:'#c9e2cf',g:'limon',q:'Seco, especiado y cítrico',con:'Con tónica y una rodaja de limón.'},
- {id:'floral',n:'Floral',c:'#46307c',a:'#e6d2ff',l:'#c9b2ff',l2:'#7a57d6',g:'naranja',q:'Fresco, con notas de flores',con:'Solo con tónica, o con un cítrico.'},
- {id:'pomelo-y-romero',n:'Pomelo y romero',c:'#b23a20',a:'#ffe3a8',l:'#ffe1cf',l2:'#ffab8c',g:'pomelo',q:'Fresco y especiado',con:'Con tónica, pomelo y una ramita de romero.'}];
-{const rod=(x,y,c,p)=>`<g transform="translate(${x} ${y})"><circle r="29" fill="${c}"/><circle r="24" fill="#fff8e8"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 0 L-7.6 -19 A21 21 0 0 1 7.6 -19Z" fill="${p}" transform="rotate(${i*45})"/>`).join('')}</g>`,
- baya=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}"/><circle cx="${x-3}" cy="${y-3}" r="2.6" fill="#fff" opacity=".6"/>`,
- G={limon:rod(168,120,'#e8c81f','#f7e463'),naranja:rod(168,120,'#ee8a1d','#ffb24a'),pomelo:rod(166,122,'#ef8a4e','#f4604f')+'<g transform="translate(92 62) rotate(-24)" stroke="#3d6b34" stroke-width="4" stroke-linecap="round"><path d="M0 0V92"/>'+[8,20,32,44,56].map(y=>`<path d="M0 ${y+8}l-13-9M0 ${y+8}l13-9"/>`).join('')+'</g>',frutos:baya(92,118,'#5b1232')+baya(114,112,'#c81f35')+baya(136,120,'#3b1a56')+baya(156,113,'#c81f35')};
-TIENDA.copa=t=>`<svg class="copa" viewBox="0 0 240 340" role="img" aria-label="Copa servida con gin ${t.n.toLowerCase()}"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.l}"/><stop offset="1" stop-color="${t.l2}"/></linearGradient><clipPath id="cz"><path d="M42 40C28 118 46 196 120 200C194 196 212 118 198 40Z"/></clipPath></defs><g clip-path="url(#cz)"><path d="M28 40H212V204H28Z" fill="#fff" opacity=".16"/><g class="sube"><path d="M20 106Q70 98 120 106T220 106V210H20Z" fill="url(#lq)"/>${[[78,128,-14],[112,142,18],[150,152,-8],[98,166,10]].map(([x,y,r])=>`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="7" fill="#fff" opacity=".34" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" transform="rotate(${r} ${x} ${y})"/>`).join('')}${[[70,180,0],[104,188,.7],[138,184,1.3],[166,170,.4],[122,192,1.8]].map(([x,y,d])=>`<circle class="bur" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}${G[t.g]}</g></g><path d="M42 40C28 118 46 196 120 200C194 196 212 118 198 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M42 40H198" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M120 200V304M74 312Q120 296 166 312" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`}
-TIENDA.capa=i=>{const x=TIENDA.tragos[i],p=prod(x.id);return `<div id="capa" style="--c:${x.c};--a:${x.a}">${TIENDA.copa(x)}<div class="ct2"><h3>${x.n}</h3><p class="huele">${x.q}</p><p>${x.con} ${EJ('Propuesta')}</p><ul>${p.v.map((v,k)=>`<li><a href="#/p/${p.id}" data-pre="${p.id},${k}"><span>${v.n}</span><b>${plata(v.p)}</b></a></li>`).join('')}</ul></div></div>`};
-TIENDA.extra=()=>`<section class="trago"><div class="w"><h2>¿Cuál te servís?</h2><div class="gs" role="group" aria-label="Variedades">${TIENDA.tragos.map((x,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${x.n}" style="--c:${x.c};--l:${x.l2}">${x.n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+ {id:'clasico',n:'Clásico',c:'#f0e3b8',l:'#eef6ee',l2:'#b9d8cc',o:.62,g:'limon',q:'Especiado y cítrico',t:'Va bien con casi cualquier fruta o especia.',m:'Oro 2023. Gran Oro 2024 y 2025.'},
+ {id:'frutos-del-bosque',n:'Frutos del bosque',c:'#ff9d94',l:'#f4606a',l2:'#9c1430',o:.93,g:'frutos',q:'Más dulce y perfumado',t:'Macerado con frutos del bosque.',m:'Oro 2024 y 2025.'},
+ {id:'floral',n:'Floral',c:'#cdb6ff',l:'#a58cf0',l2:'#3f2a8c',o:.93,g:'flores',q:'Fresco, con notas de flores',t:'Rico solo con tónica, o con algún cítrico.'},
+ {id:'pomelo-y-romero',n:'Pomelo y romero',c:'#ffb596',l:'#fbf1ea',l2:'#f0c3ac',o:.66,g:'pomelo',q:'Fresco y especiado',t:'Se presta para combinar con frutas o especias.'}];
+TIENDA.gin=1;
+{const T=TIENDA,
+ gajo=(c,p)=>`<circle r="24" fill="${c}"/><circle r="20" fill="#fff6e0"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 0L-6.3-16.4A17.6 17.6 0 0 1 6.3-16.4Z" fill="${p}" transform="rotate(${i*45})"/>`).join('')}`,
+ mora=c=>[[0,-9],[-7,-3],[7,-3],[0,1],[-6,8],[6,8],[0,11]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.6" fill="${c}" stroke="#2a0715" stroke-width=".7"/><circle cx="${x-1.6}" cy="${y-1.8}" r="1.4" fill="#fff" opacity=".55"/>`).join(''),
+ baya=c=>`<circle r="11" fill="${c}"/><circle cx="-3.5" cy="-4" r="3" fill="#fff" opacity=".5"/><path d="M-3 7l3-3 3 3" fill="none" stroke="#1c0a2a" stroke-width="1.5"/>`,
+ flor=(c,m)=>[0,72,144,216,288].map(a=>`<path d="M0 0C-13-7-12-22 0-21C12-22 13-7 0 0Z" fill="${c}" transform="rotate(${a})"/>`).join('')+`<circle r="4.6" fill="${m}"/>`,
+ romero=`<g stroke="#3f7a3a" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M0 44Q4 0 0-50"/>${[-42,-30,-18,-6,6,18,30].map(y=>`<path d="M1 ${y+9}q-9-3-13-13M1 ${y+9}q9-3 13-13"/>`).join('')}</g>`,
+ G={limon:[[92,126,-10,gajo('#e6c31c','#f8e25c')],[164,140,20,gajo('#e6c31c','#f8e25c')],[132,172,45,gajo('#e6c31c','#f8e25c')]],
+  frutos:[[86,122,0,mora('#4a1038')],[124,132,15,baya('#d81f3c')],[170,120,-10,mora('#b3123a')],[152,158,0,baya('#3a2168')],[96,166,20,mora('#c21b41')],[186,153,0,baya('#e0304a')]],
+  flores:[[90,122,8,flor('#c46bd6','#ffe27a')],[136,146,30,flor('#ffd34f','#c65a1e')],[174,118,-14,flor('#f2604f','#ffe9a6')],[104,174,40,flor('#f79ac4','#ffe27a')],[170,170,5,flor('#c46bd6','#fff')]],
+  pomelo:[[96,132,-12,gajo('#ee8350','#f25f55')],[166,158,25,gajo('#ee8350','#f25f55')],[146,108,32,romero],[112,176,-55,`<g transform="scale(.62)">${romero}</g>`]]};
+ T.copa=x=>`<div class="vaso"><svg viewBox="0 0 260 360" role="img" aria-label="Copa servida con gin ${x.n.toLowerCase()}"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${x.l}"/><stop offset="1" stop-color="${x.l2}"/></linearGradient><clipPath id="cz"><path d="M58 40C30 92 28 170 70 205C96 228 164 228 190 205C232 170 230 92 202 40Z"/></clipPath></defs>
+<ellipse cx="130" cy="338" rx="104" ry="17" fill="#000" opacity=".35"/><ellipse cx="130" cy="330" rx="62" ry="10" fill="#ffffff1c" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/><path d="M130 222V326" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/><path d="M130 232V318" stroke="#fff" stroke-width="2" opacity=".8"/>
+<g clip-path="url(#cz)"><rect x="20" y="30" width="220" height="200" fill="#fff" opacity=".07"/><g class="sube"><path d="M20 100H240V232H20Z" fill="url(#lq)" opacity="${x.o}"/><ellipse cx="130" cy="100" rx="88" ry="7" fill="#fff" opacity=".42"/></g>
+<g class="hielo">${[[88,152,-16],[142,128,18],[160,184,-8],[108,194,12]].map(([a,b,r])=>`<rect x="${a-20}" y="${b-20}" width="40" height="40" rx="9" fill="#fff" opacity=".2" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" transform="rotate(${r} ${a} ${b})"/>`).join('')}</g></g>
+<path class="chorro" d="M128-30V104" stroke="${x.l}" stroke-width="9" stroke-linecap="round"/>
+${G[x.g].map(([a,b,r,d],i)=>`<g transform="translate(${a} ${b})"><g class="cae" style="animation-delay:${.55+i*.12}s"><g transform="rotate(${r})">${d}</g></g></g>`).join('')}
+<path d="M58 40C30 92 28 170 70 205C96 228 164 228 190 205C232 170 230 92 202 40" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><ellipse cx="130" cy="40" rx="72" ry="8" fill="none" stroke="#fff" stroke-width="2.2" opacity=".8"/><path d="M60 70C46 110 48 152 70 180" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/></svg><img class="ave" src="img/ave.webp" alt=""></div>`;
+ T.capa=(i,quieto)=>{T.gin=i;const x=T.tragos[i],p=prod(x.id),k=ki(p),v=p.v[k];return `<div id="capa" class="${quieto?'quieto':''}" style="--g:${x.c}">${T.copa(x)}
+<div class="que"><h3>${x.n}</h3><p class="huele">${x.q}</p><p class="trago">${x.t}</p>${x.m?`<p class="med">${x.m}</p>`:''}<p class="precio">${plata(v.p)}</p></div>
+<div class="compra"><div class="tam" role="group" aria-label="Tamaño">${p.v.map((t,j)=>`<button data-tam="${j}" aria-pressed="${j==k}">${t.t}</button>`).join('')}</div><button class="btn" data-hadd data-gin="${p.id}">Agregar al carrito</button><p class="may"><a href="#/p/${p.id}" data-pre="${p.id},${k}">Ver la ficha</a><span>Solo mayores de 18</span></p></div></div>`};
+ T.portadaHtml=()=>`<div class="noche"><div class="tit"><h1>El gin de Alta Gracia, con medalla de oro</h1><p>Tocá una botella y se sirve tu copa.</p></div>
+<div class="estante" role="group" aria-label="Elegí tu gin">${T.tragos.map((x,i)=>`<button data-capa="${i}" aria-pressed="${i==T.gin}" aria-label="${x.n}" style="--g:${x.c}"><img src="img/bo-${x.id}.webp" alt=""><span>${x.n}</span></button>`).join('')}</div>
+<div id="zc" aria-live="polite">${T.capa(T.gin,pausaCopa)}</div></div>`;
+ let pausaCopa=false;
+ /* corre antes que el motor: el botón agrega el gin que está servido, no siempre el primero */
+ document.addEventListener('click',e=>{const b=e.target.closest('#hero [data-gin],#hero [data-tam]');if(!b)return;e.stopPropagation();const x=T.tragos[T.gin],p=prod(x.id);
+  if(b.dataset.gin)sumar(p,ki(p),1);else{sel[x.id]=+b.dataset.tam;$('#zc').innerHTML=T.capa(T.gin,true);$(`[data-tam="${b.dataset.tam}"]`).focus({preventScroll:true})}},true);}
+TIENDA.orden=['datos','productos','franja','preguntas'];
+TIENDA.grilla='estantes';
+TIENDA.ficha='clara';
