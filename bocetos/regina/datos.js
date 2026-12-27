@@ -25,7 +25,7 @@ const TIENDA={
    15
   ]
  ],
- "pagos": "15% menos en efectivo al retirar, como hoy en tu tienda",
+ "pagos": "15% menos en efectivo al retirar, como hoy en la tienda",
  "suCantidad": "El envío cuesta lo mismo por uno que por diez. Aprovechalo.",
  "decidis": "Los descuentos por cantidad y transferencia son ejemplos. Se cargan los tuyos o se sacan.",
  "sumar": {
@@ -50,7 +50,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Precios de tu tienda con los códigos 1900 y 5000. Gratis desde $150.000, como hoy.",
+  "aclara": "Precios de la tienda para los códigos 1900 y 5000. Gratis desde $150.000, como hoy.",
   "cuando": "Los pedidos salen a los 5 días hábiles.",
   "cps": [
    {
@@ -1202,3 +1202,6 @@ document.addEventListener('pointermove',e=>{if(!ag)return;TIENDA.giro=[Math.max(
 if(!quieto){let t0=0;const paso=t=>{if(!ag&&!toco&&document.querySelector('.cub')){TIENDA.giro[1]=-30+Math.sin(t/2600)*22;gira()}requestAnimationFrame(paso)};requestAnimationFrame(paso)}
 document.addEventListener('input',e=>{const i=e.target.dataset.rg;if(i===undefined)return;TIENDA.cj[i]=+e.target.value;document.querySelector('#rv'+i).textContent=e.target.value+' cm';document.querySelector('#res').innerHTML=resCta()});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if((b=q('[data-pap]'))){TIENDA.pap=+b.dataset.pap;pintaPap()}else if((b=q('[data-llevar]')))sumar(prod(b.dataset.llevar),0,1);else if((b=q('[data-cta]')))sumar(papAct(),0,+b.dataset.cta);else if(q('[data-trio]'))['casa-de-te','taza-te','lata-te'].forEach(i=>sumar(prod(i),0,1))});
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['cuenta','productos','coleccion','autora','porque','preguntas'];
