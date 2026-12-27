@@ -15,8 +15,8 @@ const TIENDA={
    8
   ]
  ],
- "pagos": "3 cuotas sin interés, como anuncia hoy la tienda",
- "suCantidad": "Hoy la tienda no anuncia descuentos por cantidad. Es una propuesta para quien arma dos ambientes.",
+ "pagos": "3 cuotas sin interés con tarjeta",
+ "suCantidad": "Para quien arma dos ambientes.",
  "decidis": "El 10% por transferencia y las 3 cuotas son los de tu tienda. Los descuentos por cantidad son un ejemplo.",
  "sumar": {
   "id": "contenedor",
@@ -37,7 +37,7 @@ const TIENDA={
   ]
  },
  "envio": {
-  "aclara": "Hoy la tienda no muestra costo de envío: te mandan el link de pago y envío por mail.",
+  "aclara": "El costo del envío se confirma por mail, junto con el link de pago.",
   "cuando": "Hay productos en stock y otros por pedido, con 15 días de demora.",
   "cps": [
    {
@@ -1176,3 +1176,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mueble]');
 /* Cómo se hace: solo lo que cuenta la tienda */
 TIENDA.secciones={como:()=>`<section class="hecho"><div class="w"><h2>Cómo se hacen</h2><a class="lk" href="#/historia">Conocé a Sol y Fer</a><ol>${[['p0','Hilo de algodón','Usan hilos 100% algodón.'],['p2','En el telar','Sol y Fer hace 12 años que hacen alfombras, hoy con un equipo de más de 10 personas.'],['p14','Terminadas a mano','Por eso cada una puede variar 3 o 4 cm y un poco el tono.']].map(([i,t,x])=>`<li>${im(i,t)}<h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>`};
 
+TIENDA.capt="27/12/2026";
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+{const o=TIENDA.orden||['datos','extra','productos','resenas','franja','preguntas'],i=o.indexOf('preguntas');TIENDA.orden=[...o.slice(0,i),'porque',...o.slice(i)]}
