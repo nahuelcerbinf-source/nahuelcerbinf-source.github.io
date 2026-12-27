@@ -27,7 +27,7 @@ const TIENDA={
   "extra",
   "productos",
   "resenas",
-  "preguntas"
+  "porque","preguntas"
  ],
  "hero": {
   "img": "clasico",
@@ -798,3 +798,4 @@ TIENDA.regalos=[['Un detalle','dec','Una pieza sola, en su caja.',[['decanter',0
 TIENDA.capa=i=>{const [n,f,t,L]=TIENDA.regalos[i];return `<div id="capa"><div class="vit">${im(f,n)}</div><div class="txr"><h3>${n}</h3><p>${t}</p><ul>${L.map(([id,k])=>{const p=prod(id),v=p.v[k];return `<li><a href="#/p/${id}" data-pre="${id},${k}"><span>${p.n}${v.n?`<small>${v.n}</small>`:''}</span><b>${plata(v.p)}</b></a></li>`}).join('')}</ul></div></div>`};
 TIENDA.extra=()=>`<section class="rg-s" id="regalo"><div class="w"><h2>¿Es para regalar?</h2><p class="baj">Todo sale en estuche y con certificado de pieza original.</p><div class="rg-t">${TIENDA.regalos.map((r,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${r[0]}">${r[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.contacto={h:'Contacto',p:'Para elegir un regalo, coordinar una visita o hacer un pedido.',datos:[['WhatsApp','11 4023-3433'],['Teléfono','11 4966-0085'],['Local','Laprida 1195, piso 1, oficina 10, Recoleta. Con cita previa.'],['Instagram','@originaldanielwolf']]};
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
