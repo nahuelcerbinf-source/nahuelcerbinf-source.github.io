@@ -1,0 +1,18 @@
+TIENDA.paginas={historia:{img:'7_1',col:'#5a2431',ac:'#f3dcd8',h1:'Un showroom en Trelew',p:'Zapatos, carteras y accesorios de cuero, de diseño argentino, elegidos uno por uno.',cta:['Ver los pares','#/'],nota:['Su historia, contada corta','Hoy "Quiénes somos" es un bloque largo sin una sola foto. Acá se lee en un minuto.'],
+ bloques:[
+ {h:'Cómo empezó',img:'4_0',p:['Hace casi una década, su dueña pasaba un momento de esos que te hacen preguntarte qué querés de verdad.','De ahí salió animarse a un rubro nuevo, con su gusto por la moda, el color y los zapatos.','Las primeras clientas fueron amigas y conocidas. Después hizo el resto el boca en boca.']},
+ {frase:'Ediciones limitadas, que no se repiten.'},
+ {h:'Qué vas a encontrar',img:'2_2',inv:1,p:['Cuero de muy buena calidad, trabajado a mano.','Marcas de diseño argentino, como distribuidora autorizada.','Alguien que te asesora, en el showroom o por WhatsApp.']}]},
+comprar:{img:'5_1',col:'#5a2431',ac:'#f3dcd8',h1:'Cómo comprar',p:'Desde tu casa con asesoramiento, o en el showroom con cita.',cta:['Escribir','#/contacto'],nota:['Todo junto','Cómo comprar, preguntas, envíos y cambios están hoy en tres páginas largas. Acá son cuatro pasos.'],
+ bloques:[
+ {h:'Cuatro pasos',lista:[['1','Elegí el par y tu número. Si dudás, preguntá por WhatsApp.'],['2','Agregalo al carrito y finalizá la compra.'],['3','Pagá con tarjeta en 3 cuotas sin interés, o en efectivo.'],['4','Se despacha dentro de las 72 horas de acreditado el pago.']]},
+ {h:'Cambios',img:'9_0',p:['Tenés 30 días, en el showroom o por correo a coordinar.','Sin uso, con las etiquetas y la caja en buen estado.','Si llegó con una falla, avisá dentro de las 72 horas.']},
+ {h:'Retiro',img:'95_0',inv:1,p:['En el showroom de Trelew. Hoy la tienda ofrece los sábados de 11 a 14.','Para otro horario, coordinalo por WhatsApp.']}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia y por qué ayuda a vender.',puntos:[
+['Se compra desde la portada','La portada es un carrusel con el logo y fotos de ambiente. No hay un par ni un precio.','La clienta elige el día, se abre la caja y tiene el par, el precio, los talles y el botón.','Quien llega desde Instagram ve un zapato enseguida.','#/'],
+['Se lee','El menú es blanco sobre rosa claro y las cuotas van en rosa sobre rosa. Casi no se ven.','Tu rosa queda de fondo y la letra va en color vino.','Lo que no se lee, no convence.','#/'],
+['El cartel de la cuarentena','Cada producto avisa que las entregas pueden demorarse por la cuarentena.','Lo saqué y quedó el plazo de despacho que publicás.','Un aviso viejo hace pensar que la tienda está abandonada. Sacarlo es gratis y se puede hacer hoy.','#/p/vals'],
+['Buscar por día','Las categorías son Clasic, Urban, Night y Bridal.','Me caso, fiesta de noche, la oficina y todos los días.','Se busca un zapato pensando en la ocasión.','#/'],
+['Talles a la vista','El talle está en una lista que arranca en 35, esté o no.','Los talles son botones y el agotado queda marcado.','Nadie se ilusiona con un número que no está.','#/p/sevillana'],
+['Fichas que se entienden','La descripción va en mayúsculas y cortada en renglones de tres palabras.','Una frase clara y los datos en una tabla: taco, cuero y color.','Un par de $270.000 necesita más que una etiqueta.','#/p/vals'],
+['Para revisar','El envío a domicilio figura como "Gratis", y la página de envíos dice que el costo depende del destino. Hay productos repetidos con el mismo nombre, como Mocasin Noha o Bolso Echo.','Lo dejé como "A definir" hasta que me confirmes. Las repetidas conviene juntarlas en una ficha con colores.','Un envío gratis que después se cobra cuesta una venta.','#/p/bouquete']]};
