@@ -20,7 +20,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['La portada vende','Un carrusel angosto de fotos, sin precio ni botón.','Foto a lo ancho, la caja de domos, cuántos trae, su precio y el botón.','Quien llega desde Instagram puede comprar sin buscar.','#/'],
 ['Descripciones','Los domos son una lista con guiones y fichas como Cericette o el alfajor Dubai no dicen nada.','Cada producto cuenta qué es, qué trae y qué falta confirmar.','Nadie compra un bombón sin saber de qué es.','#/p/dubai'],
 ['Elegir el chocolate y el sabor','Las opciones están escritas en el texto y no se pueden elegir.','Son botones: chocolate, sabor, relleno o cantidad.','El pedido llega completo y sin ida y vuelta por mensaje.','#/p/especiales'],
-['¿Cuánto cacao te gusta?','Para saber qué viene en 70% hay que abrir ficha por ficha.','Se toca un cuadrado de la tableta y aparece lo que hay.','Se elige por gusto, que es como se compra chocolate.','#/'],
+['Los nueve rellenos','La lista de sabores es un renglón con guiones dentro de la ficha.','Se toca un domo, se abre y se ve el relleno con su nombre.','Se antoja antes de leer, y la caja se agrega ahí mismo.','#/'],
 ['Una sola caja de domos','Cuatro productos separados para la misma caja.','Una ficha con 5, 9, 20 o 25.','Con los precios juntos es fácil animarse a la más grande.','#/p/domos'],
 ['Tu 4,8 de Google','La tienda no muestra ninguna opinión.','El puntaje y las reseñas están en la tienda.','Da confianza antes de pagar un regalo.','#/'],
 ['Los regalos a la vista','Las figuras quedan escondidas en una categoría.','Tienen su franja en la portada y su página.','Son las compras de mayor precio.','#/regalos'],

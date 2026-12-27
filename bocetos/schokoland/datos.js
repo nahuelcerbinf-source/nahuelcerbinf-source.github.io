@@ -1212,15 +1212,35 @@ const TIENDA={
     ]
    ]
   }
+ ],
+ "grilla": "limpia",
+ "ficha": "clara",
+ "orden": [
+  "productos",
+  "resenas",
+  "franja",
+  "preguntas"
  ]
 };
-/* La barra de cacao: se toca un cuadrado y aparece lo que viene en ese chocolate, con la opción ya elegida */
-TIENDA.cacao=[
-['Blanco','#efe0b8','#3d1d14',[['tabletas',0],['mosaicos',0],['rama',0]]],
-['Con leche','#a9683c','#fff',[['rama',1],['tabletas',1],['bombonera',0],['barritas',3],['corazon-tableta',0],['avellanas',0]]],
-['Semi amargo','#6d3822','#fff',[['tabletas',2],['barritas',0],['corazon-tableta',2],['stiletto',1],['naranjitas',0],['mentas',0]]],
-['70%','#4a2416','#fff',[['tabletas',3],['mosaicos',3],['corazon-tableta',3]]],
-['80%','#33160d','#fff',[['tabletas',4],['mosaicos',4]]],
-['100%','#1d0b06','#fff',[['especiales',9]]]];
-TIENDA.capa=i=>{const [n,,,L]=TIENDA.cacao[i];return `<div id="capa"><h3>${n}</h3><ul>${L.map(([id,k])=>{const p=prod(id),v=p.v[k];return `<li><a href="#/p/${id}" data-pre="${id},${k}">${im(v.i,'')}<span>${p.n}${p.id=='mosaicos'&&!k?'<small>Combinado con leche y semi</small>':p.id=='corazon-tableta'&&i==3?'<small>71% cacao</small>':''}</span><b>${plata(v.p)}</b></a></li>`}).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="cac"><div class="w"><h2>¿Cuánto cacao te gusta?</h2><p>Tocá un cuadrado de la tableta y mirá qué hay en ese chocolate.</p><div class="barra">${TIENDA.cacao.map(([n,c,t],i)=>`<button data-capa="${i}" aria-pressed="${i==1}" aria-label="${n}" style="--b:${c};--f:${t}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(1)}</div></div></section>`;
+/* Los nueve domos: se toca uno, se abre al medio y se ve el relleno dibujado.
+   [sabor, pintura, relleno, relleno de abajo, trocitos] */
+TIENDA.domos=[
+['Marroc','#52281f','#c79a68','#8b5a34',''],
+['Naranja con ron y Grand Marnier','#f39200','#7a3a1c','#4a2010','#ffa31a'],
+['Pistacho','#1f5a2a','#b4cc6a','#8aa845','#5f7d22'],
+['Maracuyá y mango','#f5ab12','#ffd21f','#ff9412','#4a2b10'],
+['Frutos del bosque','#6a1730','#b4285a','#6c1240','#3a0b35'],
+['Pecán con banana','#ecd96a','#f6dc8a','#a96f38','#7a4518'],
+['Nutella','#4a2a1c','#8a4f28','#66361a','#d9a866'],
+['Dulce de leche','#7a4a2c','#d6913f','#b86f24',''],
+['Flan con dulce de leche','#ece6c8','#ffe39a','#b5691f','']];
+TIENDA.dm=2;
+TIENDA.corte=i=>{const [n,s,a,b,t]=TIENDA.domos[i],
+F='M52 150C55 92 80 52 120 52S185 92 188 150Z',
+B=[[86,112,6],[112,82,5],[140,96,7],[160,128,5],[100,138,7],[128,122,4],[74,136,4],[150,142,4],[122,66,4],[96,94,3],[168,110,3],[118,144,3]];
+return `<svg viewBox="0 0 240 200" role="img" aria-label="Domo abierto, relleno de ${n}"><ellipse cx="120" cy="186" rx="104" ry="9" fill="#000" opacity=".35"/><path d="M24 176C27 80 64 20 120 20S213 80 216 176Q216 184 207 184H33Q24 184 24 176Z" fill="${s}"/><path d="M33 175C36 86 69 30 120 30S204 86 207 175Z" fill="#4a2314"/><path d="${F}" fill="${a}"/><clipPath id="cf"><path d="${F}"/></clipPath><g clip-path="url(#cf)"><path d="M40 116q20-9 40 0t40 0t40 0t40 0V155H40Z" fill="${b}"/>${t?B.map(([x,y,r],j)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" transform="rotate(${j*47} ${x} ${y})" fill="${t}"/>`).join(''):''}<path d="M68 128C70 92 90 66 114 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".4"/></g><path d="M33 150H207V176H33Z" fill="#3a1a0e"/><path d="M40 120C46 76 70 40 104 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/></svg><img class="mit iz" src="img/dm${i}.webp" alt=""><img class="mit de" src="img/dm${i}.webp" alt="">`};
+TIENDA.nombre9=i=>`<b>${TIENDA.domos[i][0]}</b>`;
+TIENDA.portadaHtml=(p,k,v)=>`<div class="nueve w"><div class="dp-c"><h1>${TIENDA.hero.h1}</h1><p class="dp-p">Tocá un domo y mirá qué puede venir adentro. Desde Olivos.</p>${ops(p,k)}<div class="dp-v"><p class="precio">${plata(v.p)}</p><button class="btn" data-hadd>Agregar la caja de ${v.n}</button></div><p class="dp-s">Las cajas vienen surtidas.</p>${nota(...TIENDA.hero.nota)}</div>
+<div class="dp-t"><div class="dp-co" id="corte">${TIENDA.corte(TIENDA.dm)}</div><p class="dp-n" id="dn" aria-live="polite">${TIENDA.nombre9(TIENDA.dm)}</p></div>
+<div class="dp-d"><div class="dp-g" role="group" aria-label="Los nueve rellenos">${TIENDA.domos.map(([n],i)=>`<button data-dm="${i}" aria-pressed="${i==TIENDA.dm}"><img src="img/dm${i}.webp" alt=""><span>${n}</span></button>`).join('')}</div><p class="dp-a">Relleno dibujado. ${EJ('Propuesta')} Falta confirmar qué pintura lleva cada sabor.</p></div></div>`;
+addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const i=TIENDA.dm=+b.dataset.dm;document.querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.getElementById('corte').innerHTML=TIENDA.corte(i);document.getElementById('dn').innerHTML=TIENDA.nombre9(i)});
