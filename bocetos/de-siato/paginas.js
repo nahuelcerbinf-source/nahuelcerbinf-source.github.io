@@ -13,7 +13,7 @@ pedir:{img:'n-caja',col:'#3a2016',ac:'#f0c982',h1:'Cómo se pide',p:'Elegís la 
 TIENDA.mejoras={intro:'Usé tus fotos, tus cajas y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['La caja en la portada','La portada abre con un párrafo en letra chica, sin una foto grande.','La caja mixta, el precio y el botón están en la primera pantalla.','Quien llega desde Instagram ya puede comprar.','#/'],
 ['Tres cajas claras','Son seis productos con nombres largos, dos por cada sabor.','Tres cajas, y adentro se elige de 6 o de 12.','Se compara más rápido y el tamaño grande queda a un toque.','#/p/mixta'],
-['Ver la caja por dentro','Para saber cuánto sale cada alfajor hay que hacer la cuenta.','Se elige una caja y se ve qué trae, cuánto pesa y el precio por alfajor.','La de 12 se ve como la que más conviene.','#/'],
+['El peso, sobre el yunque','Para saber cuánto sale cada alfajor hay que hacer la cuenta.','Se elige la caja y los alfajores caen sobre el yunque del logo, con los gramos y el precio de cada uno.','La de 12 se ve como la que más conviene.','#/'],
 ['El envío gratis, con cuentas','Dice "superando los $23.000", sin decir con cuántas cajas se llega.','Cada caja dice cuánto falta y el carrito lo descuenta solo.','Da un motivo para sumar otra caja.','#/pedir'],
 ['Página de marca y de pedido','Solo hay inicio, productos y contacto.','Se cuenta quiénes son y cómo se compra.','Contesta dudas antes de que se vayan.','#/nosotros'],
 ['Opiniones','La tienda no muestra ninguna y no encontré una ficha de Google Maps de la marca, solo de distribuidores.','Falta cargar: con la ficha propia, las reseñas van en la portada.','Las opiniones de otros dan confianza para probar algo nuevo.',''],

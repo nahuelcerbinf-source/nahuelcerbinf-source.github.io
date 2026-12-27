@@ -273,12 +273,28 @@ const TIENDA={
   }
  ]
 };
-/* La caja abierta: cada caja vista de arriba, con lo que sale cada alfajor y lo que falta para el envío gratis */
+/* La herrería: las cajas se apoyan sobre el yunque del logo y el peso queda estampado (70 g x cantidad) */
 /* Envío gratis superando $23.000, como en la tienda */
 TIENDA.envio.cps[0].tabs.flat().forEach(o=>{const p=o.p;Object.defineProperty(o,'p',{enumerable:true,get:()=>typeof carro!='undefined'&&carro.reduce((a,b)=>a+prod(b.id).v[b.k].p*b.q,0)>23000?0:p})});
-TIENDA.cajas=[['mixta',1],['mixta',0],['negro',1],['negro',0],['blanco',1],['blanco',0]].map(([id,k])=>({id,k,u:k?12:6,n:(k?12:6)+' '+({mixta:'mitad y mitad',negro:'negros',blanco:'blancos'})[id]}));
-TIENDA.capa=i=>{const c=TIENDA.cajas[i],p=TIENDA.productos.find(x=>x.id==c.id),v=p.v[c.k],f=23000-v.p,dos=v.p*2>23000;
-const al=Array.from({length:c.u},(_,j)=>{const b=c.id=='blanco'||c.id=='mixta'&&j<c.u/2;return `<i class="${b?'bl':'ne'}" style="--i:${j}"><b>DE SIATO</b><span>${b?'BLANCO':'NEGRO'}</span></i>`}).join('');
-return `<div id="capa"><div class="blister u${c.u}" aria-hidden="true">${al}</div><div class="cuenta"><h3>${c.n}</h3><p class="precio">${plata(v.p)}</p><dl><dt>Cada alfajor</dt><dd>${plata(v.p/c.u)}</dd><dt>Peso de la caja</dt><dd>${c.u*70} g</dd></dl><p class="gr">${dos?`Con dos cajas como esta el envío es gratis.`:`Para el envío gratis te faltarían ${plata(f)}.`}</p><a class="btn" href="#/p/${c.id}" data-pre="${c.id},${c.k}">Pedir esta caja</a></div></div>`};
-TIENDA.extra=()=>`<section class="abre"><div class="w"><h2>Abrí la caja antes de pedirla</h2><p>Elegí una y mirá qué trae y cuánto sale cada alfajor.</p><div class="el">${TIENDA.cajas.map((c,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${c.n}">${c.n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a){const [id,k]=a.dataset.pre.split(',');sel[id]=+k}},true);
+TIENDA.ficha='clara';TIENDA.grilla='limpia';TIENDA.orden=['productos','franja','preguntas'];
+TIENDA.sab='mixta';
+/* El yunque, calcado del logo */
+TIENDA.yunque='M45 57L278 55V40L325 28H745V75C640 75 515 125 515 200C515 245 588 290 625 300V355H505C480 308 380 308 355 355H262V300C300 290 362 250 362 210C362 182 320 165 280 165C180 150 80 100 45 57Z';
+TIENDA.pila=(u,sab)=>{const filas=u>6?[5,4,3]:[3,2,1],w=u>6?98:106,h=w*1.4,px=w*.86,py=h*(u>6?.5:.53);let n=0,o='';
+filas.forEach((c,f)=>{for(let j=0;j<c;j++,n++){const x=500+(j-(c-1)/2)*px-w/2,y=312-h-f*py,bl=sab=='blanco'||sab=='mixta'&&n%2;
+o+=`<img src="img/al-${bl?'blanco':'negro'}.webp" alt="" style="left:${x/7.3}%;top:${y/6.4}%;width:${w/7.3}%;height:${h/6.4}%;z-index:${f+1};rotate:${[-5,3,-2,4,-3][(j+f)%5]}deg">`}});return o};
+TIENDA.portadaHtml=(_,k)=>{const S=TIENDA.sab,p=TIENDA.productos.find(x=>x.id==S),v=p.v[k],u=k?12:6,n=Math.floor(23000/v.p)+1;
+return `<div class="forja"><div class="tt"><h1>Alfajores con extra dulce de leche</h1><p>Elegí tu caja y apoyala en el yunque.</p></div>
+<div class="esc" aria-hidden="true"><div class="golpe">${TIENDA.pila(u,S)}<svg viewBox="30 -272 730 640"><defs><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7ac"/><stop offset=".1" stop-color="#e2b466"/><stop offset=".55" stop-color="#c8964c"/><stop offset="1" stop-color="#7d5724"/></linearGradient><radialGradient id="abo" cx=".4" cy=".35"><stop offset="0" stop-color="#5a3a10" stop-opacity=".22"/><stop offset=".75" stop-color="#5a3a10" stop-opacity=".05"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".25"/></radialGradient><pattern id="mar" width="62" height="50" patternUnits="userSpaceOnUse"><ellipse cx="17" cy="14" rx="15" ry="12" fill="url(#abo)"/><ellipse cx="47" cy="37" rx="13" ry="11" fill="url(#abo)"/></pattern></defs>
+<ellipse cx="442" cy="357" rx="250" ry="10" fill="#000" opacity=".7"/><path d="${TIENDA.yunque}" fill="url(#oro)"/><path d="${TIENDA.yunque}" fill="url(#mar)"/><path d="M50 57L278 55V40L325 28H745" fill="none" stroke="#fff1c4" stroke-width="5"/>
+<g text-anchor="middle" fill="#241705" font-family="Cinz,serif"><text x="398" y="142" fill="#ffe9b4" font-size="104" opacity=".7" dy="3">${u*70} g</text><text x="398" y="142" font-size="104">${u*70} g</text><text x="440" y="212" font-family="Jost,sans-serif" font-weight="600" font-size="29">${u} × 70 g</text></g></svg></div></div>
+<div class="pe"><div class="sabs" role="group" aria-label="Chocolate">${[['negro','Negro'],['mixta','Mitad y mitad'],['blanco','Blanco']].map(([i,t])=>`<button data-sab="${i}" aria-pressed="${i==S}">${t}</button>`).join('')}</div>${ops(TIENDA.productos[0],k)}
+<div class="val"><p class="precio">${plata(v.p)}</p><p class="cu"><b>${plata(v.p/u)}</b> cada alfajor<br>${u*70} g en total</p></div>
+<button class="btn" data-hadd>Agregar ${u} ${S=='mixta'?'mitad y mitad':S=='negro'?'negros':'blancos'}</button>
+<p class="env0">Envío gratis superando $23.000: llegás con ${n==2?'dos':'tres'} cajas como esta.</p></div></div>`};
+TIENDA.enFicha=(p,k)=>{const v=p.v[k],u=k?12:6;return `<div class="pesa"><svg viewBox="30 20 730 345" aria-hidden="true"><path d="${TIENDA.yunque}"/></svg><p><b>${u*70} g</b><span>${u} alfajores de 70 g<br>${plata(v.p/u)} cada uno</span></p></div>`};
+/* Agregar desde el yunque: el sabor elegido, y un golpe con chispas */
+function chispas(){const e=document.querySelector('.esc');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.classList.remove('pum');void e.offsetWidth;e.classList.add('pum');
+const c=document.createElement('div');c.className='chis';c.innerHTML=Array.from({length:22},(_,i)=>{const a=Math.PI*(1.02+.96*i/21),r=70+(i*47)%90;return `<i style="--x:${Math.cos(a)*r*1.5}px;--y:${Math.sin(a)*r}px;--g:${Math.atan2(Math.sin(a),Math.cos(a)*1.5)}rad;left:${i%2?32:86}%"></i>`}).join('');e.append(c);setTimeout(()=>c.remove(),650)}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sab]');if(s){TIENDA.sab=s.dataset.sab;redibujar(`[data-sab="${TIENDA.sab}"]`);return}
+if(e.target.closest('#hero [data-hadd]')){e.stopPropagation();const p=prod(TIENDA.sab);sumar(p,ki(P[0]),1);chispas()}},true);
