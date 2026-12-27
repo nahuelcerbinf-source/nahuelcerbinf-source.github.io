@@ -2,24 +2,12 @@ const TIENDA={
  "nombre": "Aromas Bell",
  "real": "https://aromasbelll.mitiendanube.com/",
  "hoy": "el difusor de aromas",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   6,
-   10
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
  "pagos": "Tarjetas de crédito o efectivo, como anuncia hoy la tienda",
- "suCantidad": "Para quien lleva un aroma por ambiente o arma varios regalos.",
- "decidis": "Los descuentos por transferencia y por cantidad son ejemplos: hoy la tienda no anuncia ninguno.",
+ "suCantidad": "",
+ "decidis": "Falta que confirmes si querés ofrecer descuento por transferencia o por cantidad: hoy la tienda no anuncia ninguno.",
  "notas": {
   "Cher": "floral frutal, bergamota, té verde y fresias",
   "Coco lima": "coco, lima y almizcles",
@@ -54,7 +42,7 @@ const TIENDA={
  },
  "sumar": {
   "id": "apagavelas",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "i5",
@@ -81,7 +69,7 @@ const TIENDA={
  ],
  "envio": {
   "aclara": "Precios reales de la tienda para un difusor a La Plata. Cambian según el destino y el peso.",
-  "cuando": "Cada envío muestra entre qué días llega. En La Plata podés retirar gratis en Diag. 73 2846.",
+  "cuando": "La tienda muestra la fecha estimada de cada envío al calcularlo. En La Plata podés retirar gratis en Diag. 73 2846.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -89,12 +77,12 @@ const TIENDA={
      [
       {
        "n": "Envío Nube a domicilio",
-       "d": "Llega entre el miércoles 30/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 7758
       },
       {
        "n": "Andreani a domicilio",
-       "d": "Llega entre el lunes 28/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 10540
       },
       {
@@ -106,12 +94,12 @@ const TIENDA={
      [
       {
        "n": "Nirvana Multimarca, Diag. 73 2846",
-       "d": "Retirás entre el miércoles 30/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 0
       },
       {
        "n": "Punto de retiro",
-       "d": "Retirás entre el lunes 28/12 y el jueves 31/12",
+       "d": "La tienda muestra la fecha estimada al calcular",
        "p": 7506
       }
      ]
@@ -2533,3 +2521,5 @@ globalThis.document&&document.addEventListener('change',e=>{const s=e.target.dat
 TIENDA.enFicha=(p,k)=>{const t=p.v[k].t||(p.id=='cupula'?'Nardo':''),n=TIENDA.notas[t],c=C.findIndex(x=>x[1]==p.donde);
 return `<div class="tj huele" style="--w:${c<0?'#ffe7bf':C[c][2]}">${n?`<p class="et">A qué huele ${t}</p><p class="notas">${n}</p>`:''}<p>Va en: <b>${p.donde}</b> ${EJ('Propuesta')}</p></div>`};
 })();
+;TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+{const o=(TIENDA.orden||['extra','productos','resenas','datos','franja','preguntas']).filter(x=>x!='porque'),i=o.indexOf('preguntas');o.splice(i<0?o.length:i,0,'porque');TIENDA.orden=o}
