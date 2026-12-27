@@ -575,12 +575,3 @@ const TIENDA={
   }
  ]
 };
-/* Buscador por mesa: según quién viene, qué picadas van */
-TIENDA.mesas=[
-['De todo un poco','Fiambres, salames y quesos en la misma tabla.',[['trentino',0],['toscana',0],['siciliana',0],['veneto',0]]],
-['Alguien no come fiambres','Quesos, fruta y dulce. No lleva fiambres ni embutidos.',[['puglia',0],['puglia',1],['puglia',2]]],
-['Hay alguien celíaco','La tienda la publica sin TACC. Avisalo igual al reservar.',[['romagna',0]]],
-['Somos de los fiambres','Jamones, bondiola y salames, con bocconcino.',[['calabresa',0]]],
-['Quesos y salames, nada más','Sin jamones de por medio.',[['piemontesa',0]]]];
-TIENDA.capa=i=>{const [n,d,L]=TIENDA.mesas[i];return `<div id="capa"><h3>${n}</h3><p>${d}</p><ul class="n${L.length}">${L.map(([id,k])=>{const p=prod(id),v=p.v[k];return `<li><a href="#/p/${id}" data-pre="${id},${k}">${im(id,p.n)}<span><b>${p.n}</b><small>${v.n||p.corta.split('. ').pop()}</small><strong>${plata(v.p)}</strong></span></a></li>`}).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="mesa"><div class="w"><h2>¿Quién se sienta a la mesa?</h2><p>Tocá la que se parezca a tu juntada.</p><div class="qm">${TIENDA.mesas.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
