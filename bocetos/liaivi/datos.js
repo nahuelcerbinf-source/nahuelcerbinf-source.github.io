@@ -438,51 +438,51 @@ const TIENDA={
    "v": [
     {
      "t": "<i class=\"sw\" style=\"background:#c4693c\"></i><span class=\"nn\">Arcilla, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#c4693c\"></i><span class=\"nn\">Arcilla, 8 mm, 60 m</span>",
+     "n": "Arcilla, 8 mm, 60 m",
      "p": 21160,
      "i": "c2"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#b99b55\"></i><span class=\"nn\">Maíz, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#b99b55\"></i><span class=\"nn\">Maíz, 8 mm, 60 m</span>",
+     "n": "Maíz, 8 mm, 60 m",
      "p": 21160,
      "i": "c1"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#75654f\"></i><span class=\"nn\">Mostaza jaspeado, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#75654f\"></i><span class=\"nn\">Mostaza jaspeado, 8 mm, 60 m</span>",
+     "n": "Mostaza jaspeado, 8 mm, 60 m",
      "p": 18400,
      "i": "c3",
      "an": 21160
     },
     {
      "t": "<i class=\"sw\" style=\"background:#b08a89\"></i><span class=\"nn\">Rosa cemento, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#b08a89\"></i><span class=\"nn\">Rosa cemento, 8 mm, 60 m</span>",
+     "n": "Rosa cemento, 8 mm, 60 m",
      "p": 21160,
      "i": "c4"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#c4c1b6\"></i><span class=\"nn\">Gris, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#c4c1b6\"></i><span class=\"nn\">Gris, 8 mm, 60 m</span>",
+     "n": "Gris, 8 mm, 60 m",
      "p": 21160,
      "i": "c5"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#d5a5ba\"></i><span class=\"nn\">Rosado, 8 mm, 60 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#d5a5ba\"></i><span class=\"nn\">Rosado, 8 mm, 60 m</span>",
+     "n": "Rosado, 8 mm, 60 m",
      "p": 18400,
      "i": "c6",
      "an": 21160
     },
     {
      "t": "<i class=\"sw\" style=\"background:#c97f7d\"></i><span class=\"nn\">Coral, 7 mm, 80 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#c97f7d\"></i><span class=\"nn\">Coral, 7 mm, 80 m</span>",
+     "n": "Coral, 7 mm, 80 m",
      "p": 21160,
      "i": "c7"
     },
     {
      "t": "<i class=\"sw\" style=\"background:linear-gradient(135deg,#8f2f2c 50%,#e7b56a 50%)\"></i><span class=\"nn\">Amanecer, 7 mm, 90 m</span>",
-     "n": "<i class=\"sw\" style=\"background:linear-gradient(135deg,#8f2f2c 50%,#e7b56a 50%)\"></i><span class=\"nn\">Amanecer, 7 mm, 90 m</span>",
+     "n": "Amanecer, 7 mm, 90 m",
      "p": 12650,
      "i": "c8",
      "an": 16920
@@ -528,43 +528,43 @@ const TIENDA={
    "v": [
     {
      "t": "<i class=\"sw\" style=\"background:#1f8f80\"></i><span class=\"nn\">Verde, 3 mm, 240 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#1f8f80\"></i><span class=\"nn\">Verde, 3 mm, 240 m</span>",
+     "n": "Verde, 3 mm, 240 m",
      "p": 10580,
      "i": "k2"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#7296a6\"></i><span class=\"nn\">Azul denim, 3 mm, 200 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#7296a6\"></i><span class=\"nn\">Azul denim, 3 mm, 200 m</span>",
+     "n": "Azul denim, 3 mm, 200 m",
      "p": 10580,
      "i": "k3"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#1d3f7d\"></i><span class=\"nn\">Azul marino, 3 mm, 230 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#1d3f7d\"></i><span class=\"nn\">Azul marino, 3 mm, 230 m</span>",
+     "n": "Azul marino, 3 mm, 230 m",
      "p": 10580,
      "i": "k5"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#2f3847\"></i><span class=\"nn\">Azul noche, 4 mm, 140 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#2f3847\"></i><span class=\"nn\">Azul noche, 4 mm, 140 m</span>",
+     "n": "Azul noche, 4 mm, 140 m",
      "p": 10580,
      "i": "k1"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#3b3b3c\"></i><span class=\"nn\">Gris topo, 4 mm, 140 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#3b3b3c\"></i><span class=\"nn\">Gris topo, 4 mm, 140 m</span>",
+     "n": "Gris topo, 4 mm, 140 m",
      "p": 10580,
      "i": "k4"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#e6a6a4\"></i><span class=\"nn\">Rosa, 4 mm, 120 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#e6a6a4\"></i><span class=\"nn\">Rosa, 4 mm, 120 m</span>",
+     "n": "Rosa, 4 mm, 120 m",
      "p": 10580,
      "i": "k6"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#a3242c\"></i><span class=\"nn\">Rojo, 4 mm, 120 m</span>",
-     "n": "<i class=\"sw\" style=\"background:#a3242c\"></i><span class=\"nn\">Rojo, 4 mm, 120 m</span>",
+     "n": "Rojo, 4 mm, 120 m",
      "p": 10580,
      "i": "k7"
     }
