@@ -1171,9 +1171,35 @@ const TIENDA={
     ]
    ]
   }
+ ],
+ "orden": [
+  "productos",
+  "extra",
+  "datos",
+  "franja",
+  "preguntas"
  ]
 };
 /* El cuaderno de campo: se abre en el animal elegido, con sus apuntes */
 TIENDA.campo=[["Picaflor cometa", "picaflor-cometa", "En las sierras y quebradas.", "La cola es más larga que el cuerpo.", "Brilla distinto según cómo le da la luz."], ["Lechucita vizcachera", "lechucita", "En el campo abierto.", "Usa cuevas en el suelo para el nido.", "Se la ve de día, parada en la entrada."], ["Puma", "puma", "De la montaña al llano, en casi todo el país.", "Es solitario y muy difícil de ver.", "No ruge."], ["Hornero", "hornero", "En casi cualquier árbol o poste.", "Hace el nido con barro, en forma de horno.", "Es el ave nacional."], ["Pudú", "pudu", "En los bosques del sur.", "De los ciervos más chicos del mundo.", "Anda solo y entre las cañas."], ["Mariposa 88", "mariposa-88", "En la selva misionera.", "Lleva un 88 dibujado en las alas.", "Se la ve cerca de los ríos."], ["Jaguar", "jaguar", "En el norte argentino.", "Acá le decimos yaguareté.", "Quedan muy pocos: está en peligro."]];
 TIENDA.capa=i=>{const [n,id,...a]=TIENDA.campo[i],p=prod(id),v=p.v[p.def||0];return `<div id="capa"><div class="hj"><img src="img/${v.i}.webp" alt="Cuaderno ${p.n}"></div><div class="an"></div><div class="hj nt2"><h3>${n}</h3><dl><dt>Dónde vive</dt><dd>${a[0]}</dd><dt>Cómo es</dt><dd>${a[1]}</dd><dt>Para anotar</dt><dd>${a[2]}</dd></dl><p class="pr">${plata(v.p)}</p><a class="btn" href="#/p/${id}">Ver el cuaderno</a></div></div>`};
 TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>Cuaderno de campo</h2><p class="sb">Son dibujos, pero existen de verdad. Tocá uno y conocelo.</p><div class="pz">${TIENDA.campo.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==0}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+
+TIENDA.lap=[['#7b3f1d','Marrón'],['#c8452f','Rojo'],['#e8a321','Ocre'],['#3f7d4a','Verde'],['#24759c','Azul'],['#7a4fa0','Violeta'],['#2b2440','Negro']];TIENDA.col=5;TIENDA.traz=[];
+TIENDA.ani=()=>P.filter(p=>p.v.length>1).slice(0,5);TIENDA.cu=0;
+TIENDA.tap9=()=>{const p=TIENDA.ani()[TIENDA.cu],k=ki(p),v=p.v[k];return `<div class="qn"><b>${p.n}</b><span>${p.corta}</span></div><div class="tms" role="group" aria-label="Tamaño">${p.v.map((x,i)=>`<button data-tm="${i}" aria-pressed="${i==k}">${x.n.split(',')[0]}<small>${x.n.split(',').slice(1).join(',').trim()}</small></button>`).join('')}</div><p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p><button class="btn" ${p.id==P[0].id?'data-hadd':`data-llevar="${p.id}"`}>Llevar el mío</button>`};
+TIENDA.portadaHtml=()=>`<div class="mesa"><div class="arr"><h1>Estrenalo. Dibujá acá.</h1><div class="bch" role="group" aria-label="Tapa">${TIENDA.ani().map((p,i)=>`<button data-cu="${i}" aria-pressed="${i==TIENDA.cu}" aria-label="${p.n}"><img src="img/${p.v[ki(p)].i}.webp" alt=""></button>`).join('')}</div></div>
+<div class="abi"><div class="pz9"><img id="tp9" src="img/${TIENDA.ani()[TIENDA.cu].v[ki(TIENDA.ani()[TIENDA.cu])].i}.webp" alt="Cuaderno elegido"></div><div class="an9"></div><div class="hoja9"><canvas id="lz" aria-label="Hoja para dibujar"></canvas><p class="inv" id="inv">Probá con el dedo<br>o con el mouse</p><button class="bor" data-bor>Hoja nueva</button></div><div class="lps" role="group" aria-label="Lápices">${TIENDA.lap.map(([c,n],i)=>`<button data-lp="${i}" style="--l:${c}" aria-pressed="${i==TIENDA.col}" aria-label="Lápiz ${n.toLowerCase()}"></button>`).join('')}</div></div>
+<div class="bj9" id="bj9" aria-live="polite">${TIENDA.tap9()}</div></div>`;
+TIENDA.pinta1=(x,t)=>{const c=x.canvas,[k,pts]=t,w=c.width,h=c.height,g=Math.max(1.6,w/210);x.fillStyle=TIENDA.lap[k][0];for(let i=1;i<pts.length;i++)TIENDA.seg(x,pts[i-1],pts[i],w,h,g)};
+TIENDA.seg=(x,a,b,w,h,g)=>{const dx=(b[0]-a[0])*w,dy=(b[1]-a[1])*h,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(g*.35)));for(let i=0;i<n;i++){const px=a[0]*w+dx*i/n,py=a[1]*h+dy*i/n;for(let j=0;j<5;j++){x.globalAlpha=.16+Math.random()*.3;x.fillRect(px+(Math.random()-.5)*g*2.4,py+(Math.random()-.5)*g*2.4,g*.8,g*.8)}}x.globalAlpha=1};
+TIENDA.arma9=()=>{const c=document.querySelector('#lz');if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||c.width==w&&c.height==h&&c.dataset.ok)return;c.width=w;c.height=h;c.dataset.ok=1;const x=c.getContext('2d');TIENDA.traz.forEach(t=>TIENDA.pinta1(x,t));document.querySelector('#inv').hidden=TIENDA.traz.length>0};
+new MutationObserver(()=>TIENDA.arma9()).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',()=>TIENDA.arma9());addEventListener('load',()=>TIENDA.arma9());
+{let t=null;const pos=e=>{const r=document.querySelector('#lz').getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+document.addEventListener('pointerdown',e=>{if(e.target.id!='lz')return;TIENDA.arma9();e.target.setPointerCapture?.(e.pointerId);t=[TIENDA.col,[pos(e)]];TIENDA.traz.push(t);document.querySelector('#inv').hidden=true});
+document.addEventListener('pointermove',e=>{if(!t||e.target.id!='lz')return;const c=e.target,x=c.getContext('2d'),p=pos(e);x.fillStyle=TIENDA.lap[t[0]][0];TIENDA.seg(x,t[1].at(-1),p,c.width,c.height,Math.max(1.6,c.width/210));t[1].push(p)});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>t=null))}
+TIENDA.re9=()=>{const p=TIENDA.ani()[TIENDA.cu],i=document.querySelector('#tp9');if(!i)return;const s=`img/${p.v[ki(p)].i}.webp`;if(!i.src.endsWith(s))i.src=s;document.querySelector('#bj9').innerHTML=TIENDA.tap9();document.querySelectorAll('[data-cu]').forEach((b,j)=>b.setAttribute('aria-pressed',j==TIENDA.cu))};
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-lp]')){TIENDA.col=+b.dataset.lp;document.querySelectorAll('[data-lp]').forEach((x,i)=>x.setAttribute('aria-pressed',i==TIENDA.col))}else if(q('[data-bor]')){TIENDA.traz=[];const c=document.querySelector('#lz');c.getContext('2d').clearRect(0,0,c.width,c.height);document.querySelector('#inv').hidden=false}else if(b=q('[data-cu]')){TIENDA.cu=+b.dataset.cu;TIENDA.re9()}else if(b=q('[data-tm]')){sel[TIENDA.ani()[TIENDA.cu].id]=+b.dataset.tm;TIENDA.re9()}});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-llevar]');if(b){const p=prod(b.dataset.llevar);sumar(p,ki(p),1)}});

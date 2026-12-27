@@ -964,6 +964,14 @@ const TIENDA={
     ]
    ]
   }
+ ],
+ "orden": [
+  "extra",
+  "productos",
+  "resenas",
+  "datos",
+  "franja",
+  "preguntas"
  ]
 };
 /* ¿Qué le cambiás a tu skate? Se prende la parte elegida en el dibujo y aparece el combo que la trae */
@@ -972,3 +980,20 @@ TIENDA.skate=k=>{const on=c=>k.includes(c)?'on':'',rueda=x=>`<g class="r ${on('r
 return `<svg viewBox="60 60 780 236" role="img" aria-label="Skate visto de costado"><g class="sk">${truck(262)}${truck(638)}<path class="d ${on('d')}" d="M96 104Q142 160 208 162H692Q758 160 804 104"/>${rueda(262)}${rueda(638)}</g><path class="piso" d="M60 285H840"/></svg>`};
 TIENDA.capa=i=>{const [n,k,ids,x]=TIENDA.partes[i];return `<div id="capa">${TIENDA.skate(k)}<div class="res"><h3>${n}</h3><p>${x}</p><ul>${ids.map(id=>{const p=prod(id),v=p.v[0];return `<li><a href="#/p/${id}"><span>${p.n}</span><s>${plata(v.an)}</s><b>${plata(v.p)}</b></a></li>`}).join('')}</ul></div></div>`};
 TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>¿Qué le cambiás a tu skate?</h2><div class="pz">${TIENDA.partes.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+
+TIENDA.pzs=new Set('dr');TIENDA.nomPz={d:'La tabla',r:'Las ruedas',t:'Los trucks'};
+TIENDA.combo=()=>{const k=['t','r','d'].filter(x=>TIENDA.pzs.has(x)).join('');return {tr:'adrenalina',trd:'tabla-nueva',td:'tabla-nueva',rd:'todo-terreno-premium',d:'doble-guatambu',r:'ruedaman',t:'new-trucks'}[k]};
+TIENDA.txt={'todo-terreno-premium':'Tabla de maple, ruedas y llave de regalo.','adrenalina':'Trucks y ruedas. La tabla sigue.','tabla-nueva':'Está para uno nuevo. Va entero.','doble-guatambu':'Dos tablas: una para ahora y otra de repuesto.','ruedaman':'El cambio más barato y el que más se siente.','new-trucks':'Con bujes, rulemanes y tornillos nuevos.'};
+TIENDA.pie=()=>{const id=TIENDA.combo();if(!id)return '<p class="na">Todo sano. Tocá una parte del skate.</p>';const p=prod(id),k=ki(p),v=p.v[k];return `<div class="ql"><b>${p.n}</b><span>${TIENDA.txt[id]}</span></div>${p.v.length>1?`<label class="md">Medida<select id="mdc" data-id="${id}">${p.v.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${x.n}</option>`).join('')}</select></label>`:''}<p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p><button class="btn" ${id==P[0].id?'data-hadd':`data-llevar="${id}"`}>Lo quiero</button>`};
+TIENDA.portadaHtml=()=>{const on=c=>TIENDA.pzs.has(c)?' on':'',ru=x=>`<g class="ru${on('r')}" data-pz="r"><circle cx="${x}" cy="292" r="44" class="g1"/><circle cx="${x}" cy="292" r="30" class="g2"/><circle cx="${x}" cy="292" r="13" class="g3"/><path d="M${x} 250v13M${x} 321v13M${x-42} 292h13M${x+29} 292h13" class="g4"/></g>`,tr=x=>`<g class="tr${on('t')}" data-pz="t"><path d="M${x-58} 206h116v11h-116z"/><path d="M${x-40} 217h80l-22 34 7 42h-50l7-42z"/><circle cx="${x}" cy="292" r="7" class="ej3"/></g>`;
+return `<div class="calle"><div class="cab"><h1>Tocá lo que está gastado</h1><div class="chi">${['d','r','t'].map(c=>`<button data-pz="${c}" aria-pressed="${TIENDA.pzs.has(c)}">${TIENDA.nomPz[c]}</button>`).join('')}</div></div>
+<svg id="sk9" viewBox="0 70 1000 280" role="img" aria-label="Skate de costado"><g class="skt"><g class="tb${on('d')}" data-pz="d"><path class="l1" d="M62 138c40 34 74 50 128 50h620c54 0 88-16 128-50"/><path class="l2" d="M62 138c40 34 74 50 128 50h620c54 0 88-16 128-50"/><path class="l3" d="M58 129c40 34 78 50 132 50h620c54 0 92-16 132-50"/><path class="raj" d="M86 160l22-14 6 18 20-10M868 176l18-16 8 16 20-14M420 196l26-12 12 14 30-10"/></g>${tr(262)}${tr(738)}${ru(262)}${ru(738)}</g><ellipse cx="500" cy="340" rx="330" ry="7" class="som"/></svg>
+<button class="oll" data-ollie>Hacé un ollie</button></div><div class="pie9" id="pie9" aria-live="polite">${TIENDA.pie()}</div>`};
+TIENDA.ac=null;TIENDA.golpe=(cu,fr,du,vol)=>{const a=TIENDA.ac;if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*du,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=1.4;const g=a.createGain();g.gain.value=vol;n.connect(f).connect(g).connect(a.destination);n.start(a.currentTime+cu)};
+TIENDA.ollie=()=>{const s=document.querySelector('#sk9 .skt');if(!s)return;TIENDA.ac??=new (window.AudioContext||window.webkitAudioContext)();TIENDA.ac.resume();s.classList.remove('salta');s.getBoundingClientRect();s.classList.add('salta');TIENDA.golpe(.09,1900,.07,2.2);TIENDA.golpe(.09,520,.1,1.6);TIENDA.golpe(.58,320,.14,2.4);TIENDA.golpe(.61,1300,.06,1)};
+TIENDA.pinPie=()=>{const e=document.querySelector('#pie9');if(e)e.innerHTML=TIENDA.pie()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ollie]'))return TIENDA.ollie();const b=e.target.closest('[data-pz]');if(!b)return;const c=b.dataset.pz;TIENDA.pzs.has(c)?TIENDA.pzs.delete(c):TIENDA.pzs.add(c);const si=TIENDA.pzs.has(c);document.querySelectorAll(`.hero [data-pz=${c}]`).forEach(x=>x.tagName=='BUTTON'?x.setAttribute('aria-pressed',si):x.classList.toggle('on',si));try{TIENDA.ac??=new (window.AudioContext||window.webkitAudioContext)();TIENDA.golpe(0,si?1500:500,.05,1)}catch(_){}TIENDA.pinPie()});
+document.addEventListener('change',e=>{if(e.target.id!='mdc')return;sel[e.target.dataset.id]=+e.target.value;TIENDA.pinPie()});
+TIENDA.extra=()=>'';
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-llevar]');if(b){const p=prod(b.dataset.llevar);sumar(p,ki(p),1)}});

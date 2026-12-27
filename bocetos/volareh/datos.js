@@ -934,6 +934,13 @@ const TIENDA={
     ]
    ]
   }
+ ],
+ "orden": [
+  "productos",
+  "resenas",
+  "datos",
+  "franja",
+  "preguntas"
  ]
 };
 /* ¿Para quién es? Aparece la caja que le va y la tarjeta ya escrita, que se puede cambiar */
@@ -943,3 +950,17 @@ TIENDA.pinta=()=>{const a=document.querySelector('#ded'),b=document.querySelecto
 document.addEventListener('input',e=>{if(e.target.id=='ded'){TIENDA.dice[TIENDA.cual]=e.target.value;TIENDA.pinta()}});
 new MutationObserver(()=>{const b=document.querySelector('#dic');if(b&&!b.textContent)TIENDA.pinta()}).observe(document.documentElement,{childList:true,subtree:true});
 TIENDA.extra=()=>`<section class="arm"><div class="w"><h2>¿Para quién es el regalo?</h2><div class="pz">${TIENDA.quien.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+
+TIENDA.quien.unshift(["El que hace el asado","box-fuegos","Vos prendé el fuego. El vino lo pongo yo."]);TIENDA.cual=0;TIENDA.para='';TIENDA.ab=false;
+TIENDA.caj=()=>{const [n,id,m]=TIENDA.quien[TIENDA.cual],p=prod(id),v=p.v[ki(p)];return `<div class="ql9"><b>${p.n}</b><span>${p.corta}</span></div><p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p><button class="btn" ${id==P[0].id?'data-hadd':`data-llevar="${id}"`}>Mandar este regalo</button>`};
+TIENDA.portadaHtml=()=>{const [n,id,m]=TIENDA.quien[TIENDA.cual],p=prod(id);return `<div class="moño"><div class="esc9"><h1>Escribí la tarjeta. La caja la armamos nosotros.</h1><label for="qn9">¿Para quién es?</label><select id="qn9">${TIENDA.quien.map(([x],i)=>`<option value="${i}" ${i==TIENDA.cual?'selected':''}>${x}</option>`).join('')}</select><div class="dosc"><div><label for="nm9">Su nombre</label><input id="nm9" maxlength="14" value="${TIENDA.para}" placeholder="Nombre" autocomplete="off"></div><div><label for="de9">Tu mensaje</label><input id="de9" maxlength="60" value="${TIENDA.dice[TIENDA.cual]??m}" autocomplete="off"></div></div></div>
+<div class="caja9${TIENDA.ab?' ab':''}" id="caja9"><img id="ft9" src="img/${p.v[0].i}.webp" alt="${p.n}"><svg viewBox="0 0 440 330" aria-hidden="true"><g class="cue"><path d="M50 128h340v186H50z" fill="#7fb9c4"/><path d="M50 128h340v26H50z" fill="#00000018"/><path d="M196 128h48v186h-48z" fill="#262f33"/></g><g class="tapa9"><path d="M36 78h368v58H36z" fill="#92cbd5"/><path d="M36 126h368v10H36z" fill="#00000016"/><path d="M196 78h48v58h-48z" fill="#2f3a3f"/><path d="M220 78c-20-52-92-66-102-34-8 28 54 40 102 34zM220 78c20-52 92-66 102-34 8 28-54 40-102 34z" fill="#262f33"/><path d="M220 78c-24-28-66-38-74-24-4 14 38 26 74 24zM220 78c24-28 66-38 74-24 4 14-38 26-74 24z" fill="#a9ddd2"/><rect x="203" y="58" width="34" height="30" rx="7" fill="#2f3a3f"/></g></svg><div class="tar9"><small>Para</small><b id="pa9"></b><p id="ms9"></p></div><button class="abr" data-abr>${TIENDA.ab?'Cerrarla':'Abrila'}</button></div>
+<div class="pi9" id="pi9" aria-live="polite">${TIENDA.caj()}</div></div>`};
+TIENDA.esc9=()=>{const q=s=>document.querySelector(s);if(!q('#pa9'))return;q('#pa9').textContent=TIENDA.para||'Tu persona';q('#ms9').textContent=TIENDA.dice[TIENDA.cual]??TIENDA.quien[TIENDA.cual][2]};
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='nm9')TIENDA.para=t.value;else if(t.id=='de9')TIENDA.dice[TIENDA.cual]=t.value;else return;TIENDA.esc9()});
+document.addEventListener('change',e=>{if(e.target.id!='qn9')return;TIENDA.cual=+e.target.value;const p=prod(TIENDA.quien[TIENDA.cual][1]),c=document.querySelector('#caja9');c.classList.remove('ab');TIENDA.ab=false;c.querySelector('.abr').textContent='Abrila';const i=document.querySelector('#ft9');i.src=`img/${p.v[0].i}.webp`;i.alt=p.n;document.querySelector('#de9').value=TIENDA.dice[TIENDA.cual]??TIENDA.quien[TIENDA.cual][2];document.querySelector('#pi9').innerHTML=TIENDA.caj();TIENDA.esc9()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-abr],.caja9 svg'))return;TIENDA.ab=!TIENDA.ab;document.querySelector('#caja9').classList.toggle('ab',TIENDA.ab);document.querySelector('.abr').textContent=TIENDA.ab?'Cerrarla':'Abrila'});
+new MutationObserver(()=>{const b=document.querySelector('#pa9');if(b&&!b.textContent)TIENDA.esc9()}).observe(document.documentElement,{childList:true,subtree:true});
+TIENDA.extra=()=>'';
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-llevar]');if(b){const p=prod(b.dataset.llevar);sumar(p,ki(p),1)}});
