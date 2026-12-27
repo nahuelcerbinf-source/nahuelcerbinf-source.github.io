@@ -14,7 +14,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Se puede comprar desde la portada','Lo primero son fotos que pasan, sin precio ni botón.','El pan de molde, sus dos tamaños, el precio y el botón están en la primera pantalla.','Quien llega desde Instagram ya puede elegir.','#/'],
 ['Fotos del mismo tamaño','En la portada las tarjetas quedan de alturas distintas y con huecos.','Todas tienen el mismo formato.','Se comparan los precios de un vistazo.','#/'],
 ['Tamaños y sabores juntos','Cada alfajor y cada pan de campo tiene su propia ficha.','Una ficha por producto y ahí se elige.','Es más fácil sumar otro sabor.','#/p/alfajor'],
-['¿Qué vas a comer?','Para saber qué pan sirve para cada cosa hay que abrir ficha por ficha.','Se elige la comida y aparece lo que va.','Quien venía por un pan de sánguche puede sumar la picada.','#/'],
+['¿Qué vas a comer?','Para saber qué pan sirve para cada cosa hay que abrir ficha por ficha.','En la portada se elige la comida y el pan aparece en la tabla.','Quien venía por un pan de sánguche puede sumar la picada.','#/'],
 ['La entrega a la vista','El costo del delivery y los días de retiro están dentro de cada ficha.','Están en la portada, en cada producto y en una página.','Saber el costo antes evita que se arrepientan al final.','#/pedidos'],
 ['Tu historia','Los más de 10 años de masa madre son una frase suelta.','Tienen su lugar en la portada y una página.','Con comida sin gluten, la confianza pesa mucho.','#/masamadre'],
 ['Las reseñas','No encontré una ficha de Google Maps de Masa Mare.','No puse opiniones, para no inventar. Conviene crear la ficha.','Las opiniones reales ayudan a que se animen quienes no te conocen.','#/contacto'],

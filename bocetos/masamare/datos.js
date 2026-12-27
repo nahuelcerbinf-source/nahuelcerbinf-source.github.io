@@ -1,4 +1,7 @@
 const TIENDA={
+ "orden": ["productos","franja","datos","preguntas"],
+ "grilla": "renglones",
+ "ficha": "clara",
  "nombre": "Masa Mare",
  "real": "https://masamare.mitiendanube.com/",
  "hoy": "el pan de molde",
@@ -721,7 +724,28 @@ const TIENDA={
   }
  ]
 };
-/* La tabla: se elige qué se va a comer y arriba de la madera aparece lo que va */
-TIENDA.momentos=[['Tostadas','Para el desayuno',[['molde',0],['campo',0],['campo',2]]],['Sánguche','Para llevar',[['ciabatta',0],['baguette',0],['pita',1]]],['Hamburguesa','Un viernes en casa',[['brioche',0]]],['Picada','Para compartir',[['crackers',0],['baguette',1],['pita',0]]],['Pizza','Ya está la base',[['prepizza',0],['prepizza',1]]],['Mate','Algo dulce o salado',[['cookies',0],['pepas',0],['limon',0],['scon',0]]]];
-TIENDA.capa=i=>{const [n,sub,L]=TIENDA.momentos[i];return `<div id="capa"><div class="tabla"><h3>${n}</h3><small>${sub}</small><ul>${L.map(([id,k],j)=>{const p=prod(id),v=p.v[k];return `<li style="--j:${j}"><a href="#/p/${id}" data-pre="${id},${k}">${im(v.i,'')}<span>${p.n}${v.n?', '+v.n:''}</span><b>${plata(v.p)}</b></a></li>`}).join('')}</ul></div></div>`};
-TIENDA.extra=()=>`<section class="mom"><div class="w"><h2>¿Qué vas a comer?</h2><p>Elegí y mirá qué va sobre la tabla. ${EJ('Propuesta')}</p><div class="mu">${TIENDA.momentos.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+/* La tabla de cortar: se elige qué se va a comer y sobre la madera se sirve el pan que va */
+TIENDA.momentos=[['Tostadas',[['molde',0,'Molde chico'],['molde',1,'Molde grande'],['campo',0,'Campo'],['campo',2,'Maíz morado']]],
+['Sánguche',[['ciabatta',0,'Ciabatta'],['baguette',0,'Baguette'],['pita',1,'Pita']]],
+['Hamburguesa',[['brioche',0,'Brioche']]],
+['Picada',[['crackers',0,'Crackers'],['baguette',1,'Con aceitunas'],['pita',0,'Pita árabe']]],
+['Pizza',[['prepizza',1,'6 porciones'],['prepizza',0,'4 porciones']]],
+['Mate',[['pepas',0,'Pepas'],['cookies',0,'Cookies'],['limon',0,'De limón'],['scon',0,'Scons']]]];
+TIENDA.mi=0;TIENDA.pi=0;
+const RECORTE={molde:'molde',moldeg:'molde',campo:'campo',curcuma:'curcuma',morado:'morado',pita:'pita',pitas:'pitas',scon:'scon',limon:'limon',baguette:'baguette'};
+const CUCHILLO='<svg class="cu" viewBox="0 0 60 330" aria-hidden="true"><path d="M20 8C36 14 42 34 42 62V200H24V188l-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6V52C24 32 23 18 20 8Z" fill="#d9dcda" stroke="#6d716d" stroke-width="1.5" stroke-linejoin="round"/><path d="M36 40V196" stroke="#fff" stroke-width="3" opacity=".8"/><rect x="21" y="198" width="24" height="12" rx="2" fill="#8d918d"/><path d="M23 210h20c4 30 6 70 2 98-2 16-22 16-24 0-4-28-2-68 2-98Z" fill="#4a2c18"/><circle cx="33" cy="236" r="4" fill="#d8b46a"/><circle cx="33" cy="284" r="4" fill="#d8b46a"/></svg>';
+TIENDA.capa=i=>{if(i!==TIENDA.mi){TIENDA.mi=i;TIENDA.pi=0}const [n,L]=TIENDA.momentos[i],[id,k]=L[TIENDA.pi],p=prod(id),v=p.v[k],c=RECORTE[v.i];
+return `<div id="capa"><div class="tabla">${CUCHILLO}<a class="pan ${c?'rec r-'+c:'foto'} ${v.i=='molde'?'chico':''}" href="#/p/${id}" data-pre="${id},${k}" aria-label="Ver ${p.n}"><img src="img/${c?'t-'+c:v.i}.webp" alt="${p.n} ${v.n}"></a>
+<div class="eti"><h3>${n}</h3><p class="np">${p.n}${v.n?', '+v.n:''}</p><p class="co-p">${p.corta}</p><p class="precio">${plata(v.p)}</p><button class="btn" data-hadd data-id="${id}" data-k="${k}">Agregar al carrito</button>
+${L.length>1?`<div class="cual" role="group" aria-label="Qué pan">${L.map((x,j)=>`<button data-pan="${j}" aria-pressed="${j==TIENDA.pi}">${x[2]}</button>`).join('')}</div>`:''}</div></div></div>`};
+TIENDA.portadaHtml=()=>`<div class="mesa w"><div class="arr"><p class="sello"><small>100% libre de</small><b>GLUTEN</b></p><div class="tit"><h1>Pan de masa madre sin gluten</h1><p class="baj">Elaborado con cuidado para evitar contaminación cruzada. Tucumán.</p></div></div>
+<div class="que"><p>¿Qué vas a comer? ${EJ('Propuesta')}</p><div class="mu">${TIENDA.momentos.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.mi}" aria-label="${n}">${n}</button>`).join('')}</div></div>
+<div id="zc" aria-live="polite">${TIENDA.capa(TIENDA.mi)}</div></div>`;
+/* harina que cae al agregar */
+function harina(b){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),h=document.createElement('div');h.className='harina';h.setAttribute('aria-hidden','true');h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';
+for(let i=0;i<70;i++){const s=document.createElement('i'),t=3+Math.random()*6;s.style.cssText=`left:${Math.random()*100}%;width:${t}px;height:${t}px;--x:${Math.random()*40-20}px;--y:${30+Math.random()*60}px;animation-delay:${Math.random()*160}ms`;h.append(s)}
+(b.closest('dialog')||document.body).append(h);setTimeout(()=>h.remove(),1100)}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+if(d.pan!=null){TIENDA.pi=+d.pan;$('#zc').innerHTML=TIENDA.capa(TIENDA.mi);$(`[data-pan="${d.pan}"]`).focus({preventScroll:true});return}
+if('add' in d||d.lv||'hadd' in d)harina(t);
+if('hadd' in d&&d.id){e.stopPropagation();sumar(prod(d.id),+d.k,1);t.textContent='Agregado';setTimeout(()=>t.textContent='Agregar al carrito',1600)}},true);
