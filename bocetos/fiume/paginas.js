@@ -78,3 +78,6 @@ if('hadd' in d){const [id,k]=ES[fm.e][2][fm.n];sumar(prod(id),k,1);return}
 if(d.fn!=null)fm.n=+d.fn;else{fm.e=+d.fe;const N=ES[fm.e][2];if(!N[fm.n])fm.n=+Object.keys(N)[0]}
 h.innerHTML=TIENDA.portadaHtml();$(d.fn!=null?`[data-fn="${fm.n}"]`:`[data-fe="${fm.e}"]`,h).focus({preventScroll:true})});
 TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='renglones';TIENDA.ficha='clara';
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=[...TIENDA.orden.filter(x=>x!='preguntas'),'porque','preguntas'];

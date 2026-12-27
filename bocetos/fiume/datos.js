@@ -2,7 +2,7 @@ const TIENDA={
  "nombre": "Fiume",
  "real": "https://fiumealmacengourmet.mitiendanube.com/",
  "hoy": "Il Trentino",
- "transferencia": 5,
+ "transferencia": 0,
  "pagos": "Mercado Pago, tarjeta de débito o crédito, o efectivo al retirar",
  "cantidad": [
   [
@@ -15,7 +15,7 @@ const TIENDA={
   ]
  ],
  "suCantidad": "Para una juntada grande. La tienda hoy no anuncia descuento por cantidad: es un ejemplo para que decidas.",
- "decidis": "Los descuentos por transferencia y por cantidad y el 10% de la segunda picada son ejemplos. Los precios son los de tu tienda.",
+ "decidis": "Los descuentos por cantidad y el 10% de la segunda picada son ejemplos. Los precios son los de tu tienda.",
  "coordina": "Las picadas se arman en el día. La fecha y el turno (mañana o tarde) se confirman por WhatsApp; para un sábado o domingo, consultalo. Retiro en Rivadavia 501, Zárate.",
  "sumar": {
   "id": "veneto",
