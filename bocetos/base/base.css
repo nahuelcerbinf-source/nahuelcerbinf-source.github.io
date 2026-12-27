@@ -218,3 +218,11 @@ b-luz{position:absolute;inset:-20% auto -20% 0;width:38%;background:linear-gradi
 .btn:not([disabled]):hover,#ver-c:hover{translate:0 -2px}
 .eo:hover{translate:3px 0;border-color:var(--caja)}}
 @media (max-width:374px){.bolsa{gap:5px}.bolsa .ico{width:19px;height:19px}}
+/* cinta que gira arriba de todo (T.gira). Colores por tienda: --gira-f y --gira-t */
+.gira{display:block;overflow:hidden;background:var(--gira-f,var(--guinda));color:var(--gira-t,#fff);font:600 15px/36px var(--t);height:36px;white-space:nowrap;text-decoration:none}
+.gira div{display:flex;width:max-content;animation:gira 40s linear infinite}.gira:hover div,.gira:focus-visible div{animation-play-state:paused}.gira p{display:flex;margin:0;flex:none}
+.gira span{display:inline-flex;align-items:center;gap:9px;padding-right:52px}.gira span[hidden]{display:none}.gira .ico{width:19px;height:19px;flex:none}
+.gira:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.gira.quieta div{animation:none;width:auto;justify-content:center}.gira.quieta span{padding:0}.orig-on .gira{display:none}
+@keyframes gira{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:820px){.gira{font-size:14px;line-height:32px;height:32px}.gira span{padding-right:36px}}

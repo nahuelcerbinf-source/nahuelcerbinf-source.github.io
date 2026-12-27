@@ -8,7 +8,7 @@ nosotros:{img:'p3-0',col:'#23402f',ac:'#f1dfc4',h1:'Hecho a mano en Corrientes',
 comprar:{img:'p22-2',col:'#6e4423',ac:'#f1dfc4',h1:'Cómo comprar',p:'Elegís, agregás al carrito y completás tus datos.',cta:['Armar mi equipo','#/'],nota:['',''],
  bloques:[
  {h:'Cómo se paga',lista:[['Tarjeta','3 cuotas sin interés.'],['Transferencia','15% de descuento.'],['Efectivo en el local','20% de descuento, solo en España 987.'],['Para tener en cuenta','Las promociones no se suman entre sí.']]},
- {h:'Cuándo sale',img:'p11-1',p:['Los pedidos se despachan dentro de las 24 a 72 horas de confirmada la compra.','Los personalizados en alpaca demoran 15 días y en plata, unos 40.']},
+ {h:'Cuándo sale',img:'p11-1',p:['Los pedidos se despachan dentro de las 24 a 72 horas de confirmada la compra.','Los personalizados en alpaca demoran 15 días y en plata, unos 40.','Superando los $200.000, el envío a domicilio por Correo Argentino Clásico es gratis.']},
  {h:'Cómo llega',lista:[['A todo el país','Envío gratis superando los $200.000.'],['Retiro','En el local, sin costo.']]},
  {frase:'¿Dudas? WhatsApp +54 9 379 478-2528.'}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus precios y tu stock de hoy. Tu tienda ya es prolija: lo que cambia es que se compra el equipo entero y los pagos se leen de una.',puntos:[
