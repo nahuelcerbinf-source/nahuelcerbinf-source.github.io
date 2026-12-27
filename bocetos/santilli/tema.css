@@ -56,3 +56,4 @@ header .w{height:58px}header img{width:110px}
 .cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.cs img{width:74%;flex:none;scroll-snap-align:start}
 .gg .g{grid-template-columns:1fr 1fr;gap:20px 10px}.p h3{font-size:17px}
 }
+.hero.ph p:not(.precio,.nt){color:#4a4d46}

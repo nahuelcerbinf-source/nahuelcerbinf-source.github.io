@@ -59,3 +59,4 @@ header{background:#f4f0e4}header .w{height:80px}header img{width:80px;height:aut
 @media (min-width:821px) and (max-height:450px){header .w{height:62px}header img{width:56px}.hc{padding:10px 24px;gap:24px}.hc h1{font-size:30px}.hc .sub,.chica{display:none}.con{margin-top:10px;gap:5px}.con button{min-height:34px;padding:3px 10px;font-size:14px}.compra{margin:10px 0 0;gap:14px}.compra .precio{font-size:20px}.compra .btn{min-height:42px;padding:8px 20px;font-size:16px}.hueco button{height:150px;min-height:0}.hueco .eti{font-size:12px;min-height:38px;padding:4px}}
 .f-niven .gal:not(:has(.m)){grid-template-columns:1fr}
 .co .fic>div{display:grid;grid-template-columns:110px 1fr;gap:10px;background:none;padding:7px 0;border-bottom:1px solid var(--linea)}.co .fic{display:block}.co .fic dt{color:var(--gris)}.co .fic dd{margin:0;color:var(--tinta)}
+@media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}

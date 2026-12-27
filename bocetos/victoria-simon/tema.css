@@ -59,3 +59,4 @@ header nav a{font-weight:400}.cinta{display:none}section{padding:84px 0}
 .tj.lleno .pas{background:#fcfbf8;color:var(--tinta)}
 .rel .p{background:none;color:var(--tinta);border-radius:0}.rel .p .c{color:var(--gris)}.rel .p .pr{color:var(--tinta)}
 .tj.lleno .rg span{color:var(--oro)}.tj.lleno .lv s{color:var(--gris)}.tj.lleno p,.tj.lleno .su{color:var(--gris)}.tj.lleno .precio,.tj.lleno .pas{color:var(--tinta)}
+@media (max-width:820px){section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}}

@@ -66,3 +66,4 @@ header{background:#e4d5b6;border-bottom:4px solid #3f4c35}header .w{height:84px}
 .co .gal .gr{border-radius:80px 80px 12px 12px}
 .ev .w{grid-template-columns:1fr}.ev .f{height:240px}}
 .btn.claro{background:none;color:#241a10}
+.hero.ph p:not(.precio,.nt){color:var(--tinta)}

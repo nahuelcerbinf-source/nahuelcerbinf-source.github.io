@@ -57,3 +57,4 @@ header{background:#f6f1e8;--fondo-menu:#f6f1e8;border-bottom:1px solid var(--lin
 @media (min-width:821px){.fi .gal{position:sticky;top:150px;align-self:start}}
 @media (max-width:820px){.al-e{row-gap:8px}.al-e .precio{align-self:center}}
 @media (min-width:821px){.al .corte li{padding-left:12px}.sello{top:-10px;right:max(-8px,calc(100% - 720px))}}
+@media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}

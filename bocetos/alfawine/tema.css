@@ -57,3 +57,4 @@ header{background:#fff;border-bottom:4px double #c9a96a}header .w{height:104px}h
  #capa .fo{width:164px;margin:10px 0 12px}.chorro{top:-24px;height:calc(50% + 24px)}
  .in{grid-row:auto;flex-flow:row wrap;justify-content:center;align-items:baseline;width:100%;gap:4px 14px}.in h3{font-size:24px}.in .rel{order:2;font-size:16px}.ac{display:contents}.in .btn{order:1;width:100%}.in .ac .lk,.in .lk{order:3}
  .sinf{font-size:13px;padding:14px;line-height:1.3}.sinf b{font-size:20px}.gr-carta .g,.g.rel{grid-template-columns:minmax(0,1fr)}.p{grid-template-columns:84px minmax(0,1fr);gap:16px}.p .im{width:76px;height:76px}.p h3{font-size:19px}}
+@media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -54,3 +54,5 @@ header{background:#fff}header .w{height:74px}header img{width:172px;height:auto}
 @media (min-width:821px){#capa{--u:16px}.mesada{column-gap:34px;flex-wrap:nowrap;justify-content:space-evenly}.enf .corte{--u:13px}}
 @media (min-width:821px){.alm{padding-block:6px 8px}.cartel h1{font-size:40px}.cartel p{font-size:16px}.pz{flex-basis:164px}.pz[aria-pressed=true]{flex-basis:214px}.repisa{margin-top:6px}.mostrador{margin-top:8px;padding-block:6px}.mostrador .que b{font-size:24px}.mostrador .precio{font-size:32px}.mostrador .ops button{min-height:44px}header .w{height:68px}}
 #hero .cartel{padding-top:10px}
+.pz:not([aria-pressed=true]) .tag,.pz:not([aria-pressed=true]) .tag *{color:#163a5c}
+.hero.ph{background:var(--c);color:#fff}.hero.ph p:not(.precio,.nt){color:#fff}

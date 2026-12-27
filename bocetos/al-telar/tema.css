@@ -35,3 +35,4 @@ header{background:#f4eee2}header .w{height:72px}header img{width:auto;height:62p
 .trama{height:auto;max-height:none;min-height:0}.trama>img{height:250px;object-position:35% 50%}.eti{position:relative;transform:none;top:0;right:0;width:auto;margin:-28px 12px 14px;padding:20px 18px;gap:9px}.eti h1{font-size:27px}.trama>.nt{position:static;margin:0 12px 12px}
 #capa{grid-template-columns:1fr;gap:18px}.ft h3{font-size:30px}.gr-limpia .g{grid-template-columns:repeat(2,1fr);gap:26px 12px}.p h3{font-size:17px}.hecho ol{grid-template-columns:1fr}.hecho li:nth-child(2){margin-top:0}.ev .w{grid-template-columns:1fr}.ev .f{height:230px}.hero.ph{grid-template-columns:1fr}.hero.ph .f{height:230px}}
 .hecho .w>.lk{display:inline-block;position:static;margin:0}.hecho li{position:static}
+@media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -46,3 +46,5 @@ header{background:#fff}header img{width:104px;height:auto}
 .bo{grid-template-columns:1fr;gap:12px}.bols .bo-m{display:flex;gap:8px}.bols .bo-m button{min-width:0;flex:1}.bo-f{padding:18px 14px}.bo-l summary{grid-template-columns:64px 1fr;font-size:21px}.bo-l details p{margin-left:78px}
 .gr-limpia .p:first-child{grid-column:span 2}.p h3{font-size:19px}}
 .rel .p,.rel .p .tx{background:#fff;color:var(--tinta)}.rel .p{border-radius:12px;overflow:hidden}.rel .p :is(h3 a,.c,.pr){color:var(--tinta)}
+@media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}
