@@ -11,9 +11,9 @@ pedir:{img:'gran2',col:'#4a2a1d',ac:'#f6d79a',h1:'Retiro y envíos',p:'Retirás 
  {h:'El local',img:'crema',p:['Av. Boedo 2059, CABA.','Lunes a sábado, de 9 a 14 y de 17 a 20.']},
  {frase:'Elegís el pan dulce acá y lo buscás en Boedo.'}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
-['Una portada que presenta la casa','No hay banner ni presentación: se entra directo a Destacados.','Una foto grande, qué hacés, el premio, el precio y el botón.','Quien llega desde Instagram sabe enseguida dónde está.','#/'],
+['Una portada que ayuda a pedir','No hay banner ni presentación: se entra directo a Destacados.','Una mesa vista desde arriba: se suman personas, el pan dulce se corta y salen el precio y el botón.','Quien llega desde Instagram sabe qué hacés y cuánto pedir.','#/'],
 ['Cada producto, una sola vez','Destacados y Novedades repiten los mismos pan dulces.','Un catálogo con filtros: premiados, con frutas, chocolate y dulce.','Se recorre menos y se compara mejor.','#/'],
-['Cuánto pedir para la mesa','Hay que adivinar qué peso alcanza.','Se elige cuántos son y aparecen tres opciones con su precio. La porción de 100 g es una propuesta.','Ayuda a decidir y puede sumar un segundo pan dulce.','#/'],
+['Cuánto pedir para la mesa','Hay que adivinar qué peso alcanza.','Se elige cuántos son y qué les gusta, y se agrega todo de una. La porción de 100 g es una propuesta.','Ayuda a decidir y puede sumar un segundo pan dulce.','#/'],
 ['Los premios a la vista','Cuatro premios de la Copa Argentina, escondidos en las descripciones.','Están en la portada, en cada ficha y en una página propia.','Es el motivo más fuerte para elegirte.','#/premios'],
 ['Tus reseñas de Google','4,5 con 742 reseñas y la tienda no muestra ninguna.','El puntaje y ocho opiniones están antes de comprar.','Da confianza a quien no conoce el local.','#/'],
 ['Los tamaños juntos','Premium y A la crema tienen dos fichas cada uno.','Una ficha con el tamaño como opción.','El de 1 kg se ve al lado del de medio kilo.','#/p/premium'],
