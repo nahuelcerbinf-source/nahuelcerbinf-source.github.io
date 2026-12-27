@@ -182,7 +182,7 @@ const TIENDA={
   "productos",
   "resenas",
   "franja",
-  "preguntas"
+  "porque","preguntas"
  ],
  "cats": [
   [
@@ -1247,3 +1247,4 @@ globalThis.document&&document.addEventListener('change',e=>{if(e.target.dataset?
 globalThis.document&&document.addEventListener('click',e=>{const b=e.target.closest('[data-med],[data-obra]');if(!b)return;
  if(b.dataset.med){[OB.w,OB.h]=b.dataset.med.split(',').map(Number);$$('[data-m]').forEach(i=>i.value=OB[i.dataset.m]);medir();return}
  const p=prod(b.dataset.obra),k=ki(p);if(OB.peg&&b.closest('.obra')){const g=prod('pegamento');sumar(g,0,cuantas('pegamento',g.v[0]))}sumar(p,k,cuantas(p.id,p.v[k]))});
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
