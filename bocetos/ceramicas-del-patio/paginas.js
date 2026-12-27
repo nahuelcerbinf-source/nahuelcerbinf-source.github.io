@@ -9,8 +9,8 @@ regalos:{img:'pilam',col:'#8f4f2f',ac:'#f6dcc8',h1:'Para regalar',p:'Piezas chic
  {h:'Para una casa nueva',img:'jabon-pe',inv:1,p:['Jabonera y vaso por $18.000, o un hornito para esencias por $19.000.']},
  {frase:'Si combinás el diseño, parece un juego pensado.'}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
-['Una portada','La tienda entra directo a una lista de 54 productos.','La primera pantalla muestra las tazas, dice qué hacen y deja comprar.','Quien llega desde Instagram entiende al toque y ya puede elegir.','#/'],
-['Armar el juego por diseño','Para juntar tazón, plato y bowl iguales hay que entrar ficha por ficha.','Se toca un diseño y aparece el juego con cada precio y el total.','Quien venía por una pieza puede llevar varias.','#/'],
+['Una portada','La tienda entra directo a una lista de 54 productos.','La primera pantalla es una mesa de desayuno con sus piezas, y se puede comprar.','Quien llega desde Instagram entiende al toque y ya puede elegir.','#/'],
+['Armar la mesa por diseño','Para juntar tazón, plato y bowl iguales hay que entrar ficha por ficha.','En la portada se elige el diseño, se toca cada pieza y el total cambia solo.','Quien venía por una pieza puede llevar varias.','#/'],
 ['Una ficha por pieza','Los mates son seis fichas, y las ofertas de Pinceladas van aparte.','Cada pieza tiene una sola ficha y el diseño se elige ahí.','Comparar en un solo lugar hace que se decida más rápido.','#/p/mate'],
 ['Los diseños a la vista','El diseño se elige en una lista cerrada, por nombre.','Cada diseño tiene su foto chica en la ficha y se cambia con un toque.','Se compra más tranquilo cuando se ve lo que se elige.','#/p/tazon'],
 ['Tu 5,0 de Google','La tienda no muestra ninguna opinión.','El puntaje está en la portada, en cada producto y antes de pagar.','Algo frágil y hecho a mano se compra con más confianza.','#/'],

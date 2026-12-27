@@ -2006,17 +2006,28 @@ const TIENDA={
   }
  ]
 };
-/* Armá tu desayuno en un mismo diseño: el juego con las fotos reales de cada pieza */
+/* La mesa del desayuno en el patio: se elige el diseño y se toca cada pieza para sumarla o sacarla */
 TIENDA.disenos=['pe','ar','po','pr','pi','sl','ce','pin'];
-TIENDA.juego=[['tazon','el tazón'],['plato-chico','el plato chico'],['cerealero','el bowl cerealero'],['lecherita','la lecherita'],['azucarera','la azucarera']];
-let dis=0,fuera={};
+/* id, carpeta de recortes, medida en cm (alto en la mesa, ancho si es el plato) */
+TIENDA.juego=[['lecherita','lechera',6.6],['tazon','tazon',8],['plato-chico','pchico',13],['cerealero','cereal',6.5],['azucarera','azucar',11]];
+let dis=0,fuera={},entra='todo';
 const nomD={pe:'Pétalos',ar:'Arcoíris',po:'Pollock',pr:'Principito',pi:'Pipi',sl:'Sol y Luna',ce:'Corazón y Estrella',pin:'Pinceladas'};
-const piezas=g=>TIENDA.juego.map(([id,n])=>{const p=TIENDA.productos.find(p=>p.id==id),k=p.v.findIndex(v=>v.g==g);return {p,n,k,v:p.v[k]}});
+const corto={lecherita:'Lecherita',tazon:'Tazón','plato-chico':'Plato chico',cerealero:'Bowl',azucarera:'Azucarera'};
+const piezas=g=>TIENDA.juego.map(([id,f,cm])=>{const p=TIENDA.productos.find(p=>p.id==id),k=p.v.findIndex(v=>v.g==g);return {p,f,cm,k,v:p.v[k]}});
 const van=g=>piezas(g).filter(x=>x.v&&!x.v.no&&!fuera[x.p.id]);
-TIENDA.capa=i=>{dis=i;const g=TIENDA.disenos[i],L=piezas(g),hay=L.filter(x=>x.v),no=L.filter(x=>!x.v).map(x=>x.n),S=van(g);
-return `<div id="capa"><h3>${nomD[g]}</h3><ul>${hay.map(({p,k,v})=>{const on=!v.no&&!fuera[p.id];return `<li class="${on?'':'no'}"><a href="#/p/${p.id}" data-pre="${p.id},${k}">${im(v.i,p.n+' '+nomD[g])}<span>${p.n}</span><b>${plata(v.p)}</b></a>${v.no?'<small>Sin stock</small>':`<button data-pieza="${p.id}" aria-pressed="${on}" aria-label="${p.n} en el juego">${on?'En el juego':'Sumar'}</button>`}</li>`}).join('')}</ul>
-<div class="suman"><p>${S.length} ${S.length==1?'pieza':'piezas'}<b>${plata(S.reduce((a,x)=>a+x.v.p,0))}</b></p><button class="btn" data-juego ${S.length?'':'disabled'}>Agregar el juego</button>${no.length?`<small>En este diseño no hay ${no.join(' ni ')}.</small>`:''}</div></div>`};
-TIENDA.extra=()=>`<section class="des"><div class="w"><h2>Armá tu desayuno en un mismo diseño ${EJ('Propuesta')}</h2><p>Elegí el dibujo y mirá el juego completo, con el precio de cada pieza.</p><div class="mu">${TIENDA.disenos.map((g,i)=>`<button data-capa="${i}" aria-pressed="${i==dis}" aria-label="${nomD[g]}">${im('tazon-'+g)}<span>${nomD[g]}</span></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(dis)}</div></div></section>`;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-pieza],[data-juego]');if(!t)return;
- if(t.dataset.pieza){const id=t.dataset.pieza;fuera[id]=!fuera[id];document.querySelector('#zc').innerHTML=TIENDA.capa(dis);document.querySelector(`[data-pieza="${id}"]`).focus({preventScroll:true})}
+TIENDA.capa=i=>{if(i!=dis)entra='todo';dis=i;const g=TIENDA.disenos[i],S=van(g),tot=S.reduce((a,x)=>a+x.v.p,0),e=entra;entra='';
+return `<div id="capa"><div class="caja"><h3>${nomD[g]}</h3><p class="precio" aria-live="polite">${plata(tot)}<small>${S.length==1?'1 pieza en tu mesa':S.length+' piezas en tu mesa'}</small></p><button class="btn pincel" data-juego ${S.length?'':'disabled'}>${S.length==1?'Llevar la pieza':'Llevar mi mesa'}</button></div>
+<div class="patio"><img class="lg l1" src="img/l-abanico.webp" alt=""><img class="lg l2" src="img/l-hoja.webp" alt=""><img class="lg l3" src="img/l-violeta.webp" alt=""><img class="lg l4" src="img/l-mariposa.webp" alt="">
+<ul class="mesa">${piezas(g).map(({p,f,cm,k,v})=>{const hay=v&&!v.no,on=hay&&!fuera[p.id];return `<li class="pz-${f} ${on?'on':''} ${hay?'':'nohay'} ${on&&(e=='todo'||e==p.id)?'llega':''}" style="--cm:${cm}">
+${hay?`<button class="pz" data-pieza="${p.id}" aria-pressed="${on}" aria-label="${p.n} en la mesa"><img src="img/m-${f}-${g}.webp" alt="${p.n} ${nomD[g]}"><i>${on?'En la mesa':'Sumar'}</i></button><a href="#/p/${p.id}" data-pre="${p.id},${k}"><span>${corto[p.id]}</span><b>${plata(v.p)}</b></a>`
+:`<span class="pz hueco"><i></i></span><em><span>${corto[p.id]}</span>${v?'Sin stock':'No viene en '+nomD[g]}</em>`}</li>`}).join('')}</ul></div></div>`};
+TIENDA.portadaHtml=(p,k,v)=>{const g=TIENDA.disenos[dis],t=p.v.findIndex(x=>x.g==g&&!x.no);if(t>=0)sel[p.id]=t;const T1=p.v[t>=0?t:ki(p)];entra='todo';
+return `<div class="w mz"><div class="tit"><h1>Armá tu desayuno en el patio</h1><p>Elegí el dibujo y tocá las piezas que querés.</p></div>
+<div class="mu" role="group" aria-label="Diseño">${TIENDA.disenos.map((g,i)=>`<button data-capa="${i}" aria-pressed="${i==dis}" aria-label="${nomD[g]}"><img src="img/m-tazon-${g}.webp" alt=""><span>${nomD[g]}</span></button>`).join('')}</div>
+<div id="zc">${TIENDA.capa(dis)}</div>
+<p class="sola"><span>La taza de té de 150 cc, ${plata(T1.p)}</span><button class="lk" data-hadd>Agregar la taza en ${T1.n}</button></p>${nota('La mesa se arma en la portada','Hoy para juntar piezas iguales hay que entrar ficha por ficha. Acá se elige el dibujo, se toca cada pieza y se lleva todo junto.')}</div>`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pieza],[data-juego],[data-capa]');if(!t)return;
+ if(t.dataset.capa!=null){const p=TIENDA.productos[0],k=p.v.findIndex(x=>x.g==TIENDA.disenos[+t.dataset.capa]&&!x.no),T1=p.v[k>=0?k:ki(p)],s=document.querySelector('.sola');if(k>=0)sel[p.id]=k;if(s){s.firstElementChild.textContent='La taza de té de 150 cc, '+plata(T1.p);s.querySelector('button').textContent='Agregar la taza en '+T1.n}return}
+ if(t.dataset.pieza){const id=t.dataset.pieza;fuera[id]=!fuera[id];entra=id;document.querySelector('#zc').innerHTML=TIENDA.capa(dis);document.querySelector(`[data-pieza="${id}"]`).focus({preventScroll:true})}
  else van(TIENDA.disenos[dis]).forEach(x=>sumar(prod(x.p.id),x.k,1))});
+TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
