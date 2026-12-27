@@ -18,7 +18,7 @@ return `<div class="pared ${luz&&S.on?'noche':'dia'} ${luz?'ml':'me'}">
  <span class="cota an">${w} cm</span>`:
  `<figure class="pz"><img src="img/r-${cut}.webp" alt="${p.n}"></figure><span class="cota al">${a==100?'1 m':a+' cm'}</span>`}
 </div>
-<div class="tit"><h1>${TIENDA.hero.h1}</h1><div class="tabs" role="group" aria-label="Qué ver"><button data-hm="l" aria-pressed="${luz}">Lámparas</button><button data-hm="e" aria-pressed="${!luz}">Espejos</button></div></div>
+<div class="tit"><h1>${luz?TIENDA.hero.h1:'Elegí tu espejo'}</h1><div class="tabs" role="group" aria-label="Qué ver"><button data-hm="l" aria-pressed="${luz}">Lámparas</button><button data-hm="e" aria-pressed="${!luz}">Espejos</button></div></div>
 <div class="compra"><h2><a href="#/p/${p.id}">${p.n}</a></h2><p class="med">${med}${tienda?'. Sin kit eléctrico':''}</p>${p.op?`<div class="opc">${ops(p,k)}</div>`:''}
 <p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}<small>3 cuotas sin interés de ${plata(v.p/3)}</small></p>
 <p class="trf"><b>${plata(tra(v.p))}</b> con transferencia o efectivo <em>Ahorrás ${plata(v.p-tra(v.p))}</em></p>
