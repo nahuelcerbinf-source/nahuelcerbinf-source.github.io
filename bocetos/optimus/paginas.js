@@ -1,0 +1,19 @@
+TIENDA.contacto={h:'Hablemos de tu espacio',p:'Para una medida distinta, elegir madera o coordinar una visita al showroom.',datos:[['WhatsApp','11 2278-7499'],['Instagram','@optimusdesignok'],['Showroom','Av. Marcelo T. de Alvear 2737, Caseros. Conviene pedir cita.'],['Entregas','Entregan y arman en tu domicilio']]};
+TIENDA.paginas={
+medida:{img:'a39',col:'#1c3436',ac:'#f4ede1',h1:'A tu medida',p:'Maderas, lustres, herrajes y medidas se pueden cambiar.',cta:['Ver la colección','#/'],nota:['Lo que justifica el precio','Estaba repartido entre las fichas y las preguntas.'],
+ bloques:[{h:'Cómo se pide',img:'p43',p:['Cada mueble publica su medida estándar. Si tu pared pide otra, se consulta antes de encargar.','Para asesorarte mejor, conviene pedir una cita con anterioridad.']},
+ {frase:'Cada Optimus se adapta a quien lo habita.'},
+ {h:'Terminaciones',lista:[['Enchapado','Chapa de madera natural con lustre natural.'],['Maderas','Guatambú, cedro, wengué, petiribí, incienso, roble reconstituido y paraíso.'],['Laqueado','Laca poliuretánica con filtro UV, semimate. Brillante con costo adicional.'],['Color','Se coordina después de la compra.']]}]},
+envios:{img:'a3',col:'#6b4438',ac:'#f4ede1',h1:'Entregas y pagos',p:'El mueble llega armado a tu casa.',cta:['Ver la colección','#/'],nota:['Junto y a la vista','Hoy está en preguntas frecuentes, con datos de planes viejos mezclados.'],
+ bloques:[{h:'Cómo se paga',lista:[['Transferencia','30% de descuento, como hoy en la tienda. No se acumula con algunas promociones.'],['Cuotas','6 sin interés en casi toda la colección. La mesa de noche, 3.']]},
+ {h:'Entrega',img:'a5',p:['La tienda entrega y arma en el domicilio. El costo depende del total y del lugar, y se calcula al comprar.','La demora promedio es de 4 semanas y varía según el mueble.']},
+ {h:'Al recibir',lista:[['Recepción','Tiene que haber una persona responsable, que firma la conformidad.'],['Fallas','Se avisan en ese momento y se coordina el cambio.'],['Garantía','1 año por defectos de fabricación.']]}]},
+showroom:{img:'p4',col:'#1c3436',ac:'#f4ede1',h1:'Showroom en Caseros',p:'Av. Marcelo T. de Alvear 2737. Conviene pedir cita antes de ir.',cta:['Pedir cita','#/contacto'],nota:['El local, contado','Hoy el menú manda directo al mapa, sin decir nada.'],
+ bloques:[{h:'Antes de ir',img:'p43',p:['Para un mejor asesoramiento la tienda recomienda pedir una cita con anterioridad.','Llevá el ancho de tu pared: es lo primero para elegir la pieza.']},{frase:'Diseñamos muebles únicos para personas y espacios reales.'}]}};
+TIENDA.mejoras={intro:'Usé tus fotos, tus piezas y tus precios de hoy. Esto es lo que cambia para que alguien se decida por un mueble de millones.',puntos:[
+['El 30% de descuento, en pesos','En la ficha está en gris clarito y casi no se lee.','Se ve cuánto queda y cuánto se ahorra, en grande.','En el Rack Hudson son $804.000 que hoy pasan de largo.','#/p/hudson'],
+['Un botón que se ve como botón','"Encargar pieza" es un rectángulo gris, parece apagado.','El botón de compra es el elemento más fuerte.','Quien ya se decidió no tiene que buscarlo.','#/p/hudson'],
+['La portada muestra piezas y precios','La primera pantalla es una foto y la palabra "OLD", sin precio.','Un mueble a escala, con precio y botón.','Se entiende qué vendés y cuánto sale sin bajar.','#/'],
+['La medida, antes que el texto','La medida estándar aparece al final de una descripción larga.','Va en la portada junto al precio, y la ficha dice cuánto sobra en cada pared.','La duda de si entra se resuelve antes de preguntar.','#/p/hudson'],
+['Las opiniones','La tienda no muestra ninguna.','Están las de Google.','Dan confianza para pagar un monto alto.','#/'],
+['Cómo se encarga','Demora, armado y garantía están en preguntas frecuentes.','Cuatro pasos a la vista.','Baja el miedo a comprar un mueble por internet.','#/']]};
