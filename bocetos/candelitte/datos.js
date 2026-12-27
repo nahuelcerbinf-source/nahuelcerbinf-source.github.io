@@ -1085,13 +1085,45 @@ const TIENDA={
   ]
  }
 };
-/* Tachá lo que no le gusta: cada torta con los ingredientes que dice su ficha. Matilda va con dulce de leche por la crema bariloche. */
-TIENDA.no=[['frutas','Sin frutas'],['chocolate','Sin chocolate'],['ddl','Sin dulce de leche'],['merengue','Sin merengue']];
+/* La vitrina giratoria: las tortas pasan, se tachan ingredientes y las que no van se apagan. cada torta con los ingredientes que dice su ficha. Matilda va con dulce de leche por la crema bariloche. */
+TIENDA.no=[['frutas','Frutas'],['chocolate','Chocolate'],['ddl','Dulce de leche'],['merengue','Merengue']];
 TIENDA.lleva={
 frandelitte:{frutas:'frambuesas',chocolate:'chocolate'},matilda:{chocolate:'chocolate',ddl:'crema bariloche'},'red-velvet':{chocolate:'cacao'},
 carrot:{frutas:'naranja',chocolate:'chocolate blanco'},'doble-oreo':{chocolate:'Oreo',ddl:'dulce de leche'},chocotorta:{chocolate:'chocolate',ddl:'dulce de leche'},
 'br-oreo':{chocolate:'brownie',ddl:'dulce de leche'},dominica:{frutas:'frutos del bosque',chocolate:'brownie',ddl:'dulce de leche'},
 'br-clasico':{chocolate:'brownie',ddl:'dulce de leche',merengue:'merengue'},cheesecake:{frutas:'frutos rojos'},cakelova:{frutas:'frutillas',ddl:'dulce de leche',merengue:'merengue'}};
-TIENDA.capa=i=>{const [k,n]=TIENDA.no[i],L=Object.keys(TIENDA.lleva).map(prod),si=L.filter(p=>!TIENDA.lleva[p.id][k]),no=L.filter(p=>TIENDA.lleva[p.id][k]);
- return `<div id="capa"><h3>${n}</h3><p class="qd">Te quedan ${si.length} tortas. Las tachadas llevan eso.</p><ul>${si.map(p=>`<li><a href="#/p/${p.id}" data-pre="${p.id},0">${im(p.img[0],'')}<span>${p.n}</span><b>${plata(p.v[0].p)}</b></a></li>`).join('')}${no.map((p,j)=>`<li class="no" style="--j:${j}"><div><i>${im(p.img[0],'')}<svg viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M14 18C40 40 62 60 87 84"/><path pathLength="1" d="M85 15C62 42 38 62 15 86"/></svg></i><span>${p.n}</span><small>Lleva ${TIENDA.lleva[p.id][k]}</small></div></li>`).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="tacha"><div class="w"><h2>¿Qué no le gusta a quien cumple?</h2><p>Tocá una opción y tachamos las tortas que no van. ${EJ('Propuesta')}</p><div class="chips">${TIENDA.no.map(([k,n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+
+TIENDA.ficha='clara';TIENDA.grilla='limpia';TIENDA.orden=['productos','resenas','datos','franja','preguntas'];
+const V={L:Object.keys(TIENDA.lleva),i:0,no:new Set(),quieta:false};
+V.lleva=id=>[...V.no].map(k=>TIENDA.lleva[id][k]).filter(Boolean);
+V.quedan=()=>V.L.filter(id=>!V.lleva(id).length);
+V.d=j=>{const n=V.L.length;return (j-V.i+n+5)%n-5};
+V.rinde=p=>p.ficha[1][1].replace('porciones','porciones, 20 cm');
+V.datos=()=>{const p=prod(V.L[V.i]),x=V.lleva(p.id),q=V.quedan().length;return {p,q,
+ cartel:`<b>${p.n}</b><strong>${plata(p.v[0].p)}</strong>`,
+ desc:!q?'<b>Con todo eso afuera no queda ninguna.</b> Destachá una.':x.length?`<b>Lleva ${x.join(' y ')}.</b> La tachaste.`:`<b>${p.corta}.</b> ${V.rinde(p)}.`,
+ boton:q?`Llevar ${p.id=='br-oreo'||p.id=='br-clasico'?'el':'la'} ${p.n}`:'No queda ninguna',
+ cuantas:V.no.size?`Quedan ${q} de ${V.L.length} tortas`:`Las ${V.L.length} tortas de la vitrina`}};
+TIENDA.portadaHtml=()=>{const D=V.datos();return `<div class="vit">
+<div class="vh"><h1>Tortas de 20&nbsp;cm para retirar</h1><div class="vq"><p>Tachá lo que no le gusta ${EJ('Propuesta')}</p><div class="vc">${TIENDA.no.map(([k,n])=>`<button data-no="${k}" aria-pressed="${V.no.has(k)}"><span>${n}</span></button>`).join('')}</div></div></div>
+<div class="vt" data-corte="libre">${V.L.map((id,j)=>`<button class="vk${V.lleva(id).length?' off':''}" data-vit="${id}" data-d="${V.d(j)}" aria-label="Ver ${prod(id).n}" tabindex="-1"><img src="img/r-${id}.webp" alt="${prod(id).n}" draggable="false"></button>`).join('')}<div class="vcartel" aria-live="polite">${D.cartel}</div></div>
+<div class="vpie"><p class="vdesc">${D.desc}</p><div><button class="btn lazo" data-hadd data-vadd ${D.q?'':'disabled'}>${D.boton}</button><a class="lk vver" href="#/p/${D.p.id}">Ver la ficha</a></div></div>
+<div class="vtira"><p class="vn">${D.cuantas}</p><div>${V.L.map((id,j)=>`<button data-vit="${id}" class="${V.lleva(id).length?'off':''}" aria-pressed="${j==V.i}"><img src="img/r-${id}.webp" alt=""><span>${prod(id).n}</span></button>`).join('')}</div></div></div>`};
+V.pinta=()=>{const h=document.querySelector('#hero .vit');if(!h)return;const D=V.datos();
+ h.querySelectorAll('.vk').forEach((b,j)=>{b.dataset.d=V.d(j);b.classList.toggle('off',!!V.lleva(V.L[j]).length)});
+ h.querySelectorAll('.vtira button').forEach((b,j)=>{b.setAttribute('aria-pressed',j==V.i);b.classList.toggle('off',!!V.lleva(V.L[j]).length)});
+ h.querySelectorAll('[data-no]').forEach(b=>b.setAttribute('aria-pressed',V.no.has(b.dataset.no)));
+ h.querySelector('.vcartel').innerHTML=D.cartel;h.querySelector('.vdesc').innerHTML=D.desc;h.querySelector('.vn').textContent=D.cuantas;h.querySelector('.vver').href='#/p/'+D.p.id;
+ const a=h.querySelector('[data-vadd]');a.textContent=D.boton;a.disabled=!D.q};
+V.gira=s=>{const n=V.L.length;for(let k=1;k<=n;k++){const j=((V.i+s*k)%n+n)%n;if(!V.lleva(V.L[j]).length){V.i=j;break}}V.pinta()};
+/* va antes que el motor: el botón de la portada agrega la torta que está al frente */
+document.addEventListener('click',e=>{const t=e.target.closest('#hero button');if(!t)return;V.quieta=true;const d=t.dataset;
+ if('vadd' in d){e.stopPropagation();sumar(prod(V.L[V.i]),0,1)}
+ else if(d.vit){V.i=V.L.indexOf(d.vit);V.pinta()}
+ else if(d.no){V.no.has(d.no)?V.no.delete(d.no):V.no.add(d.no);V.lleva(V.L[V.i]).length?V.gira(1):V.pinta()}},true);
+let vx=null;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#hero'))V.quieta=true;vx=e.target.closest('.vt')?e.clientX:null},true);
+document.addEventListener('pointerup',e=>{if(vx!=null&&Math.abs(e.clientX-vx)>40)V.gira(e.clientX<vx?1:-1);vx=null});
+document.addEventListener('focusin',e=>{if(e.target.closest('#hero'))V.quieta=true});
+document.addEventListener('mouseover',e=>{if(e.target.closest('#hero .vit'))V.quieta=true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!V.quieta&&scrollY<200&&!document.hidden&&!document.querySelector('#car[open]'))V.gira(1)},3200);

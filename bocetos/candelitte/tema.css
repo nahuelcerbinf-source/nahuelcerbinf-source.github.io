@@ -5,22 +5,74 @@
 :root{--tinta:#1d191a;--gris:#665a5f;--linea:#ecd3dc;--papel:#fdf0f4;--caja:#1d191a;--guinda:#8e2747;--oro:#8a6a2c;--h:Kau,cursive;--t:Nu,system-ui,sans-serif}
 body{background:#fffafb;color:var(--tinta)}h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:0}h2{font-size:clamp(30px,3.3vw,44px);line-height:1.2}
 header{background:#fff}header .w{height:88px}header img{width:150px;height:auto}nav{gap:20px}nav a{white-space:nowrap;font-weight:700}
-header:after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;background:radial-gradient(circle at 11px 0,#fff 10px,transparent 11px) repeat-x;background-size:22px 11px}
-.cinta{height:28px;background:repeating-linear-gradient(90deg,#f3b6c8 0 3px,transparent 3px 9px),#fbd9e3}
-.hero h1{font-size:clamp(36px,3.9vw,56px);line-height:1.18}.hero .f img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}.hero p:not(.precio,.nt){color:#fff}
-.btn{border-radius:3px 16px}.hero .btn,.co .btn,.fija .btn{border-radius:3px 16px}.filtros button{border-radius:3px 12px}
-.g{grid-template-columns:repeat(4,1fr);gap:28px 18px}
-.p{border-radius:0;background:var(--c)}.p .im{aspect-ratio:4/5;position:relative}.p .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.p .im:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:radial-gradient(circle at 10px 10px,var(--c) 9.5px,transparent 10.5px) repeat-x;background-size:20px 10px}
-.p .tx{text-align:center;padding:12px 14px 18px}.p h3{font-size:23px;line-height:1.3}
+.filtros button{border-radius:3px 12px}
 .datos p{background:#fff;border:2px dashed #e7aabd;border-radius:3px 18px}
-.tacha{background:#fdf0f4}.tacha .w>p{margin:6px 0 18px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:46px;padding:8px 22px;border:2px solid var(--tinta);border-radius:3px 16px;background:#fff;font-weight:700;color:var(--tinta)}.chips button[aria-pressed=true]{background:var(--tinta);color:#fff}
-#capa{margin-top:24px}#capa h3{font-size:34px;color:#8e2747}.qd{margin:2px 0 18px}
-#capa ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:22px 16px}#capa li a,#capa li>div{display:grid;justify-items:center;text-align:center;gap:2px;text-decoration:none;color:var(--tinta);line-height:1.25;font-size:15px}
-#capa img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 65%;border-radius:50%;border:5px solid #fff;transition:transform .25s}#capa a:hover img{transform:rotate(-4deg) scale(1.04)}#capa a span{font-weight:700}#capa a:hover span{text-decoration:underline}
-#capa .no i{position:relative;display:block;width:100%}#capa .no img{filter:grayscale(1);opacity:.4}#capa .no svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#8e2747;stroke-width:5;stroke-linecap:round}
-#capa .no path{stroke-dasharray:1.05;animation:tach .35s calc(var(--j)*70ms) both ease-out}@keyframes tach{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}#capa .no span{color:#665a5f;text-decoration:line-through}#capa small{color:#665a5f}
-@media (prefers-reduced-motion:reduce){#capa .no path{animation:none}}
 .ev{background:#1d191a}.ev .w{grid-template-columns:1fr 1.4fr}.ev .f img{width:100%;height:100%;object-fit:cover}.ev p{color:#fff}
 .tj{border-radius:3px 18px}
-@media (max-width:820px){header .w{height:66px}header img{width:104px}.hero .f{height:250px}.hero h1{font-size:33px}.g{grid-template-columns:repeat(2,1fr);gap:18px 10px}.p h3{font-size:19px}.p .tx{padding:10px 8px 14px}#capa ul{grid-template-columns:repeat(3,1fr);gap:16px 10px}#capa li{font-size:14px}.ev .w{grid-template-columns:1fr}.ev .f{height:260px}}
+/* blonda de papel calado, como la que va abajo de la torta */
+.cinta{position:relative;z-index:2;height:34px;margin-top:-33px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 34'%3E%3Cpath fill='%23fffafb' fill-rule='evenodd' d='M0 34V20C1 8 12 1 24 1S47 8 48 20V34ZM20.8 8a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0ZM10.7 11a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0ZM32.7 11a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0ZM4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM40 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM-3.4 27a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM44.6 27a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM10.2 27a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM34.2 27a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM24 15q7 7 0 14q-7-7 0-14Z'/%3E%3C/svg%3E") repeat-x;background-size:48px 34px;pointer-events:none}
+header:after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 34'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M0 34V20C1 8 12 1 24 1S47 8 48 20V34ZM20.8 8a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0ZM10.7 11a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0ZM32.7 11a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0ZM4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM40 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM-3.4 27a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM44.6 27a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0ZM10.2 27a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM34.2 27a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0ZM24 15q7 7 0 14q-7-7 0-14Z'/%3E%3C/svg%3E") repeat-x;background-size:28px 20px;transform:scaleY(-1);pointer-events:none}
+/* botón: la cinta que ata la caja, con las puntas cortadas en V */
+.btn,.hero .btn,.co .btn,.fija .btn{border-radius:0;background:var(--guinda);color:#fff;padding-inline:34px;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%,13px 50%);box-shadow:inset 0 4px 0 var(--guinda),inset 0 6px 0 #ffffff80,inset 0 -4px 0 var(--guinda),inset 0 -6px 0 #ffffff80}
+.btn:hover,.hero .btn:hover,.co .btn:hover,.fija .btn:hover{background:var(--tinta);box-shadow:inset 0 4px 0 var(--tinta),inset 0 6px 0 #ffffff80,inset 0 -4px 0 var(--tinta),inset 0 -6px 0 #ffffff80}
+.btn.claro{background:#fff;color:var(--tinta);box-shadow:inset 0 4px 0 #fff,inset 0 6px 0 #8e274760,inset 0 -4px 0 #fff,inset 0 -6px 0 #8e274760}
+.btn:disabled{opacity:.5}.btn:focus-visible{clip-path:none}
+/* la vitrina */
+#hero.hero{display:block;background:radial-gradient(ellipse 70% 75% at 50% 45%,#fbe1ec,#efbdd9);color:var(--tinta);overflow:hidden}
+.vit{--w:clamp(250px,calc(100vh - 352px),410px);padding:18px 0 44px;text-align:center}
+.vh{width:min(1180px,100% - 32px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;text-align:left}
+#hero h1{font-size:clamp(28px,2.9vw,44px);line-height:1.25}
+#hero .vq p{color:var(--tinta);font-weight:700;margin-bottom:6px;max-width:none}
+.vc{display:flex;flex-wrap:wrap;gap:8px}.vc button{min-height:44px;padding:6px 18px;background:#fff;border-radius:99px;font-weight:700;border:2px solid #fff}
+.vc button span{position:relative}.vc button span:after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:3px;border-radius:9px;background:#c0143c;transform:rotate(-5deg) scaleX(0);transition:transform .25s}
+.vc button[aria-pressed=true]{background:#ffffff66;border-color:var(--guinda);color:#6d4a57}.vc button[aria-pressed=true] span:after{transform:rotate(-5deg) scaleX(1)}
+.vt{position:relative;height:calc(var(--w)*1.02);margin-top:6px;touch-action:pan-y}
+.vt:before{content:"";position:absolute;left:50%;bottom:-16px;width:calc(var(--w)*1.18);height:calc(var(--w)*.2);transform:translateX(-50%);border-radius:50%;background:#fff8;box-shadow:0 10px 0 #d995bd66,0 22px 26px #8e274733}
+.vk{position:absolute;bottom:0;left:calc(50% - var(--w)/2);width:var(--w);height:100%;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .4s,filter .4s;opacity:0;pointer-events:none}
+.vk img{object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 8px #6b1d4540)}
+.vk[data-d="0"]{opacity:1;pointer-events:auto;z-index:3}
+.vk[data-d="1"],.vk[data-d="-1"]{opacity:1;pointer-events:auto;z-index:2}.vk[data-d="1"]{transform:translateX(93%) scale(.62)}.vk[data-d="-1"]{transform:translateX(-93%) scale(.62)}
+.vk[data-d="2"],.vk[data-d="-2"]{opacity:.9;pointer-events:auto;z-index:1}.vk[data-d="2"]{transform:translateX(158%) scale(.45)}.vk[data-d="-2"]{transform:translateX(-158%) scale(.45)}
+.vk[data-d="3"],.vk[data-d="4"],.vk[data-d="5"]{transform:translateX(205%) scale(.35)}.vk[data-d="-3"],.vk[data-d="-4"],.vk[data-d="-5"]{transform:translateX(-205%) scale(.35)}
+.vk.off{filter:grayscale(1) opacity(.32)}
+/* cartelito de precio pinchado en la torta */
+.vcartel{position:absolute;z-index:4;left:calc(50% + var(--w)*.34);top:6%;min-width:150px;max-width:190px;padding:8px 16px 10px;background:#fffdf7;border-radius:4px;box-shadow:0 6px 16px #5a14343d;transform:rotate(4deg);font-family:var(--h);line-height:1.25}
+.vcartel b{display:block;font-weight:400;font-size:22px}.vcartel strong{display:block;font-weight:400;font-size:34px;color:var(--guinda)}
+.vcartel:after{content:"";position:absolute;top:100%;left:24px;width:5px;height:calc(var(--w)*.16);background:linear-gradient(90deg,#c99a62,#e8c89a);border-radius:0 0 4px 4px;transform:rotate(14deg);transform-origin:top}
+.vpie{position:relative;z-index:5;margin-top:18px;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.vpie>div{order:-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px}
+#hero .vdesc{color:var(--tinta);max-width:60ch}.vver{font-weight:700;padding:10px 0}#hero .vpie .btn{min-width:280px}
+.vtira{margin-top:18px}.vn{font-family:var(--h);font-size:24px;color:var(--guinda)}#hero .vn{color:var(--guinda);max-width:none}
+.vtira div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;width:min(1180px,100% - 16px);margin:8px auto 0}
+.vtira button{width:98px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.2;border:2px solid transparent}
+.vtira img{width:74px;height:70px;object-fit:contain;object-position:bottom}.vtira button[aria-pressed=true]{background:#fff;border-color:var(--guinda)}
+.vtira button.off img{filter:grayscale(1);opacity:.35}.vtira button.off span{text-decoration:line-through;color:#6d4a57}
+@media (max-height:520px) and (min-width:700px){
+ .vit{--w:232px;display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto 1fr;padding-top:24px}
+ .vh{grid-area:1/1;width:auto;padding-left:22px;display:block}#hero h1{font-size:25px;margin-bottom:4px;text-wrap:balance}.vc{gap:6px}.vc button{min-height:36px;padding:3px 12px;font-size:14px}#hero .vq p{font-size:14px}
+ .vt{grid-area:1/2/3/3;margin-top:4px;align-self:start;overflow:hidden;padding-bottom:0}.vt:before{bottom:-6px}
+ .vpie{grid-area:2/1;margin-top:8px;padding-left:22px;align-items:flex-start;gap:6px}.vpie>div{justify-content:flex-start;gap:0 14px}#hero .vpie .btn{min-width:0;min-height:44px;font-size:14px;padding-inline:24px}#hero .vdesc{display:none}.vver{font-size:14px;padding:4px 0}
+ .vtira{grid-area:3/1/4/3}
+}
+/* vitrina de abajo: la foto manda y el precio va en su cartelito */
+.g{grid-template-columns:repeat(3,1fr);gap:34px 22px}
+.p,.p:hover{background:none;color:var(--tinta);border-radius:0;overflow:visible}.p .im{aspect-ratio:4/5;border-radius:46% 46% 10px 10px/22% 22% 10px 10px;overflow:hidden;margin:0}.p .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.p .tx{text-align:center;padding:12px 6px 0}.p h3{font-size:25px;line-height:1.3}.p .c{color:var(--gris)}
+.p .pr{position:absolute;top:8px;right:-6px;margin:0;padding:5px 14px 7px;background:#fffdf7;color:var(--guinda);font:400 23px/1.2 var(--h);box-shadow:0 5px 12px #5a143433;transform:rotate(5deg);border-radius:3px}
+.p .ago{top:auto;bottom:10px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+.p:focus-within{outline:2px solid var(--guinda);outline-offset:4px}
+/* opiniones como tarjetas de pedido y aviso al agregar con blonda */
+.ops-r figure{border-radius:3px;box-shadow:inset 0 0 0 5px var(--c),inset 0 0 0 7px #ffffff55}
+#av{border-radius:3px;border-top:5px dotted var(--guinda);background:#fff}
+#av b{font-family:var(--h);font-weight:400;font-size:21px;color:var(--guinda)}
+@media (max-width:820px){header .w{height:66px}header img{width:104px}header:after{height:14px;background-size:20px 14px}
+ .g{grid-template-columns:repeat(2,1fr);gap:24px 12px}.p h3{font-size:20px}.p .c{font-size:14px}.p .pr{font-size:18px;right:-4px;padding:3px 9px 5px}.ev .w{grid-template-columns:1fr}.ev .f{height:260px}}
+@media (max-width:699px){
+ .vit{--w:clamp(180px,100vh - 450px,min(62vw,270px));min-width:0;padding-top:16px}.vh{display:block;text-align:center}#hero h1{font-size:28px}.vq p{margin-top:8px}.vc{justify-content:center;gap:5px}.vc button{min-height:38px;padding:3px 9px;font-size:13px}
+ .vt{margin-top:4px}.vk[data-d="1"]{transform:translateX(78%) scale(.55)}.vk[data-d="-1"]{transform:translateX(-78%) scale(.55)}
+ .vcartel{left:auto;right:8px;top:0;min-width:0;max-width:136px;padding:5px 11px 7px}.vcartel b{font-size:17px}.vcartel strong{font-size:25px}
+ .vpie{margin-top:16px}.vpie>div{order:-1}#hero .vpie .btn{min-width:240px;min-height:46px}.vver{display:none}#hero .vdesc{font-size:15px}
+ .vtira div{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:auto;padding:0 12px}.vtira button{flex:0 0 88px}
+}
+@media (prefers-reduced-motion:reduce){.vk,.vc span:after{transition:none!important}}
+.gal .gr img{object-position:50% 68%}
