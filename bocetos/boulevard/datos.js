@@ -136,6 +136,7 @@ const TIENDA={
   "extra",
   "productos",
   "franja",
+  "porque",
   "preguntas"
  ],
  "cats": [
@@ -984,7 +985,7 @@ return `<svg viewBox="0 0 460 440" role="img" aria-label="${n} dibujado a escala
 function entra(){const M=MOL[mol],p=prod(mol),v=p.v[0],[,n,d]=OBJ.find(x=>x[0]==obj),r=cabe(d,M.m);
 return `<div class="lienzo">${dibujo(mol,obj)}</div><div class="resp"><p class="si ${r?'':'no'}">${r==2?'Entra justo':r?'Entra':'No entra'}</p><p>${n}: ${String(d[1]).replace('.',',')} x ${String(d[0]).replace('.',',')} cm, medida habitual. ${M.n}: ${M.m[1]} x ${M.m[0]} x ${M.m[2]} cm.</p>
 <a class="ir" href="#/p/${p.id}">${im(v.i,'')}<span>${p.n}<b>${plata(v.p)}</b></span></a></div>`}
-TIENDA.secciones={entra:()=>`<section class="entra" id="entra"><div class="w"><h2>¿Qué le entra?</h2><p class="baj">Elegí el bolso y tocá lo que llevás todos los días. Está dibujado a escala.</p>
+TIENDA.secciones={porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`,entra:()=>`<section class="entra" id="entra"><div class="w"><h2>¿Qué le entra?</h2><p class="baj">Elegí el bolso y tocá lo que llevás todos los días. Está dibujado a escala.</p>
 <div class="cual">${Object.entries(MOL).map(([id,m])=>`<button data-mol="${id}" aria-pressed="${id==mol}">${m.n}</button>`).join('')}</div>
 <div class="cosas">${OBJ.map(([id,n])=>`<button data-obj="${id}" aria-pressed="${id==obj}">${n}</button>`).join('')}</div>
 <div class="caja" id="ze" aria-live="polite">${entra()}</div>
