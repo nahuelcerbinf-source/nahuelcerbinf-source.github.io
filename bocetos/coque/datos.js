@@ -1125,17 +1125,32 @@ const TIENDA={
   }
  ]
 };
-/* La tarjeta al lado del ramo: se escribe y se ve junto a la foto. No se guarda ni se manda. */
-TIENDA.ocasiones=[['Cumpleaños','¡Feliz cumple! Que este año te traiga cosas lindas.',['spring','station','coque']],
-['Aniversario','Otro año juntos y te sigo eligiendo.',['rosas','coque','case']],
-['Nacimiento','Bienvenido al mundo. Felicidades a la familia.',['paris','origen','mine']],
-['Gracias','Gracias por estar siempre.',['mom','coffee','bloom']],
-['Porque sí','No hay motivo. Me acordé de vos.',['station','mom','preservadas']]];
-TIENDA.carta={txt:'',de:'',oc:0};
+/* La tarjeta colgada del ramo, en la portada. Se escribe y se ve al lado de las flores. No se guarda ni se manda. */
+TIENDA.ocasiones=[['Cumpleaños','¡Feliz cumple! Que este año te traiga cosas lindas.'],
+['Aniversario','Otro año juntos y te sigo eligiendo.'],
+['Nacimiento','Bienvenido al mundo. Felicidades a la familia.'],
+['Gracias','Gracias por estar siempre.'],
+['Porque sí','No hay motivo. Me acordé de vos.']];
+TIENDA.carta={txt:'',de:'',oc:0,ramo:'coque'};
 TIENDA.esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-TIENDA.ver=(b,id)=>{const p=prod(id),f=b.closest('#capa').querySelector('.foto');f.href='#/p/'+id;f.dataset.pre=id+','+p.def;f.innerHTML=im(p.v[p.def].i,p.n)+`<span><b>${p.n}</b>${p.v.length>1&&new Set(p.v.map(v=>v.p)).size>1?p.v[p.def].t+', ':''}${plata(p.v[p.def].p)}</span>`;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
-TIENDA.capa=i=>{const [n,idea,ids]=TIENDA.ocasiones[i],C=TIENDA.carta;C.oc=i;const p=prod(ids[0]),v=p.v[p.def],E=TIENDA.esc;
-return `<div id="capa"><div class="ramo"><a class="foto" href="#/p/${p.id}" data-pre="${p.id},${p.def}">${im(v.i,p.n)}<span><b>${p.n}</b>${new Set(p.v.map(v=>v.p)).size>1?v.t+', ':''}${plata(v.p)}</span></a><div class="tres">${ids.map((id,j)=>{const q=prod(id);return `<button onclick="TIENDA.ver(this,'${id}')" aria-pressed="${!j}" aria-label="${q.n}">${im(q.v[q.def].i,'')}</button>`}).join('')}</div></div>
-<div class="tarjeta"><h3>${n}</h3><textarea maxlength="140" rows="4" aria-label="Mensaje de la tarjeta" placeholder="${idea}" oninput="TIENDA.carta.txt=this.value">${E(C.txt)}</textarea><label>De <input maxlength="30" placeholder="tu nombre" value="${E(C.de)}" oninput="TIENDA.carta.de=this.value"></label><button class="lk" onclick="const t=this.parentNode.querySelector('textarea');t.value=TIENDA.carta.txt=t.placeholder">Usar esta idea</button><small>Probalo tranquilo: lo que escribas no se guarda ni se manda.</small></div></div>`};
-TIENDA.extra=()=>`<section class="car-s"><div class="w"><h2>Escribí la tarjeta y mirala con el ramo</h2><p>Elegí el motivo, probá un ramo y escribí el mensaje. ${EJ('Propuesta')}</p><div class="motivos">${TIENDA.ocasiones.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.carta.oc}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc">${TIENDA.capa(TIENDA.carta.oc)}</div></div></section>`;
+TIENDA.alto=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+TIENDA.monio=c=>`<svg class="monio ${c||''}" viewBox="0 0 120 70" aria-hidden="true"><path d="M57 26C44 8 18 2 12 13c-6 12 14 25 45 17zM63 26C76 8 102 2 108 13c6 12-14 25-45 17z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M55 33L34 66l10-3 4 6 12-33zM65 33l21 33-10-3-4 6-12-33z" fill="currentColor"/><rect x="52" y="20" width="16" height="17" rx="6" fill="currentColor"/></svg>`;
+TIENDA.capa=i=>{const [n,idea]=TIENDA.ocasiones[i],C=TIENDA.carta,E=TIENDA.esc;C.oc=i;
+setTimeout(()=>{const t=document.querySelector('#capa textarea');t&&TIENDA.alto(t)});
+return `<div id="capa"><h3>${n}</h3><textarea maxlength="140" rows="2" aria-label="Mensaje de la tarjeta" onfocus="if(!TIENDA.carta.txt)setTimeout(()=>this.select())" oninput="TIENDA.carta.txt=this.value;TIENDA.alto(this)">${E(C.txt||idea)}</textarea><label>De <input maxlength="30" placeholder="tu nombre" value="${E(C.de)}" oninput="TIENDA.carta.de=this.value"></label></div>`};
+TIENDA.elegir=id=>{TIENDA.carta.ramo=id;redibujar(`[data-ramo="${id}"]`)};
+TIENDA.portadaHtml=()=>{const C=TIENDA.carta,p=prod(C.ramo),k=ki(p),v=p.v[k],base=p.id=='coque';
+setTimeout(()=>{const t=document.querySelector('#capa textarea');t&&TIENDA.alto(t)});
+return `<div class="kf"><div class="kf-i"><h1>${TIENDA.hero.h1}</h1><p class="kf-p">Escribí la tarjeta y mirala al lado de las flores.</p>
+<div class="kf-op">${p.op?ops(p,k):`<p class="kf-d">${p.corta}</p>`}</div>
+<div class="kf-c"><p class="precio">${plata(v.p)}<small>${p.n}</small></p><button class="btn" ${base?'data-hadd':`data-llevar onclick="sumar(prod('${p.id}'),${k},1)"`}>Agregar al carrito</button></div>
+<p class="kf-e">Envíos en el día desde $6.000 según la zona. Hasta 24 cuotas.</p></div>
+<div class="kf-f"><a href="#/p/${p.id}" data-pre="${p.id},${k}">${im(v.i,p.n+(p.op?', '+v.n:''),'eager')}</a><div class="kf-r" role="group" aria-label="Elegí el ramo">${['coque','spring','station','mom'].map(id=>{const q=prod(id);return `<button data-ramo="${id}" onclick="TIENDA.elegir('${id}')" aria-pressed="${id==p.id}" aria-label="${q.n}">${im(q.v[q.def].i,'','eager')}</button>`}).join('')}</div></div>
+<div class="kf-t"><i class="hilo" aria-hidden="true"></i><div class="tag">${TIENDA.monio()}<p class="kf-oc">¿Para qué es? ${EJ('Propuesta')}</p><div class="motivos">${TIENDA.ocasiones.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==C.oc}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc">${TIENDA.capa(C.oc)}</div><small>Es una prueba: no se guarda ni se manda.</small></div></div></div>`};
+/* pétalos: caen una sola vez al agregar */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hadd],[data-add],[data-lv],[data-llevar]');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const c=document.createElement('div');c.className='petalos';c.setAttribute('aria-hidden','true');
+c.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*41+7)%97}%;--x:${(i%5-2)*34}px;--g:${200+i*47}deg;animation-delay:${(i%7)*.09}s;background:${['#c4406f','#e58aa6','#8d2f55','#f4c4d0'][i%4]};width:${13+i%3*4}px"></i>`).join('');
+document.body.append(c);setTimeout(()=>c.remove(),2600)});
+TIENDA.orden=['productos','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
 TIENDA.contacto={h:'Escribinos',p:'Para un ramo, un pedido especial o tu evento.',datos:[['WhatsApp','11 2871-7064'],['El local','Videla 276, Quilmes.'],['Correo','coque.tiendaonline@gmail.com'],['Envíos','En el día, según la zona.']]};

@@ -12,7 +12,7 @@ envios:{img:'xxl-rosado',col:'#8d2f55',ac:'#ffdbe6',h1:'Envíos y entregas',p:'L
  {h:'El local',img:'amb',inv:1,p:['Videla 276, Quilmes. WhatsApp 11 2871-7064.']}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['El ramo en la primera pantalla','La portada es un carrusel de imágenes, sin un precio a la vista.','El Ramo Coque, sus tres tonos, el precio y el botón están arriba.','Quien llega desde Instagram puede elegir sin buscar.','#/'],
-['La tarjeta al lado del ramo','No hay dónde imaginar el mensaje.','Se elige el motivo, se prueba un ramo y se escribe la tarjeta.','Quien ya escribió su mensaje está más cerca de comprar.','#/'],
+['La tarjeta colgada del ramo','No hay dónde imaginar el mensaje.','En la portada se elige la ocasión y el ramo, y se escribe la tarjeta.','Quien ya escribió su mensaje está más cerca de comprar.','#/'],
 ['Envíos claros','Las zonas y los precios aparecen recién al calcular en una ficha.','Hay una página con las zonas y el precio en cada ficha.','El costo no aparece de sorpresa al final.','#/envios'],
 ['Tamaños juntos','Cantidades y tamaños repartidos en listas largas o fichas separadas.','Las rosas y la Gift Mine se eligen con un toque y la foto acompaña.','Comparar en un solo lugar ayuda a llevar el más grande.','#/p/rosas'],
 ['Tu 4,6 de Google','La tienda no muestra ninguna opinión.','El puntaje y las reseñas están en la portada y en cada producto.','Un regalo se compra con más confianza.','#/'],
