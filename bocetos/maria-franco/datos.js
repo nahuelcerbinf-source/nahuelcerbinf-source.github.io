@@ -2,23 +2,15 @@ const TIENDA={
  "nombre": "María Franco",
  "real": "https://alfajoresmariafranco.mitiendanube.com/",
  "hoy": "el Volcán de Pistacho",
- "transferencia": 5,
- "cantidad": [
-  [
-   3,
-   5
-  ],
-  [
-   6,
-   8
-  ]
- ],
- "pagos": "Con tarjeta, hasta en 24 cuotas, como muestra hoy la tienda",
- "suCantidad": "Para quien compra para toda la familia o para regalar. Los porcentajes son de ejemplo.",
- "decidis": "El descuento por transferencia y por cantidad son ejemplos: hoy la tienda no anuncia ninguno.",
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
+ "pagos": "Con tarjeta, hasta en 24 cuotas",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "chips",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "portada",
@@ -46,7 +38,7 @@ const TIENDA={
  ],
  "envio": {
   "aclara": "Precios reales de la tienda para CABA. Para La Plata la tienda hoy solo ofrece retirar en el local.",
-  "cuando": "La tienda muestra la fecha de cada entrega al calcular el envío. El local atiende de lunes a sábado, de 9 a 14 y de 17 a 20.",
+  "cuando": "La fecha de entrega aparece al calcular el envío. El local atiende de lunes a sábado, de 9 a 14 y de 17 a 20.",
   "cps": [
    {
     "cp": "1233, CABA",
@@ -560,7 +552,7 @@ const TIENDA={
    "ficha": [
     [
      "Peso",
-     "Falta cargar"
+     "Consultar por WhatsApp"
     ]
    ]
   }
@@ -605,7 +597,7 @@ TIENDA.portadaHtml=()=>{const {n,g}=TIENDA.m,L=TIENDA.pedido(n,g),total=L.reduce
 <div class="ped"><ul aria-live="polite">${I.map(({x:[p,k],q})=>`<li><a class="fo" href="#/p/${p.id}" data-pre="${p.id},${k}" tabindex="-1" aria-hidden="true">${im(p.v[k].i,'','eager')}</a><a class="nm" href="#/p/${p.id}" data-pre="${p.id},${k}">${q>1?q+' x ':''}${p.n}<small>${p.v[k].t}${q>1?' cada uno':''}</small></a>${cucarda(p.id)}</li>`).join('')}</ul>
 <div class="pie"><p class="precio">${plata(total)}<small>${plata(total/n)} por persona</small></p><button class="btn" data-hadd>${L.length>1?`Agregar los ${L.length}`:'Agregar al carrito'}</button></div>
 <p class="cal">${kg(peso)} en total. Calculamos 100 g por persona. ${EJ('Propuesta')}</p><p class="cal">Retiro gratis en Av. Boedo 2059. Moto en CABA, $8.000.</p>${nota(...TIENDA.hero.nota)}</div></div>`};
-TIENDA.enFicha=(p,k)=>{const w=TIENDA.gramos[p.v[k].t],n=w&&Math.floor(w/100);return `<div class="tj rinde">${w?`<svg viewBox="-70 -70 140 140" aria-hidden="true">${TIENDA.pan(p.id,'f',0,0,60,n)}</svg><div><b>Rinde para ${n} personas</b><p>Cortado en porciones de 100 g. ${EJ('Propuesta')}</p></div>`:'<div><b>Para cuántos rinde</b><p>Falta cargar el peso de este pan dulce.</p></div>'}</div>`};
+TIENDA.enFicha=(p,k)=>{const w=TIENDA.gramos[p.v[k].t],n=w&&Math.floor(w/100);return `<div class="tj rinde">${w?`<svg viewBox="-70 -70 140 140" aria-hidden="true">${TIENDA.pan(p.id,'f',0,0,60,n)}</svg><div><b>Rinde para ${n} personas</b><p>Cortado en porciones de 100 g. ${EJ('Propuesta')}</p></div>`:'<div><b>Para cuántos rinde</b><p>El peso de este se consulta por WhatsApp.</p></div>'}</div>`};
 /* Antes que la base: comensales, gustos, y el botón de la portada agrega todo lo que dice la mesa */
 document.addEventListener('click',e=>{const pl=e.target.closest('[data-plato]'),b=e.target.closest('button'),m=TIENDA.m;
  if(b&&'hadd' in b.dataset&&b.closest('#hero')){e.stopImmediatePropagation();const L=TIENDA.pedido(m.n,m.g);L.forEach(([p,k])=>sumar(p,k,1));if(L.length>1)$('#av div:nth-child(2)').firstChild.textContent=`${L.length} pan dulces para ${m.n}`,$('#av small').textContent=plata(L.reduce((a,x)=>a+x[3],0));return}

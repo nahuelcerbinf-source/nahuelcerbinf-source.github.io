@@ -19,3 +19,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Los tamaños juntos','Premium y A la crema tienen dos fichas cada uno.','Una ficha con el tamaño como opción.','El de 1 kg se ve al lado del de medio kilo.','#/p/premium'],
 ['El menú y los productos','Las categorías de alfajores y Pre-venta navidad hoy no muestran productos.','El menú lleva solo a páginas con contenido.','Nadie llega a una página vacía.','#/'],
 ['Para revisar','El Frambuettone figura con 600 g en la portada y 650 g en su ficha. El de frutas secas no tiene foto y Bien Nuestro no dice el peso.','Usé 650 g y dejé afuera el de frutas secas hasta tener su foto.','Los datos completos evitan consultas y dudas.','#/p/frambuettone']]};
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');
