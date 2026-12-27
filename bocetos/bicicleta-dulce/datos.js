@@ -2,26 +2,18 @@ const TIENDA={
  "nombre": "Bicicleta Dulce",
  "real": "https://bicicletadulce.mitiendanube.com/",
  "hoy": "el desayuno premium",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
  "cupon": true,
- "pagos": "En efectivo al recibir tenés 10% de descuento, como anuncia hoy la tienda. También transferencia o Mercado Pago (con 10% de recargo)",
+ "pagos": "En efectivo al recibir tenés 10% de descuento. También transferencia o Mercado Pago (con 10% de recargo)",
  "coordina": "Envíos a toda la Capital y GBA. El costo y el horario se coordinan por WhatsApp.",
- "suCantidad": "Para varios regalos o para el equipo de la oficina.",
- "decidis": "El descuento por transferencia, los de cantidad y el calendario de días son ejemplos. El 10% en efectivo es el que anunciás hoy.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "globo",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "clas2",
@@ -311,14 +303,12 @@ const TIENDA={
      "t": "",
      "n": "",
      "p": 140000,
-     "i": "inf1"
+     "i": "inf2"
     }
    ],
    "def": 0,
    "img": [
-    "inf1",
-    "inf2",
-    "inf3"
+    "inf2"
    ],
    "d": "La sorpresa para los más chicos, con su temática.",
    "trae": "Taza temática o personalizada, chocolatada, 2 medialunas, 2 sándwiches de miga, brownie, scones de queso, muffin o budín, jugo de naranja, cookies, servilleta, cuchara y sorbete.",
@@ -638,7 +628,7 @@ const TIENDA={
      "t": "Nautic",
      "n": "Nautic",
      "p": 55000,
-     "i": "choc2"
+     "i": "choc1"
     },
     {
      "t": "Love",
@@ -650,7 +640,6 @@ const TIENDA={
    "def": 0,
    "img": [
     "choc1",
-    "choc2",
     "choc3"
    ],
    "d": "Cada chocolatín trae una frase, y abajo aparece tu foto a medida que se van sacando.",
@@ -676,13 +665,13 @@ const TIENDA={
      "t": "1 foto",
      "n": "1 foto",
      "p": 47000,
-     "i": "cua2"
+     "i": "cua1"
     },
     {
      "t": "9 fotos",
      "n": "9 fotos",
      "p": 47000,
-     "i": "cua3"
+     "i": "cua1"
     },
     {
      "t": "Amor",
@@ -693,9 +682,7 @@ const TIENDA={
    ],
    "def": 2,
    "img": [
-    "cua1",
-    "cua2",
-    "cua3"
+    "cua1"
    ],
    "d": "Un cuadro con tus fotos y la frase que quieras, con marco negro o blanco.",
    "trae": "Cuadro y lámina de 20 x 30 cm.",
@@ -869,3 +856,5 @@ TIENDA.tablas=[
 TIENDA.capa=i=>{const [n,c,f]=TIENDA.tablas[i],v=x=>x===1?'<td class="si"><i>Sí</i></td>':x===0?'<td class="no">No</td>':`<td class="si"><i>${x}</i></td>`;
  return `<div id="capa"><h3>${n}</h3><table style="--n:${c.length}"><thead><tr><td></td>${c.map(([id,t])=>`<th scope="col"><a href="#/p/${id}" data-pre="${id},0">${im(prod(id).img[0],'')}<span>${t}</span><b>${plata(prod(id).v[0].p)}</b></a></th>`).join('')}</tr></thead><tbody>${f.map(([r,...x])=>`<tr><th scope="row">${r}</th>${x.map(v).join('')}</tr>`).join('')}</tbody></table></div>`};
 TIENDA.extra=()=>`<section class="comparar"><div class="w"><h2>Qué trae cada uno</h2><p>Compará las cajas lado a lado y tocá la que quieras.</p><div class="sel">${TIENDA.tablas.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+
+TIENDA.enFicha=p=>['gourmet','fernetera','sorprende'].includes(p.id)?'<p class="mayores">Incluye bebida con alcohol: solo para mayores de 18 años.</p>':'';

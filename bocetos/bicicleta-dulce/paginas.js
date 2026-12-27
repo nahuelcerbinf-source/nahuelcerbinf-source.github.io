@@ -24,7 +24,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 
 /* Portada: la bicicleta del logo lleva la tarjeta con el nombre hasta el desayuno elegido.
    El nombre vive solo en esta variable: no se guarda ni se manda a ningún lado. */
-const BD={oc:[['Cumpleaños','premium','¡Feliz cumple,','prem2'],['Aniversario','amor','Feliz aniversario,','amor1'],['Para los chicos','infantil','¡Sorpresa,','inf1'],['Un mimo porque sí','clasico','Un mimo para','clas2']],i:0,nom:'',rueda:false};
+const BD={oc:[['Cumpleaños','premium','¡Feliz cumple,','prem2'],['Aniversario','amor','Feliz aniversario,','amor1'],['Para los chicos','infantil','¡Sorpresa,','inf2'],['Un mimo porque sí','clasico','Un mimo para','clas2']],i:0,nom:'',rueda:false};
 const bdEsc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 TIENDA.portadaHtml=()=>{const [,id,frase,foto]=BD.oc[BD.i],p=prod(id),v=p.v[0],r=BD.rueda;BD.rueda=false;
 return `<div class="bd w${r?' rueda':''}"><div class="bd-t"><h1>${T.hero.h1}</h1><p class="bd-s">Con tu dedicatoria, en Capital y GBA. Se reservan con 48 horas.</p>
@@ -40,3 +40,7 @@ document.addEventListener('input',e=>{if(e.target.id!='bd-nom')return;BD.nom=e.t
 TIENDA.orden=['productos','extra','resenas','franja','preguntas'];TIENDA.grilla='limpia';TIENDA.ficha='clara';
 TIENDA.hero.nota=['La portada ya vende','Hoy la portada es un banner y el primer precio aparece bajando. Acá se elige la ocasión, se ve la tarjeta con su nombre, el desayuno y cuánto sale.'];
 TIENDA.mejoras.puntos[0][2]='Se elige la ocasión, la tarjeta muestra su nombre y están el desayuno, el precio y el botón.';
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');
