@@ -9,12 +9,10 @@ locales:{img:'gift',col:'#53572c',ac:'#eef0c4',h1:'Nuestras sucursales',p:'Dos e
  bloques:[
  {h:'Direcciones y WhatsApp',lista:[['Lanús Oeste','2 de Mayo 2802/04. 11 3211-1637.'],['Lomas de Zamora','Antonio Sáenz 601. 11 4047-1720.'],['Lanús Este','Oncativo 1784. 11 5142-6739.']]},
  {frase:'Elegís la sucursal cuando armás el pedido.'},
- {h:'Para sumar',img:'shots',p:['Falta cargar los horarios de cada local y una foto de cada uno.']}]},
-empresas:{img:'cakes2',col:'#4a2a24',ac:'#f8d5b8',h1:'Regalos para empresas',p:'Dos cajas de fin de año para equipos y clientes.',cta:['Consultar','#/contacto'],nota:['Los box, explicados','Hoy los dos box figuran sin precio y sin stock. Acá siguen visibles para que pidan presupuesto.'],
+ {h:'Antes de ir',img:'shots',p:['Para saber el horario de cada local, escribile por WhatsApp a tu sucursal.']}]},
+empresas:{img:'cakes2',col:'#4a2a24',ac:'#f8d5b8',h1:'Regalos para empresas',p:'Cajas para equipos y clientes, a pedido.',cta:['Consultar','#/contacto'],nota:['Pedidos de empresas','Los box de fin de año figuran sin precio. Acá queda la consulta.'],
  bloques:[
- {h:'Box chico',img:'bocados',p:['Alfajorcitos de pistacho, de Nutella y de frambuesa con chocolate blanco, y cuadraditos de brownie. Tres de cada uno.','Pensado para regalar en cantidad.']},
- {h:'Box grande',img:'bocados2',inv:1,p:['Chandon Aperitif mini, 6 alfajores, una bola navideña con cookies, una corona de 6 Ferrero Rocher, un cuadrado de brownie y 100 g de almendras tostadas.','Tiene lugar para una tarjeta con el saludo de la empresa.']},
- {frase:'Propuesta: tomar pedidos todo el año, no solo en las fiestas.'}]}};
+ {h:'Cómo consultar',img:'bocados',p:['Contanos cuántas cajas necesitás, para qué fecha y desde qué sucursal las retirás.','Te respondemos por WhatsApp con lo que hay disponible.']}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['La torta de la casa, adelante','La portada son dos carteles que pasan solos, sin precio ni botón.','La Frandelitte está en la primera pantalla, con precio y para agregar.','Quien llega desde Instagram puede comprar sin buscar.','#/'],
 ['"Cómo comprar" funciona','El enlace del menú lleva a una página de error.','Hay una página con los pasos, el pago y la gift card.','Menos consultas repetidas y menos gente que se va.','#/como'],
@@ -22,4 +20,8 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Porciones y tamaño a la vista','El dato está dentro de un texto largo.','Cada torta muestra tamaño, porciones y retiro en una lista.','Es lo primero que se pregunta antes de pedir una torta.','#/p/matilda'],
 ['Desayunos en una sola vista','Se eligen tres cosas, con 15 mini tortas, y lo que trae la caja está en un texto aparte.','Los sabores son botones y lo que trae la caja está arriba.','Armar un regalo lleva menos toques.','#/p/des-grande'],
 ['Las tres sucursales','Una parte de la tienda nombra dos y otra nombra tres.','Direcciones y WhatsApp de las tres en una página.','Cada cliente escribe al local que le queda cerca.','#/locales'],
-['Para revisar','Los box de fiestas todavía ofrecen fechas que ya pasaron, y los navideños figuran sin precio.','Dejé solo las fechas que quedan y los navideños pasan a consulta.','Nadie pierde tiempo con opciones que no se pueden comprar.','#/empresas']]};
+['Para revisar','Los box de fiestas tienen fechas de fin de año y los navideños figuran sin precio.','Los dejé afuera y los pedidos de empresas pasan a consulta.','Nadie pierde tiempo con fechas que se vencen.','#/empresas']]};
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');

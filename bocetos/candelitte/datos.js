@@ -2,28 +2,16 @@ const TIENDA={
  "nombre": "Candelitte",
  "real": "https://candelitte.mitiendanube.com/",
  "hoy": "la Frandelitte",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   3
-  ],
-  [
-   3,
-   5
-  ],
-  [
-   5,
-   8
-  ]
- ],
- "pagos": "Tarjetas de crédito o efectivo, como anuncia hoy la tienda",
- "suCantidad": "Es un ejemplo: hoy la tienda no hace descuento por cantidad. Serviría para eventos y pedidos de empresas.",
- "decidis": "El descuento por transferencia y el de llevar varias unidades son ejemplos. Los ponés vos o se sacan.",
- "coordina": "En la tienda se elige la sucursal, la fecha y la franja horaria antes de pagar.",
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": 1,
+ "pagos": "Tarjetas de crédito o efectivo",
+ "suCantidad": "",
+ "decidis": "",
+ "coordina": "Antes de pagar elegís la sucursal, la fecha y la franja horaria.",
  "sumar": {
   "id": "des-chico",
-  "off": 5
+  "off": 0
  },
  "hero": {
   "img": "frandelitte",
@@ -89,7 +77,7 @@ const TIENDA={
   ],
   [
    "¿Hacen envíos?",
-   "La tienda muestra retiro por sucursal. Para otra cosa, conviene preguntar por WhatsApp."
+   "Se retira en la sucursal. Para otra cosa, preguntanos por WhatsApp."
   ],
   [
    "¿Cómo puedo pagar?",
@@ -273,47 +261,6 @@ const TIENDA={
    ]
   },
   {
-   "id": "mix",
-   "n": "Box Petits Bocados",
-   "col": "#8e2747",
-   "ac": "#ffd3e2",
-   "cat": "compartir",
-   "corta": "18 bocados dulces",
-   "op": "Día de retiro",
-   "v": [
-    {
-     "t": "Miércoles 30/12",
-     "n": "Miércoles 30/12",
-     "p": 35000,
-     "i": "bocados"
-    },
-    {
-     "t": "Jueves 31/12",
-     "n": "Jueves 31/12",
-     "p": 35000,
-     "i": "bocados"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "bocados",
-    "bocados2"
-   ],
-   "d": "Alfajorcitos de dulce de leche, Nutella y avellanas, de chocolate blanco y pistacho, de vainilla y frambuesa, y cuadraditos de brownie.",
-   "trae": "18 bocados: 5 de Nutella y avellanas, 5 de pistacho, 4 de frambuesa y 4 de brownie.",
-   "nota": "El día de retiro se elige acá. En la tienda figuran también fechas que ya pasaron.",
-   "ficha": [
-    [
-     "Retiro",
-     "Por la sucursal que elijas"
-    ],
-    [
-     "31/12",
-     "Solo por la mañana"
-    ]
-   ]
-  },
-  {
    "id": "red-velvet",
    "n": "Red Velvet",
    "col": "#8e2747",
@@ -386,47 +333,6 @@ const TIENDA={
     [
      "Retiro",
      "Lanús Oeste, Lanús Este o Lomas de Zamora"
-    ]
-   ]
-  },
-  {
-   "id": "cakes",
-   "n": "Box Petits Cakes",
-   "col": "#6b3560",
-   "ac": "#f6cdf0",
-   "cat": "compartir",
-   "corta": "Mini tortas para la mesa dulce",
-   "op": "Día de retiro",
-   "v": [
-    {
-     "t": "Miércoles 30/12",
-     "n": "Miércoles 30/12",
-     "p": 45000,
-     "i": "cakes"
-    },
-    {
-     "t": "Jueves 31/12",
-     "n": "Jueves 31/12",
-     "p": 45000,
-     "i": "cakes"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "cakes",
-    "cakes2"
-   ],
-   "d": "Un surtido de mini tortas para la mesa dulce de las fiestas.",
-   "trae": "Una caja de mini tortas surtidas.",
-   "nota": "El día de retiro se elige con un botón.",
-   "ficha": [
-    [
-     "Retiro",
-     "Por la sucursal que elijas"
-    ],
-    [
-     "31/12",
-     "Solo por la mañana"
     ]
    ]
   },
@@ -859,84 +765,6 @@ const TIENDA={
     [
      "Digital",
      "Se envía en el día si comprás antes de las 20"
-    ]
-   ]
-  },
-  {
-   "id": "alimonada",
-   "n": "Alimonada",
-   "col": "#53572c",
-   "ac": "#eef0c4",
-   "cat": "tortas",
-   "corta": "Limón y arándanos",
-   "op": "",
-   "v": [
-    {
-     "t": "",
-     "n": "",
-     "p": 70900,
-     "i": "alimonada",
-     "no": 1
-    }
-   ],
-   "def": 0,
-   "img": [
-    "alimonada"
-   ],
-   "d": "Bizcochos de limón, frosting de chocolate blanco y limón, y mermelada de arándanos.",
-   "trae": "Una torta de 20 cm.",
-   "nota": "Tamaño, porciones y retiro pasaron a una lista que se lee de un vistazo.",
-   "ficha": [
-    [
-     "Tamaño",
-     "20 cm"
-    ],
-    [
-     "Rinde",
-     "18 a 20 porciones"
-    ],
-    [
-     "Retiro",
-     "Lanús Oeste, Lanús Este o Lomas de Zamora"
-    ]
-   ]
-  },
-  {
-   "id": "balcarce",
-   "n": "Balcarce",
-   "col": "#6b3560",
-   "ac": "#f6cdf0",
-   "cat": "tortas",
-   "corta": "Duraznos, merengue y coco",
-   "op": "",
-   "v": [
-    {
-     "t": "",
-     "n": "",
-     "p": 65900,
-     "i": "balcarce",
-     "no": 1
-    }
-   ],
-   "def": 0,
-   "img": [
-    "balcarce"
-   ],
-   "d": "Pionono, dulce de leche, chantilly, duraznos, merengue y coco.",
-   "trae": "Una torta de 20 cm.",
-   "nota": "Tamaño, porciones y retiro pasaron a una lista que se lee de un vistazo.",
-   "ficha": [
-    [
-     "Tamaño",
-     "20 cm"
-    ],
-    [
-     "Rinde",
-     "18 a 20 porciones"
-    ],
-    [
-     "Retiro",
-     "Lanús Oeste, Lanús Este o Lomas de Zamora"
     ]
    ]
   }
