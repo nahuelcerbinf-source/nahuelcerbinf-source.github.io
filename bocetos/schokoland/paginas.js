@@ -24,4 +24,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Una sola caja de domos','Cuatro productos separados para la misma caja.','Una ficha con 5, 9, 20 o 25.','Con los precios juntos es fácil animarse a la más grande.','#/p/domos'],
 ['Tu 4,8 de Google','La tienda no muestra ninguna opinión.','El puntaje y las reseñas están en la tienda.','Da confianza antes de pagar un regalo.','#/'],
 ['Los regalos a la vista','Las figuras quedan escondidas en una categoría.','Tienen su franja en la portada y su página.','Son las compras de mayor precio.','#/regalos'],
-['Para revisar','Stiletto y cartera están cargados dos veces, la transferencia figura con 0% y la foto de tableta simple es una sola.','Junté las repetidas y dejé el descuento por transferencia como ejemplo.','Menos dudas antes de pagar.','#/p/cartera']]};
+['Para revisar','Stiletto y cartera están cargados dos veces y la foto de tableta simple es una sola.','Junté las repetidas en una sola ficha.','Menos dudas antes de pagar.','#/p/cartera']]};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=[...TIENDA.orden.filter(x=>x!='preguntas'),'porque','preguntas'];

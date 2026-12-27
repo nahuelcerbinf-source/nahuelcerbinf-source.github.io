@@ -2,7 +2,7 @@ const TIENDA={
  "nombre": "Schokoland",
  "real": "https://schchocolates.mitiendanube.com/",
  "hoy": "la caja de domos",
- "transferencia": 5,
+ "transferencia": 0,
  "cantidad": [
   [
    3,
@@ -19,7 +19,7 @@ const TIENDA={
  ],
  "pagos": "La tienda anuncia 5% de descuento pagando en efectivo. Con tarjeta, débito o billetera virtual, en un pago",
  "suCantidad": "Para regalos de equipo, casamientos o fin de año.",
- "decidis": "El descuento por transferencia y los de cantidad son ejemplos: hoy la tienda solo anuncia 5% en efectivo. Se cargan los tuyos, o se sacan.",
+ "decidis": "Los descuentos por cantidad son ejemplos: hoy la tienda solo anuncia 5% en efectivo. Se cargan los tuyos, o se sacan.",
  "sumar": {
   "id": "corazon-love",
   "off": 10
@@ -324,24 +324,28 @@ const TIENDA={
      "t": "5 domos",
      "n": "5 domos",
      "p": 15470,
+     "an": 17300,
      "i": "d5"
     },
     {
      "t": "9 domos",
      "n": "9 domos",
      "p": 28240,
+     "an": 32100,
      "i": "d9"
     },
     {
      "t": "20 domos",
      "n": "20 domos",
      "p": 62360,
+     "an": 69500,
      "i": "d20"
     },
     {
      "t": "25 domos",
      "n": "25 domos",
      "p": 77440,
+     "an": 86000,
      "i": "d25"
     }
    ],
@@ -422,30 +426,35 @@ const TIENDA={
      "t": "Blanco, leche, blend y semi",
      "n": "Blanco, leche, blend y semi",
      "p": 21600,
+     "an": 24000,
      "i": "mos"
     },
     {
      "t": "Leche, blend, semi y 70%",
      "n": "Leche, blend, semi y 70%",
      "p": 21600,
+     "an": 24000,
      "i": "mos"
     },
     {
      "t": "Leche y semi amargo",
      "n": "Leche y semi amargo",
      "p": 21600,
+     "an": 24000,
      "i": "mos"
     },
     {
      "t": "Amargo 70%",
      "n": "Amargo 70%",
      "p": 21600,
+     "an": 24000,
      "i": "mos"
     },
     {
      "t": "Muy amargo 80%",
      "n": "Muy amargo 80%",
      "p": 21600,
+     "an": 24000,
      "i": "mos"
     }
    ],
@@ -747,30 +756,35 @@ const TIENDA={
      "t": "Blanco",
      "n": "Blanco",
      "p": 6900,
+     "an": 7700,
      "i": "tab"
     },
     {
      "t": "Con leche",
      "n": "Con leche",
      "p": 6900,
+     "an": 7700,
      "i": "tab"
     },
     {
      "t": "Semi amargo 55%",
      "n": "Semi amargo 55%",
      "p": 6900,
+     "an": 7700,
      "i": "tab"
     },
     {
      "t": "Amargo 70%",
      "n": "Amargo 70%",
      "p": 6900,
+     "an": 7700,
      "i": "tab"
     },
     {
      "t": "Intenso 80%",
      "n": "Intenso 80%",
      "p": 6900,
+     "an": 7700,
      "i": "tab"
     }
    ],
@@ -1240,7 +1254,7 @@ F='M52 150C55 92 80 52 120 52S185 92 188 150Z',
 B=[[86,112,6],[112,82,5],[140,96,7],[160,128,5],[100,138,7],[128,122,4],[74,136,4],[150,142,4],[122,66,4],[96,94,3],[168,110,3],[118,144,3]];
 return `<svg viewBox="0 0 240 200" role="img" aria-label="Domo abierto, relleno de ${n}"><ellipse cx="120" cy="186" rx="104" ry="9" fill="#000" opacity=".35"/><path d="M24 176C27 80 64 20 120 20S213 80 216 176Q216 184 207 184H33Q24 184 24 176Z" fill="${s}"/><path d="M33 175C36 86 69 30 120 30S204 86 207 175Z" fill="#4a2314"/><path d="${F}" fill="${a}"/><clipPath id="cf"><path d="${F}"/></clipPath><g clip-path="url(#cf)"><path d="M40 116q20-9 40 0t40 0t40 0t40 0V155H40Z" fill="${b}"/>${t?B.map(([x,y,r],j)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" transform="rotate(${j*47} ${x} ${y})" fill="${t}"/>`).join(''):''}<path d="M68 128C70 92 90 66 114 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".4"/></g><path d="M33 150H207V176H33Z" fill="#3a1a0e"/><path d="M40 120C46 76 70 40 104 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/></svg><img class="mit iz" src="img/dm${i}.webp" alt=""><img class="mit de" src="img/dm${i}.webp" alt="">`};
 TIENDA.nombre9=i=>`<b>${TIENDA.domos[i][0]}</b>`;
-TIENDA.portadaHtml=(p,k,v)=>`<div class="nueve w"><div class="dp-c"><h1>${TIENDA.hero.h1}</h1><p class="dp-p">Tocá un domo y mirá qué puede venir adentro. Desde Olivos.</p>${ops(p,k)}<div class="dp-v"><p class="precio">${plata(v.p)}</p><button class="btn" data-hadd>Agregar la caja de ${v.n}</button></div><p class="dp-s">Las cajas vienen surtidas.</p>${nota(...TIENDA.hero.nota)}</div>
+TIENDA.portadaHtml=(p,k,v)=>`<div class="nueve w"><div class="dp-c"><h1>${TIENDA.hero.h1}</h1><p class="dp-p">Tocá un domo y mirá qué puede venir adentro. Desde Olivos.</p>${ops(p,k)}<div class="dp-v"><p class="precio">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)}</p><button class="btn" data-hadd>Agregar la caja de ${v.n}</button></div><p class="dp-s">Las cajas vienen surtidas.</p>${nota(...TIENDA.hero.nota)}</div>
 <div class="dp-t"><div class="dp-co" id="corte">${TIENDA.corte(TIENDA.dm)}</div><p class="dp-n" id="dn" aria-live="polite">${TIENDA.nombre9(TIENDA.dm)}</p></div>
-<div class="dp-d"><div class="dp-g" role="group" aria-label="Los nueve rellenos">${TIENDA.domos.map(([n],i)=>`<button data-dm="${i}" aria-pressed="${i==TIENDA.dm}"><img src="img/dm${i}.webp" alt=""><span>${n}</span></button>`).join('')}</div><p class="dp-a">Relleno dibujado. ${EJ('Propuesta')} Falta confirmar qué pintura lleva cada sabor.</p></div></div>`;
+<div class="dp-d"><div class="dp-g" role="group" aria-label="Los nueve rellenos">${TIENDA.domos.map(([n],i)=>`<button data-dm="${i}" aria-pressed="${i==TIENDA.dm}"><img src="img/dm${i}.webp" alt=""><span>${n}</span></button>`).join('')}</div><p class="dp-a">Relleno dibujado, para imaginarlo. ${EJ('Propuesta')}</p></div></div>`;
 addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const i=TIENDA.dm=+b.dataset.dm;document.querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.getElementById('corte').innerHTML=TIENDA.corte(i);document.getElementById('dn').innerHTML=TIENDA.nombre9(i)});
