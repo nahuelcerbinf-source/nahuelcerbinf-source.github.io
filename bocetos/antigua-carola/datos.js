@@ -5,12 +5,13 @@ const TIENDA={
  "transferencia": 15,
  "trans": "Como hoy en la tienda",
  "cantidad": [],
+ "sinlv": true,
  "pagos": "Con tarjeta en cuotas, como hoy en la tienda",
  "suCantidad": "",
  "decidis": "El envío, el retiro y la condición de cambios los confirmás vos.",
  "sumar": {
   "id": "imari",
-  "off": 10
+  "off": 0
  },
  "grilla": "limpia",
  "ficha": "clara",
@@ -61,7 +62,7 @@ const TIENDA={
      [
       {
        "n": "Retiro en Villa Ortúzar",
-       "d": "Falta confirmar si se puede retirar en Mariano Acha 1601",
+       "d": "A coordinar por WhatsApp, en Mariano Acha 1601",
        "p": null
       }
      ]
@@ -170,7 +171,7 @@ const TIENDA={
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -221,11 +222,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -280,7 +281,7 @@ const TIENDA={
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -331,11 +332,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -386,11 +387,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -437,15 +438,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -453,7 +454,7 @@ const TIENDA={
     ]
    ],
    "maker": "Loza inglesa Ridgways Harmony Blue",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Pieza única: queda 1",
@@ -496,11 +497,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -559,7 +560,7 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
@@ -665,15 +666,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -681,7 +682,7 @@ const TIENDA={
     ]
    ],
    "maker": "Loza inglesa Wilkinson",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Pieza única: queda 1",
@@ -724,11 +725,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -779,11 +780,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -833,11 +834,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -888,11 +889,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -938,15 +939,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -954,7 +955,7 @@ const TIENDA={
     ]
    ],
    "maker": "Enlozada, para decoración",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Pieza única: queda 1",
@@ -963,7 +964,7 @@ const TIENDA={
   },
   {
    "id": "bronce",
-   "n": "Par de candeleros de bronce",
+   "n": "Candelero de bronce",
    "col": "#2c1a14",
    "ac": "#e9cf94",
    "cat": "deco",
@@ -982,8 +983,8 @@ const TIENDA={
    "img": [
     "bronce"
    ],
-   "d": "Dos candeleros de bronce.",
-   "trae": "El par.",
+   "d": "Candelero de bronce. Quedan dos iguales.",
+   "trae": "Un candelero.",
    "nota": "",
    "ficha": [
     [
@@ -996,11 +997,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1050,11 +1051,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1109,7 +1110,7 @@ const TIENDA={
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1156,7 +1157,7 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
@@ -1164,7 +1165,7 @@ const TIENDA={
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1172,7 +1173,7 @@ const TIENDA={
     ]
    ],
    "maker": "Bone China Royal Crown Derby, diseño Imari",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "Circa 1920",
    "estado": "",
    "queda": "Quedan 7",
@@ -1211,15 +1212,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1227,7 +1228,7 @@ const TIENDA={
     ]
    ],
    "maker": "Loza inglesa Copeland Spode Tower",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Quedan 3",
@@ -1265,15 +1266,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1281,7 +1282,7 @@ const TIENDA={
     ]
    ],
    "maker": "Loza inglesa Johnson Bros Normandy",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Quedan 6",
@@ -1319,7 +1320,7 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
@@ -1327,7 +1328,7 @@ const TIENDA={
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1335,7 +1336,7 @@ const TIENDA={
     ]
    ],
    "maker": "Porcelana Czecho-Slovakia, Victoria Porcelain, Stará Role",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "Circa 1918 a 1938",
    "estado": "",
    "queda": "Pieza única: queda 1",
@@ -1377,11 +1378,11 @@ const TIENDA={
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1427,15 +1428,15 @@ const TIENDA={
     ],
     [
      "Medidas",
-     "Falta cargar"
+     "A consultar"
     ],
     [
      "Época",
-     "La tienda no la indica"
+     "Sin fecha"
     ],
     [
      "Estado",
-     "Falta cargar: pedilo con fotos"
+     "Pedí fotos por WhatsApp"
     ],
     [
      "Stock",
@@ -1443,7 +1444,7 @@ const TIENDA={
     ]
    ],
    "maker": "Loza inglesa Crown Ducal",
-   "medida": "Falta cargar",
+   "medida": "A consultar",
    "epoca": "",
    "estado": "",
    "queda": "Pieza única: queda 1",
@@ -1456,7 +1457,7 @@ const TIENDA={
 TIENDA.vitrina=['bandeja','florero','guisera','copas','juego','tetera','meakin'];TIENDA.vsel=0;
 const wapp=t=>'https://wa.me/5491144120312?text='+encodeURIComponent(t);
 TIENDA.etiqueta=(p,v,k)=>`<i class="hilo" aria-hidden="true"></i><p class="lote">Pieza ${TIENDA.vitrina.indexOf(p.id)+1} de la vitrina</p><h2>${p.n}</h2><p class="mk">${p.maker}</p>
-<dl><div><dt>Medidas</dt><dd>${p.medida}</dd></div>${p.epoca?`<div><dt>Época</dt><dd>${p.epoca}</dd></div>`:''}<div class="es"><dt>Estado</dt><dd>${p.estado||'Falta cargar'}</dd></div></dl>
+<dl><div><dt>Medidas</dt><dd>${p.medida}</dd></div>${p.epoca?`<div><dt>Época</dt><dd>${p.epoca}</dd></div>`:''}<div class="es"><dt>Estado</dt><dd>${p.estado||'Pedí fotos'}</dd></div></dl>
 <p class="pre">${v.an?`<s>${plata(v.an)}</s> `:''}<b>${plata(v.p)}</b></p><p class="tr">${plata(v.p*.85)} con transferencia</p>`;
 TIENDA.portadaHtml=(p0,k0,v0)=>{const i=TIENDA.vsel,p=prod(TIENDA.vitrina[i]),k=i?0:k0,v=p.v[k];
 return `<div class="gab"><div class="mueble"><h1>Vajilla antigua, casi siempre una sola</h1>
@@ -1476,3 +1477,7 @@ TIENDA.fechas=[['bandeja',1902,1927],['khyber',1913,1913],['albert',1917,1935],[
 TIENDA.capa=i=>{const [id,a,b]=TIENDA.fechas[i],p=prod(id),v=p.v[0];return `<div id="capa"><a href="#/p/${id}">${im(v.i,'')}</a><div><h3>${p.n}</h3><p class="an">${p.epoca}</p><p>${p.maker}. ${p.queda}.</p><p class="pc">${plata(v.p)}</p><a class="btn" href="#/p/${id}">Ver la pieza</a></div></div>`};
 TIENDA.extra=()=>{const x=y=>(y-1900)/40*100;return `<section class="tiempo"><div class="w"><h2>Las piezas con fecha</h2><p>Solo las que la tienda fecha. Tocá una para verla.</p><div class="linea">${TIENDA.fechas.map(([id,a,b],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${prod(id).n}"><span class="nom">${prod(id).n}</span><span class="riel"><i style="left:${x(a)}%;width:${Math.max(x(b)-x(a),0)}%" class="${a==b?'punto':''}"></i></span></button>`).join('')}<div class="ejes" aria-hidden="true"><span></span><span class="riel">${[1900,1910,1920,1930,1940].map(y=>`<em style="left:${x(y)}%">${y}</em>`).join('')}</span></div></div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`};
 TIENDA.enFicha=(p,k)=>`<div class="tj pedir"><b>¿Querés verla mejor antes de comprar?</b><p>Pedí fotos de la base, los bordes y el sello.</p><a class="lk" href="${wapp('Hola, me interesa '+p.n+'. ¿Me pasan más fotos y cómo está?')}" target="_blank" rel="noopener">Pedir fotos por WhatsApp</a></div>`;
+
+/* recuadro del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=TIENDA.orden.filter(x=>x!='preguntas').concat('porque','preguntas');

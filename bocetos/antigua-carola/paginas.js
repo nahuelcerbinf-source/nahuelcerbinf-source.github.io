@@ -3,7 +3,7 @@ TIENDA.paginas={local:{img:'sophie',col:'#4a1236',ac:'#e9cf94',h1:'El local de V
  bloques:[
  {h:'Qué vas a encontrar',img:'spode',p:['Loza inglesa, porcelana, cristal, metales y textiles.','La mayoría de las piezas son únicas: cuando se venden, no se reponen.']},
  {frase:'Cada pieza se vende de a una.'},
- {h:'Antes de ir',lista:[['Dirección','Mariano Acha 1601, Villa Ortúzar'],['Horario','Ejemplo: falta cargar los días y horarios'],['WhatsApp','11 4412-0312']]}]},
+ {h:'Antes de ir',lista:[['Dirección','Mariano Acha 1601, Villa Ortúzar'],['Horario','Consultalo por WhatsApp antes de ir'],['WhatsApp','11 4412-0312']]}]},
 comprar:{img:'juego',col:'#2f4f46',ac:'#f2e3bd',h1:'Cómo comprar',p:'Pago, envío y cambios, en una sola página.',cta:['Escribirnos','#/contacto'],nota:['Las condiciones, juntas','Hoy hay que buscarlas al pie, y la ficha dice otra cosa sobre devoluciones.'],
  bloques:[
  {h:'Pago',img:'imari',p:['Con tarjeta en cuotas.','Con 15% de descuento por transferencia o depósito.']},
