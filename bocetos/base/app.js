@@ -76,7 +76,7 @@ ${resena()}<section><div class="w"><h2 style="margin-bottom:24px">${T.tMas}</h2>
 const precio=b=>prod(b.id).v[b.k].p*(b.promo?1-T.sumar.off/100:1),unidades=()=>carro.reduce((a,b)=>a+b.q,0);
 function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.reduce((a,b)=>a+(b.promo?0:precio(b)*b.q),0),sub=carro.reduce((a,b)=>a+precio(b)*b.q,0),o=off(n),des=Math.round(base*o/100),en=E?opcion().p||0:0;return {o,sub,des,en,tot:sub-des+en}}
 const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):opcion().p===0?'Gratis':'A definir'):'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
-const detalle=b=>{const p=prod(b.id),v=p.v[b.k];return `${v.n?`<small>${v.n}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
+const detalle=b=>{const p=prod(b.id),v=p.v[b.k];const vn=b.vn??v.n;return `${vn?`<small>${vn}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
 const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
 const s=T.sumar,sp=prod(s.id),sv=sp.v[s.k||0],ya=carro.some(b=>b.promo);
@@ -84,7 +84,7 @@ $('#li').innerHTML=n?carro.map((b,i)=>`<div class="it"><div class="f">${im(prod(
 +(ya?'':`<div class="suma" ${pinta(sp)}><p>🔥 ¡Descuento exclusivo para vos! ${EJ()}</p><div><div class="f">${im(sv.i)}</div><div><b>${sp.n}</b>${sv.n?`<small>${sv.n}</small>`:''}<p><s>${plata(sv.p)}</s> <strong>${plata(sv.p*(1-s.off/100))}</strong></p><button data-promo>Agregar al carrito</button></div></div></div>`)
 +(E?envios():''):'<p style="padding:28px 0">Todavía no agregaste nada.</p>';
 $('#cu').innerHTML=n?filas(cuentas()):''}
-function sumar(p,k,q){const d=E||dia==null?'':D[dia].n,s=p.arma?[...caja(p)].sort((a,b)=>a-b):null,x=carro.find(b=>b.id==p.id&&b.k==k&&b.d==d&&!b.promo&&''+b.s==''+s);x?x.q+=q:carro.push({id:p.id,k,q,d,s});if(p.arma)cajas[p.id]=[];pc();aviso(p,k,q);if(p.arma)redibujar()}
+function sumar(p,k,q){const d=E||dia==null?'':D[dia].n,s=p.arma?[...caja(p)].sort((a,b)=>a-b):null,vn=p.v[k].n,x=carro.find(b=>b.id==p.id&&b.k==k&&b.vn==vn&&b.d==d&&!b.promo&&''+b.s==''+s);x?x.q+=q:carro.push({id:p.id,k,q,d,s,vn});if(p.arma)cajas[p.id]=[];pc();aviso(p,k,q);if(p.arma)redibujar()}
 let tt;function aviso(p,k,q){const v=p.v[k];$('#cup').hidden=true;$('#av').innerHTML=`<div class="f">${im(v.i,'','eager')}</div><div>${p.n}<small>${q} x ${plata(v.p)}</small><p><b>¡Agregado al carrito!</b> <button data-ver>Ver carrito</button></p></div><button class="x" data-xa aria-label="Cerrar">×</button>`;$('#av').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#av').hidden=true,7000)}
 const abrir=()=>{$('#av').hidden=true;pc();$('#car').open||$('#car').showModal()};
 
