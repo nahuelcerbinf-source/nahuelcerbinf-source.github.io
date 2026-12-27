@@ -8,19 +8,9 @@ TIENDA.donde=[
 TIENDA.portadaHtml=(p,k,v)=>{const i=Math.max(0,TIENDA.donde.findIndex(d=>d.id==p.id)),d=TIENDA.donde[i],ef=Math.round(v.p*.76);
 return `<div class="esc l${i}" style="--luz:${d.luz}"><div class="cab"><h1>${TIENDA.hero.h1}</h1><div class="lugs" data-corte="libre" role="group" aria-label="Lugar">${TIENDA.donde.map((o,j)=>`<button data-lugar="${o.id}" aria-pressed="${i==j}"><b>${o.n}</b><small>${o.s}</small></button>`).join('')}</div></div>
 <div class="tablado"><i class="haz h1h"></i><i class="haz h2h"></i>
-<figure class="equipo"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/${d.id}-r.webp" alt="${p.n}"></figure>
-<div class="son"><button data-son aria-pressed="false">Escuchar</button><small>Pulso de muestra, no es el sonido del equipo</small></div></div>
+<figure class="equipo"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/${d.id}-r.webp" alt="${p.n}"></figure></div>
 <div class="tk"><p class="de">${d.de}</p><p class="qn">${d.que}</p><p class="precio">${plata(v.p)}</p><p class="efe"><b>${plata(ef)}</b> en efectivo<span>Ahorrás ${plata(v.p-ef)}</span></p><p class="cuo">o 6 cuotas sin interés de ${plata(Math.round(v.p/6))}</p><button class="btn" data-hadd>Agregar al carrito</button><a class="ver" href="#/p/${p.id}">Ver qué trae</a></div></div>`};
-let AC,fin;
-function callar(){clearTimeout(fin);if(AC){AC.close();AC=null}$('.esc')?.classList.remove('suena');const b=$('[data-son]');if(b){b.textContent='Escuchar';b.setAttribute('aria-pressed','false')}}
-function sonar(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();const m=AC.createGain();m.gain.value=.55;m.connect(AC.destination);
- const r=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate),x=r.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
- const nota=(tipo,f0,f1,t,dur,vol)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.45);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(m);o.start(t);o.stop(t+dur)};
- const t0=AC.currentTime+.05;for(let i=0;i<8;i++){const t=t0+i*.5;nota('sine',150,46,t,.34,1);if(i%2)nota('triangle',i%4==3?98:82,i%4==3?96:80,t+.25,.22,.35);
-  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=r;f.type='highpass';f.frequency.value=6000;g.gain.value=.18;s.connect(f);f.connect(g);g.connect(m);s.start(t+.25)}
- $('.esc').classList.add('suena');const b=$('[data-son]');b.textContent='Callar';b.setAttribute('aria-pressed','true');fin=setTimeout(callar,4100)}
-globalThis.addEventListener?.('hashchange',callar);globalThis.document?.addEventListener('visibilitychange',()=>document.hidden&&callar());
-globalThis.document?.addEventListener('click',e=>{if(e.target.closest('[data-son]'))return AC?callar():sonar();const t=e.target.closest('[data-lugar]');if(!t)return;callar();
+globalThis.document?.addEventListener('click',e=>{const t=e.target.closest('[data-lugar]');if(!t)return;
  const i=P.findIndex(p=>p.id==t.dataset.lugar),[p]=P.splice(i,1);P.unshift(p);redibujar(`[data-lugar="${p.id}"]`)});
 /* el descuento en efectivo, en pesos, en cada ficha y en cada tarjeta */
 if(globalThis.document)new MutationObserver(()=>{
