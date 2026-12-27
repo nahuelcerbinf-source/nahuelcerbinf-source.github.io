@@ -30,8 +30,8 @@ const TIENDA={hoy:'los Surtidos x12',
   "prod": "Chocolate negro, chocolate blanco, maní, nuez, coco y membrillo",
   "cta": "Agregar la caja de",
   "nota": [
-   "La caja más completa, lista para comprar",
-   "Hoy la portada abre con fotos y hay que bajar para ver un precio. Acá se elige el tamaño y se compra ahí mismo."
+   "Tus alfajores cortados, en la portada",
+   "Tus cortes ya no son solo una foto: se tocan, cuentan qué tienen y muestran tus envoltorios en la caja. Y se compra ahí mismo."
   ]
  },
  "datos": [
@@ -655,13 +655,24 @@ const TIENDA={hoy:'los Surtidos x12',
   }
  ]
 };
-/* Cortados al medio: se toca cada alfajor de la foto y cuenta qué tiene y en qué cajas viene */
+/* La portada: su foto de los seis cortados. Se toca uno, se separan las capas y aparece envuelto en la caja */
 TIENDA.cortes=[
- {n:'Nuez',d:'Dulce de leche con nuez y baño blanco.',en:['surtidos','surtidos-blancos'],c:'#96610f',a:'#fff1c4'},
- {n:'Chocolate blanco',d:'Tapas de chocolate, dulce de leche y baño blanco.',en:['surtidos','blanco-y-negro','surtidos-blancos'],c:'#5b4636',a:'#fff0cf'},
- {n:'Membrillo',d:'Relleno de membrillo y baño blanco.',en:['surtidos','surtidos-blancos'],c:'#8b1f2e',a:'#ffd3b5'},
- {n:'Maní',d:'Dulce de leche con maní y baño negro.',en:['surtidos','surtidos-negros'],c:'#7f2c02',a:'#ffd98a'},
- {n:'Coco',d:'Dulce de leche con coco y baño negro.',en:['surtidos','surtidos-negros'],c:'#4a2204',a:'#ffb765'},
- {n:'Chocolate negro',d:'Tapas de chocolate, dulce de leche y baño negro.',en:['surtidos','clasicos-negros','surtidos-negros','blanco-y-negro'],c:'#3a1a0a',a:'#ffce8a'}];
-TIENDA.capa=i=>{const x=TIENDA.cortes[i];return `<div id="capa" style="--c:${x.c};--a:${x.a}"><h3>${x.n}</h3><p>${x.d}</p><p>Viene en: ${x.en.map(e=>`<a href="#/p/${e}">${prod(e).n}</a>`).join(', ')}</p></div>`};
-TIENDA.extra=()=>`<section class="corte"><div class="w">${[['s2',0,[[19,26],[45,24],[68,24]]],['s4',3,[[23,25],[49,20],[69,22]]]].map(([f,b,z])=>`<div class="pila">${im(f,'Tres alfajores cortados al medio')}${z.map(([t,h],i)=>`<button data-capa="${b+i}" aria-pressed="${b+i==0}" aria-label="${TIENDA.cortes[b+i].n}" style="--ar:${t}%;--al:${h}%"></button>`).join('')}</div>`).join('')}<div class="t"><h2>Mirá qué tienen adentro</h2><p>Tocá cualquier alfajor de la foto.</p><div id="zc" style="width:100%" aria-live="polite">${TIENDA.capa(0)}</div>${nota('Tus mejores fotos, trabajando','Los cortes ya estaban en tu portada, pero no decían qué sabor era cada uno ni en qué caja viene.')}</div></div></section>`;
+ {n:'Nuez',d:'Dulce de leche con nuez',b:'blanco',en:['surtidos','surtidos-blancos'],r:'#8a55a8',z:[51.8,4.7,44.7,35]},
+ {n:'Chocolate blanco',d:'Dulce de leche',choc:1,b:'blanco',en:['surtidos','blanco-y-negro','surtidos-blancos'],r:'#b9718a',z:[49.4,36.9,49.4,33]},
+ {n:'Membrillo',d:'Relleno de membrillo',b:'blanco',en:['surtidos','surtidos-blancos'],r:'#7f9491',z:[52,67.4,43.4,31]},
+ {n:'Maní',d:'Dulce de leche con maní',b:'negro',en:['surtidos','surtidos-negros'],r:'#c8712c',z:[2.2,6.1,47.2,34]},
+ {n:'Coco',d:'Dulce de leche con coco',b:'negro',en:['surtidos','surtidos-negros'],r:'#a52547',z:[.4,40.3,47.2,27]},
+ {n:'Chocolate negro',d:'Dulce de leche',choc:1,b:'negro',en:['surtidos','clasicos-negros','surtidos-negros','blanco-y-negro'],r:'#2a3050',z:[.6,67.5,48.6,29.5]}];
+TIENDA.sel=0;TIENDA.vistos=new Set([0]);
+/* la caja, en el orden en que la arman ellos: arriba los dorados, abajo los plateados */
+TIENDA.caja=()=>{const p=prod('surtidos'),k=ki(p),dos=k==1,L=[4,5,3,0,1,2],n=TIENDA.vistos.size;
+ return `<div class="tapa" aria-hidden="true"><b>Nández</b><span>Regalá Dulzura</span></div><ul class="hueco h${dos?12:6}" aria-label="Lo que trae la caja de ${dos?12:6}">${(dos?L.flatMap(i=>[i,i]):L).map(i=>{const x=TIENDA.cortes[i];return TIENDA.vistos.has(i)?`<li class="si${i==TIENDA.sel?' ya':''}"><img src="img/env${i}.webp" alt="${x.n}"></li>`:`<li><i>${x.n}</i></li>`}).join('')}</ul><p>${n<6?`Probaste <b>${n} de 6</b>. La caja trae ${dos?'dos':'uno'} de cada uno.`:`Ya conocés los seis. Así llega tu caja.`}</p>`};
+TIENDA.capa=i=>{const x=TIENDA.cortes[i],t=x.choc?'Tapa de chocolate':'Tapa';TIENDA.sel=i;TIENDA.vistos.add(i);queueMicrotask(()=>{const c=document.getElementById('cajan');if(c)c.innerHTML=TIENDA.caja()});
+ return `<div id="capa" style="--r:${x.r}"><h3>${x.n}</h3><div class="pisos">${[t,x.d,t].map((q,k)=>`<p class="p${k}"><img src="img/capa${i}${k}.webp" alt=""><span>${q}</span></p>`).join('')}</div><p class="bano">Por fuera, baño ${x.b}.</p><p class="en">Viene en ${x.en.map(e=>`<a href="#/p/${e}">${prod(e).n}</a>`).join(', ')}.</p></div>`};
+TIENDA.portadaHtml=(p,k,v)=>`<h1>Seis sabores. <span>Hechos en San Rafael.</span></h1>
+<div class="foto">${im('sur12b','Los seis alfajores Nández cortados al medio','eager')}${TIENDA.cortes.map((x,i)=>`<button data-capa="${i}" aria-pressed="${i==TIENDA.sel}" aria-label="${x.n}" style="left:${x.z[0]}%;top:${x.z[1]}%;width:${x.z[2]}%;height:${x.z[3]}%"><i style="--r:${x.r}">${x.n}</i></button>`).join('')}</div>
+<div class="adentro"><p class="guia">Tocá un alfajor y mirá qué tiene</p><div id="zc" aria-live="polite">${TIENDA.capa(TIENDA.sel)}</div></div>
+<div class="compra">${ops(p,k)}<p class="precio">${plata(v.p)}<small>caja surtida de ${v.n}</small></p>${ahorro(p,v)?`<p class="aho">${ahorro(p,v)}</p>`:''}<button class="btn" data-hadd>Agregar la caja de ${k?12:6}</button></div>
+<div class="caja" id="cajan">${TIENDA.caja()}</div>
+<p class="pie">4,9 en Google con 127 reseñas. Envíos a todo el país con Andreani.</p>${nota(...TIENDA.hero.nota)}`;
+TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','franja','preguntas'];
