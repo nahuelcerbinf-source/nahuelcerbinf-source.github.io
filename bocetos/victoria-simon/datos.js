@@ -4,23 +4,15 @@ const TIENDA={
  "hoy": "el Ramo Mediano",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   10
-  ]
- ],
+ "cantidad": [],
+ "sinlv": 1,
  "pagos": "Hasta en 24 cuotas, como muestra hoy la ficha",
- "suCantidad": "Para varias mesas o regalos de empresa. Hoy la tienda no publica descuentos por cantidad.",
- "decidis": "Los descuentos por cantidad, la oferta del carrito y elegir el día de entrega son ejemplos. El 10% por transferencia es el de tu tienda.",
+ "suCantidad": "",
+ "decidis": "Elegir el día de entrega es un ejemplo. El 10% por transferencia es el de tu tienda.",
  "coordina": "El día, el horario y el costo de la entrega se confirman por WhatsApp.",
  "sumar": {
   "id": "bruma",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "nota": [
@@ -707,3 +699,5 @@ TIENDA.capa=i=>{const [n,f,t,L]=TIENDA.formas[i];return `<div id="capa"><div cla
 TIENDA.extra=()=>`<section class="llega"><div class="w"><h2>¿Cómo querés que llegue?</h2><div class="mu">${TIENDA.formas.map((f,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${f[0]}">${f[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.secciones={talleres:()=>`<section class="talleres" id="talleres"><div class="w"><h2>Talleres para hacerlo vos</h2>${[['taller-arreglo','taller','Cómo armar un arreglo floral',[['Qué se aprende','Elegir, combinar y armar flores, follajes y texturas en un ramo de estilo otoñal.'],['Qué incluye','La clase grabada para ver cuando quieras, el armado explicado y consejos para conservarlo.'],['Fecha','Sin fecha fija: la clase está grabada.'],['Aparte','El kit de materiales, con envío solo dentro de Argentina.']]],['taller-corona','corona','Corona con flores secas',[['Qué se aprende','A hacer una corona con flores secas.'],['Qué incluye','Consultalo por WhatsApp antes de comprar.'],['Modalidad','Taller online.']]]].map(([id,f,h,L])=>`<article><a class="f" href="#/p/${id}">${im(f,h)}</a><div><h3>${h}</h3><dl>${L.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p class="pr">${plata(prod(id).v[0].p)}</p><a class="btn" href="#/p/${id}">Ver el taller</a></div></article>`).join('')}${nota('Los talleres, con su lugar','Hoy son dos fichas sueltas y una no tiene descripción. Falta cargar qué incluye el de corona.')}</div></section>`};
 TIENDA.enFicha=p=>p.cat=='talleres'?'<span class="es-taller"></span>':'';
+;TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+{const o=(TIENDA.orden||['extra','productos','resenas','datos','franja','preguntas']).filter(x=>x!='porque'),i=o.indexOf('preguntas');o.splice(i<0?o.length:i,0,'porque');TIENDA.orden=o}
