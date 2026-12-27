@@ -64,3 +64,6 @@ header,header .w{background:#fff}header .w{height:86px}header img{width:auto;hei
 @media (min-width:881px) and (max-width:1080px) and (min-height:481px){#hero.hero{padding-top:18px}}
 @media (min-width:1081px) and (min-height:481px){#hero.hero{padding-top:20px;--alto:clamp(250px,calc(100vh - 298px),520px)}}
 .gr-limpia .p .c2{font-size:13px;color:var(--gris);margin:2px 0 0}.co .lv{grid-template-columns:minmax(0,1fr)}.co .lv>div{max-width:none}
+
+/* ventana baja: la botella y la copa usan todo el alto que hay */
+@media (min-width:821px) and (max-height:430px){#hero.hero{--alto:212px;padding-top:10px}}
