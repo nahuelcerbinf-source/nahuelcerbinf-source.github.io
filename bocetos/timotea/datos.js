@@ -12,7 +12,7 @@ const TIENDA={
  "sumar": {
   "id": "valdez",
   "k": 1,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "p0",
@@ -26,7 +26,7 @@ const TIENDA={
  },
  "datos": null,
  "envio": {
-  "aclara": "Hoy la tienda no calcula el costo: se coordina con vos.",
+  "aclara": "El costo del envío se coordina con vos.",
   "cuando": "Los muebles grandes se hacen por pedido y demoran entre 35 y 40 días. Consultá la fecha antes de pagar.",
   "cps": [
    {
@@ -35,14 +35,14 @@ const TIENDA={
      [
       {
        "n": "A coordinar con Timotea",
-       "d": "Así figura hoy en la tienda",
+       "d": "El costo y el día se acuerdan por mensaje",
        "p": null
       }
      ],
      [
       {
        "n": "Retiro en San Antonio de Padua",
-       "d": "Propuesta: confirmar si se puede retirar",
+       "d": "Consultá si se puede retirar",
        "p": null
       }
      ]
@@ -183,14 +183,15 @@ const TIENDA={
  },
  "franja": {
   "img": [
-   "familia"
+   "p15",
+   "p14"
   ],
   "h": "Somos una familia que hace muebles desde 2013",
   "p": "Mariana y Claudio, pareja y socios. Cada mueble sale de su taller en Zona Oeste.",
   "b": "Conocé la historia",
   "url": "#/historia",
   "nota": [
-   "La familia, a la vista",
+   "La historia, a la vista",
    "Hoy el texto está escrito adentro de una imagen y en el celular casi no se lee."
   ]
  },
@@ -205,7 +206,7 @@ const TIENDA={
   ],
   [
    "¿Me sirve para regalar en una casa nueva?",
-   "Los estantes van listos para colgar, con tornillos y tarugos. Envolverlo para regalo es una propuesta a confirmar."
+   "Los estantes van listos para colgar, con tornillos y tarugos. Si es para regalo, consultá por el envoltorio."
   ],
   [
    "¿Hacen otras medidas?",
@@ -630,9 +631,8 @@ const TIENDA={
     {
      "t": "30 x 30 x 55",
      "n": "30 x 30 x 55",
-     "p": 142500,
-     "i": "p51",
-     "an": 190000
+     "p": 190000,
+     "i": "p51"
     }
    ],
    "def": 0,
@@ -802,7 +802,8 @@ const TIENDA={
   "franja",
   "preguntas"
  ],
- "grilla": "limpia"
+ "grilla": "limpia",
+ "sinlv": true
 };
 /* La portada es la pared: sus piezas enmarcadas igual, apoyadas en dos estantes, cada una con su etiqueta */
 TIENDA.portadaHtml=(p,k,v)=>{
@@ -823,3 +824,7 @@ if(typeof document!='undefined')document.addEventListener('click',e=>{const t=e.
  if(t.dataset.rin){const id=t.dataset.rin,j=L.indexOf(id);j<0?L.push(id):L.splice(j,1);document.querySelector('#zc').innerHTML=TIENDA.capa(i);document.querySelector(`[data-rin="${id}"]`).focus({preventScroll:true})}
  else L.forEach(id=>sumar(prod(id),prod(id).def,1))});
 TIENDA.secciones={escriben:()=>`<section class="msj"><div class="w"><h2>Lo que les escriben cuando llega</h2><p class="baj">Mensajes de clientes que hoy están al pie de tu tienda.</p><div>${[['msg1','Mensaje de una clienta feliz con su rack Roma'],['msg2','Mensaje de Ana: llegó todo impecable'],['msg3','Mensaje de Cami: llegó la mesa y le encanta']].map(([i,a])=>`<figure>${im(i,a)}</figure>`).join('')}</div></div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas')<0?TIENDA.orden.length:TIENDA.orden.indexOf('preguntas'),0,'porque');
+TIENDA.sinlv=true; /* no hay descuento por cantidad */
