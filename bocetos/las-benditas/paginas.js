@@ -1,4 +1,4 @@
-TIENDA.contacto={h:'Escribinos',p:'Para preguntar un talle, un cambio o una compra por mayor.',datos:[['WhatsApp','223 582-5689'],['El local','Rivas 3378, Mar del Plata.'],['Mail','benditas.shoes1@gmail.com'],['Instagram','@lasbenditasshoes']]};
+TIENDA.contacto={h:'Escribinos',p:'Para preguntar un talle, un cambio o una compra por mayor.',datos:[['WhatsApp','223 582-5689'],['El local','Rivas 3378, Mar del Plata.'],['Mail','benditas.shoes1@gmail.com'],['Instagram','@lasbenditas.shoes']]};
 const filasT=id=>Object.entries(TIENDA.productos.find(p=>p.id==id).tabla).map(([n,l])=>['Talle '+n,String(l).replace('.',',')+' cm de base']);
 TIENDA.paginas={talles:{img:'roma2',col:'#2b3f40',ac:'#c9d4ae',h1:'Cada horma tiene su número',p:'Medí tu pie, del talón al dedo más largo, y buscalo en la tabla del modelo que te gusta.',cta:['Usar la regla','#/'],nota:['Las tablas, juntas','Hoy cada tabla está en texto al final de su ficha, y no todos los modelos la tienen.'],
  bloques:[{h:'Zueco Roma',lista:filasT('roma')},{h:'Zapatillas Ameli y Olivia',lista:filasT('ameli')},{h:'Borcego Tina',lista:filasT('tina')},

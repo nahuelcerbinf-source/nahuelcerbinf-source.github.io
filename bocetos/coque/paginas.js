@@ -1,7 +1,7 @@
 TIENDA.paginas={eventos:{img:'novia2',col:'#454d22',ac:'#eef0c4',h1:'Novias y eventos',p:'Ramos, tocados y ambientación para tu día.',cta:['Consultar por WhatsApp','#/contacto'],nota:['Una página para los eventos','Hoy cada servicio es una ficha sin precio que se puede abrir pero no comprar. Acá están juntos y se entiende cómo pedir.'],
  bloques:[
  {h:'Para la novia',img:'novia',p:['Ramos de novia y tocados con flores naturales.','Los modelos y los precios se pasan por privado.']},
- {h:'Ambientación',img:'amb2',inv:1,p:['Arreglos florales para la ceremonia y el salón.','Te asesoran por WhatsApp o por Instagram, en @coquetambientandoespacios.']},
+ {h:'Ambientación',img:'amb2',inv:1,p:['Arreglos florales para la ceremonia y el salón.','Te asesoran por WhatsApp o por Instagram, en @coqueambientandoespacios.']},
  {h:'En la mesa',img:'mesa',p:['Centros de mesa y arreglos para tortas, a consultar.']},
  {frase:'Contales la fecha, el lugar y los colores que imaginás.'},
  {h:'Cómo se pide',lista:[['1','Escribís con la fecha y lo que necesitás.'],['2','Te pasan modelos y precios.'],['Propuesta','Sumar acá fotos de eventos hechos y con cuánta anticipación reservar.']]}]},

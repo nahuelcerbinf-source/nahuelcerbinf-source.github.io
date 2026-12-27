@@ -34,7 +34,7 @@ const TIENDA={
   ],
   [
    "57.100 en Instagram",
-   "@lasbenditasshoes"
+   "@lasbenditas.shoes"
   ]
  ],
  "envio": {
