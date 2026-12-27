@@ -59,7 +59,7 @@ const TIENDA={
      [
       {
        "n": "Envío a domicilio",
-       "d": "El costo se configura en Tiendanube",
+       "d": "El costo lo define la tienda",
        "p": null
       }
      ],
