@@ -25,7 +25,7 @@ const TIENDA={
    10
   ]
  ],
- "pagos": "10% menos por transferencia, como hoy en tu tienda",
+ "pagos": "10% menos por transferencia, como hoy en la tienda",
  "suCantidad": "Una para vos y otra para tu amiga: llevando más, baja el precio de cada una.",
  "decidis": "Los descuentos por cantidad son ejemplos. Se cargan los tuyos o se sacan.",
  "sumar": {
@@ -58,7 +58,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tu calculador no me mostró precios con 1900 ni con 5000. Conviene revisarlo.",
+  "aclara": "El costo del envío por correo se consulta.",
   "cuando": "Se despacha cuando está terminada. Correo Argentino demora de 2 a 5 días hábiles más.",
   "cps": [
    {
@@ -1642,3 +1642,6 @@ const verTapa=()=>{const z=document.querySelector('#hero .vista'),m=TIENDA.mia;i
 document.addEventListener('input',e=>{if(e.target.id=='nom'){TIENDA.mia.n=e.target.value;verTapa()}});
 document.addEventListener('change',e=>{if(e.target.id=='fot'&&e.target.files[0]){TIENDA.mia.f=URL.createObjectURL(e.target.files[0]);verTapa()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tap]');if(b){TIENDA.mia.d=+b.dataset.tap;TIENDA.mia.f='';verTapa()}});
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['productos','anillado','porque','datos','preguntas'];
