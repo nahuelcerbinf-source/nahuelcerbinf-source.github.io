@@ -22,3 +22,17 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['El chocolate al peso no asusta','Muestra $150.000, que es el precio del kilo.','Arranca en 100 g por $15.000, con el mismo precio por kilo.','El primer número que se ve decide si el cliente sigue mirando.','#/p/rustico'],
 ['Los eventos tienen su lugar','Un párrafo solo, y dos productos sin precio mezclados con las cajas.','Una página con fotos, qué se puede pedir y cómo es el proceso.','Un evento vale mucho más que una caja, y ahora se entiende que lo hacés.','#/eventos'],
 ['Tu historia se deja leer','Un texto largo, sin fotos.','Las Pascuas de tu abuela, el primer taller y City Bell, en partes y con imágenes.','La historia es lo que te separa de cualquier otra caja de bombones.','#/historia']]};
+
+/* En la foto de la portada, tocar un bombón lo destaca. Sin nombres: los datos no dicen cuál es cada uno. [x, y] sobre la foto original */
+(()=>{const M={x16:[50,[402,153],[500,198],[305,218],[596,245],[400,268],[204,293],[700,296],[497,320],[90,353],[298,342],[596,372],[182,421],[395,398],[490,455],[275,480],[380,540]],
+x9:[58,[420,285],[550,348],[675,393],[322,393],[460,443],[575,498],[222,465],[345,545],[482,590]],
+x4:[82,[92,355],[345,423],[145,485],[643,680],[775,550]],x2:[62,[55,468],[183,578]]};
+/* dónde cae la foto dentro de su marco (object-fit: cover) */
+const marco=f=>{const i=f.querySelector('img'),m=i&&M[(i.getAttribute('src').match(/(x\d+)\.webp/)||[])[1]];if(!m||!i.naturalWidth)return;const r=f.getBoundingClientRect(),e=Math.max(r.width/i.naturalWidth,r.height/i.naturalHeight),[px,py]=getComputedStyle(i).objectPosition.split(' ').map(v=>parseFloat(v)/100);return {m,r,e,dx:(r.width-i.naturalWidth*e)*px,dy:(r.height-i.naturalHeight*e)*py}};
+const prende=(f,q,[x,y],c='')=>{f.querySelector('.brillo')?.remove();const d=q.m[0]*2*q.e,b=document.createElement('span');b.className='brillo '+c;b.setAttribute('aria-hidden','true');b.style.cssText=`width:${d}px;height:${d}px;left:${q.dx+x*q.e-d/2}px;top:${q.dy+y*q.e-d/2}px`;f.append(b);return b};
+let tocado=0;
+document.addEventListener('click',e=>{const f=e.target.closest('#hero .f'),q=f&&marco(f);if(!q)return;tocado=1;const x=(e.clientX-q.r.left-q.dx)/q.e,y=(e.clientY-q.r.top-q.dy)/q.e,d=p=>Math.hypot(p[0]-x,p[1]-y),p=q.m.slice(1).sort((a,b)=>d(a)-d(b))[0];
+if(d(p)<q.m[0]*1.25)prende(f,q,p);else f.querySelector('.brillo')?.remove()});
+addEventListener('resize',()=>document.querySelector('.brillo')?.remove());
+/* un destello solo al entrar, para que se sepa que se tocan */
+addEventListener('load',()=>setTimeout(()=>{const f=document.querySelector('#hero .f'),q=f&&!tocado&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&marco(f);if(!q||!q.m[10])return;const b=prende(f,q,q.m[10],'solo');setTimeout(()=>b.remove(),1900)},900))})();
