@@ -23,7 +23,7 @@ const TIENDA={
  ],
  "datos": [],
  "envio": {
-  "aclara": "La venta es exclusiva en Tierra del Fuego. La tienda no publica tarifas de envío: falta cargarlas.",
+  "aclara": "La venta es exclusiva en Tierra del Fuego. El costo del envío se coordina con el local.",
   "cuando": "Se coordina el envío o el retiro después de acreditado el pago.",
   "cps": [
    {
@@ -920,3 +920,6 @@ TIENDA.capa=i=>{const [n,L]=COC[i];return `<div id="capa"><h3>${n}</h3><ul>${L.m
 TIENDA.extra=()=>`<section class="coc"><div class="w"><h2>¿Qué vas a cocinar?</h2><p class="baj">Elegí y mirá qué trae cada uno. Los dibujos están todos a la misma escala.</p><div class="mu">${COC.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div><p class="baj ay1">¿No sabés qué medida para los que se juntan? Escribinos al WhatsApp y te asesoramos.</p></div></section>`;
 TIENDA.enFicha=(p,k)=>{const f=p.v[k].f;return f||p.opc?`<div class="tj dato med">${TIENDA.forma(f)}<div>${f?'<b>Cuánto ocupa</b><p>Visto de arriba. El cuadrado punteado mide 120 cm de lado.</p>':''}${p.opc?`<p class="opc">${p.opc}</p>`:''}</div></div>`:''};
 TIENDA.secciones={local:()=>`<section class="loc">${im('terraza','')}<div class="w"><div><h2>Vení a verlos al local</h2><p>Juan Buezas 585, Ushuaia. Lunes a viernes de 10:30 a 19:30.</p><a class="btn" href="#/fuego">Quiénes somos</a></div></div></section>`};
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['extra','productos','local','resenas','porque','preguntas'];
