@@ -17,4 +17,5 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus botellas y tus precios de hoy. Esto e
 ['Los pagos se leen','El 10% por transferencia está en dorado pálido sobre blanco.','Precio con transferencia en letra oscura y grande.','Es un argumento de venta que hoy casi no se ve.','#/p/mb'],
 ['Los Malbec, comparados','Hay varios Malbec con nombres parecidos.','Se ven juntos, con lo que distingue a cada uno.','La persona elige y no abandona por duda.','#/'],
 ['La visita y las reseñas','El puntaje de Google no se ve al entrar a la tienda.','4,6 con 845 reseñas y la visita en la portada.','Da confianza a quien compra de lejos.','#/visitas'],
+['El mínimo, para unificar','Las preguntas frecuentes piden 6 botellas y el carrito está configurado con un mínimo de $50.000.','Usé el de 6 botellas y lo aviso también antes de pagar.','Hoy alguien puede pagar menos de 6 y después hay que explicarle.','#/envios'],
 ['Para completar','Florecilla Malbec Dulce no tiene descripción en la tienda.','Lo dejé avisado, sin inventar notas.','Con dos renglones por vino se venden mejor.','#/p/fd']]};

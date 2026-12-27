@@ -60,3 +60,6 @@ header,header .w{background:#fbf8f2}header .w{height:92px}header img{width:auto;
 .foto img{object-position:50% 44%}
 @media (min-width:821px){.cosas button:last-child:nth-child(odd){grid-column:1/-1}}
 @media (min-width:821px) and (max-height:430px){.que .ori{display:none}.que .ba:after{content:" Cálculo orientativo."}.foto span{bottom:auto;top:12px}}
+
+/* ventana baja: el dibujo de lo que entra va sobre la foto */
+@media (min-width:821px) and (max-height:480px){.sal{position:relative}.esc{display:block;position:absolute;right:390px;bottom:38px;width:150px;height:118px;min-height:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}}

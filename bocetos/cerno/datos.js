@@ -22,6 +22,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if('cajaver' in d){if(carro.reduce((a,b)=>a+b.q*(prod(b.id).botellas||1),0)<6)abrir();else location.hash='#/compra';return}
  setTimeout(pintaCaja,0)});
 function pintaCaja(){const z=$('#hero .caja');if(z)z.innerHTML=laCaja()}
+/* el mínimo de 6 también se avisa en el resumen, antes de pagar */
+new MutationObserver(()=>{const c=document.querySelector('.comp .tj');if(!c||c.classList.contains('min-ok'))return;c.classList.add('min-ok');const f=6-carro.reduce((a,b)=>a+b.q*(prod(b.id).botellas||1),0);if(f>0)c.insertAdjacentHTML('beforeend',`<p class="minimo">${f==1?'Falta 1 botella':`Faltan ${f} botellas`} para el mínimo de 6 que publica la bodega.</p>`)}).observe(document.documentElement,{childList:true,subtree:true});
 /* Los Malbec, uno al lado del otro */
 TIENDA.esc=[['fd','Dulce','La tienda todavía no publica sus notas.'],['cr','Añada 2021','Frutilla y frambuesa.'],['wm','Joven','3 meses en roble americano. Frambuesa y cereza.'],['um','Utopía','Fruta roja fresca, especias, tostado y vainilla.'],['mb','Barricado','Ciruela, tabaco y tostado. Cuerpo medio y largo final.'],['ge','Gran reserva','36 meses en roble francés nuevo y años de guarda en la bodega.']];
 TIENDA.capa=i=>{const [id,t,d]=TIENDA.esc[i],p=prod(id);return `<div id="capa"><div class="lf">${im(p.v[0].i,p.n)}</div><div class="lt"><h3>${t}</h3><p class="nom-v">${p.n}</p><p>${d}</p><strong>${plata(p.v[0].p)}</strong><a class="btn" href="#/p/${id}">Ver esta botella</a></div></div>`};
