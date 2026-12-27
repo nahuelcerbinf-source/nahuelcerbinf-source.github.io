@@ -59,7 +59,7 @@ const TIENDA={
  ],
  "envio": {
   "aclara": "El envío no está incluido en el precio: se confirma antes de pagar.",
-  "cuando": "Te pasamos el costo por WhatsApp antes de pagar, según el código postal.",
+  "cuando": "El día de salida y el costo se consultan por WhatsApp antes de pagar.",
   "cps": [
    {
     "cp": "Todo el país",
