@@ -18,8 +18,8 @@ comprar:{img:'prima',col:'#203a52',ac:'#bfdcf0',h1:'Cómo se compra',p:'Cuatro p
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['Ahora se lee','Los textos van sobre una foto de cuero negro.','Fondo claro, letra oscura y cada botella sobre blanco.','Si el precio y los datos se leen sin esfuerzo, la gente sigue mirando.','#/'],
 ['Tu nombre en la pestaña','La pestaña del navegador dice "Carlos Barroca".','Dice Vinoteca Terrarum.','Quien busca la vinoteca la reconoce.','#/'],
-['Comprar desde la portada','La portada son carteles grandes y los productos quedan muy abajo.','Una botella, su precio y el botón en la primera pantalla.','Quien llega desde Instagram ya puede elegir.','#/'],
-['Elegir por origen','La zona de cada vino está perdida en el texto de la ficha.','Un mapa: tocás una zona y aparecen sus botellas, incluidas las de Mar del Plata.','Da un motivo para elegir y para llevar una segunda botella.','#/'],
+['Comprar desde la portada','La portada son carteles grandes y los productos quedan muy abajo.','Tus botellas en la estantería de la cava, con precio y botón en la primera pantalla.','Quien llega desde Instagram ya puede elegir.','#/'],
+['Elegir por origen','La zona de cada vino está perdida en el texto de la ficha.','Tocás una botella y un mapa enciende su zona, incluida Mar del Plata.','Da un motivo para elegir y para llevar una segunda botella.','#/'],
 ['Tu 4,6 de Google','La tienda no muestra ninguna opinión.','El puntaje y las reseñas están en la tienda.','Da confianza a quien todavía no fue al local.','#/'],
 ['Regalos a la vista','Los estuches se mezclan con cientos de productos.','Tienen su propia página, con precios.','Un regalo suele ser una compra de más valor.','#/regalos'],
 ['Mayores de 18','No vi el aviso en la portada ni en la ficha.','Está en la portada, en contacto y al pie.','Es lo que corresponde al vender alcohol.','#/comprar'],

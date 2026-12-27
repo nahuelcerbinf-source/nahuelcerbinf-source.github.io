@@ -1,11 +1,9 @@
 const TIENDA={
- "portada": "centro",
- "grilla": "estantes",
+ "portada": "cava",
+ "grilla": "renglones",
  "orden": [
-  "extra",
   "productos",
   "resenas",
-  "datos",
   "franja",
   "preguntas"
  ],
@@ -33,11 +31,11 @@ const TIENDA={
  "hero": {
   "img": "zaha",
   "h1": "Vinos y destilados en Mar del Plata",
-  "p": "Elegí la botella y recibila en tu casa o en un punto de retiro. Venta solo a mayores de 18 años.",
+  "p": "Sacá una botella de la estantería. Venta solo a mayores de 18 años.",
   "cta": "Agregar el Zaha de",
   "nota": [
-   "Se compra desde la portada",
-   "Hoy la portada son carteles que pasan solos. Acá hay una botella, su precio y el botón."
+   "La cava en la portada",
+   "Hoy la portada son carteles que pasan solos. Acá están tus botellas en la estantería: se tocan, muestran zona y precio, y se compran ahí."
   ]
  },
  "datos": [
@@ -79,7 +77,7 @@ const TIENDA={
    }
   ]
  },
- "tProductos": "Para elegir tu botella",
+ "tProductos": "La carta",
  "nProductos": [
   "Pocas y bien contadas",
   "La tienda tiene cientos de productos. Para la muestra elegí 16 que recorren tintos, blancos, burbujas y destilados."
@@ -100,165 +98,165 @@ const TIENDA={
   "cuantas": "91 reseñas en Google",
   "url": "https://www.google.com/maps/place/Terrarum/@-38.0016942,-57.5577695,17z",
   "lista": [
- [
-  "Maria isabel Cozza",
-  "Compra ahí sus regalos, prueba lo que tengan preparado y destaca la atención."
- ],
- [
-  "Roma Medicina Estética",
-  "Calidad y asesoramiento personalizado. Da gusto ir a comprar vino."
- ],
- [
-  "Nancy Jelaber",
-  "Etiquetas bien elegidas, buenos precios y el amor de Charly por el vino."
- ],
- [
-  "Angel Clement",
-  "Quien atiende sabe de vinos y orienta según lo que cada uno necesita."
- ],
- [
-  "Nicolás Freijo",
-  "Pidió un regalo con envío a distancia y lo entregaron en el día."
- ],
- [
-  "Alejandro J. Bibbó",
-  "Muy buen comercio del macrocentro, con etiquetas de bodegas reconocidas y asesoramiento.",
-  "",
-  4
- ],
- [
-  "Jose Ignacio Riquelme",
-  "El chico que atiende aconseja según los gustos de cada uno."
- ],
- [
-  "Barbara Saladino",
-  "Excelente atención y relación entre precio y calidad."
- ],
- [
-  "Alba Rosa",
-  "Buena mercadería y gente copada."
- ],
- [
-  "Jorge Garcia",
-  "Mucha variedad y buenos precios.",
-  "",
-  4
- ],
- [
-  "Analia Hernandez",
-  "Le sugirieron justo lo que buscaba."
- ],
- [
-  "Azul Selser",
-  "Buena atención y envíos baratos."
- ],
- [
-  "Alejandra Salmeron",
-  "Destaca la atención y los precios."
- ],
- [
-  "Leonardo Brailovsky",
-  "Muy buena atención del dueño.",
-  "",
-  4
- ],
- [
-  "Leonardo Lencina",
-  "Le asombra cuánto saben de vinos."
- ],
- [
-  "Maria Ines Di Scala",
-  "Lo recomienda por el trato."
- ],
- [
-  "Evangelina Rivero",
-  "La atención, buenos vinos y opciones para regalar."
- ],
- [
-  "Dai S",
-  "Buena atención y promos muy buenas."
- ],
- [
-  "Rubén rivero",
-  "Organización, precios y atención. Lo recomienda."
- ],
- [
-  "Nestor Osvaldo Mercuri",
-  "El señor que atiende conoce de bebidas y asesora con solvencia.",
-  "",
-  4
- ],
- [
-  "Lucas Pavón beretta",
-  "Para Lucas, Carlos es un genio asesorando."
- ],
- [
-  "Emanuel Miranda",
-  "Gran variedad de vinos y otras bebidas."
- ],
- [
-  "Federico Lopez Podesta",
-  "Lo nombra a Carlos como el mejor sommelier."
- ],
- [
-  "MARTIN ARRECHEA",
-  "Lugar chico, bien atendido y con buenas ofertas.",
-  "",
-  4
- ],
- [
-  "Any Patry",
-  "Tienen de todo y atienden muy bien."
- ],
- [
-  "Maria Rosa Paris",
-  "Para quien disfruta del vino, comprar ahí es una experiencia."
- ],
- [
-  "Norma Schell",
-  "Mucha variedad y buen precio.",
-  "",
-  4
- ],
- [
-  "maria jose sanchez",
-  "Diversidad de etiquetas, asesoramiento y precios moderados."
- ],
- [
-  "gustavo M",
-  "Muy cordial la atención por teléfono.",
-  "",
-  4
- ],
- [
-  "Ignacio Nuñez",
-  "Trato de amigos y atención profesional."
- ],
- [
-  "felix daniel montenegro",
-  "Precios, surtido y atención."
- ],
- [
-  "Juanky",
-  "Mucha variedad de bebidas."
- ],
- [
-  "Mario Leonardo Mungiello",
-  "Atención de diez."
- ],
- [
-  "Ezequiel Pujalte",
-  "Atención y servicio."
- ],
- [
-  "LIZ Zamora",
-  "Destaca el asesoramiento."
- ],
- [
-  "Paola Silva",
-  "La atención y los vinos."
- ]
-],
+   [
+    "Maria isabel Cozza",
+    "Compra ahí sus regalos, prueba lo que tengan preparado y destaca la atención."
+   ],
+   [
+    "Roma Medicina Estética",
+    "Calidad y asesoramiento personalizado. Da gusto ir a comprar vino."
+   ],
+   [
+    "Nancy Jelaber",
+    "Etiquetas bien elegidas, buenos precios y el amor de Charly por el vino."
+   ],
+   [
+    "Angel Clement",
+    "Quien atiende sabe de vinos y orienta según lo que cada uno necesita."
+   ],
+   [
+    "Nicolás Freijo",
+    "Pidió un regalo con envío a distancia y lo entregaron en el día."
+   ],
+   [
+    "Alejandro J. Bibbó",
+    "Muy buen comercio del macrocentro, con etiquetas de bodegas reconocidas y asesoramiento.",
+    "",
+    4
+   ],
+   [
+    "Jose Ignacio Riquelme",
+    "El chico que atiende aconseja según los gustos de cada uno."
+   ],
+   [
+    "Barbara Saladino",
+    "Excelente atención y relación entre precio y calidad."
+   ],
+   [
+    "Alba Rosa",
+    "Buena mercadería y gente copada."
+   ],
+   [
+    "Jorge Garcia",
+    "Mucha variedad y buenos precios.",
+    "",
+    4
+   ],
+   [
+    "Analia Hernandez",
+    "Le sugirieron justo lo que buscaba."
+   ],
+   [
+    "Azul Selser",
+    "Buena atención y envíos baratos."
+   ],
+   [
+    "Alejandra Salmeron",
+    "Destaca la atención y los precios."
+   ],
+   [
+    "Leonardo Brailovsky",
+    "Muy buena atención del dueño.",
+    "",
+    4
+   ],
+   [
+    "Leonardo Lencina",
+    "Le asombra cuánto saben de vinos."
+   ],
+   [
+    "Maria Ines Di Scala",
+    "Lo recomienda por el trato."
+   ],
+   [
+    "Evangelina Rivero",
+    "La atención, buenos vinos y opciones para regalar."
+   ],
+   [
+    "Dai S",
+    "Buena atención y promos muy buenas."
+   ],
+   [
+    "Rubén rivero",
+    "Organización, precios y atención. Lo recomienda."
+   ],
+   [
+    "Nestor Osvaldo Mercuri",
+    "El señor que atiende conoce de bebidas y asesora con solvencia.",
+    "",
+    4
+   ],
+   [
+    "Lucas Pavón beretta",
+    "Para Lucas, Carlos es un genio asesorando."
+   ],
+   [
+    "Emanuel Miranda",
+    "Gran variedad de vinos y otras bebidas."
+   ],
+   [
+    "Federico Lopez Podesta",
+    "Lo nombra a Carlos como el mejor sommelier."
+   ],
+   [
+    "MARTIN ARRECHEA",
+    "Lugar chico, bien atendido y con buenas ofertas.",
+    "",
+    4
+   ],
+   [
+    "Any Patry",
+    "Tienen de todo y atienden muy bien."
+   ],
+   [
+    "Maria Rosa Paris",
+    "Para quien disfruta del vino, comprar ahí es una experiencia."
+   ],
+   [
+    "Norma Schell",
+    "Mucha variedad y buen precio.",
+    "",
+    4
+   ],
+   [
+    "maria jose sanchez",
+    "Diversidad de etiquetas, asesoramiento y precios moderados."
+   ],
+   [
+    "gustavo M",
+    "Muy cordial la atención por teléfono.",
+    "",
+    4
+   ],
+   [
+    "Ignacio Nuñez",
+    "Trato de amigos y atención profesional."
+   ],
+   [
+    "felix daniel montenegro",
+    "Precios, surtido y atención."
+   ],
+   [
+    "Juanky",
+    "Mucha variedad de bebidas."
+   ],
+   [
+    "Mario Leonardo Mungiello",
+    "Atención de diez."
+   ],
+   [
+    "Ezequiel Pujalte",
+    "Atención y servicio."
+   ],
+   [
+    "LIZ Zamora",
+    "Destaca el asesoramiento."
+   ],
+   [
+    "Paola Silva",
+    "La atención y los vinos."
+   ]
+  ],
   "fuente": "Google",
   "pie": "36 opiniones de 4 y 5 estrellas, contadas en pocas palabras. Todas, también las críticas, en Google.",
   "pal": [
@@ -966,19 +964,33 @@ const TIENDA={
     ]
    ]
   }
- ]
+ ],
+ "ficha": "clara"
 };
 /* De dónde viene cada botella: mapa dibujado a partir de latitud y longitud, con las zonas que dice cada ficha */
 TIENDA.zonas=[
-['Salta',-66,-26.1,'Torrontés de altura.',['cafayate','colome']],
-['Luján y Maipú',-68.8,-33,'El lado más cercano a la ciudad de Mendoza.',['uxmal','coordenadas','alchimia','chandon']],
-['Valle de Uco',-69.2,-33.7,'Viñedos de más de 1.000 metros, al pie de la cordillera.',['zaha','santabax','clos','bramare','balbo']],
-['Mar del Plata',-57.55,-38,'Lo de acá: un espumante y un gin.',['prima','cheverry']],
-['Chile',-71.5,-33.6,'Un valle pegado al Pacífico.',['amaral']],
-['Europa',null,null,'Italia y Escocia.',['antica','hendricks']]];
+['Salta',-66,-26.1,['cafayate','colome']],
+['Luján y Maipú',-68.8,-33,['uxmal','coordenadas','alchimia','chandon']],
+['Valle de Uco',-69.2,-33.7,['zaha','santabax','clos','bramare','balbo']],
+['Mar del Plata',-57.55,-38,['prima','cheverry']],
+['Chile',-71.5,-33.6,['amaral']],
+['Europa',null,null,['antica','hendricks']]];
 TIENDA.mapa=s=>{const X=l=>((l+75)*10.5).toFixed(1),Y=a=>((-a-21)*13).toFixed(1),
 L=t=>t.split(' ').map((p,i)=>{const [a,b]=p.split(',');return (i?'L':'M')+X(+a)+' '+Y(+b)}).join('')+'Z';
 const pais=L('-66.2,-21.8 -65.5,-22.1 -62.8,-22 -61,-23.8 -57.6,-25.3 -58.6,-27.2 -56,-27.4 -54.6,-25.6 -53.7,-26.2 -53.9,-27.2 -55.8,-28.4 -57.6,-30.2 -58.2,-32.5 -58.5,-34.3 -57.1,-35.5 -56.7,-36.9 -57.6,-38.1 -59,-38.7 -62,-38.9 -62.3,-40.8 -65,-40.8 -65,-42 -63.8,-42.5 -65.3,-43 -65.6,-45 -67.5,-46 -65.8,-47.2 -67.5,-49 -69,-50.5 -68.4,-52.3 -72,-52 -73.3,-50 -71.7,-46 -72,-44 -71.7,-42 -71.5,-39 -70.4,-36 -69.8,-34.2 -70,-33 -70.5,-31 -69.8,-29 -68.6,-27 -68.4,-24.5 -67,-23');
-return `<svg viewBox="-6 0 250 446" role="img" aria-label="Mapa: ${TIENDA.zonas[s][0]}"><path d="${pais}" fill="#e7dcc4" stroke="#8a7a5c"/><path d="${L('-68.6,-52.7 -68.6,-54.9 -65.2,-54.7 -66.5,-54.4')}" fill="#e7dcc4" stroke="#8a7a5c"/><path d="${L('-61,-51.3 -59.6,-51.4 -59.7,-52.2 -61,-52.1')+L('-59.2,-51.4 -57.8,-51.6 -58.6,-52.2 -59.3,-52')}" fill="#e7dcc4" stroke="#8a7a5c"/><text x="152" y="424" text-anchor="middle" font-size="12" fill="#4a3f33">Islas Malvinas</text>${TIENDA.zonas.map(([n,lo,la],i)=>{const x=lo===null?212:+X(lo),y=la===null?40:+Y(la),on=i==s;return `<g>${lo===null?`<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="#8a7a5c" stroke-dasharray="3 3"/>`:''}${on?`<circle cx="${x}" cy="${y}" r="15" fill="#8e1b2233"/>`:''}<circle cx="${x}" cy="${y}" r="${on?7:4}" fill="${on?'#8e1b22':'#1c1718'}"/>${on||lo===null?`<text x="${Math.max(x,34)}" y="${y+(lo===null?36:30)}" text-anchor="middle" font-size="14" fill="#1c1718">${n}</text>`:''}</g>`}).join('')}</svg>`};
-TIENDA.capa=i=>{const [n,,,t,ids]=TIENDA.zonas[i];return `<div id="capa"><div class="mapa">${TIENDA.mapa(i)}</div><div><h3>${n}</h3><p>${t}</p><ul>${ids.map(id=>{const p=prod(id);return `<li><a href="#/p/${id}" data-pre="${id},0">${im(id,'')}<span>${p.n}</span><b>${plata(p.v[0].p)}</b></a></li>`}).join('')}</ul></div></div>`};
-TIENDA.extra=()=>`<section class="ori"><div class="w"><h2>¿De dónde viene tu botella?</h2><p>Tocá una zona y mirá qué hay de ahí.</p><div class="zon">${TIENDA.zonas.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${i==2}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(2)}</div></div></section>`;
+const tierra=`fill="#e2d3b4" stroke="#7d6a48" stroke-width="1.5"`,[n,lo,la]=TIENDA.zonas[s],x=lo===null?212:+X(lo),y=la===null?40:+Y(la);
+return `<svg viewBox="-6 0 250 446" role="img" aria-label="Mapa: ${n}"><path d="${pais}" ${tierra}/><path d="${L('-68.6,-52.7 -68.6,-54.9 -65.2,-54.7 -66.5,-54.4')}" ${tierra}/><path d="${L('-61,-51.3 -59.6,-51.4 -59.7,-52.2 -61,-52.1')+L('-59.2,-51.4 -57.8,-51.6 -58.6,-52.2 -59.3,-52')}" ${tierra}/><text x="150" y="434" text-anchor="middle" font-size="25" fill="#4a3f33">Islas Malvinas</text><circle cx="212" cy="40" r="24" fill="none" stroke="#7d6a48" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="24" fill="#8e1b2240"/><circle cx="${x}" cy="${y}" r="11" fill="#8e1b22"/></svg>`};
+
+/* La cava: las botellas reales paradas en la estantería. Amaral queda afuera porque su foto viene cortada. */
+TIENDA.cava=[['tintos','Tintos'],['blancos','Blancos y rosé'],['burbujas','Burbujas'],['destilados','Destilados'],['mdp','De Mar del Plata']];
+TIENDA.f='tintos';TIENDA.sel='zaha';
+TIENDA.estante=()=>TIENDA.productos.filter(p=>p.id!='amaral'&&(TIENDA.f=='mdp'?['prima','cheverry'].includes(p.id):p.cat==TIENDA.f));
+TIENDA.capa=i=>{const p=TIENDA.productos[i],z=TIENDA.zonas.find(z=>z[3].includes(p.id)),d=k=>(p.ficha.find(f=>f[0]==k)||[])[1];
+return `<div id="capa" class="etq"><div class="et-d"><h3>${p.n}</h3><dl><div><dt>Zona</dt><dd>${d('Origen')}</dd></div><div><dt>Varietal</dt><dd>${d('Tipo')}</dd></div></dl><p class="precio">${plata(p.v[0].p)}<small>${p.v[0].n}</small></p><button class="btn" data-hadd data-bot="${p.id}">Agregar al carrito</button><a class="lk" href="#/p/${p.id}">Ver la ficha</a></div><figure class="mapa">${TIENDA.mapa(TIENDA.zonas.indexOf(z))}<figcaption>${z[0]}</figcaption></figure></div>`};
+TIENDA.portadaHtml=()=>{const T=TIENDA,L=T.estante(),s=prod(T.sel);
+return `<div class="cava"><h1>${T.hero.h1}</h1><p class="baj">${T.hero.p}</p><div class="cv-f" data-corte="libre" role="group" aria-label="Qué querés ver">${T.cava.map(([k,n])=>`<button data-cava="${k}" aria-pressed="${k==T.f}">${n}</button>`).join('')}</div>
+<div class="estante">${L.map(p=>`<button class="bot b-${p.id}" data-capa="${T.productos.indexOf(p)}" aria-label="${p.n}" aria-pressed="${p==s}"><img src="img/c-${p.id}.webp" alt=""></button>`).join('')}</div></div><div id="zc" aria-live="polite">${T.capa(T.productos.indexOf(s))}</div>${nota(...T.hero.nota)}`};
+globalThis.document&&document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,T=TIENDA;
+ if(d.cava){T.f=d.cava;T.sel=T.estante()[0].id;redibujar(`[data-cava="${d.cava}"]`)}
+ else if(d.capa!=null)T.sel=T.productos[d.capa].id;
+ else if(d.bot){e.stopImmediatePropagation();sumar(prod(d.bot),0,1)}},true);
