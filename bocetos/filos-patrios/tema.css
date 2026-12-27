@@ -75,3 +75,7 @@ footer{background:var(--papel)}
 .fi.f-clara .co .tj{padding:18px 20px}.fi.f-clara .co details.tj{padding:0 20px}.fi .co .lleno .su{color:#f7e9cc}.lv>div{padding:12px 10px}.lv strong{margin-bottom:2px}.lv s{margin-bottom:0;color:#e6d3b0}.lv button{margin-top:8px}
 .fi .co .lv button{background:#f0d9a8;color:#2b1c12;min-height:44px}.fi .co .lv .mj:before{content:none}
 @media (min-width:821px) and (max-height:450px){.hero.h-tabla{padding-top:16px}}
+.precio s,.pr s{opacity:1}
+.p .pr s,.precio s{opacity:1;color:inherit}
+.lv s{opacity:1;color:#e9d7b0}
+.lv.lv s,.fi.f-clara .lv s{color:#e9d7b0}
