@@ -25,7 +25,7 @@ const TIENDA={
    10
   ]
  ],
- "pagos": "Tarjeta en hasta 3 cuotas, como dice hoy tu tienda",
+ "pagos": "Tarjeta en cuotas, como hoy en la tienda",
  "suCantidad": "Una para regalar y otra para quedarte: llevando más, baja el precio.",
  "decidis": "El descuento por transferencia y los de 2 a 4 son ejemplos. Se cargan los tuyos o se sacan.",
  "sumar": {
@@ -58,7 +58,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Probé tu calculador con 1900 y 5000 y no mostró precios. Conviene revisarlo.",
+  "aclara": "El envío no está incluido en el precio: se confirma antes de pagar.",
   "cuando": "Te pasamos el costo por WhatsApp antes de pagar, según el código postal.",
   "cps": [
    {
@@ -1367,3 +1367,6 @@ TIENDA.secciones={
 tiempo:()=>`<section id="tiempo" class="tie"><div class="w"><h2>Setenta años de trucos para llegar al cine</h2><p class="sb">Todos se pueden tocar. Y llevar.</p></div><ol class="lin">${TIENDA.linea.map(([a,id,n,d])=>{const p=prod(id);return `<li><a href="#/p/${id}"><img src="img/${p.img[0]}.webp" alt="${p.n}" loading="lazy"><strong>${a}</strong><h3>${n}</h3><p>${d}</p><b>Desde ${plata(desde(p))}</b></a></li>`}).join('')}</ol></section>`,
 bolsillo:()=>`<section class="bol"><div class="w"><h2>¿Cuánto querés gastar?</h2><div class="b3">${[['Hasta $10.000',0,10000],['Hasta $20.000',10001,20000],['Hasta $50.000',20001,50000]].map(([n,a,b])=>`<div><h3>${n}</h3>${TIENDA.productos.filter(p=>desde(p)>=a&&desde(p)<=b).slice(0,5).map(p=>`<a href="#/p/${p.id}"><img src="img/${p.img[0]}.webp" alt="" loading="lazy"><span>${p.n}</span><b>${plata(desde(p))}</b></a>`).join('')}</div>`).join('')}</div></div></section>`,
 visita:()=>`<section class="vis"><img src="img/p19b.webp" alt="Mesa llena de discos animados" loading="lazy"><div><h2>Vení a girarlas todas</h2><p>Rincón 137, piso 1, departamento 6. Ciudad de Buenos Aires. Se visita con cita.</p><p>También llevamos la historia del cine a escuelas, ferias y festivales, con charlas y talleres.</p><a class="btn" href="#/contacto">Coordinar una visita</a></div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+TIENDA.orden=['tiempo','productos','bolsillo','visita','porque','preguntas'];
