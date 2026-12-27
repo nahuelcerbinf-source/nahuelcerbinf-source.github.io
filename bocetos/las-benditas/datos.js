@@ -4,18 +4,14 @@ const TIENDA={
  "hoy": "el zueco Roma arena",
  "transferencia": 20,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ]
- ],
- "pagos": "Hasta 24 cuotas con tarjeta. El 20% por transferencia no se suma a otras promos",
- "suCantidad": "Un ejemplo para quien se lleva dos pares.",
- "decidis": "El 20% por transferencia y las cuotas son los que anuncia hoy la tienda. El descuento por llevar dos pares es un ejemplo.",
+ "cantidad": [],
+ "sinlv": true,
+ "pagos": "Hasta 24 cuotas con tarjeta",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "protector",
-  "off": 10
+  "off": 0
  },
  "hero": {
   "nota": [
@@ -38,8 +34,8 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Precios que da hoy la tienda para un zueco Roma a La Plata. Cambian según el destino.",
-  "cuando": "Falta cargar cuántos días tarda en salir un pedido.",
+  "aclara": "Costo de un zueco Roma a La Plata. Cambia según el destino.",
+  "cuando": "Escribinos por WhatsApp para saber cuándo sale tu pedido.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -75,7 +71,7 @@ const TIENDA={
  "tProductos": "Zapatos, botas y sandalias",
  "nProductos": [
   "Menos vueltas para elegir",
-  "Hoy la tienda tiene más de cien fichas. Para la muestra cargué 16, con sus fotos, precios y talles."
+  "Dieciséis modelos, con sus fotos, precios y talles."
  ],
  "tMas": "Más de Las Benditas",
  "dos": [
@@ -112,7 +108,7 @@ const TIENDA={
   ],
   [
    "¿Cómo puedo pagar?",
-   "Con tarjeta, hasta en 24 cuotas, o por transferencia con 20% de descuento, que no se suma a otras promos."
+   "Con tarjeta, hasta en 24 cuotas. En los zuecos Roma, además, 20% de descuento por transferencia, que no se suma a otras promos."
   ],
   [
    "¿Hacen envíos?",
@@ -1414,6 +1410,12 @@ addEventListener('input',e=>{if(e.target.id!='rg-in')return;const c=+e.target.va
  $$('#hero [data-op]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==i));const h=$('#hero [data-hadd]');h.disabled=!!v.no||!t;h.textContent=t?q.boton:'Elegí 42 a 45';
  $('#rg-otros').innerHTML=otros(c)});
 TIENDA.enFicha=(p,k)=>{if(!p.cat||p.cat=='cuidado')return '';
- if(!p.tabla)return `<div class="tj tabla"><h2>Qué número pedir</h2><p>Falta cargar la tabla de medidas de este modelo. Antes de comprar, preguntá por WhatsApp con el largo de tu pie.</p></div>`;
+ if(!p.tabla)return `<div class="tj tabla"><h2>Qué número pedir</h2><p>Antes de comprar, escribinos por WhatsApp con el largo de tu pie y te decimos el número.</p></div>`;
  const t=TIENDA.talle(p,TIENDA.pie),v=p.v[k];
  return `<div class="tj tabla"><h2>Qué número pedir</h2><p>Para un pie de ${cm(TIENDA.pie)}: ${t?`<b>talle ${t}</b>`:'la tabla no llega, consultá'}. <a class="lk" href="#/">Medir de nuevo</a></p>${TIENDA.plantilla(p.tabla[v.t]||TIENDA.pie)}<ol>${Object.entries(p.tabla).map(([n,l])=>`<li class="${n==v.t?'si':''}"><b>${n}</b>${String(l).replace('.',',')}</li>`).join('')}</ol><p class="ay">Medidas de la base en cm, según la tabla de este modelo.</p></div>`};
+
+/* el 20% por transferencia la tienda lo anuncia solo en los zuecos Roma */
+const tr20=()=>document.body.classList.toggle('tr',/^#\/p\/roma(-choco)?$/.test(location.hash));addEventListener('hashchange',tr20);addEventListener('DOMContentLoaded',tr20);tr20();
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden=['productos','datos','franja','porque','preguntas'];

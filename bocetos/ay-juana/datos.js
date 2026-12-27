@@ -12,30 +12,17 @@ const TIENDA={
  "hoy": "el Ajuar Alitas",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   3
-  ],
-  [
-   3,
-   5
-  ],
-  [
-   4,
-   7
-  ]
- ],
+ "cantidad": [],
  "pagos": "3 cuotas sin interés, o 10% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Para mellizos, o para llevar dos regalos.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "portachupete",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
-  "img": "bl1",
+  "img": "fl-celeste",
   "h1": "Un regalo con su nombre",
   "p": "",
   "cta": "Preparar el regalo",
@@ -51,7 +38,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Los precios son los de tu calculador con el código postal 1900.",
+  "aclara": "Costo del envío con el código postal 1900.",
   "cuando": "Gratis desde $99.000. En Córdoba capital, sin costo.",
   "cps": [
    {
@@ -84,7 +71,7 @@ const TIENDA={
      [
       {
        "n": "Córdoba capital",
-       "d": "Como anunciás hoy",
+       "d": "Sin costo de envío",
        "p": 0
       }
      ],
@@ -101,8 +88,8 @@ const TIENDA={
  },
  "tProductos": "Para sus primeros días",
  "nProductos": [
-  "44 productos en 24",
-  "Los que cambian solo de color o de tela, juntos."
+  "Nueve prendas y accesorios",
+  "Con la foto de cada prenda."
  ],
  "tMas": "Queda lindo con esto",
  "dos": [
@@ -117,7 +104,7 @@ const TIENDA={
  ],
  "franja": {
   "img": [
-   "li1"
+   "fl-bodys"
   ],
   "h": "",
   "p": "",
@@ -131,11 +118,11 @@ const TIENDA={
  "faq": [
   [
    "¿Qué trae un ajuar?",
-   "Body, ranita, gorro y babita. Lito, Cotton Wings y Fini traen cinco piezas."
+   "Body, ranita, gorro y babita, en su bolsita de tela."
   ],
   [
    "¿Qué talle llevo si todavía no nació?",
-   "El de recién nacido va hasta los 3,5 kg. Si viene grande, los de wafle llegan a 3,8 kg."
+   "El de recién nacido va hasta los 3,5 kg."
   ],
   [
    "¿Puedo cambiarlo?",
@@ -183,72 +170,47 @@ const TIENDA={
    "col": "#48608f",
    "ac": "#e6ecf6",
    "cat": "aju",
-   "corta": "El clásico, en ocho colores",
+   "corta": "El clásico, en varios colores",
    "op": "Color",
    "v": [
     {
      "t": "<i class=\"sw\" style=\"background:#f6f2ee\"></i><span class=\"nn\">Blanco</span>",
      "n": "Blanco",
      "p": 44500,
-     "i": "bl1"
+     "i": "fl-blanco"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#e3c3c8\"></i><span class=\"nn\">Rosa</span>",
      "n": "Rosa",
      "p": 44500,
-     "i": "ro3"
+     "i": "fl-rosa"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#aebcdb\"></i><span class=\"nn\">Celeste</span>",
      "n": "Celeste",
      "p": 44500,
-     "i": "ce1"
+     "i": "fl-celeste"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#7f9d92\"></i><span class=\"nn\">Menta</span>",
      "n": "Menta",
      "p": 44500,
-     "i": "me1"
-    },
-    {
-     "t": "<i class=\"sw\" style=\"background:#e2b84f\"></i><span class=\"nn\">Amarillo</span>",
-     "n": "Amarillo",
-     "p": 44500,
-     "i": "am1"
-    },
-    {
-     "t": "<i class=\"sw\" style=\"background:#d5d0c5\"></i><span class=\"nn\">Gris melange</span>",
-     "n": "Gris melange",
-     "p": 44500,
-     "i": "gr2"
+     "i": "fl-menta"
     },
     {
      "t": "<i class=\"sw\" style=\"background:#c6a18d\"></i><span class=\"nn\">Avellana</span>",
      "n": "Avellana",
      "p": 44500,
-     "i": "av2"
-    },
-    {
-     "t": "<i class=\"sw\" style=\"background:#cfbfa8\"></i><span class=\"nn\">Capuccino</span>",
-     "n": "Capuccino",
-     "p": 44500,
-     "i": "ca1"
+     "i": "fl-avellana"
     }
    ],
-   "def": 4,
+   "def": 2,
    "img": [
-    "am1",
-    "ro1",
-    "ce2",
-    "am2",
-    "av1",
-    "bl1",
-    "ro3",
-    "ce1",
-    "me1",
-    "gr2",
-    "av2",
-    "ca1"
+    "fl-celeste",
+    "fl-blanco",
+    "fl-rosa",
+    "fl-menta",
+    "fl-avellana"
    ],
    "d": "Con las alitas en la espalda. Son las cuatro prendas de los primeros días, en algodón que no irrita.",
    "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
@@ -265,81 +227,6 @@ const TIENDA={
    ]
   },
   {
-   "id": "ajuar-fresh",
-   "n": "Ajuar Fresh",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "aju",
-   "corta": "Para nacer en verano",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 49900,
-     "i": "fr1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "fr1"
-   ],
-   "d": "Algodón calado blanco, bien fresco. Para primavera y verano.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-lito",
-   "n": "Ajuar Lito",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "aju",
-   "corta": "Algodón pima, cinco piezas",
-   "op": "Color",
-   "v": [
-    {
-     "t": "Blanco",
-     "n": "Blanco",
-     "p": 63000,
-     "i": "li1"
-    },
-    {
-     "t": "Natural",
-     "n": "Natural",
-     "p": 56000,
-     "i": "li2"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "li1",
-    "li2"
-   ],
-   "d": "El más suave de todos. Suma una batita para los días frescos.",
-   "trae": "Body, batita, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido"
-    ],
-    [
-     "Material",
-     "Algodón interlock pima"
-    ]
-   ]
-  },
-  {
    "id": "body-alitas",
    "n": "Body Alitas",
    "col": "#48608f",
@@ -352,62 +239,63 @@ const TIENDA={
      "t": "Blanco, RN",
      "n": "Blanco, RN",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-blanco"
     },
     {
      "t": "Blanco, 3 meses",
      "n": "Blanco, 3 meses",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-blanco"
     },
     {
      "t": "Blanco, 6 meses",
      "n": "Blanco, 6 meses",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-blanco"
     },
     {
      "t": "Blu baby, RN",
      "n": "Blu baby, RN",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-celeste"
     },
     {
      "t": "Blu baby, 3 meses",
      "n": "Blu baby, 3 meses",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-celeste"
     },
     {
      "t": "Blu baby, 6 meses",
      "n": "Blu baby, 6 meses",
      "p": 19900,
-     "i": "bo1"
+     "i": "fl-body-celeste"
     },
     {
      "t": "Rosa, RN",
      "n": "Rosa, RN",
      "p": 20000,
-     "i": "bo1"
+     "i": "fl-body-rosa"
     },
     {
      "t": "Rosa, 3 meses",
      "n": "Rosa, 3 meses",
      "p": 20000,
-     "i": "bo1"
+     "i": "fl-body-rosa"
     },
     {
      "t": "Rosa, 6 meses",
      "n": "Rosa, 6 meses",
      "p": 20000,
-     "i": "bo1"
+     "i": "fl-body-rosa"
     }
    ],
    "def": 0,
    "img": [
-    "bo1",
-    "bo3",
-    "bo2"
+    "fl-bodys",
+    "fl-body-blanco",
+    "fl-body-celeste",
+    "fl-body-rosa"
    ],
    "d": "Las alitas en la espalda, ahora en manga corta.",
    "trae": "Un body.",
@@ -416,588 +304,6 @@ const TIENDA={
     [
      "Material",
      "Jersey de algodón peinado"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-cotton-wings",
-   "n": "Ajuar Cotton Wings",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "aju",
-   "corta": "Cinco piezas, blanco",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 54000,
-     "i": "cw1",
-     "an": 60000
-    }
-   ],
-   "def": 0,
-   "img": [
-    "cw1",
-    "cw2"
-   ],
-   "d": "Para los días de clínica: suma una batita manga larga.",
-   "trae": "Body, batita, ranita, gorro y babita.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
-    ]
-   ]
-  },
-  {
-   "id": "osito-berni",
-   "n": "Osito Berni",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "abr",
-   "corta": "Para salir de la clínica",
-   "op": "Modelo",
-   "v": [
-    {
-     "t": "Con volados, RN",
-     "n": "Con volados, RN",
-     "p": 59000,
-     "i": "os1"
-    },
-    {
-     "t": "Con volados, 3 meses",
-     "n": "Con volados, 3 meses",
-     "p": 59000,
-     "i": "os1"
-    },
-    {
-     "t": "Sin volados, 3 meses",
-     "n": "Sin volados, 3 meses",
-     "p": 59000,
-     "i": "os1"
-    },
-    {
-     "t": "Sin volados, RN",
-     "n": "Sin volados, RN",
-     "p": 59000,
-     "i": "os1",
-     "no": 1
-    }
-   ],
-   "def": 0,
-   "img": [
-    "os1"
-   ],
-   "d": "Enterito de plush con pie y cierre invisible hasta media pierna. Hasta los 5 kilos.",
-   "trae": "Un enterito.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Material",
-     "Plush blanco"
-    ],
-    [
-     "Hasta",
-     "5 kilos"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-forest",
-   "n": "Ajuar Forest",
-   "col": "#86563f",
-   "ac": "#f4e6dc",
-   "cat": "aju",
-   "corta": "Honguitos, en wafle",
-   "op": "Tela",
-   "v": [
-    {
-     "t": "Wafle",
-     "n": "Wafle",
-     "p": 55000,
-     "i": "fw1"
-    },
-    {
-     "t": "Algodón",
-     "n": "Algodón",
-     "p": 56000,
-     "i": "fo1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "fw1",
-    "fo1"
-   ],
-   "d": "Estampado con honguitos. El wafle abriga un poco más.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Eran dos productos casi iguales. Juntos se entiende la diferencia.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3 meses"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-margarita",
-   "n": "Ajuar Margarita",
-   "col": "#86563f",
-   "ac": "#f4e6dc",
-   "cat": "aju",
-   "corta": "Flores silvestres propias",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 56500,
-     "i": "ma1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "ma1"
-   ],
-   "d": "Una estampa de la marca, en tonos cálidos, sobre miniwafle.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Hasta 3,8 kg"
-    ],
-    [
-     "Material",
-     "Miniwafle"
-    ]
-   ]
-  },
-  {
-   "id": "osito-plush",
-   "n": "Osito de Plush Berni",
-   "col": "#86563f",
-   "ac": "#f4e6dc",
-   "cat": "abr",
-   "corta": "Pielcita de los dos lados",
-   "op": "Color y talle",
-   "v": [
-    {
-     "t": "Avellana 3 meses",
-     "n": "Avellana 3 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Avellana 6 meses",
-     "n": "Avellana 6 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Natural 3 meses",
-     "n": "Natural 3 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Natural 6 meses",
-     "n": "Natural 6 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Rosa 3 meses",
-     "n": "Rosa 3 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Rosa 6 meses",
-     "n": "Rosa 6 meses",
-     "p": 49000,
-     "i": "be2"
-    },
-    {
-     "t": "Azul 6 meses",
-     "n": "Azul 6 meses",
-     "p": 49000,
-     "i": "be2"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "be2",
-    "be1"
-   ],
-   "d": "Abriga mucho y no pesa. Cierre invisible adelante.",
-   "trae": "Un enterito.",
-   "nota": "El talle se elige con el peso del bebé, no adivinando.",
-   "ficha": [
-    [
-     "Material",
-     "Plush bifaz"
-    ]
-   ]
-  },
-  {
-   "id": "conjunto-plush",
-   "n": "Conjunto Plush",
-   "col": "#86563f",
-   "ac": "#f4e6dc",
-   "cat": "abr",
-   "corta": "Campera y ranita",
-   "op": "Color y talle",
-   "v": [
-    {
-     "t": "Blanco, RN",
-     "n": "Blanco, RN",
-     "p": 44500,
-     "i": "pl1",
-     "no": 1
-    },
-    {
-     "t": "Blanco, 3 meses",
-     "n": "Blanco, 3 meses",
-     "p": 44500,
-     "i": "pl1"
-    },
-    {
-     "t": "Blanco, 6 meses",
-     "n": "Blanco, 6 meses",
-     "p": 44500,
-     "i": "pl1"
-    },
-    {
-     "t": "Rosa, RN",
-     "n": "Rosa, RN",
-     "p": 44500,
-     "i": "pl2"
-    },
-    {
-     "t": "Rosa, 3 meses",
-     "n": "Rosa, 3 meses",
-     "p": 44500,
-     "i": "pl2"
-    },
-    {
-     "t": "Rosa, 6 meses",
-     "n": "Rosa, 6 meses",
-     "p": 44500,
-     "i": "pl2"
-    },
-    {
-     "t": "Blu baby, RN",
-     "n": "Blu baby, RN",
-     "p": 44500,
-     "i": "pl1"
-    },
-    {
-     "t": "Blu baby, 3 meses",
-     "n": "Blu baby, 3 meses",
-     "p": 44500,
-     "i": "pl1"
-    },
-    {
-     "t": "Blu baby, 6 meses",
-     "n": "Blu baby, 6 meses",
-     "p": 44500,
-     "i": "pl1"
-    }
-   ],
-   "def": 1,
-   "img": [
-    "pl1",
-    "pl2"
-   ],
-   "d": "Campera y ranita en plush de los dos lados.",
-   "trae": "Campera y ranita.",
-   "nota": "El talle se elige con el peso del bebé, no adivinando.",
-   "ficha": [
-    [
-     "Material",
-     "Plush bifaz"
-    ]
-   ]
-  },
-  {
-   "id": "body-clarita",
-   "n": "Body tejido Clarita",
-   "col": "#8a5a1c",
-   "ac": "#faeed6",
-   "cat": "tej",
-   "corta": "Tejido, con puntilla",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "RN",
-     "n": "RN",
-     "p": 69000,
-     "i": "cr1",
-     "an": 81400
-    },
-    {
-     "t": "3 meses",
-     "n": "3 meses",
-     "p": 69000,
-     "i": "cr1",
-     "an": 81400
-    },
-    {
-     "t": "6 meses",
-     "n": "6 meses",
-     "p": 69000,
-     "i": "cr1",
-     "an": 81400
-    },
-    {
-     "t": "12 meses",
-     "n": "12 meses",
-     "p": 69000,
-     "i": "cr1",
-     "an": 81400
-    }
-   ],
-   "def": 0,
-   "img": [
-    "cr1"
-   ],
-   "d": "Para el bautismo o la foto que queda. Con puntilla y flores en las mangas.",
-   "trae": "Un body tejido.",
-   "nota": "El talle se elige con el peso del bebé, no adivinando.",
-   "ficha": [
-    [
-     "Material",
-     "Cashmilon natural"
-    ]
-   ]
-  },
-  {
-   "id": "body-simona",
-   "n": "Body tejido Simona",
-   "col": "#8a5a1c",
-   "ac": "#faeed6",
-   "cat": "tej",
-   "corta": "Tejido, de 3 a 12 meses",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "3 meses",
-     "n": "3 meses",
-     "p": 69000,
-     "i": "sm1",
-     "an": 81400
-    },
-    {
-     "t": "6 meses",
-     "n": "6 meses",
-     "p": 69000,
-     "i": "sm1",
-     "an": 81400
-    },
-    {
-     "t": "12 meses",
-     "n": "12 meses",
-     "p": 69000,
-     "i": "sm1",
-     "an": 81400
-    }
-   ],
-   "def": 0,
-   "img": [
-    "sm1"
-   ],
-   "d": "Tejido suave, con detalle en los hombros y botones a tono.",
-   "trae": "Un body tejido.",
-   "nota": "El talle se elige con el peso del bebé, no adivinando.",
-   "ficha": [
-    [
-     "Material",
-     "Cashmilon natural"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-eliot",
-   "n": "Ajuar Eliot",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "aju",
-   "corta": "Wafle natural, con alitas",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 48500,
-     "i": "el1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "el1",
-    "el2"
-   ],
-   "d": "Body cruzado, fácil de poner sin pasar por la cabeza.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Hasta 3,8 kg"
-    ],
-    [
-     "Material",
-     "Wafle"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-love",
-   "n": "Ajuar Love",
-   "col": "#9a4d57",
-   "ac": "#f8e6e6",
-   "cat": "aju",
-   "corta": "Con voladitos",
-   "op": "Color",
-   "v": [
-    {
-     "t": "Natural",
-     "n": "Natural",
-     "p": 53000,
-     "i": "lo1"
-    },
-    {
-     "t": "Blanco",
-     "n": "Blanco",
-     "p": 53000,
-     "i": "lo2"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "lo1",
-    "lo2"
-   ],
-   "d": "Body cruzado con volados y broches adelante.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-dina",
-   "n": "Ajuar Dina",
-   "col": "#3f6457",
-   "ac": "#e1ece6",
-   "cat": "aju",
-   "corta": "Patos sobre verde",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 48000,
-     "i": "di1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "di1"
-   ],
-   "d": "Una estampa de patitos sobre verde suave.",
-   "trae": "Body cruzado, calcita, gorrito y babita.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-tom",
-   "n": "Ajuar Tom",
-   "col": "#4b4745",
-   "ac": "#eee9e4",
-   "cat": "aju",
-   "corta": "Kimono gris perla",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 41000,
-     "i": "to1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "to1"
-   ],
-   "d": "Cruzado como un kimono, estampado con tinta al agua.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
-    ]
-   ]
-  },
-  {
-   "id": "ajuar-fini",
-   "n": "Ajuar Fini",
-   "col": "#9a4d57",
-   "ac": "#f8e6e6",
-   "cat": "aju",
-   "corta": "Liberty con volados",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 33000,
-     "i": "fi1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "fi1"
-   ],
-   "d": "Flores liberty y muchos voladitos, en algodón elastizado.",
-   "trae": "Cinco piezas.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Talle",
-     "Recién nacido, hasta 3,5 kg"
-    ],
-    [
-     "Material",
-     "Algodón"
     ]
    ]
   },
@@ -1014,13 +320,12 @@ const TIENDA={
      "t": "Único",
      "n": "Único",
      "p": 57000,
-     "i": "al1"
+     "i": "fl-alba"
     }
    ],
    "def": 0,
    "img": [
-    "al1",
-    "al2"
+    "fl-alba"
    ],
    "d": "Algodón blanco con una trama vertical muy fina.",
    "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
@@ -1037,36 +342,117 @@ const TIENDA={
    ]
   },
   {
-   "id": "ajuar-brisa",
-   "n": "Ajuar Brisa",
-   "col": "#48608f",
-   "ac": "#e6ecf6",
-   "cat": "aju",
-   "corta": "Wafle celeste",
-   "op": "",
+   "id": "conjunto-plush",
+   "n": "Conjunto Plush",
+   "col": "#86563f",
+   "ac": "#f4e6dc",
+   "cat": "abr",
+   "corta": "Campera y ranita",
+   "op": "Color y talle",
    "v": [
     {
-     "t": "Único",
-     "n": "Único",
-     "p": 48000,
-     "i": "br1"
+     "t": "Rosa, RN",
+     "n": "Rosa, RN",
+     "p": 44500,
+     "i": "fl-plush-rosa"
+    },
+    {
+     "t": "Rosa, 3 meses",
+     "n": "Rosa, 3 meses",
+     "p": 44500,
+     "i": "fl-plush-rosa"
+    },
+    {
+     "t": "Rosa, 6 meses",
+     "n": "Rosa, 6 meses",
+     "p": 44500,
+     "i": "fl-plush-rosa"
+    },
+    {
+     "t": "Blu baby, RN",
+     "n": "Blu baby, RN",
+     "p": 44500,
+     "i": "fl-plush-celeste"
+    },
+    {
+     "t": "Blu baby, 3 meses",
+     "n": "Blu baby, 3 meses",
+     "p": 44500,
+     "i": "fl-plush-celeste"
+    },
+    {
+     "t": "Blu baby, 6 meses",
+     "n": "Blu baby, 6 meses",
+     "p": 44500,
+     "i": "fl-plush-celeste"
     }
    ],
    "def": 0,
    "img": [
-    "br1"
+    "fl-plush-rosa",
+    "fl-plush-celeste"
    ],
-   "d": "Wafle celeste, con su bolsa de tela para volver a usar.",
-   "trae": "Body, ranita, gorro y babita, en su bolsita de tela.",
+   "d": "Campera y ranita en plush de los dos lados.",
+   "trae": "Campera y ranita.",
+   "nota": "El talle se elige con el peso del bebé, no adivinando.",
+   "ficha": [
+    [
+     "Material",
+     "Plush bifaz"
+    ]
+   ]
+  },
+  {
+   "id": "osito-berni",
+   "n": "Osito Berni",
+   "col": "#4b4745",
+   "ac": "#eee9e4",
+   "cat": "abr",
+   "corta": "Para salir de la clínica",
+   "op": "Modelo",
+   "v": [
+    {
+     "t": "Con volados, RN",
+     "n": "Con volados, RN",
+     "p": 59000,
+     "i": "fl-berni"
+    },
+    {
+     "t": "Con volados, 3 meses",
+     "n": "Con volados, 3 meses",
+     "p": 59000,
+     "i": "fl-berni"
+    },
+    {
+     "t": "Sin volados, 3 meses",
+     "n": "Sin volados, 3 meses",
+     "p": 59000,
+     "i": "fl-berni2"
+    },
+    {
+     "t": "Sin volados, RN",
+     "n": "Sin volados, RN",
+     "p": 59000,
+     "i": "fl-berni2",
+     "no": 1
+    }
+   ],
+   "def": 0,
+   "img": [
+    "fl-berni",
+    "fl-berni2"
+   ],
+   "d": "Enterito de plush con pie y cierre invisible hasta media pierna. Hasta los 5 kilos.",
+   "trae": "Un enterito.",
    "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
    "ficha": [
     [
-     "Talle",
-     "Hasta 3,8 kg"
+     "Material",
+     "Plush blanco"
     ],
     [
-     "Material",
-     "Wafle"
+     "Hasta",
+     "5 kilos"
     ]
    ]
   },
@@ -1083,19 +469,22 @@ const TIENDA={
      "t": "3 meses",
      "n": "3 meses",
      "p": 55000,
-     "i": "rg1"
+     "i": "fl-roggel",
+     "an": 75000
     },
     {
      "t": "6 meses",
      "n": "6 meses",
      "p": 45000,
-     "i": "rg1",
-     "no": 1
+     "i": "fl-roggel",
+     "no": 1,
+     "an": 46500
     }
    ],
    "def": 0,
    "img": [
-    "rg1"
+    "fl-roggel",
+    "fl-roggel2"
    ],
    "d": "Corderito natural para usar arriba del algodón.",
    "trae": "Campera y ranita.",
@@ -1108,45 +497,48 @@ const TIENDA={
    ]
   },
   {
-   "id": "enterito-alitas",
-   "n": "Enterito Alitas",
-   "col": "#48608f",
-   "ac": "#e6ecf6",
-   "cat": "bod",
-   "corta": "Para dormir",
+   "id": "body-simona",
+   "n": "Body tejido Simona",
+   "col": "#8a5a1c",
+   "ac": "#faeed6",
+   "cat": "tej",
+   "corta": "Tejido, de 3 a 12 meses",
    "op": "Talle",
    "v": [
     {
-     "t": "RN",
-     "n": "RN",
-     "p": 37500,
-     "i": "en1"
-    },
-    {
      "t": "3 meses",
      "n": "3 meses",
-     "p": 37500,
-     "i": "en1"
+     "p": 69000,
+     "i": "fl-simona",
+     "an": 81400,
+     "no": 1
     },
     {
      "t": "6 meses",
      "n": "6 meses",
-     "p": 37500,
-     "i": "en1"
+     "p": 69000,
+     "i": "fl-simona",
+     "an": 81400
+    },
+    {
+     "t": "12 meses",
+     "n": "12 meses",
+     "p": 69000,
+     "i": "fl-simona",
+     "an": 81400
     }
    ],
-   "def": 0,
+   "def": 1,
    "img": [
-    "en1",
-    "en2"
+    "fl-simona"
    ],
-   "d": "Con broches en la entrepierna, para cambiarlo sin despertarlo.",
-   "trae": "Un enterito.",
+   "d": "Tejido suave, con detalle en los hombros y botones a tono.",
+   "trae": "Un body tejido.",
    "nota": "El talle se elige con el peso del bebé, no adivinando.",
    "ficha": [
     [
      "Material",
-     "Jersey peinado"
+     "Cashmilon natural"
     ]
    ]
   },
@@ -1163,19 +555,19 @@ const TIENDA={
      "t": "Natural",
      "n": "Natural",
      "p": 40000,
-     "i": "mt1"
+     "i": "fl-manta"
     },
     {
      "t": "Blanco",
      "n": "Blanco",
      "p": 40000,
-     "i": "mt1",
+     "i": "fl-manta",
      "no": 1
     }
    ],
    "def": 0,
    "img": [
-    "mt1"
+    "fl-manta"
    ],
    "d": "Para envolverlo desde el primer día.",
    "trae": "Una manta.",
@@ -1184,36 +576,6 @@ const TIENDA={
     [
      "Material",
      "Algodón pima"
-    ]
-   ]
-  },
-  {
-   "id": "medias-zhoe",
-   "n": "Medias Zhoe",
-   "col": "#8a5a1c",
-   "ac": "#faeed6",
-   "cat": "acc",
-   "corta": "Tejidas a mano",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 31000,
-     "i": "mz1"
-    }
-   ],
-   "def": 0,
-   "img": [
-    "mz1"
-   ],
-   "d": "Tejidas a mano, con lazo para que no se salgan.",
-   "trae": "Un par.",
-   "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta.",
-   "ficha": [
-    [
-     "Material",
-     "Cashmilon"
     ]
    ]
   },
@@ -1230,22 +592,23 @@ const TIENDA={
      "t": "Natural",
      "n": "Natural",
      "p": 20000,
-     "i": "mo1"
+     "i": "fl-porta"
     }
    ],
    "def": 0,
    "img": [
-    "mo1"
+    "fl-porta"
    ],
    "d": "Una media luna que sujeta el chupete.",
    "trae": "Un portachupete.",
    "nota": "Qué piezas trae estaba perdido en un texto largo. Es lo primero que se pregunta."
   }
- ]
+ ],
+ "sinlv": true
 };
-const AL9=[["Blanco", "#f6f2ee"], ["Rosa", "#e3c3c8"], ["Celeste", "#aebcdb"], ["Menta", "#7f9d92"], ["Amarillo", "#e2b84f"], ["Gris melange", "#d5d0c5"], ["Avellana", "#c6a18d"], ["Capuccino", "#cfbfa8"]];
+const AL9=[["Blanco", "#f6f2ee"], ["Rosa", "#e3c3c8"], ["Celeste", "#aebcdb"], ["Menta", "#7f9d92"], ["Avellana", "#c6a18d"]];
 /* Portada: su paquete de siempre (papel, cinta negra, tarjeta y sello) con el ajuar del color que elijas y la tarjeta que escribe el cliente. */
-TIENDA.re={c:4,p:'Juana',d:'los abuelos'};
+TIENDA.re={c:2,p:'Juana',d:'los abuelos'};
 const lim=s=>s.replace(/[<>&"'`]/g,''),osc=(h,q)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*(1+q)))).toString(16).padStart(2,'0')).join('');
 const ala=s=>`<path transform="scale(${s} 1)" d="M4 0C20 -26 58 -34 88 -22C104 -15 102 4 86 5C92 18 78 29 66 21C64 33 46 35 40 24C30 32 14 26 14 14C6 12 0 8 4 0Z"/>`;
 const paq=()=>{const {c,p,d}=TIENDA.re,h=AL9[c][1],o=osc(h,-.13),o2=osc(h,-.27),n=lim(p)||'tu bebé',f=lim(d);return `<defs><linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f4f1ed"/><stop offset="1" stop-color="#dfd9d2"/></linearGradient><linearGradient id="cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4340"/><stop offset=".4" stop-color="#1d1917"/><stop offset="1" stop-color="#332d2a"/></linearGradient><radialGradient id="se" cx=".4" cy=".35"><stop offset="0" stop-color="#f3d58a"/><stop offset=".7" stop-color="#c99a3b"/><stop offset="1" stop-color="#9c7020"/></radialGradient></defs>
@@ -1259,7 +622,7 @@ const paq=()=>{const {c,p,d}=TIENDA.re,h=AL9[c][1],o=osc(h,-.13),o2=osc(h,-.27),
 <g transform="rotate(-2.2 300 350)"><rect x="106" y="272" width="392" height="164" fill="#5b453030" transform="translate(4 6)"/><rect x="106" y="272" width="392" height="164" fill="#fffdf8"/><rect x="114" y="280" width="376" height="148" fill="none" stroke="#5e554e" stroke-width="1.4"/><path d="M130 352H474M130 384H474M130 416H350" stroke="#a89d92" stroke-width="1.4" stroke-dasharray="2 5"/><image href="img/logo.webp" x="128" y="288" width="92" height="32" opacity=".85"/><g font-family="Ree" fill="#2a2522"><text x="130" y="348" font-size="44">¡Hola, ${n}!</text><text x="130" y="380" font-size="31">Que estas alitas te acompañen.</text><text x="130" y="412" font-size="32" ${f.length>13?'textLength="222" lengthAdjust="spacingAndGlyphs"':''}>${f?'Con amor, '+f:''}</text></g></g>
 <path d="M291 246L262 306L275 303L281 316L309 256ZM306 246L338 303L326 303L322 316L297 256Z" fill="#231e1c"/><g fill="url(#cn)" stroke="#120f0e" stroke-width="1"><path d="M300 250C262 196 190 188 186 220C184 250 256 262 300 254Z"/><path d="M300 250C338 194 412 188 414 220C416 250 344 262 300 254Z"/></g><path d="M300 251C268 214 216 206 214 222C216 238 262 250 300 251ZM300 251C332 212 384 206 386 222C384 238 338 250 300 251Z" fill="#f4f1ed"/><rect x="286" y="238" width="28" height="25" rx="7" fill="#2b2523"/>
 <g transform="translate(456 410) scale(.86)"><circle r="31" fill="url(#se)"/><circle r="24" fill="none" stroke="#8a6118" stroke-width="1.6"/><g transform="translate(-17 6) scale(.36)" fill="none" stroke="#7a5414" stroke-width="6">${ala(1)}</g></g>`};
-const pan=()=>{const {c}=TIENDA.re,p=P[0],v=p.v[c];return `<img src="img/${v.i}.webp" alt="Ajuar Alitas ${AL9[c][0]}"><div><p class="cu0">Ajuar Alitas, ${AL9[c][0].toLowerCase()}</p><p class="tr0">Body, ranita, gorro y babita</p><p class="pp0"><strong class="precio">${plata(v.p)}</strong><span>${plata(v.p*.9)} por transferencia</span></p><button class="btn" ${c==ki(p)?'data-hadd':'data-regalo'}>Preparar el regalo</button></div>`};
+const pan=()=>{const {c}=TIENDA.re,p=P[0],v=p.v[c];sel[p.id]=c;return `<img src="img/${v.i}.webp" alt="Ajuar Alitas ${AL9[c][0]}"><div><p class="cu0">Ajuar Alitas, ${AL9[c][0].toLowerCase()}</p><p class="tr0">Body, ranita, gorro y babita</p><p class="pp0"><strong class="precio">${plata(v.p)}</strong><span>${plata(v.p*.9)} por transferencia</span></p><button class="btn" data-hadd>Preparar el regalo</button></div>`};
 TIENDA.portadaHtml=()=>{const r=TIENDA.re;return `<div class="aj9"><div class="iz0"><h1>Un regalo con su nombre</h1><div class="ca0"><label>Es para<input id="rp" maxlength="12" autocomplete="off" value="${lim(r.p)}"></label><label>De parte de<input id="rd" maxlength="18" autocomplete="off" value="${lim(r.d)}"></label></div><div class="cc0" role="group" aria-label="Color del ajuar">${AL9.map((x,i)=>`<button data-tela="${i}" aria-label="${x[0]}" title="${x[0]}" aria-pressed="${i==r.c}" style="background:${x[1]}"></button>`).join('')}</div></div><div class="pq0"><svg id="paq" viewBox="24 0 560 474" role="img" aria-label="El paquete con la tarjeta">${paq()}</svg></div><div class="pn0" id="pan">${pan()}</div></div>`};
 const S9=s=>document.querySelector(s);
 document.addEventListener('input',e=>{const i=e.target.id;if(i=='rp'||i=='rd'){TIENDA.re[i=='rp'?'p':'d']=e.target.value;S9('#paq').innerHTML=paq()}
@@ -1270,7 +633,7 @@ else if(q('[data-regalo]'))sumar(P[0],TIENDA.re.c,1);
 else if((b=q('[data-mes]'))){TIENDA.mes=+b.dataset.mes;S9('#bo9').innerHTML=bol();document.querySelectorAll('[data-mes]').forEach((x,i)=>x.setAttribute('aria-pressed',i==TIENDA.mes))}
 if(q('[data-regalo]')||q('#hero [data-hadd]')){const n=lim(TIENDA.re.p).trim();if(n)setTimeout(()=>{const x=carro.filter(b=>b.id=='ajuar-alitas'&&!b.promo).pop();if(x&&!/tarjeta/.test(x.vn)){x.vn+=', con tarjeta para '+n;pc()}},0)}});
 /* El bolso según el mes en que nace */
-const ME9=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],BO={v:['Hace calor: algodón fino y manga corta.',['ajuar-fresh','body-alitas','manta-pima']],m:['Ni frío ni calor: algodón y una capa a mano.',['ajuar-alitas','ajuar-lito','conjunto-roggel']],i:['Hace frío: wafle abajo y plush arriba.',['ajuar-forest','osito-berni','conjunto-plush']]};
+const ME9=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],BO={v:['Hace calor: algodón fino y manga corta.',['ajuar-alba','body-alitas','manta-pima']],m:['Ni frío ni calor: algodón y una capa a mano.',['ajuar-alitas','conjunto-roggel','portachupete']],i:['Hace frío: plush para abrigar.',['osito-berni','conjunto-plush','manta-pima']]};
 TIENDA.mes=new Date().getMonth();
 const bol=()=>{const m=TIENDA.mes,b=BO[[11,0,1,2].includes(m)?'v':[4,5,6,7].includes(m)?'i':'m'];return `<p class="bt9">${b[0]}</p><div class="bg9">${b[1].map(i=>prod(i)).map(p=>`<a href="#/p/${p.id}"><img src="img/${p.v[p.def].i}.webp" alt="${p.n}" loading="lazy"><b>${p.n}</b><span>${plata(p.v[p.def].p)}</span></a>`).join('')}</div>`};
 /* Tabla de talles real de la tienda */
@@ -1280,4 +643,7 @@ const kgs=()=>TT.map(x=>`<li class="${TIENDA.kg>=x[2]&&(TIENDA.kg<x[3]||x[3]==10
 TIENDA.secciones={
 bolso:()=>`<section class="bol"><div class="w"><div><h2>¿En qué mes nace?</h2><p>Y te armamos el bolso para la clínica.</p><div class="ms0" role="group" aria-label="Mes">${ME9.map((x,i)=>`<button data-mes="${i}" aria-pressed="${i==TIENDA.mes}">${x}</button>`).join('')}</div></div><div id="bo9" aria-live="polite">${bol()}</div></div></section>`,
 talle:()=>`<section class="tll"><div class="w"><div><h2>El talle, por el peso</h2><label for="kg">Pesa <b id="kn">${num(TIENDA.kg)}</b></label><input id="kg" type="range" min="2.5" max="10.5" step="0.1" value="${TIENDA.kg}"><p>Si está justo en el límite, llevá el siguiente: crecen rápido.</p></div><ol id="kr">${kgs()}</ol></div></section>`,
-historia:()=>`<section class="his"><img src="img/tejido.webp" alt="Bebé con un body tejido de Ay!Juana" loading="lazy"><div><h2>Como las prendas que tejían las abuelas</h2><p>Ay!Juana nació en 2015. Cada pieza se termina a mano, con estampas al agua y algodones nobles, para que después quede guardada.</p><a class="btn" href="#/marca">Conocé la marca</a></div></section>`};
+historia:()=>`<section class="his"><img src="img/fl-simona.webp" alt="Body tejido de Ay!Juana" loading="lazy"><div><h2>Como las prendas que tejían las abuelas</h2><p>Ay!Juana nació en 2015. Cada pieza se termina a mano, con estampas al agua y algodones nobles, para que después quede guardada.</p><a class="btn" href="#/marca">Conocé la marca</a></div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden=['bolso','productos','talle','historia','porque','preguntas'];

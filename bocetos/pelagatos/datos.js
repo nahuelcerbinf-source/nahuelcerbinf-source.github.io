@@ -12,27 +12,15 @@ const TIENDA={
  "hoy": "la remera oficial",
  "transferencia": 0,
  "trans": "",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   12
-  ]
- ],
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "Hasta 12 cuotas con tarjeta",
- "suCantidad": "Una remera, un mate y un libro ya suman tres.",
- "decidis": "El descuento por llevar más es un ejemplo. Se carga el tuyo o se saca.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "jamaica-no-existe",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "rem1",
@@ -106,8 +94,8 @@ const TIENDA={
  },
  "tProductos": "Llevate el reggae puesto",
  "nProductos": [
-  "31 productos en 20",
-  "Los mates juntos por diseño y los agotados al final."
+  "31 productos en 19",
+  "Los mates, juntos por diseño."
  ],
  "tMas": "Suena bien con",
  "dos": [
@@ -149,10 +137,6 @@ const TIENDA={
   [
    "¿Boca normal o ancha?",
    "La normal mide 83 mm y la ancha 92 mm. La ancha carga un poco más de yerba."
-  ],
-  [
-   "¿Vuelven los gatos de crochet?",
-   "Hoy están agotados. Seguinos en @pelagatosreggae para enterarte."
   ]
  ],
  "cats": [
@@ -175,10 +159,6 @@ const TIENDA={
   [
    "mus",
    "Vinilos"
-  ],
-  [
-   "gat",
-   "Gatos de crochet"
   ]
  ],
  "productos": [
@@ -437,7 +417,7 @@ const TIENDA={
     "leon2"
    ],
    "d": "Mate térmico con el león grabado. La yerba sale fácil y no junta hongos.",
-   "trae": "Un mate. La bombilla no figura en la descripción: conviene aclararlo.",
+   "trae": "Un mate térmico.",
    "nota": "El mismo mate estaba en cuatro fichas con la medida escondida. Ahora boca y color se eligen juntos.",
    "ficha": [
     [
@@ -607,7 +587,7 @@ const TIENDA={
     "love2"
    ],
    "d": "Mate térmico con One Love grabado.",
-   "trae": "Un mate. La bombilla no figura en la descripción: conviene aclararlo.",
+   "trae": "Un mate térmico.",
    "nota": "El mismo mate estaba en cuatro fichas con la medida escondida. Ahora boca y color se eligen juntos.",
    "ficha": [
     [
@@ -666,7 +646,7 @@ const TIENDA={
     "firma3"
    ],
    "d": "De un lado la firma, del otro el nombre PelaGatxs.",
-   "trae": "Un mate. La bombilla no figura en la descripción: conviene aclararlo.",
+   "trae": "Un mate térmico.",
    "nota": "El mismo mate estaba en cuatro fichas con la medida escondida. Ahora boca y color se eligen juntos.",
    "ficha": [
     [
@@ -739,7 +719,7 @@ const TIENDA={
     "chala2"
    ],
    "d": "Mate térmico con la hoja grabada.",
-   "trae": "Un mate. La bombilla no figura en la descripción: conviene aclararlo.",
+   "trae": "Un mate térmico.",
    "nota": "El mismo mate estaba en cuatro fichas con la medida escondida. Ahora boca y color se eligen juntos.",
    "ficha": [
     [
@@ -1072,71 +1052,6 @@ const TIENDA={
      "Osvaldo González, Mane Congo"
     ]
    ]
-  },
-  {
-   "id": "gato-clasico",
-   "n": "Gato de crochet clásico",
-   "col": "#14532f",
-   "ac": "#dff0d9",
-   "cat": "gat",
-   "corta": "Hecho a mano",
-   "op": "",
-   "v": [
-    {
-     "t": "Único",
-     "n": "Único",
-     "p": 30000,
-     "i": "gato",
-     "an": 35000,
-     "no": 1
-    }
-   ],
-   "def": 0,
-   "img": [
-    "gato",
-    "gato2",
-    "gato3"
-   ],
-   "d": "El original, tejido a mano.",
-   "trae": "Un gato.",
-   "nota": "Se agotó. En vez de esconderlo, puede juntar interesados por si vuelve.",
-   "ficha": [
-    [
-     "Hecho",
-     "A mano, al crochet"
-    ]
-   ]
-  },
-  {
-   "id": "gato-jamaicano",
-   "n": "Gato de crochet jamaicano",
-   "col": "#a3161f",
-   "ac": "#fde2dc",
-   "cat": "gat",
-   "corta": "Edición especial",
-   "op": "",
-   "v": [
-    {
-     "t": "Jardinero azul",
-     "n": "Jardinero azul",
-     "p": 35000,
-     "i": "gatoj2",
-     "no": 1
-    }
-   ],
-   "def": 0,
-   "img": [
-    "gatoj2"
-   ],
-   "d": "Con gorro tricolor y jardinero.",
-   "trae": "Un gato.",
-   "nota": "Se agotó. En vez de esconderlo, puede juntar interesados por si vuelve.",
-   "ficha": [
-    [
-     "Hecho",
-     "A mano, al crochet"
-    ]
-   ]
   }
  ]
 };
@@ -1182,3 +1097,6 @@ TIENDA.secciones={
 jueves:()=>`<section class="jue"><div class="w"><p class="ju1">Los envíos salen los jueves</p><h2>Comprando ahora, sale ${J8.s?'el '+J8.t:'hoy al mediodía'}</h2><p>Llega entre 3 y 6 días hábiles después, por Correo Argentino.</p></div></section>`,
 biblio:()=>`<section class="bib"><div class="w"><div class="bh8"><h2>Biblioteca reggae</h2><p>Tocá un lomo y sacalo del estante.</p></div><div class="es8" role="group" aria-label="Libros" data-corte="libre">${LB.map((p,i)=>`<button data-lomo="${i}" aria-pressed="${i==TIENDA.lb}" style="--l:${LO[i][0]};--x:${LO[i][1]};--w:${LO[i][2]}px;--h:${268+(i*37)%52}px"><span>${p.n}</span></button>`).join('')}</div><div id="lib8" aria-live="polite">${lib()}</div></div></section>`,
 vivo:()=>`<section class="viv"><img src="img/vivo.webp" alt="PelaGatxs en vivo" loading="lazy"><div><h2>Cada compra amplifica el reggae</h2><p>Hace más de 20 años que contamos la escena de acá y de Jamaica. La tienda paga los contenidos.</p><a class="btn" href="#/proyecto">Conocé el proyecto</a></div></section>`};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden=['productos','jueves','biblio','vivo','porque','preguntas'];

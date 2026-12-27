@@ -2,7 +2,7 @@ TIENDA.contacto={h:'Escribinos',p:'Para preguntar un talle, un cambio o una comp
 const filasT=id=>Object.entries(TIENDA.productos.find(p=>p.id==id).tabla).map(([n,l])=>['Talle '+n,String(l).replace('.',',')+' cm de base']);
 TIENDA.paginas={talles:{img:'roma2',col:'#2b3f40',ac:'#c9d4ae',h1:'Cada horma tiene su número',p:'Medí tu pie, del talón al dedo más largo, y buscalo en la tabla del modelo que te gusta.',cta:['Usar la regla','#/'],nota:['Las tablas, juntas','Hoy cada tabla está en texto al final de su ficha, y no todos los modelos la tienen.'],
  bloques:[{h:'Zueco Roma',lista:filasT('roma')},{h:'Zapatillas Ameli y Olivia',lista:filasT('ameli')},{h:'Borcego Tina',lista:filasT('tina')},
- {h:'Los demás modelos',img:'tina2',p:['Todavía no tienen la tabla cargada. Preguntá por WhatsApp antes de comprar.']}]},
+ {h:'Los demás modelos',img:'tina2',p:['Antes de comprar, escribinos por WhatsApp con el largo de tu pie.']}]},
 historia:{img:'beni',col:'#2b3f40',ac:'#c9d4ae',h1:'Antes fuimos Pisadas del Tiempo',p:'Un emprendimiento familiar de Mar del Plata que empezó en 2010 con zuecos de madera.',cta:['Ver los zapatos','#/'],nota:['La historia, para leer','Hoy es un párrafo en mayúsculas en el medio de la portada.'],
  bloques:[{h:'De los zuecos a todo el calzado',img:'romac',p:['Empezaron con zuecos de madera, con el nombre Pisadas del Tiempo.','Hoy diseñan y fabrican zapatos, botas, zuecos y sandalias de cuero.']},
  {frase:'Cuero, diseño propio y un equipo de familia.'},
