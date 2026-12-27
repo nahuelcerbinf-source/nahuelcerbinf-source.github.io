@@ -1433,11 +1433,4 @@ const TIENDA={
   }
  ]
 };
-/* ¿Quién va a comer?: tres mesas, armadas solo con lo que la tienda declara sobre el gluten en cada producto */
-TIENDA.mesas=[
- {b:'Nadie evita el gluten',s:'Tortas clásicas',t:'Cualquier torta. Elegí por cuántos son.',l:[['lemonred'],['carrot'],['matilda'],['chocotorta'],['cheesecake'],['dubai']]},
- {b:'Alguien evita el gluten',s:'Sin ser celíaco',t:'La tienda las marca sin gluten, pero no aptas para celíacos por posible contaminación cruzada.',l:[['brownietorta'],['dosmousses'],['chocomani'],['chocotella']]},
- {b:'Hay alguien celíaco',s:'Solo lo que dice apto',t:'Solo lo que la tienda declara apto para celíacos. Las tortas sin gluten de Keik no entran acá.',l:[['chips'],['alfacookie'],['trufas'],['browniesg'],['keto']]}];
-TIENDA.capa=i=>{const m=TIENDA.mesas[i];return `<div id="capa"><h3>${m.b}</h3><p>${m.t}</p><ul>${m.l.map(([id])=>{const p=prod(id),n=p.v.length,porc=p.op=='Tamaño y porciones';return `<li><a href="#/p/${id}" data-pre="${id},0">${im(p.v[0].i,'')}<span>${p.n}</span><small>${porc?'De '+p.v[0].t.split(', ')[1].split(' a ')[0]+' a '+p.v[n-1].t.split(' a ').pop()+' porciones':p.corta}</small><b>${n>1&&p.v[n-1].p>p.v[0].p?'Desde ':''}${plata(p.v[0].p)}</b></a></li>`}).join('')}</ul></div>`};
-TIENDA.extra=()=>`<section class="mesa"><div class="w"><h2>¿Quién va a comer?</h2><p>Tocá una mesa y mirá qué se puede pedir. Todo es vegano.</p><div class="pl">${TIENDA.mesas.map((m,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${m.b}"><b>${m.b}</b><span>${m.s}</span></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div><p class="ojo">¿Hay otra alergia, como maní, frutos secos o soja? Preguntá por WhatsApp antes de pedir.</p></div></section>`;
 TIENDA.contacto={h:'Hablemos',p:'Para una torta, una mesa dulce o el catálogo del día.',datos:[['WhatsApp','11 4056-6025'],['Local','Córdoba 804, Martínez.'],['Mail','keik.pasteleriavegana@gmail.com'],['Retiro y entrega','El día se coordina por WhatsApp.']]};
