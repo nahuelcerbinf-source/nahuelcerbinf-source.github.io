@@ -11,7 +11,7 @@ return `<div class="kd">
 <div class="kd-m"><p class="et">Cambiando el par ${S.en+1}. Tocá un modelo:</p><div class="kt" data-corte="libre">${L.map(p=>`<button data-mod="${p.id}" aria-pressed="${S.a[S.en]==p.id}" aria-label="${p.n}, ${plata(p.v[0].p)}">${im(p.img[0],'')}</button>`).join('')}</div></div>
 <div class="kd-v"><div class="tal"><p class="et">Talle</p><div role="group" aria-label="Talle">${['35','36','37','38','39','40'].map(t=>`<button data-tal="${t}" aria-pressed="${S.t==t}">${t}</button>`).join('')}</div></div>
 <div class="cta"><p class="precio">${plata(paga)}<small><s>${plata(paga+aho)}</s> Ahorrás ${plata(aho)}</small></p><button class="btn" data-hadd>Agregar los dos</button></div>
-<p class="le">Pagás el par de mayor precio. 3 cuotas sin interés.</p></div>${nota(...TIENDA.hero.nota)}</div>`};
+<p class="le">Ejemplo: va gratis el par de menor precio. 3 cuotas sin interés.</p></div>${nota(...TIENDA.hero.nota)}</div>`};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-en],[data-mod],[data-tal],[data-par],#hero [data-hadd]');if(!t)return;const S=TIENDA.par,d=t.dataset;
  if(d.par){e.stopPropagation();S.a[0]=d.par;S.t=d.pt;if(S.a[1]==d.par)S.a[1]='';S.en=1;location.hash='#/';scrollTo(0,0);return}
  const s=$('.kt')?.scrollLeft||0,vuelve=q=>{redibujar(q);if($('.kt'))$('.kt').scrollLeft=s};
@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-en],[data-
 /* el 2 por 1 en el carrito: con cada dos pares, el de menor precio no se paga */
 const desc2x1=()=>{const u=[];carro.forEach(b=>{const p=prod(b.id);if(p.cat!='acc')for(let i=0;i<b.q;i++)u.push(p.v[b.k].p)});u.sort((a,b)=>a-b);return u.slice(0,Math.floor(u.length/2)).reduce((a,b)=>a+b,0)};
 addEventListener('DOMContentLoaded',()=>{const antes=cuentas;cuentas=()=>{const c=antes();c.tot-=desc2x1();return c};
- const fila=()=>{const d=desc2x1();$$('.tot').forEach(t=>{let f=t.parentElement.querySelector('.d21');if(!d){f&&f.remove();return}const h=`<span>Llevá 2 y pagá 1</span><span>−${plata(d)}</span>`;if(!f){f=document.createElement('div');f.className='ds d21';t.before(f)}if(f.innerHTML!=h)f.innerHTML=h})};
+ const fila=()=>{const d=desc2x1();$$('.tot').forEach(t=>{let f=t.parentElement.querySelector('.d21');if(!d){f&&f.remove();return}const h=`<span>Llevá 2 y pagá 1 <small>(ejemplo: gratis el de menor precio)</small></span><span>−${plata(d)}</span>`;if(!f){f=document.createElement('div');f.className='ds d21';t.before(f)}if(f.innerHTML!=h)f.innerHTML=h})};
  new MutationObserver(fila).observe(document.body,{childList:true,subtree:true});pc()});
 /* Las botas llevan nombre de signo: una rueda en trazo fino */
 TIENDA.signos=[['Aries','aries'],['Tauro','',159200],['Géminis','',153200],['Cáncer','',0],['Leo','leo'],['Virgo','virgo'],['Libra','libra'],['Escorpio','',109200],['Sagitario','',182300],['Capricornio','capricornio'],['Acuario','',146300],['Piscis','',179200]];

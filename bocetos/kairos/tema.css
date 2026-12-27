@@ -58,3 +58,4 @@ header,header .w{background:var(--papel)}header .w{height:84px}header img{width:
 @media (min-width:1081px) and (min-height:481px) and (max-height:700px){.kd{padding-top:12px}.kt button{height:52px;flex-basis:44px}.mas{margin-bottom:30px}.hero .dp-m .et,.hero .kd-m .et{margin:4px 0}.rot{margin-top:3px}}
 .hero .precio small{margin-left:0}
 @media (min-width:821px) and (min-height:481px) and (max-height:700px){.kd{padding-block:8px}.kd-t h1{font-size:46px!important}.cta{margin-top:12px;padding-top:10px}.kd-e{align-items:center;padding-top:0}.kd{--an:205px}}
+.d21 span:last-child{white-space:nowrap}
