@@ -2,7 +2,7 @@ const TIENDA={
  "nombre": "Pipi Rugs",
  "real": "https://pipirugs.mitiendanube.com/",
  "hoy": "la ficha de alfombras personalizadas",
- "transferencia": 5,
+ "transferencia": 0,
  "cantidad": [
   [
    2,
@@ -17,9 +17,9 @@ const TIENDA={
    8
   ]
  ],
- "pagos": "Tarjetas de crédito o efectivo, como hoy",
- "suCantidad": "Hoy la tienda no anuncia descuentos por cantidad. Esto es un ejemplo, para quien pide dos alfombras o arma su taller.",
- "decidis": "El descuento por transferencia (5%) y los de cantidad son ejemplos. El envío gratis sale de tus fichas: confirmá que valga para las medidas grandes.",
+ "pagos": "Tarjetas de crédito o efectivo",
+ "suCantidad": "Para quien pide dos alfombras o arma su taller.",
+ "decidis": "Los descuentos por cantidad son ejemplos. El envío gratis sale de tus fichas: confirmá que valga para las medidas grandes.",
  "sumar": {
   "id": "enhebrador",
   "off": 10
@@ -48,7 +48,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tus fichas anuncian envío gratis.",
+  "aclara": "Envío gratis a todo el país.",
   "cuando": "Los insumos en stock se coordinan al comprar. Las alfombras se hacen a pedido y llevan entre 15 y 25 días, según el tamaño.",
   "cps": [
    {
@@ -64,7 +64,7 @@ const TIENDA={
      [
       {
        "n": "Otra forma de entrega",
-       "d": "Se coordina por WhatsApp. Confirmar",
+       "d": "Se coordina por WhatsApp",
        "p": null
       }
      ]
@@ -249,7 +249,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "libre",
@@ -396,7 +396,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "recta",
@@ -543,7 +543,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "recta",
@@ -690,7 +690,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "libre",
@@ -837,7 +837,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "libre",
@@ -984,7 +984,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "recta",
@@ -1131,7 +1131,7 @@ const TIENDA={
     ],
     [
      "Precio",
-     "El de tu lista. Puede variar un poco según el diseño"
+     "El de la lista de precios. Puede variar un poco según el diseño"
     ]
    ],
    "forma": "libre",
@@ -1742,3 +1742,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Las a
 ['Comprar o hacer la tuya','Clases, kits y alfombras están mezclados.','Dos caminos, cada uno con sus pasos y precios.','Son dos clientes distintos y cada uno encuentra lo suyo.','#/'],
 ['Las condiciones antes de pagar','La seña y los plazos están dentro de una imagen.','Están en la portada, en la ficha y en una página.','Menos preguntas repetidas por WhatsApp.','#/pedir'],
 ['Para revisar','Hay una ficha a $160.000 que no coincide con tu lista, una esquiladora MDB-250 a $150 y "envío gratis" en la ficha de alfombras de cualquier tamaño.','Usé tu lista, dejé la MDB-250 afuera y marqué el resto para confirmar.','Un precio equivocado puede costar una venta o una pérdida.','#/p/tigre']]};
+TIENDA.capt="27/12/2026";
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+{const o=TIENDA.orden||['datos','extra','productos','resenas','franja','preguntas'],i=o.indexOf('preguntas');TIENDA.orden=[...o.slice(0,i),'porque',...o.slice(i)]}
