@@ -15,7 +15,7 @@ const TIENDA={
   ]
  ],
  "pagos": "Cuotas sin interés, como anuncia hoy la tienda",
- "suCantidad": "Para quien arma dos o tres baños. Hoy la tienda no lo ofrece.",
+ "suCantidad": "Para quien arma dos o tres baños.",
  "decidis": "El 5% por transferencia es el de la ficha, pero el pie de la tienda dice 15% y el banner 3 cuotas cuando la ficha muestra 2. Conviene dejar un solo número.",
  "sumar": {
   "id": "tela",
@@ -302,7 +302,7 @@ const TIENDA={
   ],
   [
    "¿Trae la grifería o la sopapa?",
-   "La tienda hoy no lo dice. Trae el agujero de desagüe estándar; consultá por WhatsApp antes de comprar."
+   "Trae el agujero de desagüe estándar. La grifería y la sopapa se consultan por WhatsApp antes de comprar."
   ],
   [
    "¿Cómo se limpia?",
@@ -1599,6 +1599,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b
 TIENDA.secciones={banos:()=>`<section class="puestas"><div class="w"><h2>Así quedan puestas</h2><p class="baj">Fotos de la tienda, con la bacha instalada y la grifería al lado.</p><div class="mz">${[['in-espejo','Semiesfera de concreto con canilla de pared','concreto'],['in-orbital','Orbital con canilla alta en la mesada','orbital'],['in-azulejos','Sobre madera, contra azulejos','semiesfera'],['in-blanca','Blanca sobre mesada redonda','semiesfera']].map(([i,t,id])=>`<a href="#/p/${id}">${im(i,t)}<span>${t}</span></a>`).join('')}</div></div></section>`};
 
 /* En la ficha: la bacha de frente, a escala, y lo que dice la tienda sobre instalarla */
-TIENDA.enFicha=(p,k)=>{const v=p.v[k],S=6,w=v.cm*S,h=(v.h||12)*S,x=(300-w)/2,y=150-h;return `<div class="tj escala"><b>A escala: ${v.cm} cm${v.h?` por ${v.h} cm de alto`:''}</b><svg viewBox="0 0 300 190" aria-hidden="true"><path d="${p.id=='cilindrica'||p.id=='nova'?`M${x} ${y}H${x+w}V150H${x}Z`:`M${x} ${y}H${x+w}C${x+w} ${150-h*.3} ${x+w*.8} 150 ${x+w*.65} 150H${x+w*.35}C${x+w*.2} 150 ${x} ${150-h*.3} ${x} ${y}Z`}" fill="#d9cbb5" stroke="#2b2a27" stroke-width="1.5"/><rect x="0" y="150" width="300" height="8" fill="#2b2a27"/><path d="M${x} 172H${x+w}M${x} 166v12M${x+w} 166v12" stroke="#2b2a27"/><text x="150" y="188" text-anchor="middle">${v.cm} cm</text></svg><p><b>Cómo se instala</b> Va apoyada sobre la mesada y tiene agujero de desagüe estándar.</p><p><b>Grifería</b> El pico tiene que quedar por encima del borde${v.h?`, a más de ${v.h} cm de la mesada`:''}. La tienda no dice si incluye sopapa: falta cargarlo.</p></div>`};
+TIENDA.enFicha=(p,k)=>{const v=p.v[k],S=6,w=v.cm*S,h=(v.h||12)*S,x=(300-w)/2,y=150-h;return `<div class="tj escala"><b>A escala: ${v.cm} cm${v.h?` por ${v.h} cm de alto`:''}</b><svg viewBox="0 0 300 190" aria-hidden="true"><path d="${p.id=='cilindrica'||p.id=='nova'?`M${x} ${y}H${x+w}V150H${x}Z`:`M${x} ${y}H${x+w}C${x+w} ${150-h*.3} ${x+w*.8} 150 ${x+w*.65} 150H${x+w*.35}C${x+w*.2} 150 ${x} ${150-h*.3} ${x} ${y}Z`}" fill="#d9cbb5" stroke="#2b2a27" stroke-width="1.5"/><rect x="0" y="150" width="300" height="8" fill="#2b2a27"/><path d="M${x} 172H${x+w}M${x} 166v12M${x+w} 166v12" stroke="#2b2a27"/><text x="150" y="188" text-anchor="middle">${v.cm} cm</text></svg><p><b>Cómo se instala</b> Va apoyada sobre la mesada y tiene agujero de desagüe estándar.</p><p><b>Grifería</b> El pico tiene que quedar por encima del borde${v.h?`, a más de ${v.h} cm de la mesada`:''}. Consultá por WhatsApp si incluye sopapa.</p></div>`};
 
 TIENDA.contacto={h:'Hablemos',p:'Mandanos las medidas de tu mesada y te ayudamos a elegir.',datos:[['WhatsApp','11 3763-0659'],['Dónde verlas','Cnel. José María Castillo 477, Boulogne, Buenos Aires.'],['Instagram','@fangobachas'],['Correo','ventas@fangobachas.com']]};
+
+TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas')<0?TIENDA.orden.length:TIENDA.orden.indexOf('preguntas'),0,'porque');

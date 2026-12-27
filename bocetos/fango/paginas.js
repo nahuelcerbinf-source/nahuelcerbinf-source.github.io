@@ -6,7 +6,7 @@ TIENDA.paginas={historia:{img:'local',col:'#2b2a27',ac:'#e6e2da',h1:'Más de 20 
 medir:{img:'in-orbital',col:'#6b4a37',ac:'#efe0d2',h1:'Antes de elegir, medí',p:'Tres medidas y te evitás el error más caro.',cta:['Probar en mi mesada','#/'],nota:['Menos dudas antes de pagar','La tienda no tiene ninguna guía de medida ni de instalación. Es lo que más frena una compra así.'],
  bloques:[
  {h:'Qué medir',lista:[['Mesada','Ancho y profundidad libres.'],['Altura','Sumá el alto de la bacha (10 a 14 cm) a la altura de la mesada.'],['Canilla','El pico tiene que quedar por encima del borde de la bacha.']]},
- {h:'Lo que falta cargar',lista:[['Grifería y sopapa','Si vienen incluidas o no.'],['Desagüe','La medida del agujero.'],['Elípticas','El ancho, además del largo.']]},
+ {h:'Para consultar antes de comprar',lista:[['Grifería y sopapa','Preguntá si vienen incluidas.'],['Desagüe','La medida del agujero.'],['Elípticas','El ancho, además del largo.']]},
  {h:'Cambios',lista:[['Plazo','15 días corridos desde la compra.'],['Condiciones','Sin uso, con su embalaje y el comprobante.']]}]}};
 TIENDA.mejoras={intro:'Una bacha se compra una vez y con miedo a equivocarse. La propuesta responde las dudas antes de que aparezcan.',puntos:[
 ['La primera pantalla vende un baño','Un banner de estantes con el texto pegado al borde, sin precio ni botón.','La bacha apoyada en un baño, con medida, precio y botón. Se cambia de modelo ahí mismo.','El cliente se la imagina puesta desde el primer segundo.','#/'],
