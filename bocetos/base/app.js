@@ -65,6 +65,10 @@ const envios=()=>`<div class="env"><div class="cp"><span>Entregas${/^\d/.test(zo
 ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-pressed="${env.op==i}"><i></i><span><b>${o.n}</b><small>${o.d}</small></span><b>${o.p?plata(o.p):o.p===0?'Gratis':'A definir'}</b></button>`).join('')}<p class="ay">${E.aclara}</p></div>`;
 
 /* ---- ficha ---- */
+/* lo que se paga por n unidades, con los descuentos que ya aplica el carrito de esa tienda */
+const aPagar=(p,k,n)=>{const g=carro;try{carro=[{id:p.id,k,q:n,d:'',s:null,vn:p.v[k].n}];const c=cuentas();return c.sub-c.des}catch(e){return p.v[k].p*n}finally{carro=g}};
+/* packs antes del botón: T.packs={n:[1,3,6],h:'¿Cuántas botellas?',nom:p=>['botella','botellas']}, solo si la tienda ya da ese descuento */
+const packsAntes=p=>{const k=ki(p),u=p.v[k].p,m=T.packs.nom(p);return `<div class="pk"><p class="et">${T.packs.h}</p><div class="pks" role="group" aria-label="${T.packs.h}">${T.packs.n.map(n=>{const t=aPagar(p,k,n),a=u*n-t;return `<button data-pack="${n}" aria-pressed="${cant==n}"><i class="ra"></i><span class="nb"><b>${n} ${m[n>1?1:0]}</b>${n>1?`<small>${plata(t/n)} cada ${T.packs.una||'uno'}</small>`:''}</span>${a?`<em>Ahorrás ${plata(a)}</em>`:''}<span class="to"><b>${plata(t)}</b>${a?`<s>${plata(u*n)}</s>`:''}</span></button>`}).join('')}</div></div>`};
 function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
 return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div class="fi ${T.ficha?'f-'+T.ficha:''}"><div class="gal ${fs.length<2?'una':''}">${fs.length>1?`<div class="m">${fs.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}" aria-label="Foto ${i+1}">${im(f)}</button>`).join('')}</div>`:''}<div class="gr" id="gr">${im(fs[0],p.n+' '+v.n,'eager')}</div></div>
 <div class="co" ${pinta(p)}>
@@ -72,8 +76,8 @@ return `<div class="w"><p class="mig"><a href="#/">Inicio</a> / ${p.n}</p><div c
 ${p.op?`<div class="tj">${ops(p,k)}</div>`:''}
 ${p.arma?`<div class="tj"><p class="et">Elegí los sabores ${EJ('Propuesta')}</p>${armador(p)}${sabores(p)}</div>`:''}
 ${E?'':`<div class="tj"><p class="et">¿Para qué día lo querés? ${EJ('Propuesta')}</p><div class="dias">${D.map((d,i)=>`<button data-dia="${i}" aria-pressed="${dia===i}">${tn(d.s)}<b>${d.n}</b></button>`).join('')}</div><p class="ay">${T.coordina}</p></div>`}
-<div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>
-<div class="tj lleno"><h2>Llevá más y pagá menos ${EJ()}</h2><p class="su">${T.suCantidad}</p><div class="lv">${T.cantidad.map(([n,d],i,a)=>`<div class="${i==a.length-1?'mj':''}"><span>Llevando ${n}${i==a.length-1?' o más':''}</span><strong>${d}% OFF</strong><span>Total ${n} u.</span><b>${plata(v.p*n*(1-d/100))}</b><s>${plata(v.p*n)}</s><button data-lv="${n}" ${lleno?'':'disabled'} aria-label="Agregar ${n} unidades">Agregar ${n}</button></div>`).join('')}</div></div>
+${lleno&&T.packs?packsAntes(p):''}<div class="add"><div class="cant"><button data-q="-1" aria-label="Quitar uno">−</button><span>${cant}</span><button data-q="1" aria-label="Sumar uno">+</button></div><button class="btn" data-add ${lleno?'':'disabled'}>${bt}</button></div>
+${T.packs?'':`<div class="tj lleno"><h2>Llevá más y pagá menos ${EJ()}</h2><p class="su">${T.suCantidad}</p><div class="lv">${T.cantidad.map(([n,d],i,a)=>`<div class="${i==a.length-1?'mj':''}"><span>Llevando ${n}${i==a.length-1?' o más':''}</span><strong>${d}% OFF</strong><span>Total ${n} u.</span><b>${plata(v.p*n*(1-d/100))}</b><s>${plata(v.p*n)}</s><button data-lv="${n}" ${lleno?'':'disabled'} aria-label="Agregar ${n} unidades">Agregar ${n}</button></div>`).join('')}</div></div>`}
 ${E?`<details class="tj sale"><summary>${chip('camion')}¿Cuánto me sale el envío?</summary><div data-env>${envios()}</div></details><div class="tj dato"><b>${chip('caja')}¿Cuándo sale mi pedido?</b><p>${E.cuando}</p></div>`:''}
 ${nota('Qué cambia en este producto',p.nota)}${nota('Lo que decidís vos',T.decidis)}
 <div class="tj lleno"><h2>Cómo es</h2><p>${p.d}</p>${p.ficha?`<dl class="fic">${p.ficha.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}</div>
@@ -254,3 +258,21 @@ armar();document.fonts?.ready.then(armar);quieta.addEventListener('change',armar
  x.fillStyle=r*.299+g*.587+b*.114>165?'#14181a':'#fff';x.font='700 42px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(letra,32,35);
  const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=c.toDataURL('image/png');document.head.append(l);
 })();
+
+/* ---- el importe dentro del botón de comprar de la ficha. Sale solo; no aparece si el botón no agrega (consultar, sin stock), si no hay precio o si la tienda ya lo escribe. T.importe=0 lo apaga ---- */
+(()=>{const DICE=/^\s*(agregar|sumar|llevar|quiero|l[oa]s? quiero|me l[oa]s? llevo)/i;let ocupado=false;
+const saca=s=>s&&s.parentNode.removeChild(s);
+function importe(){if(ocupado)return;const p=actual(),b=$('.add [data-add]');if(!p||!b||modo!='nueva')return;ocupado=true;
+ const k=ki(p),v=p.v[k],s0=b.querySelector(':scope>.imp'),txt=[...b.childNodes].filter(n=>n!=s0).map(n=>n.textContent).join('');
+ if(b.disabled||!v.p||T.importe===0||!DICE.test(txt)||/\$/.test(txt))saca(s0);
+ else{const t=plata(aPagar(p,k,Math.min(cant,T.tope?T.tope(p):cant)));let s=s0;if(!s){s=document.createElement('span');s.className='imp'}
+  if(s.textContent!=t||s!=b.lastElementChild){s.textContent=t;b.append(s);b.classList.remove('imp2');s.style.display='none';const h=b.offsetHeight;s.style.display='';const cabe=()=>b.offsetHeight<=h+3&&b.scrollWidth<=b.clientWidth+1;b.classList.remove('impc');
+   /* si no entra al lado, primero queda solo "Agregar"; si tampoco, el importe va abajo */
+   if(!cabe()){const n=[...b.childNodes].find(n=>n.nodeType==3&&/^\s*agregar al carrito\s*$/i.test(n.data));if(n){const i=document.createElement('i');i.className='ac';const r=n.splitText(n.data.search(/\sal carrito/i));r.replaceWith(i);i.append(r)}
+    if(b.querySelector('.ac'))b.classList.add('impc');if(!cabe()){b.classList.remove('impc');b.classList.add('imp2')}}}
+  const f=$('.fija b');if(f&&f.textContent==plata(v.p*cant)&&f.textContent!=t)f.textContent=t}
+ $$('[data-pack]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pack==cant));
+ ocupado=false}
+document.addEventListener('click',e=>{const t=e.target.closest?.('[data-pack]');if(t&&T.packs){cant=+t.dataset.pack;$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(aPagar(actual(),ki(actual()),cant))}importe()});
+new MutationObserver(l=>{if(l.some(m=>m.type!='childList'||[...m.addedNodes,...m.removedNodes].some(n=>!/^B-/.test(n.nodeName)&&!n.classList?.contains('imp'))))importe()}).observe($('#vista'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled']});
+let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;saca($('.add .imp'));importe()}});document.fonts?.ready.then(()=>{saca($('.add .imp'));importe()});importe()})();

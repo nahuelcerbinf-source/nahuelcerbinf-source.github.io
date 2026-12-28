@@ -918,3 +918,4 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-lugar],[da
  else{const [s,i]=d.pon.split(',');E[s]=+i;nuevo=s;foco=`[data-pon="${d.pon}"]`}
  pintar_();document.querySelector(foco)?.focus({preventScroll:true})},true);
 })();
+/* el botón no cobra más unidades que las que quedan */TIENDA.tope=p=>p.stock;
