@@ -141,7 +141,10 @@ function marcas(){if(typeof $$=='undefined'||typeof carro=='undefined')return;
  const p=typeof actual=='function'&&actual(),fi=$('.fi');if(!p||!fi||!p.j)return;const q=porId(p.id);
  if(!fi.dataset.ok){fi.dataset.ok=1;fi.style.cssText=`--c:${q.col};--a:${q.ac}`;const j=fi.querySelector('.jugar')||fi.querySelector('.incluye');if(j){const iz=document.createElement('div');iz.className='izq';iz.append(j);['.incluye','.pasos'].forEach(k=>{const e=fi.querySelector('.co '+k);if(e)iz.append(e)});fi.append(iz)}
   fi.querySelectorAll('.co>.tj.dato>b').forEach(b=>{if(b.textContent.trim()=='Qué trae')b.parentElement.remove()});
-  const rel=document.querySelector('.g.rel');if(rel){const R=sirven().filter(x=>x.id!=q.id).slice(0,4);if(R.length>1)rel.innerHTML=R.map(x=>card(P.find(y=>y.id==x.id))).join('');else{const h=rel.parentElement.querySelector('h2');if(h)h.textContent='Otros juegos'}}
+  const rel=document.querySelector('.g.rel');if(rel){/* la edad nunca se perdona, y al lado de un juego de chicos no van los de mayores de 18 */
+   const va=x=>x.id!=q.id&&x.e<=MESA.e&&(q.e>10||x.e<18);let R=sirven().filter(va).slice(0,4);
+   if(R.length<2){R=PRI.map(porId).filter(va).slice(0,4);const h=rel.parentElement.querySelector('h2');if(h)h.textContent='Otros juegos'}
+   if(R.length)rel.innerHTML=R.map(x=>card(P.find(y=>y.id==x.id))).join('');else rel.closest('section')?rel.closest('section').remove():rel.parentElement.remove()}
   const pre=fi.querySelector('.tj.pre'),[cl,tx]=estado(q),v=q.v[0].p;
   pre.querySelector('h1').insertAdjacentHTML('afterend',`<p class="estado ${cl}">${tx}</p><a class="cambiar" href="#/" data-ir="hero">Cambiar la mesa</a>`);
   pre.querySelector('.pas').insertAdjacentHTML('afterend',`<p class="ahorras">Ahorrás ${plata(v*.1)}</p>`);
