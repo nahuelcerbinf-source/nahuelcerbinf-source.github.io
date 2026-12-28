@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento con transferencia"], ["local", "Retiro gratis en Colegiales"], ["tarjeta", "Hasta 12 cuotas con tarjeta"]], 
  "nombre": "Melisa Fernández Nitsche",
  "real": "https://melisailustracion.mitiendanube.com/",
  "grilla": "limpia",

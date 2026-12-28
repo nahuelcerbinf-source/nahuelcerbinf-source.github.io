@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia"], ["local", "Retiro gratis en Mar del Plata"]], 
  "nombre": "CO!",
  "real": "https://coargentina.mitiendanube.com/",
  "grilla": "limpia",

@@ -104,7 +104,7 @@ const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir
 <div class="tj"><h2>Tu compra</h2>${carro.map(b=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${b.q} x ${prod(b.id).n}${detalle(b)}</div><b>${plata(precio(b)*b.q)}</b></div>`).join('')}</div>
 <div class="tj"><h2>Entrega</h2>${E?`<p><b>${opcion().n}</b><br>${opcion().d}. ${/^\d/.test(zona().cp)?'CP ':''}${zona().cp.replace(/^./,c=>c.toUpperCase())}.</p>`:`<p>${T.coordina}</p>`}</div>
 <div class="tj"><h2>Pago</h2><p>${T.pagos}.</p></div></div>
-<div class="tj re"><h2>Total</h2>${filas(c)}${T.resenas?.puntaje?`<p class="conf"><span class="est" aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google</p>`:''}<div class="fin"><b>Hasta acá llega el boceto.</b> No se compró nada. En la tienda de verdad, acá se completan los datos y se paga con Tiendanube, como siempre.</div><a class="lk" href="${T.real}" target="_blank" rel="noopener">Ir a la tienda real</a></div></div></div>`};
+<div class="tj re"><h2>Total</h2>${filas(c)}${T.resenas?.puntaje?`<p class="conf"><span class="est" aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google</p>`:''}<div class="fin"><b>Hasta acá llega el boceto.</b> No se compró nada. En la tienda de verdad, acá se completan los datos y ${T.cobra||'se paga con Tiendanube, como siempre'}.</div><a class="lk" href="${T.real}" target="_blank" rel="noopener">Ir a la tienda real</a></div></div></div>`};
 
 /* ---- navegación ---- */
 const actual=()=>P.find(p=>location.hash=='#/p/'+p.id);
@@ -228,13 +228,16 @@ function carros(){for(const b of $$('button.btn,button[data-hadd],button[data-ad
 carros();const otra=()=>conIcono().forEach(entra);document.fonts?.ready.then(otra);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;otra()}});new MutationObserver(l=>{if(l.some(m=>[...m.addedNodes].some(n=>n.nodeName!='B-RILLO'&&n.nodeName!='B-LUZ')))carros()}).observe(document.body,{childList:true,subtree:true});
 })();
 
-/* ---- cinta que gira arriba de todo con lo que ofrece la tienda. Se prende tienda por tienda con T.gira=[['camion','Envío gratis desde $200.000'],...], solo con datos reales; sin T.gira no aparece. Lleva a Cómo comprar (o a T.giraA), donde están las condiciones ---- */
+/* ---- cinta que gira arriba de todo con lo que ofrece la tienda. Se prende tienda por tienda con T.gira=[['camion','Envío gratis desde $200.000'],...], solo con datos reales; sin T.gira no aparece. Lleva a donde están las condiciones: T.giraA, la página Cómo comprar o las preguntas ---- */
 (()=>{if(!T.gira?.length)return;
 const a=document.createElement('a'),una=T.gira.map(([i,t])=>`<span>${ico(i)}${t}</span>`).join(''),quieta=matchMedia('(prefers-reduced-motion:reduce)');
-a.className='gira';a.href=T.giraA||'#/comprar';a.setAttribute('aria-label',T.gira.map(x=>x[1]).join('. ')+'. Ver cómo comprar');$('header').before(a);
+a.className='anuncios';a.href=T.giraA||(document.querySelector('nav [href="#/comprar"]')?'#/comprar':'#/');if(a.getAttribute('href')=='#/')a.dataset.ir='preguntas';a.setAttribute('aria-label',T.gira.map(x=>x[1]).join('. ')+'. Ver las condiciones');$('header').before(a);
 let reloj,k=0;
 /* la tira se repite hasta pasar el ancho de la pantalla, y va dos veces para que no se note el salto */
-const armar=()=>{clearInterval(reloj);a.classList.toggle('quieta',quieta.matches);a.innerHTML=`<div aria-hidden="true"><p>${una}</p></div>`;const d=a.firstChild;
+const armar=()=>{clearInterval(reloj);
+ /* en el celular, la cinta ocupa el aire que le sobra a la barra de la propuesta: la portada no baja */
+ const z=document.body.style;z.removeProperty('--barra');if(innerWidth<=820){z.setProperty('--barra','0px');z.setProperty('--barra',Math.ceil($('.aviso').getBoundingClientRect().height)+'px')}
+ a.classList.toggle('quieta',quieta.matches);a.innerHTML=`<div aria-hidden="true"><p>${una}</p></div>`;const d=a.firstChild;
  if(quieta.matches){const s=[...d.querySelectorAll('span')],ver=()=>s.forEach((x,i)=>x.hidden=i!=k%s.length);ver();reloj=setInterval(()=>{k++;ver()},4000);return}
  const w=d.firstChild.offsetWidth,n=Math.max(1,Math.ceil(innerWidth/w));d.innerHTML=`<p>${una.repeat(n)}</p>`.repeat(2);d.style.animationDuration=w*n/(innerWidth>820?50:40)+'s'};
 armar();document.fonts?.ready.then(armar);quieta.addEventListener('change',armar);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;armar()}});

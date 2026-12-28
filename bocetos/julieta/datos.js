@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en Córdoba Capital y alrededores"], ["camion", "Envíos a todo el país"], ["caja", "29 años de empresa familiar"]], 
  "nombre": "Productos Julieta",
  "real": "https://productosjulieta.mitiendanube.com/",
  "hoy": "el mix con maní",

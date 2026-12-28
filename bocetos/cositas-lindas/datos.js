@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "15% de descuento con transferencia"], ["tarjeta", "Hasta 12 cuotas con tarjeta"], ["caja", "Piezas únicas"]], 
  "nombre": "Cositas Lindas Vintage",
  "real": "https://cositaslindasvintage.mitiendanube.com/",
  "hoy": "el juego de platos Floraison",

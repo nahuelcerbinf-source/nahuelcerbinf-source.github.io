@@ -45,3 +45,4 @@ header{background:#f7f3ec;border-bottom:1px solid var(--linea)}header .w{height:
 /* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 .hebilla .ico~i{display:none}
+/* cinta */.anuncios{--gira-f:#d9ac6e;--gira-t:#2c1f19}

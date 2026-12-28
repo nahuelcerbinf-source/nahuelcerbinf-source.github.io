@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "20% de descuento con transferencia en los zuecos Roma"], ["tarjeta", "Hasta 24 cuotas con tarjeta"], ["caja", "Cuero, de fábrica propia"]], 
  "nombre": "Las Benditas",
  "real": "https://lasbenditasshoes.mitiendanube.com/",
  "hoy": "el zueco Roma arena",

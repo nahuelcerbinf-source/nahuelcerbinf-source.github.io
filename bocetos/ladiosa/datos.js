@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["camion", "Retiro en sucursal gratis desde $70.000 en kits e insumos"], ["caja", "El taller va sin cargo con el kit"]], 
  "nombre": "LADIOSA que BORDA",
  "real": "https://ladiosaqueborda.mitiendanube.com/",
  "grilla": "limpia",

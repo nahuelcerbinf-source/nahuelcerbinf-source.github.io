@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envíos a todo el país"], ["local", "Retiro gratis en La Plata"], ["caja", "Velas de soja"]], 
  "nombre": "Aromas Bell",
  "real": "https://aromasbelll.mitiendanube.com/",
  "hoy": "el difusor de aromas",

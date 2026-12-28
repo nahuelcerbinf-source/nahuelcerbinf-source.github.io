@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en compras desde $200.000"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento con transferencia"], ["caja", "Hechas a mano"]], 
  "nombre": "Justina Store Deco",
  "real": "https://justinastoredeco.mitiendanube.com/",
  "hoy": "la lámpara Frida",

@@ -59,3 +59,4 @@ header,header .w{background:#fff}header .w{height:84px}header img{width:210px;he
 .hero.ph h1{color:#fff}.hero.ph .f img{object-position:50% 30%}
 .hero.ph .f img[src*=z1]{object-position:50% 2%}.hero.ph .btn{box-shadow:0 5px 0 rgba(255,255,255,.45)}
 @media (min-width:821px){.gr-limpia .g.rel{grid-template-columns:repeat(4,1fr)}.gr-limpia .g.rel .p:nth-child(4){display:block}}
+/* cinta */.anuncios{--gira-f:#c42a80;--gira-t:#ffffff}

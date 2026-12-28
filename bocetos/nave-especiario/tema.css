@@ -65,3 +65,4 @@ header{background:#fff;border-bottom:3px solid var(--nar)}header .w{height:82px}
 .mani{justify-content:flex-start;padding:10px 14px;gap:5px}.mani h3{font-size:34px}
 #capa ol{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
 #capa li{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;align-items:center;gap:4px 8px}#capa li a{grid-column:1/-1;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:10px;text-align:left}#capa li a .ojo{grid-row:1/3;width:52px;height:52px;border-width:3px;margin:0}#capa a b{align-self:end}}
+/* cinta */.anuncios{--gira-f:#dcb87f;--gira-t:#24160a}

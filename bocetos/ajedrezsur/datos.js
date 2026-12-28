@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "15% de descuento con transferencia"], ["local", "Retiro gratis en Llavallol"], ["caja", "Hecho a mano"]], 
  "nombre": "Ajedrez Sur",
  "real": "https://ajedrezsur.mitiendanube.com/",
  "grilla": "limpia",

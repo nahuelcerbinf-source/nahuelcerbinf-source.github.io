@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis superando los $60.000"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia"]], 
  "nombre": "Mil Amores",
  "real": "https://milamores14.mitiendanube.com/",
  "hoy": "la riñonera Sierra negra",

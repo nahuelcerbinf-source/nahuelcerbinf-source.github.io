@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["camion", "Punto de retiro gratis desde $65.000"], ["local", "Retiro gratis en Octavio Pinto 2812"]], 
  "nombre": "Acuarelas Camaleón",
  "real": "https://acuarelascamaleon.mitiendanube.com/",
  "grilla": "limpia",

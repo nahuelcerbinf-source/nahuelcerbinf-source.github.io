@@ -1,4 +1,4 @@
-const TIENDA={hoy:'la caja degustación x12',
+const TIENDA={"gira": [["camion", "Envíos a todo el país"], ["local", "Retiro gratis en Rafael Castillo"], ["caja", "Despacho los viernes"]], hoy:'la caja degustación x12',
  nombre:'Alfajores Juanote',real:'https://juanote.mitiendanube.com/',
  transferencia:5,/* ejemplo: unidades en el carrito y % de descuento */
  cantidad:[[2,5],[3,10],[4,15]],

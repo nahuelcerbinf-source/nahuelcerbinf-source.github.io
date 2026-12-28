@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $150.000"], ["oferta", "15% de descuento en efectivo al retirar"], ["caja", "Ilustrado a mano en Caballito"]], 
  "nombre": "Rëgina Ilustración",
  "real": "https://reginailustracion.mitiendanube.com/",
  "grilla": "limpia",

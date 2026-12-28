@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia"], ["camion", "El primer envío por cambio es gratis"]], 
  "nombre": "Ay!Juana",
  "real": "https://ayjuanababys.mitiendanube.com/",
  "grilla": "limpia",

@@ -13,6 +13,7 @@ camion:'<path class="r" d="M1.5 5.2h12.6v11.6H1.5z"/><path d="M14.1 9h4.1l4.3 4.
 caja:'<path class="r" d="M3.4 7.8 12 3.2l8.6 4.6v8.6L12 21l-8.6-4.6z"/><path d="M3.4 7.8 12 12.4l8.6-4.6M12 12.4V21M7.7 5.5l8.6 4.6"/>',
 casa:'<path class="r" d="M4.5 10.2V20h15v-9.8L12 3.8z"/><path d="M2 12.2 12 3.8l10 8.4M9.8 20v-5.6h4.4V20"/>',
 local:'<path class="r" d="M3.2 4h17.6l1.4 5.2H1.8z"/><path d="M4 9.2V20h16V9.2M7.9 9.2 8.6 4M16.1 9.2 15.4 4M13 20v-6.2h4V20"/>',
+tarjeta:'<path class="r" d="M2.5 5h19v14h-19z"/><path d="M2.5 9.6h19M6 15.2h4.5"/>',
 oferta:'<path class="r" d="M12.4 2.8h8.8v8.8l-9.6 9.6-8.8-8.8z"/><circle class="m" cx="17" cy="7" r="1.3"/><path d="m9.2 11.6 3.4 3.4"/>'};
 const ico=n=>`<svg class="ico ico-${n}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`,chip=n=>`<span class="chip">${ico(n)}</span>`;
 
@@ -225,4 +226,19 @@ function carros(){for(const b of $$('button.btn,button[data-hadd],button[data-ad
   const x=luz(g||f),y=luz(c||'rgb(255,255,255)'),igual=(Math.max(x,y)+.05)/(Math.min(x,y)+.05)<1.5;
   z.setProperty('--ico-f',igual?s.color:g||f);z.setProperty('--ico-t',igual?(g?g.match(/rgba?\([^)]*\)/)[0]:f):s.color)}else{z.removeProperty('--ico-f');z.removeProperty('--ico-t')}}
 carros();const otra=()=>conIcono().forEach(entra);document.fonts?.ready.then(otra);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;otra()}});new MutationObserver(l=>{if(l.some(m=>[...m.addedNodes].some(n=>n.nodeName!='B-RILLO'&&n.nodeName!='B-LUZ')))carros()}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* ---- cinta que gira arriba de todo con lo que ofrece la tienda. Se prende tienda por tienda con T.gira=[['camion','Envío gratis desde $200.000'],...], solo con datos reales; sin T.gira no aparece. Lleva a donde están las condiciones: T.giraA, la página Cómo comprar o las preguntas ---- */
+(()=>{if(!T.gira?.length)return;
+const a=document.createElement('a'),una=T.gira.map(([i,t])=>`<span>${ico(i)}${t}</span>`).join(''),quieta=matchMedia('(prefers-reduced-motion:reduce)');
+a.className='anuncios';a.href=T.giraA||(document.querySelector('nav [href="#/comprar"]')?'#/comprar':'#/');if(a.getAttribute('href')=='#/')a.dataset.ir='preguntas';a.setAttribute('aria-label',T.gira.map(x=>x[1]).join('. ')+'. Ver las condiciones');$('header').before(a);
+let reloj,k=0;
+/* la tira se repite hasta pasar el ancho de la pantalla, y va dos veces para que no se note el salto */
+const armar=()=>{clearInterval(reloj);
+ /* en el celular, la cinta ocupa el aire que le sobra a la barra de la propuesta: la portada no baja */
+ const z=document.body.style;z.removeProperty('--barra');if(innerWidth<=820){z.setProperty('--barra','0px');z.setProperty('--barra',Math.ceil($('.aviso').getBoundingClientRect().height)+'px')}
+ a.classList.toggle('quieta',quieta.matches);a.innerHTML=`<div aria-hidden="true"><p>${una}</p></div>`;const d=a.firstChild;
+ if(quieta.matches){const s=[...d.querySelectorAll('span')],ver=()=>s.forEach((x,i)=>x.hidden=i!=k%s.length);ver();reloj=setInterval(()=>{k++;ver()},4000);return}
+ const w=d.firstChild.offsetWidth,n=Math.max(1,Math.ceil(innerWidth/w));d.innerHTML=`<p>${una.repeat(n)}</p>`.repeat(2);d.style.animationDuration=w*n/(innerWidth>820?50:40)+'s'};
+armar();document.fonts?.ready.then(armar);quieta.addEventListener('change',armar);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;armar()}});
 })();

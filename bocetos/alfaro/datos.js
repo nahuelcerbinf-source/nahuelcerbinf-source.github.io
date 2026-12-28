@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés en toda la tienda"], ["oferta", "10% de descuento con transferencia"], ["local", "Retiro gratis en Luis Guillón"]], 
  "nombre": "Alfaro Skateshop",
  "real": "https://alfaroskateshop.mitiendanube.com/",
  "hoy": "el skate completo",

@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento con transferencia"], ["caja", "Va al lavavajillas y al microondas"]], 
  "nombre": "Patas Arriba",
  "real": "https://patasarribaceramica.mitiendanube.com/",
  "hoy": "el pingüino",

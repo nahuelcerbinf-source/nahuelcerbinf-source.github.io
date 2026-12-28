@@ -44,3 +44,4 @@ header{background:#faf7f0}header img{height:62px;width:auto}.cinta{height:14px;b
 @media (min-width:821px) and (max-height:430px){.hero .tx9 h1{font-size:28px}.pa9{padding-block:6px;box-sizing:border-box;height:362px}}
 @media (min-width:821px) and (max-height:430px){.hero .tx9 h1{font-size:25px;margin-bottom:4px}.pa9 .wo9 button{height:30px;width:30px}}
 @media (max-width:820px){.hero .pi9 .btn{padding-inline:14px}}
+/* cinta */.anuncios{--gira-f:#a8234c;--gira-t:#ffffff}

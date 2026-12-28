@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés con tarjeta de crédito"], ["oferta", "15% de descuento con transferencia"]], 
  "nombre": "Doris Paper Goods",
  "real": "https://doris.mitiendanube.com/",
  "hoy": "la agenda con tu nombre",

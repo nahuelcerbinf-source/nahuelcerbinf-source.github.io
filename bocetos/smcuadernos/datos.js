@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["local", "Retiro sin cargo en La Plata, Berisso y Vicente López"], ["caja", "Tapa personalizada sin costo extra"]], 
  "nombre": "SM Cuadernos",
  "real": "https://smcuadernos.mitiendanube.com/",
  "grilla": "estantes",

@@ -48,3 +48,4 @@ header{background:#fff}header img{width:104px;height:auto}
 .rel .p,.rel .p .tx{background:#fff;color:var(--tinta)}.rel .p{border-radius:12px;overflow:hidden}.rel .p :is(h3 a,.c,.pr){color:var(--tinta)}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}
+/* cinta */.anuncios{--gira-f:#b03a35;--gira-t:#ffffff}

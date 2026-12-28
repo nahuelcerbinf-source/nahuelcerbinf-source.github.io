@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["camion", "Envíos a todo el país"], ["local", "Falucho 3227, Mar del Plata"]], 
  "portada": "cava",
  "grilla": "renglones",
  "orden": [

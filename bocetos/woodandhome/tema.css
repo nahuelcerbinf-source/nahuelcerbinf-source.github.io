@@ -107,3 +107,4 @@ header{background:#eadbc0}header .w{height:74px}header img{width:auto;height:46p
 @media (min-width:821px) and (max-height:430px){#hero.hero{overflow:hidden}.caja-e{overflow:visible;clip-path:inset(0 0 -600px 0);box-shadow:0 300px 0 300px #a97c50;clip-path:inset(0 0 -600px 0)}}
 
 .rg-m{touch-action:pan-y}
+/* cinta */.anuncios{--gira-f:#d6c679;--gira-t:#2d2117}

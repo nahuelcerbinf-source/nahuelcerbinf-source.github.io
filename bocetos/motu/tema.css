@@ -88,3 +88,4 @@ header,header .w{background:#fbfbf9}header{border-bottom:1.5px solid var(--tinta
 .co>.sale,.co>.sale+.dato{display:none}.co .tj.lleno .fic dt{color:#f3c15c;display:block}
 @media (min-width:821px){.fi{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}.gal{grid-template-columns:72px minmax(0,calc(100vh - 40px))}.gal.una{grid-template-columns:minmax(0,calc(100vh - 40px))}}
 .hero.ph .btn{background:#fff;color:var(--tinta);border-color:#fff;padding-inline:26px}
+/* cinta */.anuncios{--gira-f:#d8d8d4;--gira-t:#17191a}

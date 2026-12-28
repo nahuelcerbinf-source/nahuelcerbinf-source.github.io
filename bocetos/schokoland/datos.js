@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento en efectivo"], ["caja", "Chocolate belga"], ["local", "En Olivos, Ricardo Gutiérrez 1410"]], 
  "nombre": "Schokoland",
  "real": "https://schchocolates.mitiendanube.com/",
  "hoy": "la caja de domos",

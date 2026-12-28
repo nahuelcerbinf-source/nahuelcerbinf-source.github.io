@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["tarjeta", "6 cuotas sin interés desde $200.000"], ["oferta", "20% de descuento con transferencia"]], 
  "nombre": "Calab Swim",
  "real": "https://calabswim.mitiendanube.com/",
  "grilla": "limpia",

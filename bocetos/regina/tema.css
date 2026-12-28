@@ -34,3 +34,4 @@ header{background:#fffdfa}header img{width:104px}.cinta{display:none}.btn,.co .b
 
 /* la portada también usa .env (el sobre): en la ficha y el carrito los envíos van en una columna */
 .tj .env,.li .env{grid-template:none!important;grid-template-columns:minmax(0,1fr)!important;gap:10px;min-height:0;padding:14px 0;background:none}
+/* cinta */.anuncios{--gira-f:#33272a;--gira-t:#ffffff}

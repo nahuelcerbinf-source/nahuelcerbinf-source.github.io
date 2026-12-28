@@ -78,3 +78,4 @@ header a[aria-label=Inicio],header a[aria-label=Inicio]:after{text-decoration:no
 
 @media (min-width:821px){.fija{display:flex;position:fixed;inset:auto 0 0;z-index:14;background:#fff;border-top:1px solid var(--linea);padding:8px 16px;gap:28px;align-items:center;justify-content:center}.fija b{font-size:21px}.fija .btn{min-height:44px;min-width:300px}.fija.no{display:none}body.ficha footer{padding-bottom:80px}body.ficha #ver-c{bottom:76px}}
 #hero .npt p.precio small{padding-left:0;margin-left:0}
+/* cinta */.anuncios{--gira-f:#a2471f;--gira-t:#ffffff}

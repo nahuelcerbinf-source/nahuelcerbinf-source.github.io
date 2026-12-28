@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "5% de descuento con transferencia"], ["caja", "Hecho en la Patagonia"], ["camion", "Envíos a todo el país"]], 
  "nombre": "Romanella",
  "real": "https://romanelladeco.mitiendanube.com/",
  "hoy": "la vela clásica",

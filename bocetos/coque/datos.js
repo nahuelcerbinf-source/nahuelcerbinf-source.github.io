@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envíos en el día, desde $6.000 según la zona"], ["tarjeta", "Hasta 24 cuotas con tarjeta"], ["local", "Local en Quilmes"]], 
  "nombre": "Coque Florería",
  "real": "https://coquefloreria.mitiendanube.com/",
  "hoy": "el Ramo Coque",

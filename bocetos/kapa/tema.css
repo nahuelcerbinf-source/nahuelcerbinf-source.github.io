@@ -68,3 +68,4 @@ header,header .w{background:#000}header{color:#fff}header .w{height:80px}header 
 /* las medidas se leen aunque la tarjeta quede sobre las brasas */
 .tams button{background:#1d1818}
 @media (min-width:821px) and (max-height:480px){.tams svg{max-width:58px;margin-bottom:3px}}
+/* cinta */.anuncios{--gira-f:#d5341f;--gira-t:#ffffff}

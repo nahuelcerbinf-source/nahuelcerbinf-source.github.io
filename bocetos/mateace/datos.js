@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en todos los productos"], ["tarjeta", "Con tarjeta, débito o transferencia"]], 
  "nombre": "ACÉ",
  "real": "https://matesace.mitiendanube.com/",
  "grilla": "limpia",

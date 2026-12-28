@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis a sucursal en las promos"], ["tarjeta", "3 cuotas sin interés"], ["caja", "30 días de garantía"]], 
  "nombre": "Costa Skate Club",
  "real": "https://costaskateclub.mitiendanube.com/",
  "hoy": "la promo Ruedaman",

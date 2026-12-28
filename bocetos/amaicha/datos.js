@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "3 cuotas sin interés"], ["tarjeta", "6 cuotas sin interés desde $190.000"], ["oferta", "20% de descuento con transferencia"]], 
  "nombre": "Amaicha",
  "real": "https://amaicharopa.mitiendanube.com/",
  "grilla": "limpia",

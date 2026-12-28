@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis a toda la Argentina"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento con transferencia"]], 
  "nombre": "Mara García",
  "real": "https://maragarciapurartesania.mitiendanube.com/",
  "hoy": "la Mini Charleston",

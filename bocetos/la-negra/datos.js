@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis por Correo Argentino"], ["tarjeta", "3 cuotas sin interés"]], 
  "nombre": "Los Zapatos de La Negra",
  "real": "https://loszapatosdelanegra.mitiendanube.com/",
  "hoy": "la Rolling amarilla",

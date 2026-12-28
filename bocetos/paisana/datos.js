@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento con transferencia"], ["oferta", "10% de descuento en efectivo"], ["caja", "Bordado a mano"]], 
  "nombre": "Paisana Argentina",
  "real": "https://paisanadeargentina.mitiendanube.com/",
  "grilla": "limpia",

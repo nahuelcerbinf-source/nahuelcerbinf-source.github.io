@@ -65,3 +65,4 @@ header{background:var(--papel)}header .w{height:84px}header img{width:190px;heig
  .gr-limpia .g>:first-child:nth-last-child(7) .im{aspect-ratio:1.3}}
 .ct .tj{min-width:0}.ct .tj p{overflow-wrap:anywhere;font-size:15px}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* cinta */.anuncios{--gira-f:#8d4a22;--gira-t:#ffffff}

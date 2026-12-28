@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["caja", "Hecha a mano en Bragado"]], 
  "nombre": "Brums Art Drums",
  "real": "https://brumsartdrums.mitiendanube.com/",
  "grilla": "limpia",

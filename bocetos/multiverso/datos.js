@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $100.000"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia o efectivo"]], 
  "nombre": "Juegos Multiverso",
  "real": "https://juegosmultiverso.mitiendanube.com/",
  "grilla": "limpia",

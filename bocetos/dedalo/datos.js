@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "6 cuotas sin interés en compras de más de $200.000"], ["oferta", "6% de descuento con transferencia"], ["caja", "Hechos acá desde 2003"]], 
  "nombre": "Dedalo FX",
  "real": "https://store.dedalofx.com.ar/",
  "grilla": "limpia",

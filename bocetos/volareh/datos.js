@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Rosario centro, sin cargo"], ["camion", "A todo el país por Andreani, con costo adicional"], ["caja", "Tarjeta con dedicatoria"]], 
  "nombre": "Volareh Giftbox",
  "real": "https://volareh.mitiendanube.com/",
  "hoy": "la Box Fuegos",

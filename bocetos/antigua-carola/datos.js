@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "15% de descuento con transferencia"], ["tarjeta", "Cuotas con tarjeta"], ["camion", "Envíos a todo el país"], ["local", "Local en Villa Ortúzar"]], 
  "nombre": "Antigua Carola",
  "real": "https://antiguacarola.mitiendanube.com/",
  "hoy": "la bandeja de porcelana",

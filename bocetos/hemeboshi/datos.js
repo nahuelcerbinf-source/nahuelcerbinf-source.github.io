@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia"], ["caja", "Hechos a mano en fieltro"]], 
  "nombre": "Heme Bōshi",
  "real": "https://hemeboshi.mitiendanube.com/",
  "grilla": "limpia",

@@ -86,3 +86,4 @@ header{background:#0d0b0a;color:#fff}header .w{height:74px}header img{width:auto
 @media (max-width:820px){header img{height:auto;width:min(122px,34vw)}}
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 .g.rel.g>.p:nth-child(n){display:flex}
+/* cinta */.anuncios{--gira-f:#b80c14;--gira-t:#ffffff}

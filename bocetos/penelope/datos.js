@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "6 cuotas sin interés"], ["oferta", "20% de descuento con transferencia"], ["caja", "Tejido a mano en Argentina"]], 
  "nombre": "Penélope Handmade",
  "real": "https://penelopehandmadearg.mitiendanube.com/",
  "grilla": "limpia",

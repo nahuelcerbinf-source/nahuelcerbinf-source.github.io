@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $68.000"], ["oferta", "10% de descuento con transferencia"], ["local", "Retiro gratis en Palermo o en Florida"]], 
  "nombre": "Periplo Ediciones",
  "real": "https://periploediciones.mitiendanube.com/",
  "grilla": "limpia",

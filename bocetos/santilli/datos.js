@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "20% de descuento con transferencia o efectivo"], ["tarjeta", "3 cuotas sin interés con todas las tarjetas"], ["local", "Retiro sin cargo en Luján de Cuyo"]], 
  "ficha": "fotos",
  "nombre": "Santilli Lámparas",
  "real": "https://santillilamparasydeco.mitiendanube.com/",

@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento en efectivo o transferencia"], ["local", "Se puede retirar gratis"], ["caja", "Fábrica familiar"]], 
  "nombre": "Liaivi",
  "real": "https://liaivicordonesartesanales.mitiendanube.com/",
  "grilla": "limpia",

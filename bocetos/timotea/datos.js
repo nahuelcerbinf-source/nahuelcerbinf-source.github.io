@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento en efectivo o transferencia"]], 
  "ficha": "clara",
  "nombre": "Timotea Deco",
  "real": "https://timoteadeco.mitiendanube.com/",

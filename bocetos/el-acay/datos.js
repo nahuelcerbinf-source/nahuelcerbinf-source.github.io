@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis por correo desde $200.000"], ["tarjeta", "3 cuotas sin interés"], ["local", "Retiro en Caseros 404"]], 
  "nombre": "El Acay",
  "real": "https://elacay.mitiendanube.com/",
  "hoy": "el spencer",

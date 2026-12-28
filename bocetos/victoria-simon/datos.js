@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["tarjeta", "Hasta 24 cuotas con tarjeta"]], 
  "nombre": "Victoria Simón",
  "real": "https://victoriasimonfloreria.mitiendanube.com/",
  "hoy": "el Ramo Mediano",

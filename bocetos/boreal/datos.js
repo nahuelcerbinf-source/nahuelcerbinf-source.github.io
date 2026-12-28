@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en toda la tienda"], ["oferta", "10% de descuento con transferencia"]], 
  "nombre": "Boreal Bikinis",
  "real": "https://indumentariaboreal.mitiendanube.com/",
  "grilla": "limpia",

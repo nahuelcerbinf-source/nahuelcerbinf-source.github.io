@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento en compras desde $50.000"], ["camion", "Envíos a todo el país por Correo Argentino"]], 
  "nombre": "NAVE Especiario",
  "real": "https://naveespeciario.mitiendanube.com/",
  "hoy": "el ras al hanout",

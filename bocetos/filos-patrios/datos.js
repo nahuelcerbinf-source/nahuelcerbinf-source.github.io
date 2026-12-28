@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en compras de más de $99.500"], ["tarjeta", "6 cuotas sin interés"], ["oferta", "17% de descuento con transferencia"], ["caja", "Sale en 48 horas como máximo"]], 
  "nombre": "Filos Patrios",
  "real": "https://filospatrios.mitiendanube.com/",
  "hoy": "el Parrillero C33",

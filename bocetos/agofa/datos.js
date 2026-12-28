@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["caja", "Más de 40 años haciendo chocolate"], ["tarjeta", "Hasta 12 cuotas con tarjeta"], ["camion", "Envío o retiro, a coordinar"]], 
  "nombre": "Agofa Córdoba",
  "real": "https://agofacordoba.mitiendanube.com/",
  "hoy": "la canasta surtida",

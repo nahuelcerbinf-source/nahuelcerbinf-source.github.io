@@ -52,3 +52,4 @@ header,header .w{background:#fff}.hero .precio small{margin:2px 0 0;padding:0}
 .rel .p,.rel .p .tx{background:none;color:var(--tinta)}.rel .p .tx *{color:var(--tinta)}.rel .p .tx{padding-inline:2px}
 @media (min-width:821px) and (max-width:1000px) and (max-height:480px){.hero .mesa{--alto:250px;padding-block:8px}.pt b{font-size:10px;line-height:19px;top:-10px;padding:0 5px}.pt i{width:11px;height:11px;left:-5px;top:-5px}}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* cinta */.anuncios{--gira-f:#8a4a1f;--gira-t:#ffffff}

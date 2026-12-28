@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["local", "Retiro gratis en Av. Boedo 2059"], ["camion", "Envío en moto dentro de CABA, $8.000"], ["tarjeta", "Hasta 24 cuotas con tarjeta"]], 
  "nombre": "María Franco",
  "real": "https://alfajoresmariafranco.mitiendanube.com/",
  "hoy": "el Volcán de Pistacho",

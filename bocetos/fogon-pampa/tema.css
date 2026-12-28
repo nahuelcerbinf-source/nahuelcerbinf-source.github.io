@@ -88,3 +88,4 @@ details p,footer,footer a{color:#cdbfb0}.nt{background:#20160f;color:#ffcf9a}.sa
 
 /* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
+/* cinta */.anuncios{--gira-f:#e8610f;--gira-t:#140a04}

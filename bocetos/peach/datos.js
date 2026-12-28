@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "30% de descuento con transferencia"], ["tarjeta", "3 cuotas sin interés"], ["camion", "Envío a sucursal gratis desde $60.000"]], 
  "nombre": "Peach Lencería",
  "real": "https://peachlenceria.mitiendanube.com/",
  "grilla": "limpia",

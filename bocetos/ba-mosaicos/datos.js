@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "5% de descuento con transferencia"], ["local", "10% de descuento en efectivo al retirar"]], 
  "nombre": "Buenos Aires Mosaicos",
  "real": "https://buenosairesmosaicos.mitiendanube.com/",
  "hoy": "la plancha de venecitas",

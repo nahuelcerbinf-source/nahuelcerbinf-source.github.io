@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 o 9 cuotas sin interés, según el producto"], ["oferta", "10% de descuento con transferencia"], ["camion", "Envío gratis hasta un punto cercano"]], 
  "nombre": "Mimbrería Fleming",
  "real": "https://mimbreriafleming.mitiendanube.com/",
  "grilla": "limpia",

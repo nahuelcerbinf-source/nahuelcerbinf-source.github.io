@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "17% de descuento con transferencia"], ["caja", "Bombachas de campo del talle 0 al 62"]], 
  "nombre": "Estilo Rural",
  "real": "https://estilorural499.mitiendanube.com/",
  "hoy": "el poncho liviano",

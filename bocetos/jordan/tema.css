@@ -109,3 +109,4 @@ header,header .w{background:#fff}header .w{height:76px}header img{width:auto;hei
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 @media (max-width:820px) and (max-height:720px){.esc{height:184px}.sofa{inset:50px 8px 6px}.tit{top:15px}#hero .tit h1{font-size:31px}}
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
+/* cinta */.anuncios{--gira-f:#9d1c1f;--gira-t:#ffffff}

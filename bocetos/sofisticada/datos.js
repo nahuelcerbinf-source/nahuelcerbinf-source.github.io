@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 y 6 cuotas sin interés"], ["oferta", "20% de descuento con transferencia"]], 
  "nombre": "Sofisticada",
  "real": "https://sofisticadatelar.mitiendanube.com/",
  "hoy": "la cartera Sevilla",

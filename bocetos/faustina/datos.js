@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "6 cuotas sin interés"], ["oferta", "20% de descuento con transferencia"], ["caja", "Los fabrica Faustina"]], 
  "nombre": "Faustina",
  "real": "https://faustinamueblesyobjetos.mitiendanube.com/",
  "hoy": "la Biblioteca XL Sofie",

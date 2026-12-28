@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis en compras de más de $100.000"], ["tarjeta", "3 cuotas sin interés desde $100.000"], ["oferta", "20% de descuento con transferencia o depósito"]], 
  "nombre": "Indias Deco",
  "real": "https://indiasdeco.mitiendanube.com/",
  "hoy": "el dosel",

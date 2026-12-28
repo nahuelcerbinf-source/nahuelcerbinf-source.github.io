@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 y 6 cuotas sin interés"], ["oferta", "10% de descuento en efectivo o transferencia"]], 
  "nombre": "El Fogón del Pampa",
  "real": "https://elfogondelpampa.mitiendanube.com/",
  "hoy": "el fogonero Maitén",

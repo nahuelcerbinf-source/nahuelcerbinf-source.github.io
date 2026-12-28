@@ -42,3 +42,4 @@ header{background:#fbf8f2;border-bottom:1px solid var(--linea)}header img{width:
 @media(min-width:821px){#productos article.p:first-of-type .im img{object-position:50% 48%}}
 .suma s,.suma>p:first-child .ej,.it .ej{display:none}.suma>p:first-child{font-size:0}.suma>p:first-child::after{content:"¿Sumás algo más?";font-size:15px}
 .co .tj:has(.lv){display:none}
+/* cinta */.anuncios{--gira-f:#8a4632;--gira-t:#ffffff}

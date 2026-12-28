@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis a todo el país"], ["caja", "Hechas a mano en Córdoba"], ["oferta", "Se empieza con el 50% de seña"]], 
  "nombre": "Pipi Rugs",
  "real": "https://pipirugs.mitiendanube.com/",
  "hoy": "la ficha de alfombras personalizadas",

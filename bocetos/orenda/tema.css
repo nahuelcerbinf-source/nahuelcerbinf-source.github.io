@@ -62,3 +62,4 @@ header,header .w{background:var(--papel)}header{border-bottom:1px solid var(--ti
 @media (min-width:821px){body.ficha #vista>.w:first-child{max-width:none;padding:0 28px 0 0}body.ficha .mig{padding-left:28px}
 .fi.f-fotos{grid-template-columns:minmax(0,2.3fr) minmax(330px,1fr);gap:32px}.f-fotos .gal{grid-template-columns:1fr;gap:6px}.f-fotos .gal .gr{aspect-ratio:4/5}.f-fotos .gal .gr img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .f-fotos .gal .m{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.f-fotos .gal .m button{aspect-ratio:2/3;border-radius:0}.f-fotos .gal .m img{width:100%;height:100%;object-fit:cover}.f-fotos .co{position:sticky;top:96px;align-self:start}}
+/* cinta */.anuncios{--gira-f:#d9bd84;--gira-t:#1c1a17}

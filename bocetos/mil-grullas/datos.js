@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento con transferencia"], ["local", "Retiro gratis en Malabia 1968, Palermo"], ["tarjeta", "Hasta 24 cuotas con tarjeta"]], 
  "nombre": "Mil Grullas",
  "real": "https://milgrullaslibros.mitiendanube.com/",
  "grilla": "limpia",

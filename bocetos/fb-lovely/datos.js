@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["caja", "30 días para cambiar"], ["local", "Showroom en Trelew, con cita"]], 
  "nombre": "FB Lovely Shoes",
  "real": "https://fblovelyshoes.mitiendanube.com/",
  "hoy": "el Zapato Vals",

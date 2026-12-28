@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $150.000"], ["oferta", "10% de descuento con transferencia"], ["caja", "Hecho en Córdoba"]], 
  "nombre": "El Turistólogo",
  "real": "https://elturistologohome.mitiendanube.com/",
  "grilla": "limpia",

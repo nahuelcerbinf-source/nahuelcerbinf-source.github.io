@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés desde $90.000"], ["caja", "Mapas hechos en Mendoza"]], 
  "nombre": "Andesmapas",
  "real": "https://andesmapas.mitiendanube.com/",
  "grilla": "limpia",

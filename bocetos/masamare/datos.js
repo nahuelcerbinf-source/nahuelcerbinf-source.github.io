@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["local", "Retiro gratis miércoles y viernes"], ["camion", "Delivery $3.000"], ["caja", "100% libre de gluten"]], 
  "orden": ["productos","franja","datos","preguntas"],
  "grilla": "renglones",
  "ficha": "clara",

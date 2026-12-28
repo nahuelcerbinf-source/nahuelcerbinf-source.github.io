@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["tarjeta", "3 cuotas sin interés desde $31.900"], ["caja", "De la S a la 5XL"]], 
  "nombre": "Chungas",
  "real": "https://chungasestampas.mitiendanube.com/",
  "hoy": "la remera de King Crimson",

@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento con transferencia"], ["camion", "Envíos a todo el país"], ["caja", "Fábrica propia"]], 
  "nombre": "Cueros Boulevard",
  "real": "https://boulevardcueros.mitiendanube.com/",
  "hoy": "la cartera tote 3012",

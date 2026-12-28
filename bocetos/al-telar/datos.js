@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés con tarjeta"], ["oferta", "10% de descuento con transferencia"]], 
  "ficha": "clara",
  "nombre": "Al Telar",
  "real": "https://altelar.mitiendanube.com/",

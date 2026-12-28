@@ -39,3 +39,4 @@ header{background:#29211d;color:#f5f1eb}header a,header button{color:#f5f1eb}hea
 @media (min-width:1367px){.hero .tapa p.marca{font-size:158px}}
 @media (min-width:821px){.hero .tapa p.marca{top:12px}}@media (max-width:820px){.hero .tapa p.marca{top:8px}}
 @media (max-width:820px){section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}}
+/* cinta */.anuncios{--gira-f:#8a3b22;--gira-t:#ffffff}

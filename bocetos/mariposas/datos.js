@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis por correo"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia"]], 
  "nombre": "Mariposas a tus pies",
  "real": "https://mariposasatuspies.mitiendanube.com/",
  "hoy": "los Tierra de fuegos",

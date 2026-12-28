@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $290.000"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "5% de descuento con transferencia"], ["caja", "Hecho en Palermo"]], 
  "nombre": "Red Sur Design",
  "real": "https://redsur.mitiendanube.com/",
  "grilla": "limpia",

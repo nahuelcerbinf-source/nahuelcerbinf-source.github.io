@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento con transferencia"], ["tarjeta", "Hasta 12 cuotas con tarjeta"]], 
  "nombre": "Original Daniel Wolf",
  "real": "https://vasomareado.mitiendanube.com/",
  "hoy": "el vaso Mareado clásico",

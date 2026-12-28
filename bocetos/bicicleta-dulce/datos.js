@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "10% de descuento en efectivo al recibir"], ["camion", "Entregas en Capital y GBA"], ["caja", "Temática a pedido, sin costo extra"]], 
  "nombre": "Bicicleta Dulce",
  "real": "https://bicicletadulce.mitiendanube.com/",
  "hoy": "el desayuno premium",

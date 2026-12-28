@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["tarjeta", "2 y 3 cuotas sin interés"], ["oferta", "10% de descuento con transferencia o efectivo"], ["caja", "Cambios dentro de los 15 días hábiles"]], 
  "nombre": "Berlin Bags",
  "real": "https://berlinbags.mitiendanube.com/",
  "hoy": "el bolso Pampita",

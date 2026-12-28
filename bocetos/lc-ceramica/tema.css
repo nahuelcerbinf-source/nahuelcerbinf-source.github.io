@@ -61,3 +61,4 @@ header,header .w{background:#fff}header .w{height:80px}header img{width:auto;hei
 #hero .pz:not(.on) img.fan{opacity:.34}#hero .pz:not(.on):hover img.fan{opacity:.65}
 #hero .pz:not(.on) .hueco b{border-radius:20px;padding:3px 11px}
 #hero .pz:not(.on) .hueco small{background:rgba(24,16,11,.78);color:#fff;font-weight:400;margin-top:3px;padding:1px 9px;border-radius:20px}
+/* cinta */.anuncios{--gira-f:#8f3f16;--gira-t:#ffffff}

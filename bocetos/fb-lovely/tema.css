@@ -53,3 +53,4 @@ header{background:#fbf5f3;border-bottom:1px solid var(--linea)}header .w{height:
 .cj h1{font-size:26px}
 .p h3{font-size:18px}}
 @media (min-width:821px){#productos .g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* cinta */.anuncios{--gira-f:#8a5a2a;--gira-t:#ffffff}

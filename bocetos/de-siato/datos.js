@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis superando los $23.000"], ["oferta", "10% en tu primera caja con el código BIENVENIDA10"], ["caja", "70 gramos cada alfajor"]], 
  "nombre": "De Siato Alfajores",
  "real": "https://desiatoalfajores.mitiendanube.com/",
  "hoy": "la caja mixta",

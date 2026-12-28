@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["camion", "Envío gratis desde $200.000"], ["tarjeta", "3 cuotas sin interés"], ["oferta", "15% de descuento con transferencia"], ["caja", "Tejido a mano en La Pampa"]], 
  "nombre": "Fogón",
  "real": "https://fogontejidos.mitiendanube.com/",
  "grilla": "limpia",

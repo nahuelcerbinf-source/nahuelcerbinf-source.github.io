@@ -1,4 +1,4 @@
-const TIENDA={
+const TIENDA={"gira": [["oferta", "5% de descuento con transferencia"], ["local", "Retiro gratis en Núñez, CABA"], ["caja", "Agendas 2027"]], 
  "nombre": "Sandía",
  "real": "https://sandia2.mitiendanube.com/",
  "hoy": "el cuaderno de florcitas celestes",

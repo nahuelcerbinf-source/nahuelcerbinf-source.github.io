@@ -32,3 +32,4 @@ header{background:#fbf6ec}header .w{height:80px}header img{width:104px;height:au
 @media (prefers-reduced-motion:reduce){.posa,.posa .al{animation:none}}
 .hero .mp .btn{background:#f4a259;color:#2e1b3e}
 .fi .add .btn,.fi .add .btn:hover,.fija .btn,.fija .btn:hover{background:#f4a259;color:#2e1b3e}
+/* cinta */.anuncios{--gira-f:#f4a259;--gira-t:#2e1b3e}
