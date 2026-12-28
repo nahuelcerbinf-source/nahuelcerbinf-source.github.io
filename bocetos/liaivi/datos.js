@@ -6,32 +6,20 @@ const TIENDA={"gira": [["oferta", "10% de descuento en efectivo o transferencia"
   "calibres",
   "productos",
   "familia",
-  "preguntas"
+  'porque',"preguntas"
  ],
  "hoy": "el Cordón 6 mm",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   3
-  ],
-  [
-   4,
-   6
-  ],
-  [
-   8,
-   10
-  ]
- ],
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "Tarjeta en cuotas, o 10% menos en efectivo o por transferencia, como hoy en la tienda",
- "suCantidad": "Para llevar todo del mismo lote: el algodón cambia un poco de uno a otro.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "etiquetas",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "r6",
@@ -50,7 +38,7 @@ const TIENDA={"gira": [["oferta", "10% de descuento en efectivo o transferencia"
   ]
  ],
  "envio": {
-  "aclara": "Son los precios que da hoy tu calculador para una bobina de medio kilo.",
+  "aclara": "Envío de una bobina de medio kilo.",
   "cuando": "Se despacha dentro de las 48 horas hábiles de recibido el pago.",
   "cps": [
    {
@@ -266,8 +254,8 @@ const TIENDA={"gira": [["oferta", "10% de descuento en efectivo o transferencia"
      "i": "r3"
     },
     {
-     "t": "1 kg, 320 m aprox",
-     "n": "1 kg, 320 m aprox",
+     "t": "1 kg, 330 m aprox",
+     "n": "1 kg, 330 m aprox",
      "p": 17630,
      "i": "r3"
     }
@@ -310,8 +298,8 @@ const TIENDA={"gira": [["oferta", "10% de descuento en efectivo o transferencia"
      "i": "r4"
     },
     {
-     "t": "1 kg, 240 m aprox",
-     "n": "1 kg, 240 m aprox",
+     "t": "1 kg, 250 m aprox",
+     "n": "1 kg, 250 m aprox",
      "p": 17630,
      "i": "r4"
     }
@@ -1438,3 +1426,5 @@ else if(q('[data-rollos]')){const r=cta();sumar(r.p,r.v,r.n)}});
 TIENDA.secciones={
 calibres:()=>`<section class="cab"><div class="w"><div><h2>Del 2 al 8, en tamaño real</h2><p>Lo que rinde cada medio kilo.</p></div><ol class="cb9">${[[2,'cordon-2',350,'Trabajos finos y crochet'],...CA].map(x=>`<li><a href="#/p/${x[1]}"><b>${x[0]} mm</b><i style="height:${x[0]/10}cm"></i><strong>${x[2]} m</strong><span>${x[3]}</span></a></li>`).join('')}</ol></div></section>`,
 familia:()=>`<section class="fam"><img src="img/familia2.webp" alt="La familia Liaivi en su local" loading="lazy"><div><h2>Papá compró una máquina y nos pidió ayuda</h2><p>Fue en plena pandemia, con la fábrica textil de la familia a punto de cerrar. Hoy son diez cordoneras y un oficio que aprendimos juntos.</p><a class="btn" href="#/nosotros">Conocé el taller</a></div></section>`};
+
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});

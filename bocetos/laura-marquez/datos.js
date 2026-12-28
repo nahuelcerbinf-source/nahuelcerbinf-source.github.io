@@ -2,19 +2,15 @@ const TIENDA={
  "nombre": "Laura Márquez Calzados",
  "real": "https://lauramarquezcalzados2.mitiendanube.com/",
  "hoy": "la botineta Roma",
- "transferencia": 5,
- "cantidad": [
-  [
-   2,
-   5
-  ]
- ],
+ "transferencia": 0,
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "Todos los medios de pago, como anuncia hoy la tienda",
- "suCantidad": "Llevando dos pares. Es una idea para probar.",
- "decidis": "El 5% por transferencia y el descuento por dos pares son ejemplos.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "berlin",
-  "off": 10
+  "off": 0
  },
  "portada": "vidriera",
  "ficha": "clara",
@@ -30,7 +26,7 @@ const TIENDA={
   "productos",
   "extra",
   "datos",
-  "preguntas"
+  'porque',"preguntas"
  ],
  "datos": [
   [
@@ -47,8 +43,8 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "La tienda no publica costos de envío. Acá irían los reales.",
-  "cuando": "Falta cargar en cuántos días sale cada pedido.",
+  "aclara": "El costo del envío se consulta antes de comprar.",
+  "cuando": "Consultá por WhatsApp en cuántos días sale tu par.",
   "cps": [
    {
     "cp": "1900, La Plata",
@@ -56,14 +52,14 @@ const TIENDA={
      [
       {
        "n": "Envío a domicilio",
-       "d": "A todo el país. La tienda no publica el costo: falta cargarlo.",
+       "d": "A todo el país.",
        "p": null
       }
      ],
      [
       {
        "n": "Retiro o sucursal",
-       "d": "Falta cargar si hay retiro o envío a sucursal.",
+       "d": "Consultá por WhatsApp.",
        "p": null
       }
      ]
@@ -1245,7 +1241,7 @@ TIENDA.contacto={h:'Consultanos antes de comprar',p:'Talle, horma o color: se re
 TIENDA.paginas={historia:{img:'bahamas1',col:'#2b1e19',ac:'#fdd08a',h1:'Calzados con estilo desde 2019',p:'Laura Márquez nació en enero de 2019 para acercar a las mujeres zapatos con estilo y calidad.',cta:['Ver la colección','#/'],nota:['Tu historia, con foto','Hoy es un párrafo suelto en la mitad de la portada.'],
  bloques:[{h:'Cuero argentino',img:'miami0',p:['La especialidad de la casa son los zapatos de cuero 100% argentino.']},{frase:'Compartir el amor por el calzado.'}]},
 talles:{img:'roma1',col:'#5a1c2a',ac:'#fdd08a',h1:'Talles y horma',p:'Lo que conviene mirar antes de elegir.',cta:['Consultar','#/contacto'],nota:['Menos dudas, menos cambios','La horma y el taco estaban repartidos ficha por ficha. Acá están juntos.'],
- bloques:[{h:'La horma de cada modelo',lista:[['Chica','Berlin'],['Angosta o justa','Madrid y Barcelona'],['Normal','Roma, Paris y Bahamas'],['Holgada','Dallas']]},{h:'La altura del taco',img:'jolie1',p:['Hay pares de 7, 10 y 11 cm.','Con plataforma de 2 cm, un taco de 11 se siente en la subida como uno de 9.']},{h:'Cambios',img:'berlin0',inv:1,p:['Falta cargar la política de cambios. Es lo primero que se pregunta al comprar zapatos por internet.']}]}};
+ bloques:[{h:'La horma de cada modelo',lista:[['Chica','Berlin'],['Angosta o justa','Madrid y Barcelona'],['Normal','Roma, Paris y Bahamas'],['Holgada','Dallas']]},{h:'La altura del taco',img:'jolie1',p:['Hay pares de 7, 10 y 11 cm.','Con plataforma de 2 cm, un taco de 11 se siente en la subida como uno de 9.']},{h:'Cambios',img:'berlin0',inv:1,p:['Antes de comprar, consultá por WhatsApp cómo se cambia un par.']}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia y por qué ayuda a vender.',puntos:[
 ['La portada vende','La primera pantalla es un carrusel con tu logo en grande, sin precio ni botón.','Tres pares en vidriera, ordenados por taco, con precio, colores, talles y compra.','Quien entra desde Instagram ya puede elegir.','#/'],
 ['Elegir por taco','Los centímetros están escritos dentro de cada ficha.','Se desliza la altura y se ilumina el par.','Es la primera duda al comprar un zapato con taco.','#/'],
@@ -1253,3 +1249,5 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Talles que quedan','Hay que ir probando talle y color en dos menús.','Cada color muestra sus talles disponibles.','Nadie se entusiasma con un par que no está en su número.','#/p/roma'],
 ['Tus zapatos, grandes','La ficha tiene una foto y cinco datos sueltos.','Fotos por color, datos ordenados y una regla del taco.','Un par de $179.000 tiene que verse a la altura de su precio.','#/p/bahamas'],
 ['Para cargar','No se publica costo de envío, cambios ni cuotas.','Dejé el lugar armado para cada dato.','Son las tres preguntas que frenan el pago.','#/talles']]};
+
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});

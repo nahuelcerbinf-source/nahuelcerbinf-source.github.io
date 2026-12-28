@@ -25,4 +25,12 @@ header{background:#fff}header img{height:50px;width:auto}.cinta{display:none}.bt
 @media (max-width:820px){.hero.ph.ph .btn{width:100%}}
 @media (min-width:821px) and (max-height:560px){.hero.ph.ph .f{min-height:300px;height:max(300px,calc(100vh - 118px))}.hero.ph.ph .t{padding-block:14px;gap:12px}.hero.ph.ph h1{font-size:34px;margin:0}}
 @media (max-width:820px){.hero.ph.ph h1{text-align:left;margin:0}}
+/* sin descuentos por cantidad: la tienda no los ofrece */
+.tj:has(>.lv){display:none}
+.suma s,.suma>p:first-child .ej,.it .ej{display:none}.suma>p:first-child{font-size:0}.suma>p:first-child::after{content:"¿Sumás algo más?";font-size:15px}
+/* el botón de llevar entra en la primera pantalla */
+@media (max-width:820px){.de9{order:2;margin:0 0 14px;flex:none;display:block}.de9 img{display:none}.de9>div{padding:12px 14px}.de9 .pp9{margin-bottom:8px}.de9 .al9{margin:0 0 6px}#des{order:3}#ele{order:4;margin-bottom:0}.me9 svg{height:190px}.hero h1{margin-bottom:8px}.li9{padding-top:12px}}
+@media (min-width:821px) and (max-height:430px){.li9{height:auto;align-items:start;padding-block:8px;zoom:.8}.de9 img{display:none}.de9>div{padding:10px 14px}.hero h1{font-size:34px;margin-bottom:8px}.me9{height:340px}.de9 .pp9{margin-bottom:6px}.de9 .al9{margin:0 0 4px}}
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--tinta);background:#fff;border-top:6px solid #1f5c46;border-radius:0 0 14px 14px;box-shadow:0 0 0 1px var(--linea);padding:18px 22px;max-width:660px;margin:auto}.porq img{width:74px;height:110px;object-fit:cover;object-position:top;flex:none;border-radius:6px;border:1px solid var(--linea)}.porq span{font-size:15px;line-height:1.45}.porq b{display:block;font:700 21px/1.15 var(--h);margin-bottom:5px}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}@media(max-width:480px){.porq img{width:54px;height:84px}.porq a{padding:14px 12px;gap:10px}.porq b{font-size:18px}}
 /* cinta */.anuncios{--gira-f:#f0a13c;--gira-t:#14251d}

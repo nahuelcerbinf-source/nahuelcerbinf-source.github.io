@@ -5,32 +5,20 @@ const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["camio
  "orden": [
   "clases",
   "productos",
-  "preguntas"
+  'porque',"preguntas"
  ],
  "hoy": "el monedero",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "10% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Para bordar con amigas o vender lo que hacés.",
- "decidis": "El descuento por llevar más es un ejemplo. Se carga el tuyo o se saca.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "bastidores",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "54e",
@@ -49,7 +37,7 @@ const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["camio
   ]
  ],
  "envio": {
-  "aclara": "Los precios son los de tu calculador, para el kit del monedero. Desde $70.000 en kits e insumos, el retiro en sucursal es gratis, como hoy en la tienda.",
+  "aclara": "Envío del kit del monedero. Desde $70.000 en kits e insumos, el retiro en sucursal es gratis, como hoy en la tienda.",
   "cuando": "Cuando sale, te llega un mail con el número de seguimiento. A las clases podés entrar antes.",
   "cps": [
    {
@@ -1198,13 +1186,13 @@ const TIENDA={"gira": [["oferta", "10% de descuento con transferencia"], ["camio
     {
      "t": "Navideño, taller online",
      "n": "Navideño, taller online",
-     "p": 20000,
+     "p": 20000, "an": 40000,
      "i": "1b"
     },
     {
      "t": "Cinco angelitos, taller online",
      "n": "Cinco angelitos, taller online",
-     "p": 20000,
+     "p": 20000, "an": 40000,
      "i": "5b"
     }
    ],
@@ -1513,3 +1501,5 @@ addEventListener('load',()=>{const o=cuentas,p=pc;cuentas=()=>(ajusta(),o());pc=
 
 TIENDA.secciones={clases:()=>`<section class="cs9"><div class="w"><img src="img/91f.webp" alt="Una mujer sentada en el pasto mira a través de un bastidor gigante" loading="lazy"><div><h2>Con el kit, las clases van de regalo</h2><ul><li><b>Desde cero.</b> No hace falta haber agarrado nunca una aguja.</li><li><b>Sin horario.</b> Quedan grabadas y las ves las veces que quieras.</li><li><b>Con respuestas.</b> Preguntás en el grupo y te responden a la brevedad.</li></ul><a class="btn" href="#/clases">Cómo son las clases</a></div></div></section>`};
 }
+
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});

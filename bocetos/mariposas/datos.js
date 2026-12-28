@@ -4,22 +4,14 @@ const TIENDA={"gira": [["camion", "Envío gratis por correo"], ["tarjeta", "3 cu
  "hoy": "los Tierra de fuegos",
  "transferencia": 10,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   10
-  ]
- ],
+ "cantidad": [],
+ "sinlv": true,
  "pagos": "3 cuotas sin interés, como hoy en la tienda. Envío gratis.",
- "suCantidad": "Para quien lleva un par y una billetera, o pide de regalo.",
- "decidis": "El descuento por llevar dos o tres es un ejemplo. El 10% por transferencia y las 3 cuotas salen de tu tienda.",
+ "suCantidad": "",
+ "decidis": "",
  "sumar": {
   "id": "billetera",
-  "off": 10
+  "off": 0
  },
  "portada": "propia",
  "grilla": "limpia",
@@ -129,7 +121,7 @@ const TIENDA={"gira": [["camion", "Envío gratis por correo"], ["tarjeta", "3 cu
   "productos",
   "sello",
   "resenas",
-  "preguntas"
+  'porque',"preguntas"
  ],
  "faq": [
   [
@@ -411,8 +403,7 @@ const TIENDA={"gira": [["camion", "Envío gratis por correo"], ["tarjeta", "3 cu
      "t": "Azul",
      "n": "",
      "p": 280000,
-     "i": "mo3",
-     "an": 310000
+     "i": "mo3"
     }
    ],
    "def": 0,
@@ -965,9 +956,13 @@ TIENDA.portadaHtml=()=>{const L=TIENDA.alas,[id,k,foto,pos,nom,a,b]=L[mar],p=TIE
 typeof document!='undefined'&&document.addEventListener('click',e=>{const m=e.target.closest('[data-mar]');if(m){mar=+m.dataset.mar;$('#hero').innerHTML=hero();$(`[data-mar="${mar}"]`).focus({preventScroll:true});return}
  if(e.target.closest('#hero [data-hadd]')){e.stopPropagation();const [id,k]=TIENDA.alas[mar];sumar(prod(id),k,1);return}
  const t=e.target.closest('[data-talle]');if(t){const p=actual(),k=ki(p),v=p.v[k];v.base??=v.n;v.n=[v.base,'talle '+t.dataset.talle].filter(Boolean).join(', ');(TIENDA.talle??={})[p.id]=t.dataset.talle;$$('[data-talle]').forEach(x=>x.setAttribute('aria-pressed',x==t))}},true);
+/* talles sin stock en la tienda (28/12) */
+TIENDA.sin={tranku:{0:[39]},arena:{0:[40,41,44]}};
 TIENDA.enFicha=(p,k)=>{if(!p.talles)return '';const [a,b]=p.talles.split(' a ').map(Number),s=TIENDA.talle?.[p.id];
- return `<div class="tj talles"><p class="et">Tu talle</p><div class="ops">${Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<button data-talle="${n}" aria-pressed="${s==n}">${n}</button>`).join('')}</div><p class="ay">Falta cargar cuántos centímetros mide cada talle. Si dudás, preguntá por WhatsApp.</p></div><div class="tj espera">${TIENDA.mari(p.col,p.ac)}<p><b>Se hace para vos</b>Si lo pedís hoy, sale por correo cerca del ${sale()}.</p></div>`};
+ return `<div class="tj talles"><p class="et">Tu talle</p><div class="ops">${Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<button data-talle="${n}" aria-pressed="${s==n}"${TIENDA.sin[p.id]?.[k]?.includes(n)?' disabled aria-label="'+n+' sin stock"':''}>${n}</button>`).join('')}</div><p class="ay">Si dudás entre dos talles, preguntá por WhatsApp antes de pagar.</p></div><div class="tj espera">${TIENDA.mari(p.col,p.ac)}<p><b>Se hace para vos</b>Si lo pedís hoy, sale por correo cerca del ${sale()}.</p></div>`};
 TIENDA.pasos=[['Lo pedís','tfb','Elegís el modelo, el color y el talle. En varios modelos también podés pedir otros colores para la mariposa.'],['Repujo el cuero','tf3','La mariposa se marca en relieve sobre el cuero vacuno. En algunos modelos el fondo va cincelado a mano.'],['La pinto','mo','Cada ala se pinta a mano, con pintura especial para cuero.'],['Se arma y se cose','ch','El par se arma y se cose a mano, con la suela que lleva cada modelo.'],['Sale para tu casa','an','Unas 3 semanas después de la compra sale por correo, con número de seguimiento.']];
 TIENDA.capa=i=>{const [n,f,t]=TIENDA.pasos[i];return `<div id="capa"><figure>${im(f,n)}</figure><div><h3>${n}</h3><p>${t}</p>${i==4?`<p class="cuando">Pidiendo hoy: cerca del <b>${sale()}</b></p>`:''}</div></div>`};
 TIENDA.extra=()=>`<section class="hil" id="como"><div class="w"><h2>Tres semanas, y el par es tuyo</h2><p>No sale de un depósito: empieza cuando lo pedís. Tocá cada puntada.</p><div class="hilo">${TIENDA.pasos.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}"><i>${i+1}</i>${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.secciones={sello:()=>`<section class="sello" id="sello"><div class="w"><div class="s-t"><h2>Dos pares con Sello Buen Diseño</h2><p>Es la distinción que el Estado argentino da a productos hechos en el país que se destacan por su diseño. Lo recibieron los Tierra de fuegos y los Borcegos texturas.</p></div>${[['tierra','tf1','Tierra de fuegos','SBD 7887'],['texturas','bt1','Borcegos texturas','SBD 7910']].map(([id,f,n,c])=>`<a href="#/p/${id}">${im(f,n)}<b>${n}</b><span>${c}</span></a>`).join('')}</div></section>`};
+
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});

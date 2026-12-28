@@ -32,4 +32,10 @@ header{background:#fbf6ec}header .w{height:80px}header img{width:104px;height:au
 @media (prefers-reduced-motion:reduce){.posa,.posa .al{animation:none}}
 .hero .mp .btn{background:#f4a259;color:#2e1b3e}
 .fi .add .btn,.fi .add .btn:hover,.fija .btn,.fija .btn:hover{background:#f4a259;color:#2e1b3e}
+/* sin descuentos por cantidad: la tienda no los ofrece */
+.tj:has(>.lv){display:none}
+.suma s,.suma>p:first-child .ej,.it .ej{display:none}.suma>p:first-child{font-size:0}.suma>p:first-child::after{content:"¿Sumás algo más?";font-size:15px}
+.talles button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--tinta);background:#fff;border-top:6px solid #5b2d82;border-radius:0 0 14px 14px;box-shadow:0 0 0 1px var(--linea);padding:18px 22px;max-width:660px;margin:auto}.porq img{width:74px;height:110px;object-fit:cover;object-position:top;flex:none;border-radius:6px;border:1px solid var(--linea)}.porq span{font-size:15px;line-height:1.45}.porq b{display:block;font:700 21px/1.15 var(--h);margin-bottom:5px}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}@media(max-width:480px){.porq img{width:54px;height:84px}.porq a{padding:14px 12px;gap:10px}.porq b{font-size:18px}}
 /* cinta */.anuncios{--gira-f:#f4a259;--gira-t:#2e1b3e}
