@@ -97,3 +97,5 @@ header,header .w{background:#fffaf1}header img{width:auto;height:46px}
 @media (min-width:821px) and (max-height:480px){.eti span{display:none}}
 .hero .btn:hover,.hero .btn:focus,.co .btn:hover{background:#141110;color:#fff}
 @media (max-width:360px){header img{height:31px}}
+/* el dedo apoya siempre en la hoja fija: si apoyara en la foto, al cambiarla el iPhone cortaría el gesto */
+.hoja-p>*{pointer-events:none}
