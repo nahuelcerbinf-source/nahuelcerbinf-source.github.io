@@ -20,7 +20,9 @@ function en(s,per,cx,cy){const b=per/elip.p,a=RAZ*b,u=(((s/per)%1)+1)%1*elip.p;l
  const q=-Math.PI/2+(l+(u-elip.t[l])/(elip.t[h]-elip.t[l]))/elip.N*2*Math.PI;return [cx+a*Math.cos(q),cy+b*Math.sin(q),Math.atan2(b*Math.cos(q),-a*Math.sin(q))]}
 const K=66;
 function dibuja(cv,p,w,tira,lino){const g=cv.getContext('2d'),W=cv.width,H=cv.height,L=largoEn(p,w),per=w*K,pb=Math.max(L,w)*K,bc=per/elip.p,bb=pb/elip.p,cx=W/2,cy=H/2-(bb-bc)+4,cyb=cy+(bb-bc);
- g.clearRect(0,0,W,H);
+ /* la que tiene cadena de extensión no entra entera: se achica todo junto, así la escala entre muñeca y pulsera no cambia */
+ const esc=Math.min(1,(H/2-4)/(bb+p.tira.c*p.la[1]*K/tira.width-4)),pon=c=>c.setTransform(esc,0,0,esc,W/2*(1-esc),H/2*(1-esc));
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);pon(g);
  const ov=(k=1)=>{g.beginPath();g.ellipse(cx,cy,RAZ*bc*k,bc*k,0,0,7)};
  g.save();g.shadowColor='rgba(52,38,16,.42)';g.shadowBlur=34;g.shadowOffsetX=10;g.shadowOffsetY=22;g.fillStyle='#d9cfbb';ov();g.fill();g.restore();
  g.save();ov();g.clip();g.fillStyle=g.createPattern(lino,'repeat');g.fillRect(0,0,W,H);
@@ -28,10 +30,10 @@ function dibuja(cv,p,w,tira,lino){const g=cv.getContext('2d'),W=cv.width,H=cv.he
  g.save();g.setLineDash([9,8]);g.lineWidth=2.2;g.strokeStyle='rgba(110,86,48,.55)';ov(.86);g.stroke();g.restore();
  g.fillStyle='#23402f';g.textAlign='center';g.textBaseline='middle';g.font='700 46px BG,system-ui';g.fillText(cm(w)+' cm',cx,cy+6);g.font='500 19px FI,system-ui';g.fillText('su muñeca',cx,cy-34);
  /* la pulsera: su foto estirada sobre el óvalo, con el largo verdadero */
- const off=cv._off??=Object.assign(document.createElement('canvas'),{width:W,height:H}),o=off.getContext('2d');o.clearRect(0,0,W,H);
+ const off=cv._off??=Object.assign(document.createElement('canvas'),{width:W,height:H}),o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,W,H);pon(o);
  const falta=Math.max(0,w-L)*K,N=Math.round(L*K/5),ds=L*K/N,sw=tira.width/N,z=p.la[1]*K/tira.width,T=p.tira;
  for(let i=0;i<N;i++){const [x,y,a]=en(falta/2+(i+.5)*ds,pb,cx,cyb);o.save();o.translate(x,y);o.rotate(a);o.drawImage(tira,i*sw,0,sw,tira.height,-ds/2-.6,-T.c*z,ds+1.2,T.h*z);o.restore()}
- g.save();g.shadowColor='rgba(40,26,4,.55)';g.shadowBlur=9;g.shadowOffsetX=5;g.shadowOffsetY=9;g.drawImage(off,0,0);g.restore();
+ g.save();g.setTransform(1,0,0,1,0,0);g.shadowColor='rgba(40,26,4,.55)';g.shadowBlur=9;g.shadowOffsetX=5;g.shadowOffsetY=9;g.drawImage(off,0,0);g.restore();
  const d=L-w;
  if(d<0){g.save();g.strokeStyle='#a1331f';g.lineWidth=6;g.lineCap='round';g.setLineDash([2,12]);g.beginPath();for(let s=-falta/2+7;s<=falta/2-7;s+=4){const [x,y]=en(s,pb,cx,cyb);g.lineTo(x,y)}g.stroke();g.restore();
   g.fillStyle='#8d2a18';g.font='700 26px BG,system-ui';g.fillText(`falta${d<-1?'n':''} ${cm(-d)} cm`,cx,Math.max(18,cy-bc-30))}
@@ -60,15 +62,15 @@ const topeC=()=>Math.min(420,innerWidth-48),topeA=()=>Math.min(460,innerWidth-16
 const barra_=(id,min,max,v,t)=>`<div class="sl"><button data-cal="${id}" data-d="-1" aria-label="${t}: más chico">−</button><label><span>${t}</span><input type="range" min="${min}" max="${max}" step="1" value="${v}" data-cr="${id}"></label><button data-cal="${id}" data-d="1" aria-label="${t}: más grande">+</button></div>`;
 function medir(){const s=$('#medir');s.dataset.ok=1;const z=s.querySelector('.cal');
  CAL.card=Math.min(topeC(),CAL.card||(innerWidth<821?310:204));CAL.px=CAL.card/54;CAL.aro=Math.min(topeA(),CAL.aro||Math.round(57.3*CAL.px));
- z.innerHTML=CAL.paso==1?`<h3><i>1</i>Apoyá cualquier tarjeta</h3><p>La SUBE sirve. Se usa solo de regla, apoyada en la pantalla: no se escribe ningún dato. Agrandá el recuadro hasta que coincida.</p>${barra_('card',150,topeC(),CAL.card,'Ancho del recuadro')}<button class="btn" data-paso="2">Ya coincide</button><div class="tarj" style="width:${CAL.card}px;height:${CAL.card*85.6/54}px"><span>tarjeta apoyada acá</span></div>`
- :`<h3><i>2</i>Apoyá su pulsera</h3><p>Cerrada y en círculo. Ajustá el anillo hasta que coincida con el borde de adentro.</p>${barra_('aro',100,topeA(),CAL.aro,'Tamaño del anillo')}<div class="res" aria-live="polite"></div><div class="caja-aro" style="height:${topeA()+16}px"><div class="aro" style="width:${CAL.aro}px;height:${CAL.aro}px"></div></div><button class="lk" data-paso="1">Volver a calibrar con la tarjeta</button><div class="par"></div>`;
+ z.innerHTML=CAL.paso==1?`<h3><i>1</i>Apoyá cualquier tarjeta</h3><p>La SUBE sirve. Se usa solo de regla, apoyada en la pantalla: no se escribe ningún dato. Agrandá el recuadro hasta que coincida.</p>${barra_('card',100,topeC(),CAL.card,'Ancho del recuadro')}<button class="btn" data-paso="2">Ya coincide</button><div class="tarj" style="width:${CAL.card}px;height:${CAL.card*85.6/54}px"><span>tarjeta apoyada acá</span></div>`
+ :`<h3><i>2</i>Apoyá su pulsera</h3><p>Cerrada y en círculo. Ajustá el anillo hasta que la línea verde pase por el medio de la cadena.</p>${barra_('aro',70,topeA(),CAL.aro,'Tamaño del anillo')}<div class="res" aria-live="polite"></div><div class="caja-aro" style="height:${topeA()+16}px"><div class="aro" style="width:${CAL.aro}px;height:${CAL.aro}px"></div><p class="tope" role="status" hidden>El anillo no puede crecer más en esta pantalla. Si la pulsera es más grande, medila con un hilo y una regla.</p></div><button class="lk" data-paso="1">Volver a calibrar con la tarjeta</button><div class="par"></div>`;
  if(CAL.paso==2)resultado()}
 function resultado(){const m=Math.round(Math.PI*CAL.aro/CAL.px)/10,dif=p=>m<p.la[0]?p.la[0]-m:m>p.la[1]?p.la[1]-m:0,
  L=P.filter(p=>p.la&&Math.abs(dif(p))<=1.5).sort((a,b)=>Math.abs(dif(a))-Math.abs(dif(b))).slice(0,4);
- $('#medir .res').innerHTML=`<p class="mide">Su pulsera mide <b>${cm(m)} cm</b></p>${CAL.aro>=topeA()?'<p class="tope">El anillo no puede crecer más en esta pantalla. Si la pulsera es más grande, medila con un hilo y una regla.</p>':''}`;
+ $('#medir .res').innerHTML=`<p class="mide">Su pulsera mide <b>${cm(m)} cm</b></p>`;$('#medir .tope').hidden=CAL.aro<topeA();
  $('#medir .par').innerHTML=L.length?`<p><b>Estas miden parecido</b> (orientativo)</p><ul>${L.map(p=>{const d=Math.round(dif(p)*10)/10;return `<li><a href="#/p/${p.id}">${im(p.img[0],'')}<span><b>${p.corto}</b>${p.la[0]==p.la[1]?p.la[0]:p.la[0]+' a '+p.la[1]} cm<small>${d?cm(Math.abs(d))+' cm más '+(d>0?'larga':'corta'):p.la[0]==p.la[1]?'igual de larga':'se regula a esa medida'}</small></span></a></li>`}).join('')}</ul>`:'<p>Ninguna de estas pulseras mide parecido: van de 18 a 23 cm.</p>'}
-function ajusta(id,v){if(id=='card'){CAL.card=Math.min(topeC(),Math.max(150,v));CAL.px=CAL.card/54;CAL.aro=0;const t=$('.tarj');t.style.width=CAL.card+'px';t.style.height=CAL.card*85.6/54+'px'}
- else{CAL.aro=Math.min(topeA(),Math.max(100,v));const a=$('.aro');a.style.width=a.style.height=CAL.aro+'px';resultado()}$(`[data-cr="${id}"]`).value=CAL[id]}
+function ajusta(id,v){if(id=='card'){CAL.card=Math.min(topeC(),Math.max(100,v));CAL.px=CAL.card/54;CAL.aro=0;const t=$('.tarj');t.style.width=CAL.card+'px';t.style.height=CAL.card*85.6/54+'px'}
+ else{CAL.aro=Math.min(topeA(),Math.max(70,v));const a=$('.aro');a.style.width=a.style.height=CAL.aro+'px';resultado()}$(`[data-cr="${id}"]`).value=CAL[id]}
 document.addEventListener('input',e=>{if(e.target.dataset?.cr)ajusta(e.target.dataset.cr,+e.target.value)});
 const TIRA=`<svg viewBox="0 0 320 150" role="img" aria-label="Una tira de papel rodeando la muñeca, con una marca donde se cruza"><path d="M10 112C60 108 96 96 120 70c14-15 30-22 52-20l70 8c30 4 46 2 68-8M10 140c70-2 130-6 180-22 45-12 80-10 120-14" fill="none" stroke="#8a7350" stroke-width="3" stroke-linecap="round"/><path d="M146 50c-16 6-22 62-8 76l34-6c-12-16-8-56 6-68z" fill="#fff" stroke="#23402f" stroke-width="2.5" stroke-linejoin="round"/><path d="M143 84l30-5" stroke="#a1331f" stroke-width="3" stroke-dasharray="5 4"/><path d="M180 92l26 6" stroke="#23402f" stroke-width="1.5"/><text x="211" y="102" font-size="15" fill="#23402f">marcá acá</text></svg>`;
 
