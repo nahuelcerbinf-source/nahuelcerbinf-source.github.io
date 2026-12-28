@@ -3,8 +3,7 @@ TIENDA.paginas={historia:{img:'plato',col:'#b30f16',ac:'#ffd21f',h1:'29 años en
  bloques:[
  {h:'Un objetivo claro',img:'locro',p:['Tener el mejor precio y calidad. Así lo cuenta la tienda.','La empresa está en Pilar, Córdoba, y atiende en su local de Recta Martinolli 5596.']},
  {frase:'Calidad a la vista.'},
- {h:'Del local a tu casa',img:'variedad',inv:1,p:['Frutos secos, cereales, semillas, legumbres, harinas y especias.','Hay envíos a todo el país y en Córdoba son gratis.']},
- {h:'Para sumar',lista:[['Propuesta','Fotos de la familia, del local y de cómo se arman las bolsas.']]}]},
+ {h:'Del local a tu casa',img:'variedad',inv:1,p:['Frutos secos, cereales, semillas, legumbres, harinas y especias.','Hay envíos a todo el país y en Córdoba son gratis.']}]},
 envios:{img:'variedad',col:'#14508f',ac:'#ffd21f',h1:'Envíos y pagos',p:'En Córdoba Capital y alrededores, el envío es gratis.',cta:['Escribirles','#/contacto'],nota:['Una sola respuesta','Las zonas sin cargo aparecen en dos textos distintos de la tienda. Acá están juntas.'],
  bloques:[
  {h:'Envío gratis en',lista:[['Capital','Córdoba Capital'],['Sierras','Carlos Paz, La Calera, Malagueño y Alta Gracia'],['Sierras Chicas','Villa Allende, Unquillo, Mendiolaza, Salsipuedes y Río Ceballos']]},
@@ -13,8 +12,7 @@ envios:{img:'variedad',col:'#14508f',ac:'#ffd21f',h1:'Envíos y pagos',p:'En Có
 packs:{img:'variedad',col:'#9a4200',ac:'#ffe0a3',h1:'Packs con tu logo',p:'Para empresas y organizaciones.',cta:['Pedir un presupuesto','#/contacto'],nota:['Una página para vender a empresas','Hoy es una imagen en la portada que no lleva a ningún lado.'],
  bloques:[
  {h:'La bolsa lleva tu marca',img:'i72',p:['Packs personalizados con el logo de tu empresa u organización.']},
- {h:'Cómo se pide',lista:[['1','Contás por WhatsApp qué querés adentro y cuántos packs.'],['2','Te pasan el precio.']]},
- {h:'Para completar',lista:[['Propuesta','Sumar acá la cantidad mínima, los plazos y fotos de packs ya hechos.']]}]}};
+ {h:'Cómo se pide',lista:[['1','Contás por WhatsApp qué querés adentro y cuántos packs.'],['2','Te pasan el precio.']]}]}};
 TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto es lo que cambia, y por qué le hace más fácil comprar a tu cliente.',puntos:[
 ['Comprar desde la portada','Se entra a un carrusel de productos, sin una frase que diga qué es Julieta.','La portada es tu bolsa de mix y se agrega desde la primera pantalla.','Quien llega desde Instagram entiende y compra sin buscar.','#/'],
 ['Una ficha por producto','El mix energizante está repartido en ocho fichas, por versión y peso.','Una sola ficha donde se elige la versión.','Comparar en un solo lugar hace que se decida antes.','#/p/mix'],

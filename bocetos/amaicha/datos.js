@@ -11,28 +11,12 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
  "hoy": "la Remera Amanecer",
  "transferencia": 20,
  "trans": "Como hoy en la tienda",
- "cantidad": [
-  [
-   2,
-   3
-  ],
-  [
-   3,
-   5
-  ],
-  [
-   4,
-   7
-  ]
- ],
- "pagos": "3 cuotas sin interés, 6 desde $190.000, o 20% menos por transferencia, como hoy en la tienda",
- "suCantidad": "Para llevar más de una estampa.",
- "decidis": "Los descuentos por cantidad son un ejemplo. Se cargan los tuyos o se sacan.",
- "sumar": {
-  "id": "musculosa-nube",
-  "k": 0,
-  "off": 10
- },
+ "sinlv": 1,
+ "cantidad": [],
+ "pagos": "3 cuotas sin interés, 6 desde $190.000, o 20% menos por transferencia",
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "musculosa-nube", "k": 0, "off": 0},
  "hero": {
   "img": "am2",
   "h1": "Cada pluma, una tela de Amaicha",
@@ -50,7 +34,7 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
   ]
  ],
  "envio": {
-  "aclara": "Tu calculador no mostró precios con 1900 ni con 5000. Conviene revisarlo.",
+  "aclara": "El envío es gratis desde $190.000.",
   "cuando": "Entre 3 y 8 días hábiles desde que se acredita el pago. Gratis desde $190.000.",
   "cps": [
    {
@@ -1157,56 +1141,56 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
     {
      "t": "Rosa, talle 1",
      "n": "Rosa, talle 1",
-     "p": 31000,
+     "p": 32000,
      "i": "fu1"
     },
     {
      "t": "Rosa, talle 2",
      "n": "Rosa, talle 2",
-     "p": 31000,
+     "p": 32000,
      "i": "fu1"
     },
     {
      "t": "Rosa, talle 3",
      "n": "Rosa, talle 3",
-     "p": 31000,
+     "p": 32000,
      "i": "fu1"
     },
     {
      "t": "Lavanda, talle 1",
      "n": "Lavanda, talle 1",
-     "p": 31000,
+     "p": 32000,
      "i": "fu2"
     },
     {
      "t": "Lavanda, talle 2",
      "n": "Lavanda, talle 2",
-     "p": 31000,
+     "p": 32000,
      "i": "fu2"
     },
     {
      "t": "Lavanda, talle 3",
      "n": "Lavanda, talle 3",
-     "p": 31000,
+     "p": 32000,
      "i": "fu2",
      "no": 1
     },
     {
      "t": "Verde, talle 1",
      "n": "Verde, talle 1",
-     "p": 31000,
+     "p": 32000,
      "i": "fu4"
     },
     {
      "t": "Verde, talle 2",
      "n": "Verde, talle 2",
-     "p": 31000,
+     "p": 32000,
      "i": "fu4"
     },
     {
      "t": "Verde, talle 3",
      "n": "Verde, talle 3",
-     "p": 31000,
+     "p": 32000,
      "i": "fu4"
     }
    ],
@@ -2054,14 +2038,14 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
     {
      "t": "Jean oscuro, talle 1",
      "n": "Jean oscuro, talle 1",
-     "p": 38000,
+     "p": 39000,
      "i": "fn1",
      "an": 44000
     },
     {
      "t": "Jean oscuro, talle 2",
      "n": "Jean oscuro, talle 2",
-     "p": 38000,
+     "p": 39000,
      "i": "fn1",
      "an": 44000,
      "no": 1
@@ -2069,7 +2053,7 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
     {
      "t": "Jean oscuro, talle 3",
      "n": "Jean oscuro, talle 3",
-     "p": 38000,
+     "p": 39000,
      "i": "fn1",
      "an": 44000,
      "no": 1
@@ -2077,7 +2061,7 @@ const TIENDA={"gira": [["camion", "Envío gratis desde $190.000"], ["tarjeta", "
     {
      "t": "Jean oscuro, talle 4/5",
      "n": "Jean oscuro, talle 4/5",
-     "p": 38000,
+     "p": 39000,
      "i": "fn1",
      "an": 44000
     }
@@ -2436,3 +2420,7 @@ if((b=q('[data-pluma]')))eli9(+b.dataset.pluma);
 else if((b=q('[data-tal]'))){TIENDA.tl=+b.dataset.tal;document.querySelector('#in9').innerHTML=inf9()}
 else if(q('[data-quiero]')){const [id,t]=PL[TIENDA.pl],p=prod(id);sumar(p,TIENDA.tl??(p==P[0]?ki(p):vk(p,t)),1)}
 else if((b=q('[data-prenda]'))){TIENDA.tt.i=+b.dataset.prenda;document.querySelector('#rs9').innerHTML=ta9();document.querySelectorAll('[data-prenda]').forEach((x,i)=>x.setAttribute('aria-pressed',i==TIENDA.tt.i))}});
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=(TIENDA.orden||['sabores','datos','extra','productos','resenas','franja','preguntas']).slice();TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');

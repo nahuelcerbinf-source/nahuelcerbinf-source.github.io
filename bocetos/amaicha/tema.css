@@ -24,3 +24,13 @@ header{background:#fff}header img{height:58px;width:auto}.cinta{display:none}.bt
 @media (min-width:821px) and (max-height:560px){.hero.ph.ph .f{min-height:300px;height:max(300px,calc(100vh - 118px))}.hero.ph.ph .t{padding-block:14px;gap:12px}.hero.ph.ph h1{font-size:34px;margin:0}}
 @media (max-width:820px){.hero.ph.ph h1{text-align:left;margin:0}}
 /* cinta */.anuncios{--gira-f:#a3195b;--gira-t:#ffffff}
+/* sin descuentos que la tienda no ofrezca */
+.tj:has(>.lv){display:none}.suma s,.suma>p:first-child .ej,.it .ej{display:none}.suma>p:first-child{font-size:0}.suma>p:first-child::after{content:"¿Sumás algo más?";font-size:15px}
+.pre .pas+.ej{display:none}
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--tinta);background:#fff;border-top:6px solid var(--guinda);border-radius:0 0 14px 14px;box-shadow:0 0 0 1px var(--linea);padding:18px 20px;max-width:660px;margin:auto}
+.porq img{width:66px;height:104px;object-fit:cover;object-position:top;flex:none;border-radius:6px;border:1px solid var(--linea)}.porq span{font-size:15px;line-height:1.45;color:var(--tinta)}.porq b{display:block;font:700 21px/1.15 var(--h);margin-bottom:5px}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}
+/* el botón de compra entra en la primera pantalla */
+@media (max-width:820px) and (max-height:820px){.cie9{padding-top:10px}.hero h1{font-size:28px}.hero .tx9 p{font-size:14.5px;line-height:1.35}.pj9{width:60%;margin:0 auto}.pa0{margin-top:0}.in9 img{min-height:0}.dt9{padding:8px 12px 10px}.dt9 .es0{display:none}.in9 h2{font-size:20px;margin:0}.dt9 .pz9{margin:4px 0}.ta9 button{padding:8px 2px;min-height:36px}.dt9 .btn{min-height:42px;padding-block:8px;margin-top:8px}}
+@media (min-width:821px) and (max-height:420px){.cie9{grid-template-columns:minmax(0,215px) minmax(0,1fr) minmax(0,470px);min-height:0;height:auto}.in9{display:grid;grid-template-columns:.75fr 1fr}.in9 img{height:100%;min-height:0;aspect-ratio:auto}}
+@media (min-width:1121px) and (max-height:620px){.in9 img{height:186px}}

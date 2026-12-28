@@ -34,3 +34,13 @@ header{background:#fdfdfb;border:0}header img{height:50px;width:auto}.btn,.co .b
 
 @media (min-width:821px) and (max-width:1100px){#hero .pr9{flex-wrap:wrap}#hero .pr9 .btn{padding:13px 14px}}
 /* cinta */.anuncios{--gira-f:#1f6b3f;--gira-t:#ffffff}
+/* sin descuentos que la tienda no ofrezca */
+.tj:has(>.lv){display:none}.suma s,.suma>p:first-child .ej,.it .ej{display:none}.suma>p:first-child{font-size:0}.suma>p:first-child::after{content:"¿Sumás algo más?";font-size:15px}
+.pre .pas+.ej{display:none}
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--tinta);background:#fff;border-top:6px solid var(--guinda);border-radius:0 0 14px 14px;box-shadow:0 0 0 1px var(--linea);padding:18px 20px;max-width:660px;margin:auto}
+.porq img{width:66px;height:104px;object-fit:cover;object-position:top;flex:none;border-radius:6px;border:1px solid var(--linea)}.porq span{font-size:15px;line-height:1.45;color:var(--tinta)}.porq b{display:block;font:700 21px/1.15 var(--h);margin-bottom:5px}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}
+@media(max-width:360px){header #logo{max-width:140px;height:auto;object-fit:contain}}
+/* el botón de compra entra en la primera pantalla */
+@media (max-width:820px){.am9 .pr9{order:-1;margin:0 0 6px}}
+@media (min-width:821px) and (max-height:420px){.de9{display:flex;flex-direction:column}.am9 .de9 .pr9{order:-1;margin:0 0 14px}}

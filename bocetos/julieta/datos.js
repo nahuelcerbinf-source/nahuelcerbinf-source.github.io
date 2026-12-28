@@ -2,28 +2,13 @@ const TIENDA={"gira": [["camion", "Envío gratis en Córdoba Capital y alrededor
  "nombre": "Productos Julieta",
  "real": "https://productosjulieta.mitiendanube.com/",
  "hoy": "el mix con maní",
- "transferencia": 5,
- "pagos": "Efectivo o transferencia, como anuncia la tienda",
- "cantidad": [
-  [
-   3,
-   5
-  ],
-  [
-   6,
-   8
-  ],
-  [
-   10,
-   10
-  ]
- ],
- "suCantidad": "Hoy la tienda tiene promos de llevá 3 y pagá 2 en algunos productos. Estos escalones para el resto son un ejemplo.",
- "decidis": "El descuento por transferencia, los descuentos por cantidad y el del carrito son ejemplos. Los definís vos.",
- "sumar": {
-  "id": "manichoc",
-  "off": 10
- },
+ "transferencia": 0,
+ "pagos": "Pagás en efectivo o por transferencia",
+ "sinlv": 1,
+ "cantidad": [],
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "manichoc", "off": 0},
  "hero": {
   "img": "plato",
   "h1": "Sacá lo que no comés y quedate con tu mix",
@@ -49,7 +34,7 @@ const TIENDA={"gira": [["camion", "Envío gratis en Córdoba Capital y alrededor
   ]
  ],
  "envio": {
-  "aclara": "La Plata: precio real calculado en la tienda para un mix de 500 g. Córdoba: el envío gratis que hoy anuncia.",
+  "aclara": "La Plata: costo de la tienda para un mix de 500 g. En Córdoba Capital y alrededores el envío es gratis.",
   "cuando": "Después del pedido se coordinan pago y entrega por WhatsApp. Administración atiende de lunes a viernes de 8 a 13.",
   "cps": [
    {
@@ -288,6 +273,10 @@ const TIENDA={"gira": [["camion", "Envío gratis en Córdoba Capital y alrededor
   [
    "¿Hacen envíos?",
    "Sí, a todo el país. En Córdoba Capital, Carlos Paz, La Calera, Alta Gracia, Villa Allende, Unquillo, Mendiolaza, Salsipuedes, Río Ceballos y Malagueño son gratis."
+  ],
+  [
+   "¿Hay compra mínima?",
+   "Sí, el pedido mínimo es de $15.000."
   ],
   [
    "¿Cómo pago?",
@@ -1189,3 +1178,7 @@ ${par?`<div class="ops" role="group" aria-label="Tamaño">${par.map(i=>`<button 
 <p class="av2" aria-live="polite">${JU.aviso||'Si es por alergia, consultá antes: puede haber trazas.'}</p><a class="lk" href="#/p/mix">Ver todas las versiones</a></div></div>${nota(...T.hero.nota)}</div>`};
 TIENDA.grilla='limpia';TIENDA.ficha='clara';TIENDA.orden=['productos','resenas','datos','franja','preguntas'];
 
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=(TIENDA.orden||['sabores','datos','extra','productos','resenas','franja','preguntas']).slice();TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');

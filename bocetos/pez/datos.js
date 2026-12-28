@@ -11,28 +11,12 @@ const TIENDA={
  "hoy": "De Buenos Aires",
  "transferencia": 0,
  "trans": "",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   12
-  ]
- ],
+ "sinlv": 1,
+ "cantidad": [],
  "pagos": "Hasta 24 cuotas con tarjeta",
- "suCantidad": "Dos discos y una remera ya suman tres.",
- "decidis": "El descuento por llevar más es un ejemplo. Se carga el tuyo o se saca.",
- "sumar": {
-  "id": "cabeza",
-  "k": 0,
-  "off": 10
- },
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "cabeza", "k": 0, "off": 0},
  "hero": {
   "img": "bsas",
   "h1": "Pez, hueso por hueso",
@@ -50,7 +34,7 @@ const TIENDA={
   ]
  ],
  "envio": {
-  "aclara": "Tu tienda no muestra ningún precio de envío. Con el calculador activado, sale acá.",
+  "aclara": "La tienda no publica el costo del envío.",
   "cuando": "El envío se coordina después de la compra.",
   "cps": [
    {
@@ -59,14 +43,14 @@ const TIENDA={
      [
       {
        "n": "Envío a domicilio",
-       "d": "A convenir, como hoy en la tienda",
+       "d": "El costo se acuerda después de la compra",
        "p": null
       }
      ],
      [
       {
-       "n": "Punto de retiro",
-       "d": "Hoy no figura. Es una propuesta",
+       "n": "Retiro",
+       "d": "Preguntá antes de comprar si hay dónde retirar",
        "p": null
       }
      ]
@@ -78,14 +62,14 @@ const TIENDA={
      [
       {
        "n": "Envío a domicilio",
-       "d": "A convenir, como hoy en la tienda",
+       "d": "El costo se acuerda después de la compra",
        "p": null
       }
      ],
      [
       {
-       "n": "Punto de retiro",
-       "d": "Hoy no figura. Es una propuesta",
+       "n": "Retiro",
+       "d": "Preguntá antes de comprar si hay dónde retirar",
        "p": null
       }
      ]
@@ -241,7 +225,8 @@ const TIENDA={
      "t": "S",
      "n": "S",
      "p": 40000,
-     "i": "rorf"
+     "i": "rorf",
+     "no": 1
     },
     {
      "t": "M",
@@ -266,7 +251,8 @@ const TIENDA={
      "t": "XXL",
      "n": "XXL",
      "p": 40000,
-     "i": "rorf"
+     "i": "rorf",
+     "no": 1
     }
    ],
    "def": 3,
@@ -620,7 +606,8 @@ const TIENDA={
      "t": "M",
      "n": "M",
      "p": 40000,
-     "i": "rcala"
+     "i": "rcala",
+     "no": 1
     },
     {
      "t": "L",
@@ -632,7 +619,8 @@ const TIENDA={
      "t": "XL",
      "n": "XL",
      "p": 40000,
-     "i": "rcala"
+     "i": "rcala",
+     "no": 1
     },
     {
      "t": "XXL",
@@ -1261,7 +1249,8 @@ const TIENDA={
      "t": "XL",
      "n": "XL",
      "p": 40000,
-     "i": "rlima"
+     "i": "rlima",
+     "no": 1
     },
     {
      "t": "XXL",
@@ -1550,69 +1539,7 @@ const TIENDA={
     ]
    ]
   },
-  {
-   "id": "remera-noche",
-   "n": "Remera De Buenos Aires de noche",
-   "col": "#1b1a17",
-   "ac": "#f4efdf",
-   "cat": "ropa",
-   "corta": "Negra, la tapa nocturna",
-   "op": "Talle",
-   "v": [
-    {
-     "t": "S",
-     "n": "S",
-     "p": 40000,
-     "i": "rnoche",
-     "no": 1
-    },
-    {
-     "t": "M",
-     "n": "M",
-     "p": 40000,
-     "i": "rnoche",
-     "no": 1
-    },
-    {
-     "t": "L",
-     "n": "L",
-     "p": 40000,
-     "i": "rnoche",
-     "no": 1
-    },
-    {
-     "t": "XL",
-     "n": "XL",
-     "p": 40000,
-     "i": "rnoche"
-    },
-    {
-     "t": "XXL",
-     "n": "XXL",
-     "p": 40000,
-     "i": "rnoche",
-     "no": 1
-    }
-   ],
-   "def": 3,
-   "img": [
-    "rnoche",
-    "rnoche2"
-   ],
-   "d": "El dibujo nocturno del disco y la lista de temas atrás.",
-   "trae": "Una prenda.",
-   "nota": "Los talles agotados aparecían como los demás. Acá se ve de entrada cuáles quedan.",
-   "ficha": [
-    [
-     "Corte",
-     "Unisex"
-    ],
-    [
-     "Atrás",
-     "Lista de temas"
-    ]
-   ]
-  },
+
   {
    "id": "cabeza",
    "n": "Cabeza",
@@ -1848,7 +1775,7 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
 /* Buscador de temas: en qué disco está cada canción */
 const pl=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f¿?¡!.,:]/g,'').trim(),TE=[];TIENDA.productos.forEach(p=>(p.te||[]).forEach(([l,ts])=>ts.forEach((n,i)=>TE.push({n,p,l,i:i+1,q:pl(n)}))));
 let bq='caballo loco';
-const res=()=>{const q=pl(bq),r=q.length<2?[]:TE.filter(x=>x.q.includes(q)).slice(0,6);return r.length?r.map(x=>`<a href="#/p/${x.p.id}"><img src="img/${x.p.v[x.p.def].i}.webp" alt="" loading="lazy"><b>${x.n}</b><span>${x.p.n}, ${x.p.an}. ${x.l=='Temas'?'Tema':x.l+', tema'} ${x.i}</span></a>`).join(''):`<p class="na2">${q.length<2?'Escribí al menos dos letras.':'Ese tema no figura en las listas de tu tienda.'}</p>`};
+const res=()=>{const q=pl(bq),r=q.length<2?[]:TE.filter(x=>x.q.includes(q)).slice(0,6);return r.length?r.map(x=>`<a href="#/p/${x.p.id}"><img src="img/${x.p.v[x.p.def].i}.webp" alt="" loading="lazy"><b>${x.n}</b><span>${x.p.n}, ${x.p.an}. ${x.l=='Temas'?'Tema':x.l+', tema'} ${x.i}</span></a>`).join(''):`<p class="na2">${q.length<2?'Escribí al menos dos letras.':'Ese tema no figura en las listas de canciones.'}</p>`};
 /* El disco y la remera */
 const CO=[['los-orfebres','remera-orfebres','#22211e'],['de-buenos-aires','remera-celeste','#0b6b9e']],tl={};
 const dup=i=>{const [d,r]=CO[i].map(p2),k=tl[i]??r.def;return `<div class="du2" style="--f:${CO[i][2]}"><div class="fo2"><img src="img/${d.v[0].i}.webp" alt="Tapa de ${d.n}" loading="lazy"><img src="img/${r.v[0].i}.webp" alt="${r.n}" loading="lazy"></div><h3>${d.n}</h3><p>El vinilo y ${r.id=='remera-celeste'?'la remera celeste':'la remera'}.</p><div class="tt2" role="group" aria-label="Talle">${r.v.map((v,j)=>v.no?'':`<button data-tl="${i}-${j}" aria-pressed="${j==k}">${v.n}</button>`).join('')}</div><button class="btn" data-du="${i}">Sumar los dos, ${plata(d.v[0].p+r.v[k].p)}</button></div>`};
@@ -1863,3 +1790,7 @@ TIENDA.secciones={
 tema:()=>`<section class="bu2"><div class="w"><div class="bl2"><h2><label for="bq2">¿En qué disco está?</label></h2><input id="bq2" type="search" autocomplete="off" value="${bq}" placeholder="Escribí un tema"><div class="ej2">${['Caballo loco','Cassette','El almaherida','Rompo tu piel de asno'].map(x=>`<button data-bq="${x}">${x}</button>`).join('')}</div></div><div id="re2" aria-live="polite">${res()}</div></div></section>`,
 tapa:()=>`<section class="tp2"><div class="w"><h2>El disco y la remera</h2><div class="dd2">${dup(0)}${dup(1)}</div></div></section>`};
 }
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=(TIENDA.orden||['sabores','datos','extra','productos','resenas','franja','preguntas']).slice();TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');

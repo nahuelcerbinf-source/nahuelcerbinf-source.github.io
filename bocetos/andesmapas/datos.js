@@ -1,4 +1,4 @@
-const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés desde $90.000"], ["caja", "Mapas hechos en Mendoza"]], 
+const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés desde $90.000"], ["caja", "Mapas hechos en Mendoza"], ["oferta", "5% de descuento con transferencia"]], 
  "nombre": "Andesmapas",
  "real": "https://andesmapas.mitiendanube.com/",
  "grilla": "limpia",
@@ -9,29 +9,13 @@ const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés desde $90.000"], ["caj
   "preguntas"
  ],
  "hoy": "Caracas y Buenos Aires de 40 x 30",
- "transferencia": 10,
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   10
-  ],
-  [
-   4,
-   12
-  ]
- ],
- "pagos": "3 cuotas sin interés desde $90.000, como hoy en la tienda",
- "suCantidad": "Para armar una pared con varios lugares.",
- "decidis": "El descuento por llevar más es un ejemplo. Se carga el tuyo o se saca.",
- "sumar": {
-  "id": "sistema-solar",
-  "k": 0,
-  "off": 10
- },
+ "transferencia": 5,
+ "sinlv": 1,
+ "cantidad": [],
+ "pagos": "3 cuotas sin interés desde $90.000",
+ "suCantidad": "",
+ "decidis": "",
+ "sumar": {"id": "sistema-solar", "k": 0, "off": 0},
  "hero": {
   "img": "49a",
   "h1": "Dos lugares, un mapa",
@@ -49,7 +33,7 @@ const TIENDA={"gira": [["tarjeta", "3 cuotas sin interés desde $90.000"], ["caj
   ]
  ],
  "envio": {
-  "aclara": "Los precios son los de tu calculador, para un mapa de 40 x 30.",
+  "aclara": "Costos de la tienda para un mapa de 40 x 30. Pueden cambiar.",
   "cuando": "El plazo lo pone el correo. Al calcular el envío se ve entre qué días llega.",
   "cps": [
    {
@@ -1651,3 +1635,7 @@ new MutationObserver(()=>{pon();avi()}).observe(document.body,{childList:true,su
 TIENDA.secciones={pared:()=>`<section class="pa9"><div class="w" id="pa9">${pared9()}</div></section>`,
 martin:()=>`<section class="mt9"><img src="img/1e.webp" alt="Detalle del relieve de las Islas Malvinas" loading="lazy"><div><h2>“Un mapa no es solo un diseño, es una historia personal”</h2><p>Martín es cartógrafo y hace mapas hace 20 años. Diseña cada uno, lo prepara para imprimir y lo revisa antes de mandarlo.</p><a class="btn" href="#/cartografo">Conocer a Martín</a></div></section>`};
 }
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=(TIENDA.orden||['sabores','datos','extra','productos','resenas','franja','preguntas']).slice();TIENDA.orden.splice(TIENDA.orden.indexOf('preguntas'),0,'porque');
