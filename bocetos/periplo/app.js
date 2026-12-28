@@ -242,3 +242,15 @@ const armar=()=>{clearInterval(reloj);
  const w=d.firstChild.offsetWidth,n=Math.max(1,Math.ceil(innerWidth/w));d.innerHTML=`<p>${una.repeat(n)}</p>`.repeat(2);d.style.animationDuration=w*n/(innerWidth>820?50:40)+'s'};
 armar();document.fonts?.ready.then(armar);quieta.addEventListener('change',armar);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;armar()}});
 })();
+
+/* ---- ícono de la pestaña: la inicial de la tienda sobre el color de su botón de comprar ---- */
+(()=>{
+ if($('link[rel~="icon"]'))return;
+ const letra=(document.title.replace(/^Propuesta para /,'').match(/[\p{L}\p{N}]/u)||['T'])[0].toUpperCase(),c=document.createElement('canvas'),x=c.getContext('2d');
+ c.width=c.height=64;
+ x.fillStyle='#14181a';x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--caja').trim();
+ x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();
+ const [r,g,b]=x.getImageData(32,32,1,1).data;
+ x.fillStyle=r*.299+g*.587+b*.114>165?'#14181a':'#fff';x.font='700 42px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(letra,32,35);
+ const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=c.toDataURL('image/png');document.head.append(l);
+})();
