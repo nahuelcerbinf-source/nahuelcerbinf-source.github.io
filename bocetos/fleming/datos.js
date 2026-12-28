@@ -8,30 +8,18 @@ const TIENDA={"gira": [["tarjeta", "3 o 9 cuotas sin interés, según el product
  "orden": [
   "tiras",
   "productos",
+  "porque",
   "preguntas"
  ],
  "hoy": "Cortina de junco",
- "cantidad": [
-  [
-   2,
-   5
-  ],
-  [
-   3,
-   8
-  ],
-  [
-   4,
-   10
-  ]
- ],
+ "cantidad": [],
  "pagos": "3 o 9 cuotas sin interés según el producto, o 10% menos por transferencia, como hoy en la tienda",
  "suCantidad": "",
  "decidis": "",
  "sumar": {
   "id": "lampara-calada",
   "k": 0,
-  "off": 10
+  "off": 0
  },
  "hero": {
   "img": "15-0",
@@ -1915,7 +1903,7 @@ const ES=()=>pp('cortina-eslabones'),TI=29;let tm=8,ta=0,cv,cx,im9,ti=[],mano=nu
 const vE=()=>ES().v[tm*ES().ejes[1][1].length+ta];
 const gr=(t,k,L,s,no)=>`<div class="gg9 g-${k}" role="group" aria-label="${t}"><p>${t}</p><div>${L.map((n,i)=>`<button data-t9="${k},${i}" aria-pressed="${i==s}"${no&&no(i)?' disabled':''}${k=='m'?` aria-label="${n}" title="${n}"`:''}>${k=='m'?`<img src="img/t${i}.webp" alt="" loading="lazy">`:n}</button>`).join('')}</div></div>`;
 const arma=()=>{const p=ES(),v=vE(),n=p.ejes[1][1].length;return `<h2>Correla con la mano</h2><p class="gi9">Diez dibujos hechos eslabón por eslabón. Entra el aire y no entran las moscas.</p>${gr('Dibujo','m',p.ejes[0][1],tm)}${gr('Ancho, siempre de 2,00 m de alto','a',p.ejes[1][1],ta,i=>p.v[tm*n+i].no)}<div class="gf9"><p class="pr9"><b>${p.ejes[0][1][tm]}</b><span><strong class="precio">${plata(v.p)}</strong> <s>${plata(v.an)}</s></span></p><button class="btn" data-tadd>Quiero esta</button></div>`};
-TIENDA.secciones={tiras:()=>{setTimeout(tela,0);return `<section class="gb9"><div class="w gx9"><div class="pt9" data-corte="libre"><canvas id="cv9" role="img" aria-label="Cortina de tiras plásticas. Se corre al pasar la mano."></canvas><button data-pasa>Pasar por la puerta</button></div><div class="go9" id="go9">${arma()}</div></div></section>`}};
+TIENDA.secciones={porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`,tiras:()=>{setTimeout(tela,0);return `<section class="gb9"><div class="w gx9"><div class="pt9" data-corte="libre"><canvas id="cv9" role="img" aria-label="Cortina de tiras plásticas. Se corre al pasar la mano."></canvas><button data-pasa>Pasar por la puerta</button></div><div class="go9" id="go9">${arma()}</div></div></section>`}};
 const pone=()=>{im9=new Image();im9.onload=()=>dib();im9.src=`img/t${tm}.webp`};
 const tela=()=>{cv=Z('#cv9');if(!cv)return;const r=cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);cv.width=r.width*k;cv.height=r.height*k;cx=cv.getContext('2d');ti=[...Array(TI)].map(()=>({o:0,v:0}));pone();
 new IntersectionObserver(x=>{const y=x.some(i=>i.isIntersecting);if(y&&!vis){vis=1;requestAnimationFrame(paso)}else if(!y)vis=0}).observe(cv);
