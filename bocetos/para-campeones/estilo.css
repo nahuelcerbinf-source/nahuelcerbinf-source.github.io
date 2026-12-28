@@ -91,3 +91,9 @@ footer{background:#0d0d0f;border-top:1px solid #222;padding:36px 0 90px}footer .
 @media(min-width:801px) and (max-height:760px){.cop{grid-template-columns:repeat(3,1fr);max-width:480px;margin:14px 0 12px}.cop button{justify-content:center;text-align:center;padding:8px 6px}.cop b{font-size:15px}.cop span{display:none}.ht h1{font-size:clamp(30px,3.700vw,52px)}.cps{margin-bottom:14px}}
 @media(min-width:801px) and (max-height:450px){.ht h1{font-size:28px}.cop{margin:8px 0;max-width:380px}.cop button{padding:5px 4px}.cop b{font-size:13px}.cps{margin-bottom:8px}.gra{padding:24px 0}.gf{aspect-ratio:1/.46}.gt button{padding:5px 12px;font-size:14px}.gt{margin-top:12px}.gg p{font-size:15px;margin-top:8px}.hg{align-items:center}.ht h1{font-size:26px}.cop{margin:6px 0}.cps{margin-bottom:5px}.hp p{margin-bottom:4px}.hp p b{font-size:24px}.hp .btn{padding:7px 16px}}
 @media(max-width:800px){.pi{left:auto;right:0}}
+
+/* tarjetas con los colores del club */
+.cp,.bco button{gap:7px;padding:5px 14px 5px 5px;border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;min-height:40px;opacity:.86}.bco button{padding:5px 15px 5px 5px}
+.cp i,.bco i{display:grid;place-items:center;width:28px;height:28px;background:#fff;border-radius:50%;font:normal 17px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45)}.cp i svg,.bco i svg{width:23px;height:23px}
+.cp span,.bco button span{text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000,0 2px 6px rgba(0,0,0,.8)}
+.cp:hover,.bco button:hover:enabled{opacity:1;border-color:#fff}.cp[aria-pressed=true]{color:#fff;border-color:var(--o);opacity:1;box-shadow:0 0 0 2px #000,0 0 0 5px var(--o)}
