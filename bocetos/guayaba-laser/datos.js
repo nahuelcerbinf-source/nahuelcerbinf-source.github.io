@@ -88,3 +88,5 @@ TIENDA.secciones={como:()=>`<section class="pasos"><div class="w"><h2>Cómo se p
 TIENDA.contacto={h:'Escribiles',p:'Para pedir otra medida, pasar tu logo o consultar por cantidad.',datos:[['WhatsApp','11 4075 7662'],['Teléfono','221 638 0388'],['Instagram','@guayabalaser'],['Taller','Calle 9 113, entre 34 y 35, La Plata. Lunes a viernes de 9:30 a 15:30']]};
 TIENDA.nombra();
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+/* descuento por cantidad que la tienda ya anuncia: 3, 5 y 10 */
+TIENDA.packs={n:[1,3,5,10],h:'¿Cuántos llevás?',nom:p=>p.uds?['pack','packs']:['unidad','unidades']};TIENDA.sinlv=1;
