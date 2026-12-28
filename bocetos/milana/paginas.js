@@ -1,0 +1,14 @@
+TIENDA.contacto={h:'Escribinos',p:'Para consultar un color, una medida o tu pedido.',datos:[['WhatsApp','11 4436-4571 y 11 4412-9613'],['Instagram','@milana_sweaters'],['Showroom','Av. Scalabrini Ortiz 1062, CABA. Lunes a viernes de 10 a 17']]};
+TIENDA.paginas={
+showroom:{img:'m-ama',col:'#3b2a20',ac:'#f3ece1',h1:'Vení a tocarlos',p:'El showroom está en Av. Scalabrini Ortiz 1062, CABA.',cta:['Ver las prendas','#/'],nota:['',''],bloques:[{h:'Cuándo ir',lista:[['Días','Lunes a viernes'],['Horario','De 10 a 17'],['Pagando en efectivo','20% off'],['Comprando por la web','Podés retirar ahí sin costo']]}]},
+cuidado:{img:'m-lis',col:'#4d5343',ac:'#e9ecdd',h1:'Cómo se cuida',p:'Para que un tejido te acompañe años.',cta:['Ver las prendas','#/'],nota:['',''],bloques:[{h:'Lavado',lista:[['Primero','Mirá la etiqueta de tu prenda.'],['Cómo','A mano, con agua fría y jabón neutro.'],['Para escurrir','Apretar suave y enrollar en una toalla seca.'],['Secado','En horizontal, a la sombra.'],['Evitar','Cloro, retorcer, frotar, remojo, secarropas y plancha.'],['Flecos','No se mojan.']]}]},
+envios:{img:'m-cre',col:'#7d2f22',ac:'#f6e3da',h1:'Envíos y cambios',p:'A todo el país.',cta:['Ver las prendas','#/'],nota:['',''],bloques:[
+ {h:'Envíos',lista:[['Fin de año','Lo comprado entre el 22/12 a las 15 h y el 4/1/27 se despacha a partir del 5/1.'],['Demora habitual','Entre 3 y 7 días hábiles desde que se acredita el pago.'],['CABA','Gratis desde $170.000.']]},
+ {h:'Cambios y devoluciones',lista:[['Plazo','10 días corridos desde la entrega.'],['Estado','Sin uso y sin daños.'],['Cómo se pide','Por mail, con número de pedido, producto, motivo y un teléfono.']]}]}};
+TIENDA.mejoras={intro:'Con tus fotos, tus productos y tus precios de hoy.',puntos:[
+['El punto se puede tocar','La portada es un banner que cambia solo, con las promos escritas en la imagen.','La clienta pasa el dedo por el sweater y ve el punto a tamaño grande, con precio y botón al lado.','Ve qué está pagando antes de decidir.','#/'],
+['La lana y la mano, arriba','En la ficha, que está tejido a mano aparece abajo, en la descripción.','Composición y tejido a mano van debajo del nombre.','La duda se contesta sin bajar.','#/p/lisboa'],
+['La lupa también en la ficha','La foto muestra la prenda entera, a distancia.','Sobre la misma foto se recorre el tejido.','Se compara el punto de cada modelo.','#/p/amalfi'],
+['Las medidas, sobre un dibujo','Son una lista al final del texto.','Se ven sobre la forma de la prenda.','Se comparan con un sweater propio.','#/p/lisboa'],
+['Seis puntos juntos','Cada tejido se descubre entrando a cada producto.','Se ven lado a lado, de cerca.','Se elige por textura.','#/'],
+['El envío, con su fecha','La fecha de despacho pasa en la barra de arriba.','Está también en la ficha y en las preguntas.','Nadie compra esperando que llegue antes.','#/']]};
