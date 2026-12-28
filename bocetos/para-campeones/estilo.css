@@ -92,7 +92,8 @@ footer{background:#0d0d0f;border-top:1px solid #222;padding:36px 0 90px}footer .
 @media(min-width:801px) and (max-height:450px){.ht h1{font-size:28px}.cop{margin:8px 0;max-width:380px}.cop button{padding:5px 4px}.cop b{font-size:13px}.cps{margin-bottom:8px}.gra{padding:24px 0}.gf{aspect-ratio:1/.46}.gt button{padding:5px 12px;font-size:14px}.gt{margin-top:12px}.gg p{font-size:15px;margin-top:8px}.hg{align-items:center}.ht h1{font-size:26px}.cop{margin:6px 0}.cps{margin-bottom:5px}.hp p{margin-bottom:4px}.hp p b{font-size:24px}.hp .btn{padding:7px 16px}}
 @media(max-width:800px){.pi{left:auto;right:0}}
 
-/* clubes: ficha oscura y pareja, con una línea fina de sus colores; la elegida se pinta entera */
-.cp,.bco button{gap:8px;padding:0 15px 2px 11px;min-height:40px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:linear-gradient(90deg,var(--ca) 50%,var(--cb) 50%) 0 100%/100% 3px no-repeat,rgba(12,13,16,.78);color:#fff;font-weight:600}
+/* clubes: ficha oscura y pareja con su emoji; la elegida lleva borde blanco */
+.cp,.bco button{gap:8px;padding:0 14px 0 11px;min-height:40px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(12,13,16,.62);color:#fff;font-weight:600}
 .cp i,.bco i{display:grid;place-items:center;width:auto;height:auto;border-radius:0;box-shadow:none;font:normal 17px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.cp i svg,.bco i svg{width:21px;height:21px}
-.cp:hover,.bco button:hover:enabled{border-color:rgba(255,255,255,.6)}.cp[aria-pressed=true]{color:#fff;border-color:#fff;background:linear-gradient(90deg,var(--ca) 50%,var(--cb) 50%) 0 100%/100% 3px no-repeat,var(--ca)}
+.cp:hover,.bco button:hover:enabled{border-color:rgba(255,255,255,.6)}.cp[aria-pressed=true]{color:#fff;border-color:#fff;background:rgba(12,13,16,.9);box-shadow:0 0 0 1px #fff}
+.hero .nom span{opacity:.07}
