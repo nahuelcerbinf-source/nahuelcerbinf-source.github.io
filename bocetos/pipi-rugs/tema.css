@@ -49,3 +49,6 @@ header{background:#ef86dc;border-bottom:3px solid var(--tinta)}header .w{height:
 
 @media (min-width:821px) and (max-height:430px){.cuarto{width:min(100%,calc(100vh - 6px));justify-self:center}.cuarto figcaption{display:none}}
 /* cinta */.anuncios{--gira-f:#a3178a;--gira-t:#ffffff}
+
+/* con el mouse encima, el botón de la portada se oscurece y se sigue leyendo */
+.hero .btn:hover,.hero .f .btn:hover{background:rgb(16,79,36);color:rgb(255, 255, 255)}

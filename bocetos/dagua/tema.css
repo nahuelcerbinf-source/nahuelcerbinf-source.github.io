@@ -78,3 +78,6 @@ header img{max-width:100%}@media (max-width:370px){header img{height:18px}}
 @media (max-width:380px){header img{height:19px}}
 .ev .f img{object-fit:contain}
 @media (min-width:821px){.fi.f-clara{grid-template-columns:minmax(0,2fr) minmax(0,1fr);max-width:none}.fi .gal .gr img{width:100%;height:auto;max-height:none}}
+
+/* con el mouse encima, el botón de la portada se oscurece y se sigue leyendo */
+.hero .btn:hover,.hero .f .btn:hover{background:rgb(187,209,78);color:rgb(11, 20, 24)}
