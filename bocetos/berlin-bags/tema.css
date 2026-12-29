@@ -44,3 +44,8 @@ header,header .nv,header nav{background:#0b0a09}header{color:#f2efe9}header a,he
 @media (min-width:821px) and (max-height:620px){.compra .btn{padding-top:9px;padding-bottom:9px;margin-bottom:0}.hero h1{font-size:34px!important;line-height:1.02!important}}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* cinta */.anuncios{--gira-f:#f2efe9;--gira-t:#141210}
+
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta);max-width:660px;margin:auto}.porq img{width:62px;height:100px;object-fit:cover;object-position:top;flex:none}.porq span{font-size:15px;line-height:1.45}.porq b{display:block;font-size:21px;line-height:1.15;margin-bottom:5px;font-family:var(--h)}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}.porq a{background:#141210;color:#f2efe9;border-radius:4px 22px 4px 22px;padding:18px 16px;outline:1px dashed #cfcac1;outline-offset:-7px}.porq img{border:1px solid #98938a}.porq span{color:#f2efe9}.porq b{font-weight:300;color:#fff}
+/* la bajada de las tres cajas negras se leía gris sobre negro */
+.datos p span{color:#d9d2c7}

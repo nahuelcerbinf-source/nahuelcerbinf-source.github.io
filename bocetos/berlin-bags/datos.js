@@ -1160,3 +1160,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Todas tus fotos, grandes','En la ficha se ve una foto por vez.','Las fotos van grandes y la compra queda al lado.','El cuero se vende mirando de cerca.','#/p/cruz'],
 ['El cuero explicado','Curtido vegetal, gamuza y trenzado quedan perdidos en cada texto.','Una página que los junta.','Explica por qué vale lo que vale.','#/cuero'],
 ['Para sumar','No hay opiniones en la tienda ni encontré una ficha de Google con el nombre de la marca.','Dejé afuera las reseñas. Con opiniones reales de clientas, van debajo de cada cartera.','Con 16.100 seguidores, hay a quién pedírselas.','#/']]};
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Cuatro cambios, comparados con la tienda de hoy.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);

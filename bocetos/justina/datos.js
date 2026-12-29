@@ -1210,3 +1210,7 @@ TIENDA.capa=i=>{const [n,t,f,ids]=TIENDA.hilos[i];return `<div id="capa"><div cl
 TIENDA.extra=()=>`<section class="donde"><div class="w"><h2>¿Dónde la vas a colgar?</h2><div class="quien">${TIENDA.hilos.map((h,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${h[0]}">${h[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 /* en la ficha: cuántas entran sobre la mesa, con la regla que la tienda escribe en sus lámparas */
 TIENDA.enFicha=(p,k)=>{if(!p.cm)return '';const d=p.cm[k];return `<div class="tj mesa"><b>¿Va sobre una mesa?</b><p>La regla de Lau para mesa rectangular: los diámetros sumados dan la mitad del largo. Con esta de ${d} cm, dos lámparas quedan bien en una mesa de ${(d*4/100).toLocaleString('es-AR')} m, y tres en una de ${(d*6/100).toLocaleString('es-AR')} m.</p></div>`};
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);

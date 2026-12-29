@@ -1174,3 +1174,7 @@ else if(q('[data-perch]')){if(le9)sumar(p9('inic'),h9,1);sumar(p9('pack'),c9,1)}
 document.addEventListener('input',e=>{const x=e.target;if(x.id=='li9'||x.closest('.hi9')){const v=lim(x.value);if(v!=x.value)x.value=v;le9=v;borda()}
 if(x.matches('[data-alt]')){al9=+x.value;const c=x.closest('.la9'),L=+c.dataset.l;c.querySelector('.fg9').innerHTML=fig(L);c.querySelector('.di9').innerHTML=larg(L)}});
 }
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Cuatro cambios, con la tienda de hoy al lado.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);

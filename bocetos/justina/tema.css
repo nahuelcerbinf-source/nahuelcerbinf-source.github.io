@@ -55,3 +55,6 @@ header{background:#f7f1e6}header .w{height:80px}header img{width:196px;height:au
 /* iPhone: sin esto Safari agranda la tarjeta al tamaño de la foto */
 .p{min-width:0}.p .im{min-width:0;min-height:0;max-width:100%}
 /* cinta */.anuncios{--gira-f:#f0c982;--gira-t:#241b14}
+
+/* recuadro del porqué */
+.porq{padding:44px 0}.porq a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta);max-width:660px;margin:auto}.porq img{width:62px;height:100px;object-fit:cover;object-position:top;flex:none}.porq span{font-size:15px;line-height:1.45}.porq b{display:block;font-size:21px;line-height:1.15;margin-bottom:5px;font-family:var(--h)}.porq i{display:block;font-style:normal;font-weight:700;text-decoration:underline;margin-top:7px}.porq a{background:#241b14;color:#f7f1e6;border-radius:26px 4px 26px 4px;padding:18px 16px;border-bottom:5px solid var(--luz)}.porq span{color:#f7f1e6}.porq b{color:var(--luz)}.porq img{border-radius:18px 4px 18px 4px}

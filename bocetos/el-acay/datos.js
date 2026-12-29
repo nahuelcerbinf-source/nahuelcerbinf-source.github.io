@@ -1022,3 +1022,7 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. Esto 
 ['Las medidas arriba','La descripción es de uno o dos renglones.','Talle, medida y material en una tabla corta.','Menos consultas antes de comprar.','#/p/ruana'],
 ['Tu 4,6 de Google','No hay opiniones en la tienda.','Están en la portada y en cada producto.','Da confianza en compras caras.','#/'],
 ['Para revisar','Faltan medidas de las prendas por talle y cuidado de la lana.','No las inventé.','Con esos dos datos se evitan cambios.','#/p/spencer']]};
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);

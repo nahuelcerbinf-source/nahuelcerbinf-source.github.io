@@ -2227,3 +2227,7 @@ else if((b=q('[data-saca]'))){TIENDA.cj.splice(+b.dataset.saca,1);pin9()}
 else if(q('[data-otros]')){const L=[...TIENDA.cj];L.splice(L.indexOf(0),1);L.forEach(i=>sumar(pe(i),0,1))}
 else if(q('[data-cajon]'))TIENDA.cj.forEach(i=>sumar(pe(i),0,1));
 else if((b=q('[data-importa]'))){TIENDA.im=+b.dataset.importa;document.querySelector('#ri9').innerHTML=im9();document.querySelectorAll('[data-importa]').forEach((x,i)=>x.setAttribute('aria-pressed',i==TIENDA.im))}});
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);

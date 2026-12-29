@@ -1675,3 +1675,7 @@ TIENDA.secciones={
 situ:()=>`<section class="sit"><div class="w"><h2>Un cuento para cada momento</h2><div class="sc5" role="group" aria-label="Momento">${SI.map((s,i)=>`<button data-si="${i}" aria-pressed="${i==si}">${s[0]}</button>`).join('')}</div><div id="si5" aria-live="polite">${situ()}</div></div></section>`,
 kit:()=>`<section class="kis"><div class="w">${kitS()}</div></section>`,
 viaje:()=>`<section class="via"><img src="img/sl.webp" alt="Ilustración: tres monstruos y un nene bajo un cielo con estrellas" loading="lazy"><div class="w"><h2>Libros para viajar leyendo</h2><p>Cada lectura es un viaje: se descubre, se disfruta y emociona.</p></div></section>`};}
+
+/* recuadro que lleva a la página del porqué */
+TIENDA.secciones=Object.assign(TIENDA.secciones||{},{porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Cinco minutos para leerlo: hoy y la propuesta, lado a lado.<i>Ver el porqué</i></span></a></div></section>`});
+TIENDA.orden=TIENDA.orden.flatMap(s=>s=='preguntas'?['porque',s]:[s]);
