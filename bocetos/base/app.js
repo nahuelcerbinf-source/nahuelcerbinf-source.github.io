@@ -66,7 +66,7 @@ ${zona().tabs[env.tab].map((o,i)=>`<button class="eo" data-eo="${i}" aria-presse
 
 /* ---- ficha ---- */
 /* lo que se paga por n unidades, con los descuentos que ya aplica el carrito de esa tienda */
-const aPagar=(p,k,n)=>{const g=carro;try{carro=[{id:p.id,k,q:n,d:'',s:null,vn:p.v[k].n}];const c=cuentas();return c.sub-c.des}catch(e){return p.v[k].p*n}finally{carro=g}};
+const aPagar=(p,k,n)=>{const g=carro,e0={...env};try{carro=[{id:p.id,k,q:n,d:'',s:null,vn:p.v[k].n}];const c=cuentas();return c.sub-c.des}catch(e){return p.v[k].p*n}finally{carro=g;Object.assign(env,e0);/* hay tiendas que en cuentas() también ajustan los envíos: se recalcula con el carrito de verdad */try{cuentas()}catch(e){}}};
 /* packs antes del botón: T.packs={n:[1,3,6],h:'¿Cuántas botellas?',nom:p=>['botella','botellas']}, solo si la tienda ya da ese descuento */
 const packsAntes=p=>{const k=ki(p),u=p.v[k].p,m=T.packs.nom(p);return `<div class="pk"><p class="et">${T.packs.h}</p><div class="pks" role="group" aria-label="${T.packs.h}">${T.packs.n.map(n=>{const t=aPagar(p,k,n),a=u*n-t;return `<button data-pack="${n}" aria-pressed="${cant==n}"><i class="ra"></i><span class="nb"><b>${n} ${m[n>1?1:0]}</b>${n>1?`<small>${plata(t/n)} cada ${T.packs.una||'uno'}</small>`:''}</span>${a?`<em>Ahorrás ${plata(a)}</em>`:''}<span class="to"><b>${plata(t)}</b>${a?`<s>${plata(u*n)}</s>`:''}</span></button>`}).join('')}</div></div>`};
 function ficha(p){const k=ki(p),v=p.v[k],fs=[...new Set([v.i,...p.img])],lleno=!v.no&&(!p.arma||caja(p).length==v.u),bt=lleno?'Agregar al carrito':v.no?'Sin stock':'Completá la caja';
