@@ -80,7 +80,7 @@ nav a{font-weight:600}
  .cab{display:contents}#hero .cab h1{order:1;font-size:clamp(23px,6.9vw,40px);text-align:center;line-height:1;white-space:nowrap}#hero .cab>p{display:none}
  .centro{order:2;height:auto}.lonas{order:3}.compra{order:4}
  .vidriera{flex-direction:column;align-items:stretch;gap:12px}.caja{max-width:min(440px,92%)}.cuenta b{font-size:52px;padding-top:8px}.cuenta span{font-size:13.5px}
- .escena{margin-top:4px}.escalera{flex:none;flex-direction:row-reverse;gap:6px}.capas{flex:1;flex-direction:row-reverse;gap:5px;touch-action:none}.capa{flex:1;height:44px}.capa b{font-size:14px}.capa small{font-size:10.5px}
+ .escena{margin-top:4px}.escalera{flex:none;flex-direction:row-reverse;gap:6px}.capas{flex:1;flex-direction:row-reverse;gap:5px;touch-action:pan-y;cursor:ew-resize}.capa{flex:1;height:44px}.capa b{font-size:14px}.capa small{font-size:10.5px}
  .mm{width:44px;height:44px;flex:none}.mm span{display:none}
  .fcombos{padding:0;margin-top:6px;min-height:36px}.cb{width:48px;height:34px}
  .lonas{margin-top:6px}#hero .lonas .et{display:none}#lonas{display:flex;justify-content:space-between;gap:2px}#lonas button{width:39px;height:39px}

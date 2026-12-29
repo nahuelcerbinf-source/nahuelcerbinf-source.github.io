@@ -54,7 +54,7 @@ return `<div class="sube">
 <div class="cab"><h1>¿Cuántos pisos subís?</h1><p>Tocá más o menos: la zapatilla sube con su foto real.</p>
 <div class="lonas"><p class="et">Lona <b id="lonan">${lonaDe(HS.lona).n}</b></p><div id="lonas">${lonasHTML()}</div></div></div>
 <div class="centro"><div class="vidriera"><div class="escena" id="escena"><div class="cuenta" id="cuenta">${cuentaHTML()}</div><div class="caja"><div class="piso"></div><div class="bandas" id="bandas"></div><img class="zapa" id="zapa" src="img/${s.c.img}.webp" alt="${nombreH()}" draggable="false"></div></div>
-<div class="escalera" id="escalera">${escaleraHTML()}</div></div>
+<div class="escalera" id="escalera" data-l="${HS.lona}">${escaleraHTML()}</div></div>
 <div class="fcombos" id="combos">${combosHTML()}</div></div>
 <div class="compra" id="compra">${compraHTML(s)}</div></div>`};
 function cuentaHTML(){return HS.piso?`<b>${HS.piso}</b><span>pisos<br>${({2:'2,5',3:'3,5',4:'4,5'})[HS.piso]} cm</span>`:`<b>0</b><span>lona<br>clásica</span>`}
@@ -84,7 +84,8 @@ function entrada(){if(!$('#zapa')||HS.piso!=2)return;const s=estado(),b=modelos(
 function redib(desde){
   const s=estado();if(!$('#compra'))return;
   $('#compra').innerHTML=compraHTML(s);$('#combos').innerHTML=combosHTML();$('#cuenta').innerHTML=cuentaHTML();
-  $('#escalera').innerHTML=escaleraHTML();$('#lonas').innerHTML=lonasHTML();$('#lonan').textContent=lonaDe(HS.lona).n;
+  {const z=$('#escalera');z.dataset.l==HS.lona?z.querySelectorAll('[data-piso]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.piso==HS.piso)):z.innerHTML=escaleraHTML();z.dataset.l=HS.lona}/* con la misma lona no se rehace: el dedo está apoyado ahí */
+  $('#lonas').innerHTML=lonasHTML();$('#lonan').textContent=lonaDe(HS.lona).n;
   $('#zapa').alt=nombreH();subir(desde??HS.piso,HS.piso);
   modelos(HS.lona,HS.piso).concat(PISOS.flatMap(n=>modelos(HS.lona,n).slice(0,1))).forEach(m=>{new Image().src=`img/${m.c.img}.webp`})}
 const disponibles=()=>PISOS.concat().reverse().filter(n=>modelos(HS.lona,n).length);
@@ -96,7 +97,7 @@ document.addEventListener('click',e=>{
   if(t.matches('#hero [data-hadd]')){e.stopPropagation();const s=estado();if(s.hay){sel[s.p.id]=s.k;sumar(s.p,s.k,1)}return}
   const foco=q=>$(q)?.focus({preventScroll:true});
   if(d.paso){paso(+d.paso);foco(`[data-paso="${d.paso}"]`)}
-  else if(d.piso!=null){aPiso(+d.piso);foco(`[data-piso="${d.piso}"]`)}
+  else if(d.piso!=null){if(arrastro)return;aPiso(+d.piso);foco(`[data-piso="${d.piso}"]`)}
   else if(d.lona){HS.lona=d.lona;HS.ci=0;const L=disponibles();if(!L.includes(HS.piso))HS.piso=L.filter(n=>n<HS.piso).pop()??L[0];redib();foco(`[data-lona="${d.lona}"]`)}
   else if(d.combo!=null){HS.ci=+d.combo;redib();foco(`[data-combo="${d.combo}"]`)}
   else if(d.calza){HS.calza=+d.calza;const s=estado();$('#compra').innerHTML=compraHTML(s);foco(`[data-calza="${d.calza}"]`)}
@@ -104,9 +105,9 @@ document.addEventListener('click',e=>{
   else if(t.id=='escena'&&!arrastro){const L=disponibles();L.indexOf(HS.piso)<L.length-1?paso(1):aPiso(L[0])}
 },true);
 /* con el mouse se puede arrastrar la zapatilla para arriba o para abajo; con el dedo, la columna de pisos */
-let desdeY=null,arrastro=false;
-document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('#escalera .capas')||(e.pointerType=='mouse'&&e.target.closest?.('#escena'));arrastro=false;desdeY=c?e.clientY:null});
-document.addEventListener('pointermove',e=>{if(desdeY==null)return;const d=desdeY-e.clientY;if(Math.abs(d)>34){arrastro=true;desdeY=e.clientY;paso(d>0?1:-1)}});
+let desdeY=null,arrastro=false,fila=false; /* en el celular los pisos van en fila: se arrastra de costado */
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('#escalera .capas')||(e.pointerType=='mouse'&&e.target.closest?.('#escena'));arrastro=false;fila=c?.matches('.capas')&&getComputedStyle(c).flexDirection!='column';desdeY=c?(fila?-e.clientX:e.clientY):null});
+document.addEventListener('pointermove',e=>{if(desdeY==null)return;const q=fila?-e.clientX:e.clientY,d=desdeY-q;if(Math.abs(d)>34){arrastro=true;desdeY=q;paso(d>0?1:-1)}});
 addEventListener('pointerup',()=>{desdeY=null;setTimeout(()=>arrastro=false,0)});addEventListener('pointercancel',()=>desdeY=null);
 
 /* ---- la ficha ---- */
