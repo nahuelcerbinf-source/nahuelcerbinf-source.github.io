@@ -1746,3 +1746,5 @@ TIENDA.capt="27/12/2026";
 
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
 {const o=TIENDA.orden||['datos','extra','productos','resenas','franja','preguntas'],i=o.indexOf('preguntas');TIENDA.orden=[...o.slice(0,i),'porque',...o.slice(i)]}
+
+TIENDA.salidas={esquiladora:0};
