@@ -130,3 +130,5 @@ header{border-bottom:0}
 .co .pas,.co .pre .pas{background:none!important;padding:0!important;color:var(--tinta)!important;border:0}.co .pas b{color:var(--vino)!important}
 body:has(#hero .ed) #ver-c{display:none!important}
 @media(min-width:821px) and (max-height:560px){.edx.rg9{writing-mode:vertical-rl;font-size:12px}}
+/* las estrellas, llenas hasta la nota real */
+.nota5 .est,.co .rg>span,.conf .est{background:linear-gradient(90deg,var(--oro) 90%,#00000030 90%);-webkit-background-clip:text;background-clip:text;color:#0000!important}

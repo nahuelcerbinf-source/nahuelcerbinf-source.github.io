@@ -234,3 +234,5 @@ header{border-bottom:1px solid var(--linea)}
 #hero .so p,#hero .so small,#hero .so span{opacity:1}
 #hero .so .compra p,#hero .so .compra small{color:#4d4247}#hero .so .compra em{color:var(--hondo)}
 @media(min-width:821px){.f-fotos .gal{position:static}.f-fotos .gal .m{max-height:none;overflow:visible;align-items:start}.f-fotos .gal .m button{width:100%;height:auto;aspect-ratio:3/4}}
+/* las estrellas, llenas hasta la nota real */
+.nota5 .est,.co .rg>span,.conf .est{background:linear-gradient(90deg,var(--oro) 86%,#00000030 86%);-webkit-background-clip:text;background-clip:text;color:#0000!important}
