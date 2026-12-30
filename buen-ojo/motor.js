@@ -18,10 +18,16 @@ function zonaDe(c,a,b){if(!c||!a)return null;if(c>=32&&a<32){[c,a]=[a,c];b=null}
  const m=b?(a+b)/2:a;if(m<32||m>72)return null;if(c>=115&&c<=122)return 'Otra';if(c>31)return null;
  if(c<=13)return m<44?'Barrio Norte':m<=60?'Centro':'Parque Saavedra';
  if(c<=19&&m>60)return 'Parque Saavedra';if(m<=50)return 'La Loma';return 'Oeste del casco'}
-/* Lugar en el plano: x va de la 32 a la 72, y de la 1 a la 31. null = fuera del casco */
-function lugar(p){let c=num(p.calle),a=num(p.e1),b=num(p.e2);if(!c||!a)return null;
- let x,y;if(c<=31||(c>=115&&c<=122)){const m=b?(a+b)/2:a;y=c>=115?0:c;x=m}else{y=b?(a+b)/2:a;x=c}
- if(x<32||x>72||y<0||y>31)return null;return{x:(x-32)/40,y:Math.max(0,(y-1)/30)}}
+/* Dónde queda: posiciones de cada calle medidas sobre OpenStreetMap (zoom 15), en la grilla girada 42° con centro en 7 y 44.
+   Cubre el casco, 115 a 122, Los Hornos y San Carlos hasta la 160, Villa Elvira hasta la 90 y Tolosa desde la 520. */
+const CORTAS={32:-437,33:-393,34:-357.7,35:-322.3,36:-287.2,37:-251.8,38:-215.2,39:-178.2,40:-143,41:-107.8,42:-72.3,43:-37,44:0,45:36,46:69,47:99,48:127,49:151.8,50:174.5,51:196,52:215,53:234,54:256,55:278,56:303.5,57:331.5,58:360.5,59:393.8,60:430.5,61:467.2,62:502.8,63:537.8,64:573.3,65:608.8,66:645.3,67:682.2,68:717.7,69:752.8,70:788,71:823.5,72:867,73:904.3,74:932.5,75:958.5,76:983.7,77:1014,78:1049,79:1084,527:-607,528:-570,529:-532,530:-501,531:-470,532:-445};
+const corta=n=>CORTAS[n]??(n>=80&&n<=90?1119.7+(n-80)*35.2:n>=520&&n<=526?-859+(n-520)*35.9:null);
+const larga=n=>n>=1&&n<31?(n-7)*35.85:n===31?867:n>=115&&n<=122?-251-(n-115)*37.7:n>=131&&n<=160?1089+(n-137)*35.9:null;
+function lugar(p){const c=num(p.calle);let a=num(p.e1),b=num(p.e2),q;if(!c)return null;
+ if(!a&&c<=31&&(q=/N[°º]\s*(\d+)/.exec(p.dir||''))){a=33+Math.floor(q[1]/50);b=a+1}
+ const esLarga=larga(c)!=null,f=esLarga?corta:larga,o=[a,b].filter(n=>n!=null).map(f).filter(n=>n!=null);if(!o.length||(!esLarga&&corta(c)==null))return null;
+ const k=o.reduce((s,n)=>s+n,0)/o.length,u=esLarga?k:corta(c),v=esLarga?larga(c):k,co=Math.cos(42*Math.PI/180),se=Math.sin(42*Math.PI/180);
+ const x=(1736+u*co-v*se)/256+11102,y=(1728+u*se+v*co)/256+19772,N=32768;return[Math.atan(Math.sinh(Math.PI*(1-2*y/N)))*180/Math.PI,x/N*360-180]}
 function direccion(p){if(p.dir)return p.dir;if(!p.calle)return p.zona||'Sin dirección';return p.e2?`${p.calle} entre ${p.e1} y ${p.e2}`:p.e1?`${p.calle} y ${p.e1}`:`Calle ${p.calle}`}
 function leer(txt){const t=String(txt||'').replace(/\u00a0/g,' '),r={senales:[],contras:[],zona:'',tipo:'Departamento',estado:'media'};let m;
  if(m=t.match(/https?:\/\/[^\s<>"']+/))r.link=m[0].replace(/[),.;]+$/,'');
