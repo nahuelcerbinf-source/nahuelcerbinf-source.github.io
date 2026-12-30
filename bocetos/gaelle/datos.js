@@ -41,7 +41,7 @@ function filaZ(){const {g,cm,p}=estado();return PORT[g].map(id=>{const x=porId(i
 function resultado(){const {p,c,ci,t,s,cm}=estado(),v=p.v[s?s.k:p.def],av=AVI[tipo(p.co[ci])];
  const nota=t.n?(s?av[1]+(s.c!=ci?` En tu número queda en ${p.co[s.c].n.toLowerCase()}.`:''):`No queda tu ${t.n} en la ${p.n}.`):fuera(t);
  const o=!s&&hayOtra(),os=o&&conStock(o,cm,cPort(o));
- return `<p class="lb">${M.med?'Te sugerimos en la':'Si tu pie mide '+cm1(cm)+' cm, en la'} <b>${p.n}</b></p>
+ return `<p class="lb">${M.med&&t.n?'Te sugerimos en la':'Si tu pie mide '+cm1(cm)+' cm, en la'} <b>${p.n}</b></p>
 <p class="nro ${t.n?'':'na'} ${s?'':'no'}">${t.n||'Sin talle'}</p><p class="av ${tipo(p.co[ci])}">${nota}</p>
 <p class="pre">${v.an?`<s>${plata(v.an)}</s> `:''}${plata(v.p)} <span>3 cuotas sin interés</span></p>
 ${s?`<button class="btn" data-hadd>Llevar en ${s.n}</button>`:o?`<button class="btn" data-va="${o.id}">Ver la ${o.n}, hay en ${os.n}</button>`:`<a class="btn" href="#/talles">Ver la tabla de talles</a>`}
