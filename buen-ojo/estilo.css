@@ -48,3 +48,4 @@ dialog{border:0;border-radius:12px;padding:1.4rem;width:min(640px,calc(100vw - 1
 @media(prefers-reduced-motion:reduce){.ronda{display:none}#toast{transition:none}}
 [hidden]{display:none!important}.fila small.venc{color:var(--mal)}.op .t .num{white-space:nowrap}
 @media(max-width:640px){form[data-f=prox]{grid-template-columns:minmax(0,1fr) auto!important}form[data-f=prox] label:first-child{grid-column:1/-1}}
+@media(max-width:900px){.ficha .ticket{order:-1;margin-top:1rem}}
