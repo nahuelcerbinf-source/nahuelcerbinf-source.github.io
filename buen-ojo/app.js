@@ -6,7 +6,7 @@ const hoy=(d=0)=>{const x=new Date();x.setDate(x.getDate()+d);return new Date(x-
 const F=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'';
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ET=[['mira','En la mira'],['visitada','Visitada'],['oferta','Oferta hecha'],['comprada','Comprada'],['obra','En obra'],['venta','En venta'],['vendida','Vendida']],EN=Object.fromEntries(ET);
-const MOT={zona:'No me gusta la zona',caro:'Está cara',contra:'Tiene un problema',chica:'Muy chica',otro:'Otro motivo'};
+const MOT={zona:'No me gusta la zona',caro:'Está cara',contra:'Tiene un problema',chica:'Muy chica',diseno:'No me gusta el diseño',otro:'Otro motivo'};
 const LINKS=[['Zonaprop','https://www.zonaprop.com.ar/departamentos-venta-la-plata-con-apto-credito.html'],['Argenprop','https://www.argenprop.com/departamentos/venta/la-plata-buenos-aires/dolares-hasta-40000'],['Mercado Libre, casas a reciclar','https://inmuebles.mercadolibre.com.ar/venta/bsas-gba-sur/la-plata/casa-a-reciclar-en-la-plata'],['InmoBúsqueda','https://www.inmobusqueda.com.ar/casa-venta-la-plata-casco-urbano-a-reciclar.html']];
 const P=o=>({id:id(),tipo:'Departamento',estado:'media',senales:[],contras:[],gastos:[],notas:[],etapa:'nueva',alta:hoy(),...o});
 /* Saca las propiedades de prueba que traían las primeras versiones */
@@ -19,6 +19,7 @@ limpiar(D);
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('No se pudo guardar en este aparato')}};
 const hace=f=>{const n=Math.round((new Date(hoy())-new Date(f))/864e5);return n<=0?'Publicado hoy':n===1?'Publicado ayer':n>60?'Publicado el '+F(f):`Publicado hace ${n} días`};
 let tt;function toast(t){(dlg.open?dlg:document.body).append($('#toast'));$('#toast').textContent=t;$('#toast').classList.add('si');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('si'),3200)}
+const nuevas=()=>D.props.filter(p=>p.etapa==='nueva'&&(D.crit.sin1a5===false||!O.vetada(p)));
 const de=i=>D.props.find(p=>p.id===i),desc=p=>[p.tipo,p.amb?(p.amb===1?'1 ambiente':p.amb+' ambientes'):'',p.m2?p.m2+' m²':'',p.zona].filter(Boolean).join(', ');
 const opts=(l,v)=>l.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?' selected':''}>${E(b)}</option>`}).join('');
 
@@ -36,13 +37,13 @@ function ponerMapa(){const hu=$('#hueco');if(!hu||!window.L)return;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);capa=L.layerGroup().addTo(mapa)}
  else{hu.append(cajaMapa);mapa.invalidateSize()}
  capa.clearLayers();pines={};const ls=[],usados={};
- D.props.filter(p=>p.etapa==='nueva').map(p=>({p,z:O.puntaje(p,D.crit)})).sort((a,b)=>(a.z.n??-1)-(b.z.n??-1)).forEach(({p,z})=>{let l=donde(p);if(!l)return;const k=l.map(x=>x.toFixed(4)).join(),n=usados[k]=(usados[k]||0)+1;if(n>1)l=[l[0]+(n-1)*2e-4,l[1]+(n-1)*2e-4];ls.push(l);
+ nuevas().map(p=>({p,z:O.puntaje(p,D.crit)})).sort((a,b)=>(a.z.n??-1)-(b.z.n??-1)).forEach(({p,z})=>{let l=donde(p);if(!l)return;const k=l.map(x=>x.toFixed(4)).join(),n=usados[k]=(usados[k]||0)+1;if(n>1)l=[l[0]+(n-1)*2e-4,l[1]+(n-1)*2e-4];ls.push(l);
   pines[p.id]=L.marker(l,{title:O.direccion(p),alt:O.direccion(p),zIndexOffset:(z.n??0)*10,icon:L.divIcon({className:'pin'+(z.n>=65?' alto':''),html:`<span><i>${z.n??'?'}</i></span>`,iconSize:[34,34],iconAnchor:[17,40],popupAnchor:[0,-38]})}).addTo(capa)
    .bindPopup(`<b>${E(O.direccion(p))}</b><p>${U(p.precio)}${p.m2?', '+p.m2+' m²':''}${sitio(p)?'<br>'+E(sitio(p)):''}</p><div class="acc">${aviso(p)}<button class="btn sec" data-a="ver" data-id="${p.id}">Ver ficha</button></div><div class="acc">${google(p)}</div>`,{minWidth:235}).on('click',()=>marcar(p.id))});
  const f=ls.join('|');if(ls.length&&f!==vistos){if(!vistos||ls.length>vistos.split('|').length)mapa.fitBounds(ls,{padding:[18,40],maxZoom:15});vistos=f}}
 
 const V={
-nuevas(){const ps=D.props.filter(p=>p.etapa==='nueva').map(p=>({p,z:O.puntaje(p,D.crit)})).sort((a,b)=>(b.z.n??-1)-(a.z.n??-1)),fuera=ps.filter(x=>!donde(x.p)).length;
+nuevas(){const ps=nuevas().map(p=>({p,z:O.puntaje(p,D.crit)})).sort((a,b)=>(b.z.n??-1)-(a.z.n??-1)),fuera=ps.filter(x=>!donde(x.p)).length;
  return`<div class="cab"><div><h1>Encontradas en La Plata</h1><p>Los puntos van de 0 a 100: cuanto más alto, más conviene. Cuentan la ganancia posible, la zona, el precio y lo que tiene a favor o en contra.</p></div><div class="acc"><button class="btn" data-a="cargar">Cargar un aviso</button></div></div>${!D.crit.suyo&&ps.length?`<div class="idea"><p>Las ganancias salen de precios por metro y costos de obra <b>de ejemplo</b>. Con los suyos, el puntaje cambia.</p><a class="btn" href="#criterio">Poner los suyos</a></div>`:''}${idea()}
  ${ps.length?`<div class="busca"><div class="plano"><div id="hueco"></div><p>Los números son los puntos. La marca señala la cuadra, no la puerta exacta.${fuera?` ${fuera===1?'Una no tiene':fuera+' no tienen'} una dirección que pueda ubicar.`:''}</p></div><div class="lista">${ps.map(cand).join('')}</div></div>`:`<div class="vacio"><h2>No hay propiedades para revisar</h2><p>Pegá el texto de un aviso y te digo si le conviene.</p><button class="btn" data-a="cargar">Cargar un aviso</button></div>`}
  <div class="salir"><h3>Salir a mirar</h3><p class="sub">Abrí el portal, copiá el aviso que te guste y pegalo acá.</p><ul>${LINKS.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul></div>`},
@@ -60,7 +61,7 @@ plata(){const v=D.props.filter(p=>p.etapa==='vendida').map(p=>({p,r:O.real(p,D.c
 criterio(){const c=D.crit,ck=(n,l,s)=>`<div class="chks">${l.map(x=>`<label class="chk"><input type="checkbox" name="${n}" value="${E(x)}"${s.includes(x)?' checked':''}>${E(x[0].toUpperCase()+x.slice(1))}</label>`).join('')}</div>`,i=(n,l,v)=>`<label>${l}<input name="${n}" inputmode="decimal" value="${E(v)}"></label>`;
  return`<div class="cab"><div><h1>Sus ojos</h1><p>Qué mira él para decir que una propiedad tiene potencial. Al guardar, se vuelven a puntuar todas.</p></div></div>
  <form id="fc"><fieldset><legend>Qué compra</legend><div>${ck('tipos',['Departamento','PH','Casa'],c.tipos)}</div><div class="g" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.8rem;margin-top:.8rem">${i('tope','Precio máximo, en USD',c.tope)}${i('m2min','Metros mínimos',c.m2min)}${i('minGan','Ganancia mínima, en %',c.minGan)}</div></fieldset>
- <fieldset><legend>Zonas que le gustan</legend>${ck('zonas',O.ZONAS,c.zonas)}</fieldset>
+ <fieldset><legend>Zonas que le gustan</legend>${ck('zonas',O.ZONAS,c.zonas)}<p style="margin-top:1rem"><b>Zona que no va</b></p><div class="chks"><label class="chk"><input type="checkbox" name="sin1a5"${c.sin1a5===false?'':' checked'}>No mostrar de 32 a 44, entre 1 y 5</label></div></fieldset>
  <fieldset><legend>Lo que le suma</legend>${ck('buenas',Object.keys(O.SENALES),c.buenas)}</fieldset><fieldset><legend>Lo que le resta</legend>${ck('malas',Object.keys(O.CONTRAS),c.malas)}</fieldset>
  <fieldset><legend>A cuánto se vende el metro ya arreglado</legend><p class="sub">En USD por m². Son valores de ejemplo: tiene que poner los suyos, porque de acá sale toda la cuenta.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.8rem;margin-top:.8rem">${O.ZONAS.map(z=>i('v_'+z,z,c.m2v[z])).join('')}</div></fieldset>
  <fieldset><legend>Cuánto le sale la obra</legend><p class="sub">En USD por m², según cómo está la propiedad. También son de ejemplo.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-top:.8rem">${Object.entries(O.ESTADOS).map(([k,n])=>i('o_'+k,n,c.obra[k])).join('')}</div></fieldset>
@@ -95,7 +96,7 @@ function propuesta(){const d=D.props.filter(p=>p.etapa==='descartada'&&!p.visto)
  const ch=d.filter(p=>p.motivo==='chica'&&p.m2>=c.m2min);if(ch.length>1){const n=Math.max(...ch.map(p=>p.m2))+1;return{t:`Descartó ${ch.length} por chicas. ¿Subo el mínimo a ${n} m²?`,ps:ch,si(){c.m2min=n}}}}
 function idea(){const i=propuesta();return i?`<div class="idea"><p><b>${E(i.t)}</b></p><div class="acc"><button class="btn" data-a="idea" data-v="si">Sí, ajustar</button><button class="btn sec" data-a="idea" data-v="no">No, dejar igual</button></div></div>`:''}
 
-function ir(foco){const[a,b]=(location.hash.slice(1)||'nuevas').split('/'),v=V[a]?a:'nuevas',n=D.props.filter(p=>p.etapa==='nueva').length;
+function ir(foco){const[a,b]=(location.hash.slice(1)||'nuevas').split('/'),v=V[a]?a:'nuevas',n=nuevas().length;
  $('#nav').innerHTML=[['nuevas','Encontradas',n],['curso','En curso'],['plata','Ganancias'],['criterio','Sus ojos']].map(([k,t,c])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${t}${c?`<b>${c}</b>`:''}</a>`).join('');
  app.innerHTML=V[v](b);ponerMapa();if(foco){scrollTo(0,0);app.focus({preventScroll:true})}}
 const listo=t=>{guardar();ir();if(t)toast(t)};
@@ -105,7 +106,7 @@ function formProp(p,nuevo){const i=(n,l,v,x='inputmode="decimal"')=>`<label>${l}
  abrir(`<h2>${nuevo?'Revisá los datos':'Editar datos'}</h2>${nuevo?'<p class="sub">Esto es lo que leí del aviso. Completá lo que falte.</p>':''}<form class="g" id="fp">${i('precio','Precio, USD',p.precio)}${i('m2','Metros cubiertos',p.m2)}${i('amb','Ambientes',p.amb)}<label>Tipo<select name="tipo">${opts(['Departamento','PH','Casa'],p.tipo)}</select></label>${i('calle','Calle',p.calle)}${i('e1','Entre',p.e1)}${i('e2','Y',p.e2)}<label>Zona<select name="zona">${opts(O.ZONAS,p.zona)}</select></label><label>Cómo está<select name="estado">${opts(Object.entries(O.ESTADOS),p.estado)}</select></label>${i('ventaEst','Venta estimada, si la sabe',p.ventaEst)}${i('obraEst','Obra estimada, si la sabe',p.obraEst)}<label class="todo">Link del aviso<input name="link" inputmode="url" value="${E(p.link)}"></label><div class="todo"><b>A favor</b>${ck('senales',Object.keys(O.SENALES),p.senales)}<b>En contra</b>${ck('contras',Object.keys(O.CONTRAS),p.contras)}</div><div class="acc todo" style="margin:0"><button class="btn">Guardar</button><button type="button" class="btn sec" data-a="cerrar">Cancelar</button></div></form>`);
  const f=$('#fp');['calle','e1','e2'].forEach(n=>f[n].onchange=()=>{const z=O.zonaDe(O.num(f.calle.value),O.num(f.e1.value),O.num(f.e2.value));if(z)f.zona.value=z});
  f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),lk=url(d.get('link'));if(d.get('link').trim()&&!lk)return toast('Ese link no parece válido');['precio','m2','amb','calle','e1','e2','ventaEst','obraEst'].forEach(n=>p[n]=O.num(d.get(n)));['tipo','zona','estado'].forEach(n=>p[n]=d.get(n));p.link=lk;p.senales=d.getAll('senales');p.contras=d.getAll('contras');dlg.close();
- if(nuevo){D.props.push(p);const z=O.puntaje(p,D.crit);location.hash='#nuevas';listo(z.n==null?'Guardada. Falta el precio o los metros para puntuarla':`Guardada con ${z.n} puntos`);document.getElementById('c-'+p.id)?.scrollIntoView({block:'center'});marcar(p.id)}else listo('Datos guardados')}}
+ if(nuevo){D.props.push(p);const z=O.puntaje(p,D.crit);location.hash='#nuevas';listo(D.crit.sin1a5!==false&&O.vetada(p)?'Guardada, pero no se muestra: está en la zona que no va':z.n==null?'Guardada. Falta el precio o los metros para puntuarla':`Guardada con ${z.n} puntos`);document.getElementById('c-'+p.id)?.scrollIntoView({block:'center'});marcar(p.id)}else listo('Datos guardados')}}
 function marcar(i){document.querySelectorAll('.cand.on,.pin.on').forEach(x=>x.classList.remove('on'));document.getElementById('c-'+i)?.classList.add('on');pines[i]?.getElement()?.classList.add('on')}
 const url=v=>{v=String(v||'').trim();if(!v)return'';if(!/^[a-z][a-z\d+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch(e){return''}};
 const A={
@@ -130,7 +131,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
 document.addEventListener('change',e=>{if(e.target.name==='mon')$('#ld').hidden=e.target.value!=='p'});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id==='fc'){e.preventDefault();const d=new FormData(f),c=D.crit,n=(k,v)=>{const x=O.num(d.get(k));return x!=null&&x>=0?x:v};
-  ['tope','m2min','minGan','gc','gv'].forEach(k=>c[k]=n(k,c[k]));['tipos','zonas','buenas','malas'].forEach(k=>c[k]=d.getAll(k));O.ZONAS.forEach(z=>c.m2v[z]=n('v_'+z,c.m2v[z]));for(const k in O.ESTADOS)c.obra[k]=n('o_'+k,c.obra[k]);c.suyo=true;location.hash='#nuevas';listo('Criterio guardado, todas puntuadas de nuevo');return}
+  ['tope','m2min','minGan','gc','gv'].forEach(k=>c[k]=n(k,c[k]));['tipos','zonas','buenas','malas'].forEach(k=>c[k]=d.getAll(k));O.ZONAS.forEach(z=>c.m2v[z]=n('v_'+z,c.m2v[z]));for(const k in O.ESTADOS)c.obra[k]=n('o_'+k,c.obra[k]);c.sin1a5=d.has('sin1a5');c.suyo=true;location.hash='#nuevas';listo('Criterio guardado, todas puntuadas de nuevo');return}
  const t=f.dataset?.f;if(!t)return;e.preventDefault();const p=de(f.dataset.id),d=Object.fromEntries(new FormData(f));
  if(t==='prox'){p.prox=d.t.trim()?{t:d.t.trim(),f:d.f}:null;listo('Próximo paso guardado')}
  if(t==='nota'&&d.t.trim()){p.notas.push({f:hoy(),t:d.t.trim()});listo('Anotado')}
@@ -139,7 +140,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id==='fc'){e.preven
 dlg.addEventListener('close',()=>document.body.append($('#toast')));dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 async function traer(f){const r=await fetch('listas/'+f+'.json',{cache:'no-cache'});if(!r.ok)throw 0;const L=await r.json();
  if(!D.crit.suyo){D.crit.tope=L.tope;D.crit.m2min=L.m2min}
- const ya=new Set(D.props.map(p=>p.link)),n=L.props.filter(p=>!ya.has(p.link));n.forEach(p=>D.props.push(P({...p,alta:L.fecha})));if(f===ULTIMA)D.traida=VERSION;guardar();return n.length}
+ const ya=new Set(D.props.map(p=>p.link)),n=L.props.filter(p=>!ya.has(p.link));n.forEach(p=>D.props.push(P({...p,alta:L.fecha})));if(f===ULTIMA)D.traida=VERSION;guardar();return n.filter(p=>D.crit.sin1a5===false||!O.vetada(p)).length}
 async function lista(){const f=(location.hash.match(/^#lista\/(\d{4}-\d\d-\d\d)$/)||[])[1];if(!f)return false;let t;
  try{const n=await traer(f);t=n?`Se cargaron ${n} propiedades`:'Esa lista ya estaba cargada'}catch(e){t='No se pudo traer la lista. Probá abrir el link de nuevo'}
  history.replaceState(null,'','#nuevas');ir(true);toast(t);return true}

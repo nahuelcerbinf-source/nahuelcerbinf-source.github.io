@@ -28,6 +28,9 @@ function lugar(p){const c=num(p.calle);let a=num(p.e1),b=num(p.e2),q;if(!c)retur
  const esLarga=larga(c)!=null,f=esLarga?corta:larga,o=[a,b].filter(n=>n!=null).map(f).filter(n=>n!=null);if(!o.length||(!esLarga&&corta(c)==null))return null;
  const k=o.reduce((s,n)=>s+n,0)/o.length,u=esLarga?k:corta(c),v=esLarga?larga(c):k,co=Math.cos(42*Math.PI/180),se=Math.sin(42*Math.PI/180);
  const x=(1736+u*co-v*se)/256+11102,y=(1728+u*se+v*co)/256+19772,N=32768;return[Math.atan(Math.sinh(Math.PI*(1-2*y/N)))*180/Math.PI,x/N*360-180]}
+/* Zona que no va: de 32 a 44, entre 1 y 5 */
+function vetada(p){const c=num(p.calle),o=[num(p.e1),num(p.e2)].filter(n=>n!=null);if(!c||!o.length)return false;const m=o.reduce((s,n)=>s+n,0)/o.length,en=(n,a,b)=>n>=a&&n<=b;
+ return en(c,1,5)&&en(m,32,44)||en(c,32,44)&&en(m,1,5)}
 function direccion(p){if(p.dir)return p.dir;if(!p.calle)return p.zona||'Sin dirección';return p.e2?`${p.calle} entre ${p.e1} y ${p.e2}`:p.e1?`${p.calle} y ${p.e1}`:`Calle ${p.calle}`}
 function leer(txt){const t=String(txt||'').replace(/\u00a0/g,' '),r={senales:[],contras:[],zona:'',tipo:'Departamento',estado:'media'};let m;
  if(m=t.match(/https?:\/\/[^\s<>"']+/))r.link=m[0].replace(/[),.;]+$/,'');
@@ -67,6 +70,6 @@ function real(p,c){const compra=num(p.compra),venta=num(p.venta),obra=sumG(p);if
  const gv=num(p.gVenta)??venta*c.gv/100,gana=venta-gv-puesto;let dias=null;
  if(p.fCompra&&p.fVenta){dias=Math.round((new Date(p.fVenta)-new Date(p.fCompra))/864e5);if(!(dias>=0))dias=null}
  return{compra,gc,obra,puesto,venta,gv,gana,pct:gana/puesto*100,dias}}
-g.Ojo={ZONAS,ESTADOS,SENALES,CONTRAS,CRIT0,num,zonaDe,lugar,direccion,leer,cuenta,puntaje,sumG,real};
+g.Ojo={ZONAS,ESTADOS,SENALES,CONTRAS,CRIT0,num,zonaDe,lugar,vetada,direccion,leer,cuenta,puntaje,sumG,real};
 if(typeof module!=='undefined')module.exports=g.Ojo;
 })(typeof window!=='undefined'?window:globalThis);
