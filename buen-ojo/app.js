@@ -9,30 +9,20 @@ const ET=[['mira','En la mira'],['visitada','Visitada'],['oferta','Oferta hecha'
 const MOT={zona:'No me gusta la zona',caro:'Está cara',contra:'Tiene un problema',chica:'Muy chica',otro:'Otro motivo'};
 const LINKS=[['Zonaprop','https://www.zonaprop.com.ar/departamentos-venta-la-plata-con-apto-credito.html'],['Argenprop','https://www.argenprop.com/departamentos/venta/la-plata-buenos-aires/dolares-hasta-40000'],['Mercado Libre, casas a reciclar','https://inmuebles.mercadolibre.com.ar/venta/bsas-gba-sur/la-plata/casa-a-reciclar-en-la-plata'],['InmoBúsqueda','https://www.inmobusqueda.com.ar/casa-venta-la-plata-casco-urbano-a-reciclar.html']];
 const P=o=>({id:id(),tipo:'Departamento',estado:'media',senales:[],contras:[],gastos:[],notas:[],etapa:'nueva',alta:hoy(),...o});
-function ejemplo(){const n=(d,t)=>({f:hoy(d),t}),g=(d,rub,usd)=>({id:id(),f:hoy(d),rub,usd});return{ej:true,crit:structuredClone(O.CRIT0),props:[
- P({tipo:'PH',calle:10,e1:40,e2:41,zona:'Barrio Norte',precio:52000,m2:68,amb:3,estado:'completa',senales:['a refaccionar','patio o terraza','escucha ofertas']}),
- P({calle:6,e1:55,e2:56,zona:'Centro',precio:47000,m2:46,amb:2,estado:'media',senales:['sucesión','dueño apurado']}),
- P({tipo:'Casa',calle:21,e1:39,e2:40,zona:'La Loma',precio:82000,m2:110,amb:4,estado:'completa',senales:['a refaccionar','patio o terraza','cochera']}),
- P({calle:15,e1:64,e2:65,zona:'Parque Saavedra',precio:61000,m2:52,amb:2,estado:'detalles',senales:['apto crédito']}),
- P({calle:4,e1:46,e2:47,zona:'Centro',precio:38000,m2:40,amb:1,estado:'media',contras:['papeles sin resolver']}),
- P({tipo:'Casa',zona:'Los Hornos',calle:137,e1:60,e2:61,precio:64000,m2:95,amb:4,estado:'media',senales:['cochera']}),
- P({tipo:'PH',calle:27,e1:67,e2:68,zona:'Oeste del casco',precio:55000,m2:60,amb:3,estado:'media',senales:['patio o terraza']}),
- P({calle:12,e1:49,e2:50,zona:'Centro',precio:58000,m2:55,amb:2,etapa:'mira',prox:{t:'Llamar a la inmobiliaria',f:hoy(1)},notas:[n(-1,'Tercer piso por ascensor. Cocina original.')],senales:['a refaccionar']}),
- P({tipo:'PH',calle:3,e1:35,e2:36,zona:'Barrio Norte',precio:67000,m2:72,amb:3,etapa:'visitada',prox:{t:'Pedir presupuesto al gasista',f:hoy(-1)},notas:[n(-3,'La visité. Buena luz, hay que rehacer el baño y revisar el gas.')],senales:['patio o terraza']}),
- P({calle:17,e1:46,e2:47,zona:'La Loma',precio:52000,m2:58,amb:3,etapa:'oferta',oferta:47000,prox:{t:'Esperan contestar la oferta',f:hoy(2)},notas:[n(-2,'Ofrecí USD 47.000 de contado.')]}),
- P({calle:9,e1:62,e2:63,zona:'Parque Saavedra',precio:50000,m2:54,amb:2,etapa:'obra',compra:47500,gCompra:3800,fCompra:hoy(-48),gastos:[g(-40,'Plomería y gas',2100),g(-31,'Electricidad',1450),g(-12,'Cocina',2900)],prox:{t:'Entregan la mesada',f:hoy(5)},notas:[n(-12,'Llegaron los muebles de cocina.')]}),
- P({tipo:'PH',calle:23,e1:42,e2:43,zona:'La Loma',precio:59000,m2:70,amb:3,etapa:'venta',compra:55000,gCompra:4400,fCompra:hoy(-130),gastos:[g(-120,'Albañilería',5200),g(-95,'Baño',2600),g(-80,'Pintura',1400)],ventaEst:91000,notas:[n(-20,'Publicada en USD 91.000.')]}),
- P({calle:8,e1:57,e2:58,zona:'Centro',precio:45000,m2:48,amb:2,etapa:'vendida',compra:43000,gCompra:3440,fCompra:hoy(-330),venta:67000,gVenta:4020,fVenta:hoy(-175),gastos:[g(-310,'Cocina',2700),g(-300,'Baño',2300),g(-290,'Pintura y pisos',2500)]}),
- P({tipo:'Casa',calle:19,e1:62,e2:63,zona:'Parque Saavedra',precio:78000,m2:98,amb:4,etapa:'vendida',compra:74000,gCompra:5920,fCompra:hoy(-420),venta:121000,gVenta:7260,fVenta:hoy(-130),gastos:[g(-400,'Albañilería',9800),g(-360,'Electricidad',3100),g(-330,'Pintura',2900)]})].map(p=>({...p,ej:true}))}}
+/* Saca las propiedades de prueba que traían las primeras versiones */
+const PRUEBA=new Set('Departamento,12,49,50|Departamento,15,64,65|Departamento,17,46,47|Departamento,4,46,47|Departamento,6,55,56|Departamento,8,57,58|Departamento,9,62,63|Casa,137,60,61|Casa,19,62,63|Casa,21,39,40|PH,10,40,41|PH,23,42,43|PH,27,67,68|PH,3,35,36'.split('|'));
+const limpiar=d=>{d.props=d.props.filter(p=>!p.ej&&!(d.ej&&!p.link&&PRUEBA.has([p.tipo,p.calle,p.e1,p.e2].join())));delete d.ej;return d};
+const ULTIMA='2026-12-30',VERSION=ULTIMA+'-35';
 let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!D||!Array.isArray(D.props)||!D.crit)D=ejemplo();
+if(!D||!Array.isArray(D.props)||!D.crit)D={crit:structuredClone(O.CRIT0),props:[]};
+limpiar(D);
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('No se pudo guardar en este aparato')}};
 const hace=f=>{const n=Math.round((new Date(hoy())-new Date(f))/864e5);return n<=0?'Publicado hoy':n===1?'Publicado ayer':n>60?'Publicado el '+F(f):`Publicado hace ${n} días`};
 let tt;function toast(t){(dlg.open?dlg:document.body).append($('#toast'));$('#toast').textContent=t;$('#toast').classList.add('si');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('si'),3200)}
 const de=i=>D.props.find(p=>p.id===i),desc=p=>[p.tipo,p.amb?(p.amb===1?'1 ambiente':p.amb+' ambientes'):'',p.m2?p.m2+' m²':'',p.zona].filter(Boolean).join(', ');
 const opts=(l,v)=>l.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?' selected':''}>${E(b)}</option>`}).join('');
 
-const aviso=p=>p.link?`<a class="btn sec" href="${E(p.link)}" target="_blank" rel="noopener noreferrer">Ver aviso</a>`:p.ej?`<button class="btn sec" data-a="avisoej" data-id="${p.id}">Ver aviso</button>`:`<button class="lk" data-a="ponerlink" data-id="${p.id}">Agregar link del aviso</button>`;
+const aviso=p=>p.link?`<a class="btn sec" href="${E(p.link)}" target="_blank" rel="noopener noreferrer">Ver aviso</a>`:`<button class="lk" data-a="ponerlink" data-id="${p.id}">Agregar link del aviso</button>`;
 /* PLANO: el casco de La Plata, de la 1 a la 31 y de la 32 a la 72 */
 const W=200,H=190;
 function plano(ps){let s='';for(let c=33;c<72;c++){const x=(c-32)/40*W;s+=`<path class="${[38,44,51,53,60,66].includes(c)?'av':'c'}" d="M${x} 0V${H}"/>`}
@@ -46,7 +36,7 @@ function plano(ps){let s='';for(let c=33;c<72;c++){const x=(c-32)/40*W;s+=`<path
 
 const V={
 nuevas(){const ps=D.props.filter(p=>p.etapa==='nueva').map(p=>({p,z:O.puntaje(p,D.crit)})).sort((a,b)=>(b.z.n??-1)-(a.z.n??-1)),fuera=ps.filter(x=>!O.lugar(x.p)).length;
- return`<div class="cab"><div><h1>Encontradas en La Plata</h1><p>Ordenadas por lo que él mira: cuánto dejaría, la zona y las señales de oportunidad.</p></div><div class="acc"><button class="btn" data-a="cargar">Cargar un aviso</button></div></div>${!D.ej&&!D.crit.suyo&&ps.length?`<div class="idea"><p>Las ganancias salen de precios por metro y costos de obra <b>de ejemplo</b>. Con los suyos, el puntaje cambia.</p><a class="btn" href="#criterio">Poner los suyos</a></div>`:''}${idea()}
+ return`<div class="cab"><div><h1>Encontradas en La Plata</h1><p>Ordenadas por lo que él mira: cuánto dejaría, la zona y las señales de oportunidad.</p></div><div class="acc"><button class="btn" data-a="cargar">Cargar un aviso</button></div></div>${!D.crit.suyo&&ps.length?`<div class="idea"><p>Las ganancias salen de precios por metro y costos de obra <b>de ejemplo</b>. Con los suyos, el puntaje cambia.</p><a class="btn" href="#criterio">Poner los suyos</a></div>`:''}${idea()}
  ${ps.length?`<div class="busca"><div class="plano">${plano(ps)}<p>Plano esquemático. El número es el puntaje, de 0 a 100.${fuera?` ${fuera===1?'Una queda':fuera+' quedan'} fuera del casco o sin calle.`:''}</p></div><div class="lista">${ps.map(cand).join('')}</div></div>`:`<div class="vacio"><h2>No hay propiedades para revisar</h2><p>Pegá el texto de un aviso y te digo si le conviene.</p><button class="btn" data-a="cargar">Cargar un aviso</button></div>`}
  <div class="salir"><h3>Salir a mirar</h3><p class="sub">Abrí el portal, copiá el aviso que te guste y pegalo acá.</p><ul>${LINKS.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul></div>`},
 curso(){const ps=D.props.filter(p=>EN[p.etapa]&&p.etapa!=='vendida');return`<div class="cab"><div><h1>En curso</h1><p>Lo que está siguiendo, desde que le interesó hasta que la vende.</p></div></div>
@@ -100,7 +90,6 @@ function idea(){const i=propuesta();return i?`<div class="idea"><p><b>${E(i.t)}<
 
 function ir(foco){const[a,b]=(location.hash.slice(1)||'nuevas').split('/'),v=V[a]?a:'nuevas',n=D.props.filter(p=>p.etapa==='nueva').length;
  $('#nav').innerHTML=[['nuevas','Encontradas',n],['curso','En curso'],['plata','Ganancias'],['criterio','Sus ojos']].map(([k,t,c])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${t}${c?`<b>${c}</b>`:''}</a>`).join('');
- $('#aviso').innerHTML=D.ej?'<span><b>Ejemplo.</b> Las propiedades y los números son inventados.</span><button class="lk" data-a="vaciar">Empezar con las mías</button>':'';
  app.innerHTML=V[v](b);if(foco){scrollTo(0,0);app.focus({preventScroll:true})}}
 const listo=t=>{guardar();ir();if(t)toast(t)};
 const abrir=h=>{document.body.append($('#toast'));dlg.innerHTML=h;if(!dlg.open)dlg.showModal()};
@@ -113,7 +102,6 @@ function formProp(p,nuevo){const i=(n,l,v,x='inputmode="decimal"')=>`<label>${l}
 function marcar(i){document.querySelectorAll('.cand.on,.pin.on').forEach(x=>x.classList.remove('on'));document.getElementById('c-'+i)?.classList.add('on');document.querySelector(`.pin[data-id="${i}"]`)?.classList.add('on')}
 const url=v=>{v=String(v||'').trim();if(!v)return'';if(!/^[a-z][a-z\d+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch(e){return''}};
 const A={
- avisoej(b){const p=de(b.dataset.id);abrir(`<h2>Esta propiedad es de ejemplo</h2><p style="margin-top:.5rem">${E(O.direccion(p))} es inventada, no tiene aviso. En las que cargues, este botón abre la publicación original.</p><div class="acc"><button class="btn" data-a="cerrar">Entendido</button></div>`)},
  ponerlink(b){formProp(de(b.dataset.id));$('#fp').link.focus()},
  ver(b){location.hash='#ficha/'+b.dataset.id},pin(b){marcar(b.dataset.id);document.getElementById('c-'+b.dataset.id)?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
  cerrar(){dlg.close()},
@@ -128,9 +116,8 @@ const A={
  caida(b){confirmar('¿Se cayó esta operación?','Sale de En curso, pero queda guardada al pie.','Sí, sacarla',()=>{const p=de(b.dataset.id);p.etapa='caida';p.notas.push({f:hoy(),t:'Se cayó'});location.hash='#curso';listo('Guardada como caída')})},
  borrar(b){confirmar('¿Borrar la propiedad?','Se pierden sus gastos y anotaciones. No se puede deshacer.','Borrar',()=>{D.props=D.props.filter(p=>p.id!==b.dataset.id);location.hash='#curso';listo('Borrada')})},
  xg(b){confirmar('¿Borrar este gasto?','La cuenta se recalcula sin él.','Borrar',()=>{const p=de(b.dataset.id);p.gastos=p.gastos.filter(g=>g.id!==b.dataset.g);listo('Gasto borrado')})},
- vaciar(){confirmar('¿Empezar con las suyas?','Se borran las propiedades de ejemplo. El criterio queda.','Empezar',()=>{D={ej:false,crit:D.crit,props:[]};location.hash='#nuevas';listo('Listo, está vacío')})},
  bajar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='buen-ojo-'+hoy()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)},
- subir(){const i=$('#arch');i.onchange=async()=>{try{const n=JSON.parse(await i.files[0].text());if(!Array.isArray(n.props)||!n.crit||!n.crit.m2v||!Array.isArray(n.crit.zonas))throw 0;const lim=s=>String(s??'').replace(/[^\w-]/g,'')||id();
+ subir(){const i=$('#arch');i.onchange=async()=>{try{const n=JSON.parse(await i.files[0].text());if(!Array.isArray(n.props)||!n.crit||!n.crit.m2v||!Array.isArray(n.crit.zonas))throw 0;limpiar(n);const lim=s=>String(s??'').replace(/[^\w-]/g,'')||id();
   confirmar('¿Traer esta copia?',`Tiene ${n.props.length} propiedades y reemplaza lo que hay en este aparato.`,'Traer copia',()=>{n.props=n.props.map(p=>({...P({}),...p,id:lim(p.id),link:/^https?:\/\//i.test(p.link||'')?p.link:'',gastos:(p.gastos||[]).map(g=>({...g,id:lim(g.id)}))}));n.crit={...structuredClone(O.CRIT0),...n.crit};D=n;listo('Copia traída')})}catch(e){toast('Ese archivo no es una copia de Buen Ojo')}i.value=''};i.click()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
 document.addEventListener('change',e=>{if(e.target.name==='mon')$('#ld').hidden=e.target.value!=='p'});
@@ -142,11 +129,12 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id==='fc'){e.preven
  if(t==='op'){for(const k in d)p[k]=k[0]==='f'?d[k]:O.num(d[k]);if(p.compra>0&&p.gCompra==null)p.gCompra=Math.round(p.compra*D.crit.gc/100);if(p.venta>0&&p.gVenta==null)p.gVenta=Math.round(p.venta*D.crit.gv/100);listo('Operación guardada')}
  if(t==='gasto'){const m=O.num(d.m),dol=O.num(d.dol);if(!(m>0))return toast('Poné cuánto fue');if(d.mon==='p'&&!(dol>0))return toast('Poné a cuánto tomaste el dólar');const g={id:id(),f:d.f,rub:d.rub.trim(),usd:m};if(d.mon==='p'){g.usd=m/dol;g.ars=m;g.dol=dol;D.dolar=dol}p.gastos.push(g);listo('Gasto agregado')}});
 dlg.addEventListener('close',()=>document.body.append($('#toast')));dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-async function lista(){const f=(location.hash.match(/^#lista\/(\d{4}-\d\d-\d\d)$/)||[])[1];if(!f)return false;
- try{const r=await fetch('listas/'+f+'.json');if(!r.ok)throw 0;const L=await r.json();
- if(D.ej){const k=p=>[p.tipo,p.calle,p.e1,p.e2].join(),ex=new Set(ejemplo().props.map(k));D.props=D.props.filter(p=>!p.ej&&(p.link||!ex.has(k(p))));D.ej=false}
+async function traer(f){const r=await fetch('listas/'+f+'.json',{cache:'no-cache'});if(!r.ok)throw 0;const L=await r.json();
  if(!D.crit.suyo){D.crit.tope=L.tope;D.crit.m2min=L.m2min}
- const ya=new Set(D.props.map(p=>p.link)),n=L.props.filter(p=>!ya.has(p.link));n.forEach(p=>D.props.push(P({...p,alta:L.fecha})));guardar();history.replaceState(null,'','#nuevas');ir(true);toast(n.length?`Se cargaron ${n.length} propiedades`:'Esa lista ya estaba cargada')}
- catch(e){history.replaceState(null,'','#nuevas');ir(true);toast('No se pudo traer la lista. Probá abrir el link de nuevo')}return true}
-addEventListener('hashchange',async()=>{if(!await lista())ir(true)});lista().then(x=>x||ir());
+ const ya=new Set(D.props.map(p=>p.link)),n=L.props.filter(p=>!ya.has(p.link));n.forEach(p=>D.props.push(P({...p,alta:L.fecha})));if(f===ULTIMA)D.traida=VERSION;guardar();return n.length}
+async function lista(){const f=(location.hash.match(/^#lista\/(\d{4}-\d\d-\d\d)$/)||[])[1];if(!f)return false;let t;
+ try{const n=await traer(f);t=n?`Se cargaron ${n} propiedades`:'Esa lista ya estaba cargada'}catch(e){t='No se pudo traer la lista. Probá abrir el link de nuevo'}
+ history.replaceState(null,'','#nuevas');ir(true);toast(t);return true}
+addEventListener('hashchange',async()=>{if(!await lista())ir(true)});lista().then(async x=>{if(x)return;ir();guardar();
+ if(D.traida!==VERSION)try{if(await traer(ULTIMA)&&/^(#nuevas)?$/.test(location.hash)&&!dlg.open)ir()}catch(e){}});
 })();
