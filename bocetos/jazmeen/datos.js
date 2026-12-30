@@ -106,6 +106,13 @@ function todo(){arranca();dorsos();acomoda();corta();
 new MutationObserver(todo).observe(document.getElementById('vista'),{childList:true});
 addEventListener('DOMContentLoaded',todo);
 
+/* ---- envío: valores de la calculadora para lo que hay en el carrito (una butaca o un sillón); con varios, se calcula al comprar ---- */
+{const W=TIENDA.envio.cps,aW=TIENDA.envio.aclara,o=(n,p)=>({n,d:'Estándar a domicilio',p}),B=[{cp:'1900',tabs:[[o('Andreani',82204.8),o('Malargüe',155061)],W[0].tabs[1]]},{cp:'5000',tabs:[[o('Malargüe',183300),o('Andreani',196606.8)],W[1].tabs[1]]}],
+ V=W.map(z=>({cp:z.cp,tabs:[[{n:'Envío a domicilio',d:'Se calcula al comprar, según los productos',p:null}],z.tabs[1]]})),
+ cual=()=>{let L=[];try{L=carro.length?carro.flatMap(b=>Array(b.q).fill(porId(b.id))):[actual()].filter(Boolean)}catch(e){}if(L.length!=1)return 2;const p=L[0];return ['sillones','esquineros'].includes(p.cat)?0:p.cat=='butacas'&&!/puff/i.test(p.n)?1:2};
+ Object.defineProperty(TIENDA.envio,'cps',{get(){const L=[W,B,V][cual()];try{const t=L[env.cp].tabs[env.tab];if(env.op>=t.length)env.op=0}catch(e){}return L}});
+ Object.defineProperty(TIENDA.envio,'aclara',{get(){return [aW,'Valores que calculó hoy, 30/12/2026, la tienda para una butaca Catalina. Cambian según el producto y el destino. No hay envío gratis.','El costo depende del producto y del destino. No hay envío gratis.'][cual()]}})}
+
 TIENDA.contacto={h:'Hablá con Jazmeen',p:'Para preguntar por una tela, una estampa o un plazo.',datos:[['WhatsApp','+54 9 11 5629 8076'],['Olivos','Uzal 4290. (011) 4717 4744'],['Palermo','Honduras 4780. (011) 4833 7838']]};
 TIENDA.paginas={locales:{img:'l-loc',col:'#171411',ac:'#fff',h1:'Los locales',p:'Olivos y Palermo. Retiro sin costo.',cta:['Ver los sillones','#/'],nota:['',''],bloques:[]}};
 TIENDA.mejoras={intro:'Con tus fotos y tus precios de hoy.',puntos:[

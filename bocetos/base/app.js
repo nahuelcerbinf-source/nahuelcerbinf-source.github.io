@@ -128,7 +128,7 @@ const abrir=()=>{$('#av').hidden=true;pc();$('#car').open||$('#car').showModal()
 const compra=()=>{if(!carro.length)return `<div class="w" style="padding:60px 0"><h1>Tu carrito está vacío</h1><p style="margin:14px 0 22px">Agregá algo para ver cómo sigue la compra.</p><a class="btn" href="#/">Ver productos</a></div>`;
 const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir comprando</a></p><h1>Revisá tu pedido</h1><div class="cq"><div>
 <div class="tj"><h2>Tu compra</h2>${carro.map(b=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${b.q} x ${prod(b.id).n}${detalle(b)}</div><b>${plata(precio(b)*b.q)}</b></div>`).join('')}</div>
-<div class="tj"><h2>Entrega</h2>${E?`<p><b>${opcion().n}</b><br>${opcion().d}. ${/^\d/.test(zona().cp)?'CP ':''}${zona().cp.replace(/^./,c=>c.toUpperCase())}.</p>`:`<p>${T.coordina}</p>`}</div>
+<div class="tj"><h2>Entrega</h2>${E?`<p><b>${opcion().n}</b><br>${(opcion().d||'').replace(/\.$/,'')}. ${/^\d/.test(zona().cp)?'CP ':''}${zona().cp.replace(/^./,c=>c.toUpperCase())}.</p>`:`<p>${T.coordina}</p>`}</div>
 <div class="tj"><h2>Pago</h2><p>${T.pagos}.</p></div></div>
 <div class="tj re"><h2>Total</h2>${filas(c)}${T.resenas?.puntaje?`<p class="conf"><span class="est" aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google</p>`:''}<div class="fin"><b>Hasta acá llega el boceto.</b> No se compró nada. En la tienda de verdad, acá se completan los datos y ${T.cobra||'se paga con Tiendanube, como siempre'}.</div><a class="lk" href="${T.real}" target="_blank" rel="noopener">Ir a la tienda real</a></div></div></div>`};
 

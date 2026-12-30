@@ -46,11 +46,14 @@ function salidas(s){const {lin,vaso,per}=s,out={otro:null,suelto:null,pares:[]};
  if(!out.pares.length&&vaso!='nada')for(const l2 of LINS)if(armado(l2,vaso,per)&&out.pares.length<2)out.pares.push({lin:l2,vaso,per});
  if(!out.pares.length&&armado(lin,'nada',per)&&!out.suelto&&vaso!='nada')out.pares.push({lin,vaso:'nada',per});
  if(!out.pares.length&&!out.otro)for(const l2 of LINS)if(armado(l2,vaso,per)&&out.pares.length<3)out.pares.push({lin:l2,vaso,per});
+ /* que ninguna combinación quede sin salida */
+ if(!out.pares.length&&!out.suelto)for(const v of VAS)if(v!=vaso&&armado(lin,v,per)&&out.pares.length<2)out.pares.push({lin,vaso:v,per});
+ if(!out.pares.length&&!out.suelto&&!out.otro)for(const v of [...(PAREJOS[vaso]||[]),...VAS])for(const l2 of LINS)if(armado(l2,v,per)&&out.pares.length<2&&!out.pares.some(z=>z.lin==l2))out.pares.push({lin:l2,vaso:v,per});
  return out}
 const totalSuelto=x=>x.a.v.p+x.b.v.p*x.q;
 function oferta(s,donde){const S=salidas(s);let h=`<h2>${nombre(s.lin,s.vaso)}</h2><p class="falta9">${S.suelto?'Se lleva en dos partes, las dos de la tienda.':`Este juego no está armado${S.otro?` para ${s.per}`:''}.`}</p>`;
  if(S.otro)h+=`<button class="alt" data-somos="${S.otro}"><span>Para ${S.otro} personas sí está</span><b>${plata(elegido({...s,per:S.otro}).v.p)}</b></button>`;
- if(S.suelto){const x=S.suelto,q=x.n==6&&x.q==1?'6':x.n;h+=`<div class="suel"><p>La vajilla ${nomL(s.lin)} de ${x.a.v.c.pz} piezas y ${q} ${x.b.p.n.replace(/^Copas? |^Vasos |^Copón /,'')=='Pelotones'?'copas Pelotones':s.vaso.includes('cv')||s.vaso.startsWith('d')?'copas y 6 vasos':/vaso|modena|impalto/.test(s.vaso)?'vasos':'copas'}${x.n==1?'':''} ${nomV(s.vaso).replace(/ (copa y vaso|copa|vaso alto|vaso)$/,'')}.</p><button class="btn" data-suelto="${donde}">Llevar las dos cosas, ${plata(totalSuelto(x))}</button></div>`}
+ if(S.suelto){const x=S.suelto,q=x.n==6&&x.q==1?'6':x.n;h+=`<div class="suel"><p>La vajilla ${nomL(s.lin)} de ${x.a.v.c.pz} piezas y ${q} ${x.b.p.n.replace(/^Copas? |^Vasos |^Copón /,'')=='Pelotones'?'copas':s.vaso.includes('cv')||s.vaso.startsWith('d')?'copas y 6 vasos':/vaso|modena|impalto/.test(s.vaso)?'vasos':'copas'}${x.n==1?'':''} ${nomV(s.vaso).replace(/ (copa y vaso|copa|vaso alto|vaso)$/,'')}.</p><button class="btn" data-suelto="${donde}">Llevar las dos cosas, ${plata(totalSuelto(x))}</button></div>`}
  if(S.pares.length)h+=`<p class="et9">${S.suelto?'O un juego armado parecido':'Armado sí está'}</p>`+S.pares.map(z=>`<button class="alt" data-ir9="${clave(z)}"><span>${nombre(z.lin,z.vaso)}</span><b>${plata(elegido(z).v.p)}</b></button>`).join('');
  return h}
 function info(s){const e=elegido(s);if(!e)return oferta(s,'portada');const v=e.v;
@@ -154,7 +157,7 @@ porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="por
 
 /* ---- carrito y envío ---- */
 const subt=()=>carro.reduce((a,b)=>a+G9(b.id).v[b.k].p*b.q,0);
-const zn=(n,d,m)=>({n,p:null,get d(){return m&&subt()>=m?'Con esta compra te corresponde envío gratis. '+d.split('. ').slice(1).join('. '):d}});
+const zn=(n,d,m)=>({n,get p(){return m&&subt()>=m?0:null},get d(){return m&&subt()>=m?'Con esta compra te corresponde envío gratis. '+d.split('. ').slice(1).join('. '):d}});
 TIENDA.envio.cps=[{cp:'todo el país',tabs:[[zn('CABA','Gratis desde $70.000. Hasta 7 días hábiles.',70000),zn('GBA','Gratis desde $100.000. Hasta 7 días hábiles.',100000),zn('Interior','Se calcula al comprar. Hasta 10 días hábiles más el transporte.',0)],[{n:'Retiro en un local',d:'Martínez o CABA. Te avisan cuando está listo.',p:0}]]}];
 TIENDA.paginas={cambios:{img:TIENDA.productos.find(x=>x.id=='vajilla-queen').img[1],col:'#2b2926',ac:'#fff',h1:'Cambios y locales',p:'Tal como lo publica Potiers Home.',cta:['Ver los juegos','#/'],nota:['',''],bloques:[{h:'Cambios',lista:[['Plazo','10 días.'],['Envío','Si es porque preferís otra cosa, corre por tu cuenta.'],['Si llega roto','Te lo reponen. Avisá dentro de las 48 horas.']]},{h:'Locales',lista:[['Martínez','Av. General Alvear 358 y 341.'],['Capital Federal','Soldado de la Independencia 1068.'],['Horario','Lunes a viernes de 10 a 19, sábados de 11 a 19.']]}]}};
 TIENDA.sumar={off:0,k:0,get id(){return carro.some(b=>b.id=='individual-rafia')?'jarra-olite':'individual-rafia'}};
