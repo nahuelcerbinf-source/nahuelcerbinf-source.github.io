@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Las Blanquitas, propuesta de Nahuel Cerbin</title>
+<link rel="stylesheet" href="estilo.css?v=1"></head><body>
+<p class="muestra" data-t="aviso"></p>
+<header>
+  <div class="tabla">
+    <nav><a class="marca" href="#">Las Blanquitas<small>Punta del Diablo</small></a><div><a href="#cabanas" data-t="nav"></a><button id="idioma" type="button"></button></div></nav>
+    <h1 data-t="h1"></h1>
+    <p class="baj" data-t="baj"></p>
+    <a class="btn" href="#fechas" data-t="ver"></a>
+  </div>
+  <img src="img/tapa.jpg" data-a="a_tapa" fetchpriority="high">
+</header>
+<main>
+<section id="fechas">
+  <h2 data-t="h_fechas"></h2>
+  <div class="cuantos"><span id="lcu" data-t="somos"></span><div role="group" aria-labelledby="lcu"><button id="menos" type="button">−</button><output id="n" aria-live="polite"></output><button id="mas" type="button">+</button></div><p data-t="tope"></p><button id="solo" type="button" hidden></button></div>
+  <div class="reserva">
+    <div><p class="paso" id="paso" aria-live="polite"></p><div class="mes" id="mes"></div><p class="nota" data-t="nota"></p></div>
+    <aside id="opciones" aria-live="polite"></aside>
+  </div>
+</section>
+<section id="cabanas">
+  <h2 data-t="h_cab"></h2>
+  <article class="grande"><img src="img/teresa.jpg" data-a="a_teresa" loading="lazy"><img src="img/hamaca.jpg" data-a="a_hamaca" loading="lazy"><div><h3>María Teresa</h3><p class="r" data-t="r_mt"></p><p data-t="d_mt"></p><button type="button" data-c="0" data-t="fechas_de"></button></div></article>
+  <div class="mellizas">
+  <article><img src="img/delia.jpg" data-a="a_delia" loading="lazy"><h3>Delia</h3><p class="r" data-t="r_de"></p><p data-t="d_de"></p><button type="button" data-c="1" data-t="fechas_de"></button></article>
+  <article><img src="img/esperanza.jpg" data-a="a_esperanza" loading="lazy"><h3>Esperanza</h3><p class="r" data-t="r_es"></p><p data-t="d_es"></p><button type="button" data-c="2" data-t="fechas_de"></button></article></div>
+  <h3 class="sub" data-t="h_dentro"></h3>
+  <div class="dentro"><img src="img/living.jpg" data-a="a_living" loading="lazy"><img src="img/cocina.jpg" data-a="a_cocina" loading="lazy"><img src="img/dormitorio.jpg" data-a="a_dorm" loading="lazy"></div>
+</section>
+<section id="compartido">
+  <h2 data-t="h_comp"></h2>
+  <div class="trio">
+  <article><img src="img/piscina.jpg" data-a="a_piscina" loading="lazy"><h3 data-t="t_pi"></h3><p data-t="d_pi"></p></article>
+  <article><img src="img/parrillero.jpg" data-a="a_parr" loading="lazy"><h3 data-t="t_pa"></h3><p data-t="d_pa"></p></article>
+  <article><img src="img/playa.jpg" data-a="a_playa" loading="lazy"><h3 data-t="t_pl"></h3><p data-t="d_pl"></p></article></div>
+</section>
+</main>
+<footer>
+  <img src="img/atardecer.jpg" data-a="a_tarde" loading="lazy">
+  <div><h2 data-t="h_fin"></h2><a class="btn" href="#fechas" data-t="ver"></a>
+  <p class="pie"><span data-t="pie1"></span> <a href="https://nahuelcerbin.com">Nahuel Cerbin</a><span data-t="pie2"></span></p></div>
+</footer>
+<dialog id="wa"><h3 data-t="wa_t"></h3><div class="chat" id="chat"></div><p class="nota" data-t="wa_n"></p><button class="btn" type="button" id="cerrar" data-t="cerrar"></button></dialog>
+<script src="app.js?v=1"></script></body></html>
