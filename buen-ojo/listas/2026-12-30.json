@@ -21,7 +21,8 @@
    "contras": [],
    "exp": 20000,
    "nota": "A remodelar. Planta baja con patio propio. Bajó 7% el precio.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "pb"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-depto-1-dorm-pb-c-patio-6-e-62-y-63-la-60881008.html",
@@ -42,7 +43,8 @@
    ],
    "exp": 40000,
    "nota": "65 m² contando dos patios, falta saber los cubiertos. Buen estado, para modernizar. Puede ser el mismo que el otro de 6 entre 62 y 63.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "pb"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-2-amb-c-patio-en-venta-casco-urbano-60856460.html",
@@ -62,13 +64,14 @@
    "contras": [],
    "exp": null,
    "nota": "Planta baja con patio.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "pb"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-venta-la-plata-zona-facultades-60884043.html",
    "pub": "2026-12-04",
    "precio": 44000,
-   "m2": 26,
+   "m2": 25,
    "calle": 47,
    "e1": 1,
    "e2": 2,
@@ -81,7 +84,8 @@
    "contras": [],
    "exp": 90000,
    "nota": "A remodelar. Contrafrente con balcón.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-la-plata-1-dormitorio-60947402.html",
@@ -102,7 +106,8 @@
    ],
    "exp": null,
    "nota": "El aviso lo ofrece para flipping: cocina, baño, humedad e instalaciones a hacer. Primer piso por escalera.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-1-dormitorio-1-bano-38-m-60933276.html",
@@ -120,8 +125,9 @@
     "interno"
    ],
    "exp": 45000,
-   "nota": "El aviso no aclara el estado. En esa cuadra hay otros parecidos en venta.",
-   "tipo": "Departamento"
+   "nota": "Dice \"piso alto\", sin aclarar cuál. No aclara el estado. En esa cuadra hay otros parecidos en venta.",
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-la-plata-1-dormitorio-61024720.html",
@@ -138,7 +144,8 @@
    "contras": [],
    "exp": 100000,
    "nota": "Zona facultades.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-depto-1-dormi-apto-banco-excelente-estado-61039292.html",
@@ -156,9 +163,10 @@
    ],
    "contras": [],
    "exp": 55000,
-   "nota": "Entre diagonal 74 y 118. Excelente estado, según el aviso.",
+   "nota": "Entre diagonal 74 y 118. Excelente estado, según el aviso. Segundo piso por escalera.",
    "tipo": "Departamento",
-   "dir": "35 entre diagonal 74 y 118"
+   "dir": "35 entre diagonal 74 y 118",
+   "sube": "esc2"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-la-plata-1-dormitorio-60939256.html",
@@ -175,7 +183,8 @@
    "contras": [],
    "exp": 27000,
    "nota": "Planta baja, todo eléctrico.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "pb"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-centrico-de-1-dormitorio-en-venta-60931529.html",
@@ -192,7 +201,8 @@
    "contras": [],
    "exp": 70000,
    "nota": "Piso 7 al frente. Buen estado general.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-la-plata-60921395.html",
@@ -208,8 +218,9 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Al frente.",
-   "tipo": "Departamento"
+   "nota": "Al frente. Tercer piso por escalera.",
+   "tipo": "Departamento",
+   "sube": "esc2"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-monoambiente-en-venta-la-plata-60884965.html",
@@ -226,7 +237,8 @@
    "contras": [],
    "exp": 130000,
    "nota": "Es un monoambiente dividido. Piso 7, vista al Bosque, baño reciclado.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-1-dormitorio-bano-cocina-san-60981301.html",
@@ -246,7 +258,8 @@
    "exp": null,
    "nota": "No apto crédito: la afectación a PH está en trámite. Primer piso al frente, impecable.",
    "tipo": "Departamento",
-   "dir": "141 y 38 bis"
+   "dir": "141 y 38 bis",
+   "sube": "esc1"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-la-plata-61018039.html",
@@ -263,7 +276,8 @@
    "contras": [],
    "exp": 65000,
    "nota": "Tercer piso con ascensor, contrafrente.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-duplex-1-dormitorio-c-balcon-zona-facultades-60978569.html",
@@ -281,7 +295,8 @@
    "exp": 101107,
    "nota": "Dúplex con balcón, segundo piso por escalera. Desocupado.",
    "tipo": "Departamento",
-   "dir": "67 entre 119 y Circunvalación"
+   "dir": "67 entre 119 y Circunvalación",
+   "sube": "esc2"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-de-departamento-1-dormitorio-en-la-plata-60891852.html",
@@ -298,13 +313,14 @@
    "contras": [],
    "exp": null,
    "nota": "Ringuelet. Segundo piso con ascensor.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-la-plata-con-cochera-60845129.html",
    "pub": "2026-11-30",
    "precio": 44000,
-   "m2": null,
+   "m2": 50,
    "calle": 134,
    "e1": 70,
    "e2": 71,
@@ -317,8 +333,9 @@
    ],
    "contras": [],
    "exp": 70000,
-   "nota": "78 m² contando terraza y cochera, falta saber los cubiertos. Desocupado.",
-   "tipo": "Departamento"
+   "nota": "50 m² cubiertos, 78 con terraza y cochera. Primer piso por escalera, desocupado.",
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-interno-con-1-dormitorio-en-venta-en-la-60850042.html",
@@ -329,16 +346,17 @@
    "e1": null,
    "e2": null,
    "zona": "Oeste del casco",
-   "estado": "nose",
+   "estado": "completa",
    "amb": 2,
    "senales": [],
    "contras": [
     "interno"
    ],
    "exp": null,
-   "nota": "",
+   "nota": "El aviso dice que es para reciclar.",
    "tipo": "Departamento",
-   "dir": "28 N° 1717"
+   "dir": "28 N° 1717",
+   "sube": "nose"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-ph-en-venta-los-hornos-la-plata-60996474.html",
@@ -349,19 +367,20 @@
    "e1": 50,
    "e2": 52,
    "zona": "Los Hornos",
-   "estado": "nose",
+   "estado": "lista",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "El precio por metro es muy bajo: preguntar por los papeles antes de ir.",
-   "tipo": "PH"
+   "nota": "Excelente estado, según el aviso. Primer piso por escalera. El precio por metro es muy bajo: preguntar por los papeles antes de ir.",
+   "tipo": "PH",
+   "sube": "esc1"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-la-plata-60864533.html",
    "pub": "2026-12-02",
    "precio": 39000,
-   "m2": null,
+   "m2": 75,
    "calle": 82,
    "e1": 115,
    "e2": 116,
@@ -371,9 +390,10 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "77 m² en dos niveles con entradas independientes, falta saber los cubiertos. Villa Elvira.",
+   "nota": "Dos unidades con entrada independiente, una en primer piso y otra en segundo, por escalera. Villa Elvira.",
    "tipo": "Departamento",
-   "dir": "82 entre 115 bis y 116"
+   "dir": "82 entre 115 bis y 116",
+   "sube": "esc2"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-monoambiente-en-venta-sin-expensas-zona-60922243.html",
@@ -392,7 +412,8 @@
    ],
    "exp": null,
    "nota": "Alquilado hasta marzo de 2027. Sin expensas, segundo piso por escalera.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "esc2"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-monoambiente-en-venta-64-e-1-y-2-la-plata-61019858.html",
@@ -409,7 +430,8 @@
    "contras": [],
    "exp": null,
    "nota": "Sin expensas, primer piso por escalera. Cocina separada.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-9-y-54-monoambiente-en-venta-60866508.html",
@@ -429,8 +451,9 @@
     "ocupada"
    ],
    "exp": 120000,
-   "nota": "Alquilado hasta junio de 2027. Baño y cocina ya hechos.",
-   "tipo": "Departamento"
+   "nota": "Alquilado hasta junio de 2027. Sexto piso con ascensor. Baño y cocina ya hechos.",
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-monoambiente-venta.-optima-ubicacion.-60950253.html",
@@ -449,7 +472,8 @@
    ],
    "exp": 65000,
    "nota": "Alquilado hasta abril de 2027.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-61063402.html",
@@ -466,7 +490,8 @@
    "contras": [],
    "exp": 150000,
    "nota": "Monoambiente dividido, piso 7. Zonaprop lo muestra entre los del último mes, sin fecha exacta.",
-   "tipo": "Departamento"
+   "tipo": "Departamento",
+   "sube": "asc"
   },
   {
    "link": "https://quadrinipropiedades.com.ar/propiedades/ph-en-planta-baja-en-4-entre-60-y-61/",
@@ -485,7 +510,8 @@
    "contras": [],
    "exp": null,
    "nota": "Quadrini. Aviso actualizado el 27/10/2026. Tipo loft en tres niveles, patio chico propio, sin expensas.",
-   "tipo": "PH"
+   "tipo": "PH",
+   "sube": "pb"
   },
   {
    "link": "https://palombabienesraices.com.ar/propiedad/venta-depto-interno-1-piso-59-28-y-29/",
@@ -503,25 +529,27 @@
     "interno"
    ],
    "exp": null,
-   "nota": "Palomba. Interno, primer piso. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Palomba. Interno, primer piso por escalera, sin expensas. Aviso actualizado el 26/10/2026.",
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://e-larrosa.com.ar/venta/departamento-en-venta-de-1-dormitorio-avenida-32-e-16-y-17-la-plata/",
    "pub": null,
    "precio": 38000,
-   "m2": null,
+   "m2": 32.5,
    "calle": 32,
    "e1": 16,
    "e2": 17,
    "zona": "Otra",
-   "estado": "nose",
+   "estado": "detalles",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Larrosa. Primer piso por escalera. Buen estado. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://e-larrosa.com.ar/venta/departamento-de-1-dormitorio-calle-10-e-42-y-43-la-plata/",
@@ -532,13 +560,14 @@
    "e1": 42,
    "e2": 43,
    "zona": "Centro",
-   "estado": "nose",
+   "estado": "detalles",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Larrosa. Primer piso por escalera. Buen estado. Faltan los metros. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://marianopasini.com.ar/inmueble/departamento-un-dormitorio-6/",
@@ -552,11 +581,14 @@
    "estado": "nose",
    "amb": 2,
    "senales": [],
-   "contras": [],
-   "exp": null,
-   "nota": "Mariano Pasini. Sin fecha de publicación.",
+   "contras": [
+    "ocupada"
+   ],
+   "exp": 35000,
+   "nota": "Mariano Pasini. Primer piso. Alquilado hasta julio de 2027. Sin fecha de publicación.",
    "tipo": "Departamento",
-   "dir": "66 entre 119 y diagonal 79"
+   "dir": "66 entre 119 y diagonal 79",
+   "sube": "esc1"
   },
   {
    "link": "https://batistapropiedades.com.ar/inmueble/vende-departamento-ubicado-en-calle-67-e-3-y-4/",
@@ -572,14 +604,15 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Batista. No dice cuántos dormitorios: por los metros parece de uno. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Batista. Primer piso por escalera. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "esc1"
   },
   {
    "link": "https://www.predovanpropiedades.com.ar/ventas/117-entre-68-y-diagonal-73/",
    "pub": null,
    "precio": 38000,
-   "m2": null,
+   "m2": 35,
    "calle": 117,
    "e1": 68,
    "e2": null,
@@ -589,15 +622,16 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Predovan. Faltan los metros. Sin fecha de publicación.",
+   "nota": "Predovan. Segundo piso por escalera. Sin fecha de publicación.",
    "tipo": "Departamento",
-   "dir": "117 entre 68 y diagonal 73"
+   "dir": "117 entre 68 y diagonal 73",
+   "sube": "esc2"
   },
   {
    "link": "https://www.jalilpropiedades.com.ar/detalles.php?op=V&codigo=419",
    "pub": null,
    "precio": 38500,
-   "m2": null,
+   "m2": 40,
    "calle": 45,
    "e1": 5,
    "e2": 6,
@@ -607,8 +641,9 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Jalil. Cocina integrada, posibilidad de cochera. Faltan los metros. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Jalil. Cocina integrada, posibilidad de cochera. Los metros son aproximados. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.cabrerabienesraices.com.ar/p/9314992-Departamento-en-Venta-en-La-Plata-44-e/-8-y-9",
@@ -619,13 +654,14 @@
    "e1": 8,
    "e2": 9,
    "zona": "Centro",
-   "estado": "nose",
+   "estado": "detalles",
    "amb": 1,
    "senales": [],
    "contras": [],
-   "exp": null,
-   "nota": "Cabrera. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "exp": 75000,
+   "nota": "Cabrera. Monoambiente en quinto piso, vacío. Buen estado. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "nose"
   },
   {
    "link": "https://www.pascualpropiedades.com/p/8463250-Departamento-en-Venta-en-La-Plata-6-e/-45-y-46",
@@ -641,8 +677,9 @@
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Pascual. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación.",
-   "tipo": "Departamento"
+   "nota": "Pascual. Monoambiente. Sin fecha de publicación.",
+   "tipo": "Departamento",
+   "sube": "nose"
   }
  ]
 }

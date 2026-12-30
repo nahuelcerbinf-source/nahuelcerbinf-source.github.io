@@ -2,6 +2,7 @@
 (function(g){
 const ZONAS=['Centro','Barrio Norte','La Loma','Parque Saavedra','Oeste del casco','Tolosa','Gonnet','City Bell','Los Hornos','Otra'];
 const ESTADOS={lista:'Lista para vender',detalles:'Pintura y detalles',media:'Cocina y baño',completa:'A reciclar entera',nose:'No se sabe cómo está'};
+const SUBE={nose:'No se sabe',pb:'Planta baja',esc1:'Primer piso por escalera',esc2:'Segundo piso o más por escalera',asc:'Con ascensor'};
 const SENALES={'a refaccionar':/a\s+(refaccionar|reciclar|remodelar)|para\s+(refaccionar|reciclar)/i,'dueño apurado':/urgente|apurad|oportunidad|liquid|retasad|baj[oó] de precio/i,'sucesión':/sucesi[oó]n/i,'escucha ofertas':/escucha\w*\s+oferta|precio\s+(charlable|conversable)|negociable/i,'patio o terraza':/patio|terraza|jard[ií]n/i,'apto crédito':/apto\s+(cr[eé]dito|banco)/i,'cochera':/cochera|garage|garaje/i};
 const CONTRAS={'sin ascensor':/sin\s+ascensor|por\s+escalera/i,'interno':/\binterno\b|contrafrente/i,'papeles sin resolver':/sin\s+escritura|boleto|cesi[oó]n|sin\s+planos/i,'ocupada':/ocupad[ao]|con\s+inquilin|con\s+renta/i,'humedad':/humedad/i};
 const CRIT0={tope:90000,ganMin:3000,ganIdeal:5000,obraMax:2000,zonas:['Centro','Barrio Norte','La Loma','Parque Saavedra'],tipos:['Departamento','PH','Casa'],m2min:35,buenas:['sucesión','dueño apurado','patio o terraza'],malas:['papeles sin resolver','ocupada'],
@@ -33,6 +34,10 @@ function lugar(p){const c=num(p.calle);let a=num(p.e1),b=num(p.e2),q;if(!c)retur
 /* Zona que no va: de 32 a 44, entre 1 y 5 */
 function vetada(p){const c=num(p.calle),o=[num(p.e1),num(p.e2)].filter(n=>n!=null);if(!c||!o.length)return false;const m=o.reduce((s,n)=>s+n,0)/o.length,en=(n,a,b)=>n>=a&&n<=b;
  return en(c,1,5)&&en(m,32,44)||en(c,32,44)&&en(m,1,5)}
+/* Lo que no se muestra, salvo que lo destilde en Sus ojos */
+const fuera=(p,c)=>(c.sin1a5!==false&&vetada(p))||(c.sinEsc!==false&&p.sube==='esc2');
+function comoSube(s,tipo){const esc=/por\s+escalera|sin\s+ascensor/i.test(s),alto=/\b(segundo|tercer|cuarto|quinto|[2-9]\s*(?:°|º|do|er|ro|to)?)\s*piso\b|\bpiso\s*[2-9]\b/i.test(s),uno=/\b(primer|1\s*(?:°|º|er|ro)?)\s*piso\b|\bpiso\s*1\b/i.test(s);
+ if(esc&&alto)return'esc2';if(esc&&uno)return'esc1';if(!esc&&/ascensor/i.test(s))return'asc';if(tipo==='Casa'||/planta\s+baja|\bpb\b/i.test(s))return'pb';return'nose'}
 function direccion(p){if(p.dir)return p.dir;if(!p.calle)return p.zona||'Sin dirección';return p.e2?`${p.calle} entre ${p.e1} y ${p.e2}`:p.e1?`${p.calle} y ${p.e1}`:`Calle ${p.calle}`}
 function leer(txt){const t=String(txt||'').replace(/\u00a0/g,' '),r={senales:[],contras:[],zona:'',tipo:'Departamento',estado:'nose'};let m;
  if(m=t.match(/https?:\/\/[^\s<>"']+/))r.link=m[0].replace(/[),.;]+$/,'');
@@ -47,6 +52,7 @@ function leer(txt){const t=String(txt||'').replace(/\u00a0/g,' '),r={senales:[],
  if(!r.zona)r.zona=zonaDe(r.calle,r.e1,r.e2)||'Otra';
  if(/\bph\b/i.test(s))r.tipo='PH';else if(/depto|departamento|monoambiente/i.test(s))r.tipo='Departamento';else if(/\bcasa\b|chalet/i.test(s))r.tipo='Casa';
  for(const k in SENALES)if(SENALES[k].test(s))r.senales.push(k);for(const k in CONTRAS)if(CONTRAS[k].test(s))r.contras.push(k);
+ r.sube=comoSube(s,r.tipo);
  if(r.senales.includes('a refaccionar'))r.estado='completa';else if(/reciclad[ao]|a estrenar|refaccionad[ao]|impecable/i.test(s))r.estado='lista';else if(/a pintar|detalles|buen estado/i.test(s))r.estado='detalles';else if(/(cocina|baño)\s+(a\s+)?(original|renovar|actualizar|modernizar)|a modernizar/i.test(s))r.estado='media';
  return r}
 /* La cuenta de antes de comprar */
@@ -64,6 +70,7 @@ function puntaje(p,c){const k=cuenta(p,c),pro=[],con=[];if(!k)return{n:null,pro,
  if(p.precio<=c.tope)n+=10;else{n-=15;con.push('Se pasa del tope')}
  if(c.tipos.includes(p.tipo))n+=5;else{n-=15;con.push('No es lo que compra')}
  if(p.m2>=c.m2min)n+=5;else{n-=10;con.push('Muy chica')}
+ if(p.sube==='nose')con.push('Falta saber si tiene ascensor');
  const b=(p.senales||[]).filter(s=>c.buenas.includes(s));n+=Math.min(15,b.length*7.5);b.forEach(s=>pro.push(s[0].toUpperCase()+s.slice(1)));
  const m=(p.contras||[]).filter(s=>c.malas.includes(s));n-=m.length*20;m.forEach(s=>con.push(s[0].toUpperCase()+s.slice(1)));
  return{n:Math.max(0,Math.min(100,Math.round(n))),pro,con,k}}
@@ -74,6 +81,6 @@ function real(p,c){const compra=num(p.compra),venta=num(p.venta),obra=sumG(p);if
  const gv=num(p.gVenta)??venta*c.gv/100,gana=venta-gv-puesto;let dias=null;
  if(p.fCompra&&p.fVenta){dias=Math.round((new Date(p.fVenta)-new Date(p.fCompra))/864e5);if(!(dias>=0))dias=null}
  return{compra,gc,obra,puesto,venta,gv,gana,pct:gana/puesto*100,dias}}
-g.Ojo={ZONAS,ESTADOS,SENALES,CONTRAS,CRIT0,num,zonaDe,migrar,lugar,vetada,direccion,leer,cuenta,puntaje,sumG,real};
+g.Ojo={ZONAS,ESTADOS,SENALES,CONTRAS,CRIT0,num,zonaDe,migrar,lugar,vetada,fuera,SUBE,direccion,leer,cuenta,puntaje,sumG,real};
 if(typeof module!=='undefined')module.exports=g.Ojo;
 })(typeof window!=='undefined'?window:globalThis);
