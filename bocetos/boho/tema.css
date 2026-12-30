@@ -158,3 +158,4 @@ header nav a,header .bolsa,header #mn{color:var(--tinta);font-weight:500}header 
 /* página de cambios: la foto entera desde la cabeza y el botón visible */
 .hero.ph .f img{object-position:50% 30%}
 .hero.ph .t .btn{background:#f6f3ee;color:#161311}
+.suma{background:#efeae4;color:var(--tinta)}.suma strong{color:var(--tinta)}.suma button{background:var(--guinda);color:#fff}

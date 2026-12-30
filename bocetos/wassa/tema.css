@@ -164,3 +164,4 @@ header nav a,header .bolsa,header #mn{color:var(--tinta);font-weight:500}header 
 @media(min-width:821px){.f-fotos .gal .gr{max-height:none}}
 @media(min-width:821px) and (max-height:520px){.fija{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:flex-end;align-items:center;gap:18px;background:#fbf7f2;border-top:1px solid var(--linea);padding:8px 24px}.fija.no{display:none!important}.fija .btn{width:auto;min-height:42px;margin:0;padding:8px 26px}.fija b{font-size:18px}}
 .co div:has(>.ops){display:none}
+.suma{background:var(--papel);color:var(--tinta)}.suma strong{color:var(--tinta)}.suma button{background:var(--guinda);color:#fff}
