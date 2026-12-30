@@ -53,7 +53,7 @@
    "e1": 62,
    "e2": 63,
    "zona": "Parque Saavedra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [
     "patio o terraza",
@@ -61,7 +61,7 @@
    ],
    "contras": [],
    "exp": null,
-   "nota": "Planta baja con patio. El aviso no aclara el estado.",
+   "nota": "Planta baja con patio.",
    "tipo": "Departamento"
   },
   {
@@ -113,7 +113,7 @@
    "e1": 136,
    "e2": 137,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [
@@ -132,12 +132,12 @@
    "e1": 1,
    "e2": 2,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": 100000,
-   "nota": "Zona facultades. El aviso no aclara el estado.",
+   "nota": "Zona facultades.",
    "tipo": "Departamento"
   },
   {
@@ -203,12 +203,12 @@
    "e1": 45,
    "e2": 46,
    "zona": "La Loma",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Al frente. El aviso no aclara el estado.",
+   "nota": "Al frente.",
    "tipo": "Departamento"
   },
   {
@@ -257,7 +257,7 @@
    "e1": 6,
    "e2": null,
    "zona": "Tolosa",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
@@ -274,7 +274,7 @@
    "e1": 119,
    "e2": null,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
@@ -292,7 +292,7 @@
    "e1": 520,
    "e2": null,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
@@ -329,14 +329,14 @@
    "e1": null,
    "e2": null,
    "zona": "Oeste del casco",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [
     "interno"
    ],
    "exp": null,
-   "nota": "El aviso no aclara el estado.",
+   "nota": "",
    "tipo": "Departamento",
    "dir": "28 N° 1717"
   },
@@ -349,7 +349,7 @@
    "e1": 50,
    "e2": 52,
    "zona": "Los Hornos",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
@@ -366,7 +366,7 @@
    "e1": 115,
    "e2": 116,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
@@ -384,7 +384,7 @@
    "e1": 69,
    "e2": 70,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [
@@ -403,7 +403,7 @@
    "e1": 1,
    "e2": 2,
    "zona": "Parque Saavedra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
@@ -441,7 +441,7 @@
    "e1": 50,
    "e2": 51,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [
@@ -460,7 +460,7 @@
    "e1": 48,
    "e2": 49,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
@@ -477,14 +477,14 @@
    "e1": 60,
    "e2": 61,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [
     "patio o terraza"
    ],
    "contras": [],
    "exp": null,
-   "nota": "Quadrini. Aviso actualizado el 27/10/2026. Tipo loft en tres niveles, patio chico propio, sin expensas. No aclara el estado.",
+   "nota": "Quadrini. Aviso actualizado el 27/10/2026. Tipo loft en tres niveles, patio chico propio, sin expensas.",
    "tipo": "PH"
   },
   {
@@ -496,14 +496,14 @@
    "e1": 28,
    "e2": 29,
    "zona": "Oeste del casco",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [
     "interno"
    ],
    "exp": null,
-   "nota": "Palomba. Interno, primer piso. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Palomba. Interno, primer piso. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -515,12 +515,12 @@
    "e1": 16,
    "e2": 17,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -532,12 +532,12 @@
    "e1": 42,
    "e2": 43,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Larrosa. Faltan los metros. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -549,12 +549,12 @@
    "e1": 119,
    "e2": null,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Mariano Pasini. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Mariano Pasini. Sin fecha de publicación.",
    "tipo": "Departamento",
    "dir": "66 entre 119 y diagonal 79"
   },
@@ -567,12 +567,12 @@
    "e1": 3,
    "e2": 4,
    "zona": "Parque Saavedra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 2,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Batista. No dice cuántos dormitorios: por los metros parece de uno. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Batista. No dice cuántos dormitorios: por los metros parece de uno. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -584,12 +584,12 @@
    "e1": 68,
    "e2": null,
    "zona": "Otra",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Predovan. Faltan los metros. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Predovan. Faltan los metros. Sin fecha de publicación.",
    "tipo": "Departamento",
    "dir": "117 entre 68 y diagonal 73"
   },
@@ -602,12 +602,12 @@
    "e1": 5,
    "e2": 6,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Jalil. Cocina integrada, posibilidad de cochera. Faltan los metros. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Jalil. Cocina integrada, posibilidad de cochera. Faltan los metros. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -619,12 +619,12 @@
    "e1": 8,
    "e2": 9,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Cabrera. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Cabrera. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación.",
    "tipo": "Departamento"
   },
   {
@@ -636,12 +636,12 @@
    "e1": 45,
    "e2": 46,
    "zona": "Centro",
-   "estado": "media",
+   "estado": "nose",
    "amb": 1,
    "senales": [],
    "contras": [],
    "exp": null,
-   "nota": "Pascual. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación. El aviso no aclara el estado.",
+   "nota": "Pascual. No dice los ambientes: por los metros parece monoambiente. Sin fecha de publicación.",
    "tipo": "Departamento"
   }
  ]
