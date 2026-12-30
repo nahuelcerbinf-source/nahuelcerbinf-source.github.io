@@ -22,7 +22,7 @@ function zonaDe(c,a,b){if(!c||!a)return null;if(c>=32&&a<32){[c,a]=[a,c];b=null}
 function lugar(p){let c=num(p.calle),a=num(p.e1),b=num(p.e2);if(!c||!a)return null;
  let x,y;if(c<=31||(c>=115&&c<=122)){const m=b?(a+b)/2:a;y=c>=115?0:c;x=m}else{y=b?(a+b)/2:a;x=c}
  if(x<32||x>72||y<0||y>31)return null;return{x:(x-32)/40,y:Math.max(0,(y-1)/30)}}
-function direccion(p){if(!p.calle)return p.zona||'Sin dirección';return p.e2?`${p.calle} entre ${p.e1} y ${p.e2}`:p.e1?`${p.calle} y ${p.e1}`:`Calle ${p.calle}`}
+function direccion(p){if(p.dir)return p.dir;if(!p.calle)return p.zona||'Sin dirección';return p.e2?`${p.calle} entre ${p.e1} y ${p.e2}`:p.e1?`${p.calle} y ${p.e1}`:`Calle ${p.calle}`}
 function leer(txt){const t=String(txt||'').replace(/\u00a0/g,' '),r={senales:[],contras:[],zona:'',tipo:'Departamento',estado:'media'};let m;
  if(m=t.match(/https?:\/\/[^\s<>"']+/))r.link=m[0].replace(/[),.;]+$/,'');
  const s=t.replace(/https?:\/\/\S+/g,' ');
