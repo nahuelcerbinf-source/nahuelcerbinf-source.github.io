@@ -108,7 +108,7 @@ function hermanas(p){if(!p.fam)return '';const L=TIENDA.productos.filter(o=>o!=p
 TIENDA.enFicha=(p,k)=>`<div class="mio">${hermanas(p)}</div>`;
 function ficha9(){const p=actual?.(),co=$('.co');if(!p||!co)return;const k=sel[p.id]??p.def,v=p.v[k];
  const pg=$('.pas',co);if(pg&&!pg.dataset.ok){pg.dataset.ok=1;pg.innerHTML=`<b>${trf(v.p)}</b> por transferencia <span>o ${cuo(v.p)}</span>`}
- for(const e of co.querySelectorAll('*'))if(!e.children.length&&e.textContent.trim()=='¿Cuándo sale mi pedido?')e.textContent='¿Cómo lo recibo?';
+ {const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode())if(n.data.includes('Cuándo sale mi pedido')&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))n.data=n.data.replace('Cuándo sale mi pedido','Cómo lo recibo')}
  if(!$('.el9',co))$('.add',co).insertAdjacentHTML('beforebegin',eleccion(p,k))}
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-fco],[data-ftl],[data-con]');if(!t)return;const p=actual(),d=t.dataset;
  if(d.con){const[id,k]=d.con.split('|');sumar(PB(id),+k,1);return}
