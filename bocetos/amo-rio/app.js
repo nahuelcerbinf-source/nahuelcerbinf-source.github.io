@@ -34,10 +34,10 @@ function elige(k){cab=k;per=Math.min(per,CAB[k].c);if(ini&&!libre(ini,fin||ini+1
 $('#cal thead').innerHTML='<tr>'+['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map((d,i)=>`<th scope="col">${i==0||i==4?'<small>almacén</small>':i>4?'<small>pan</small>':''}${d}</th>`).join('')+'</tr>';
 function pinta(){
   $('#el').innerHTML=CAB.map((c,k)=>`<button data-k="${k}" aria-pressed="${k==cab}">${c.n}</button>`).join('');
-  let h='';for(let s=0;s<4;s++){h+='<tr>';for(let j=1;j<8;j++){const d=s*7+j,sal=ini&&!fin&&d>ini&&libre(ini,d),oc=CAB[cab].o.includes(d)||d==28,pu=d==ini||d==fin,en=ini&&fin&&d>ini&&d<fin,ca=d>5&&d<10;
-    h+=`<td><button data-d="${d}" ${(oc&&!sal&&!pu)?'disabled':''} class="${pu?'pu':en?'en':''}" aria-label="${dia(d)} de febrero${ca?', Carnaval':''}${pu?d==ini?', llegada':', salida':''}">${d}</button></td>`}h+='</tr>'}
+  let h='';for(let s=0;s<4;s++){h+='<tr>';for(let j=1;j<8;j++){const d=s*7+j,sal=ini&&!fin&&d>ini&&libre(ini,d),to=CAB[cab].o.includes(d),oc=to||d==28,pu=d==ini||d==fin,en=ini&&fin&&d>ini&&d<fin,ca=d>5&&d<10,ti=pu?(d==ini?'llegada':'salida'):sal&&oc?'salida':to?'ocupado':'';
+    h+=`<td><button data-d="${d}" ${(oc&&!sal&&!pu)?'disabled':''} class="${pu?'pu':en?'en':to&&!sal?'oc':''}" aria-label="${dia(d)} de febrero${ca?', Carnaval':''}${ti?', '+ti:''}">${d}${ti?`<small>${ti}</small>`:''}</button></td>`}h+='</tr>'}
   $('#cal tbody').innerHTML=h;
-  $('#ley').textContent=!ini?'Tocá el día que llegás. Los tachados ya están ocupados.':!fin?`Llegás el ${dia(ini)}. Ahora tocá el día que te vas.`:'Para cambiar las fechas, tocá otro día de llegada.';
+  $('#ley').textContent=!ini?'Tocá el día que llegás. Los que dicen ocupado ya los reservó otra persona.':!fin?`Llegás el ${dia(ini)}. Ahora tocá el día que te vas.${CAB[cab].o.some(x=>x>ini)?` Podés quedarte hasta el ${CAB[cab].o.find(x=>x>ini)}, porque ahí entra otra reserva.`:''}`:'Para cambiar las fechas, tocá otro día de llegada. Los que dicen ocupado ya los reservó otra persona.';
   const c=CAB[cab],b=$('#bol');
   if(!fin){b.innerHTML=`<div class="ar"><h3>Tigre a Amo Río</h3><div class="iv"><p>Ida<b>${ini?dia(ini):'Elegí el día'}</b></p><p>Vuelta<b>${ini?'Elegí el día':'Después'}</b></p></div></div><div class="ab"><p>Cabaña ${c.n}, ${plata(c.p)} la noche. Cuando elijas las fechas te aparece el total.</p></div>`;return}
   const no=fin-ini,t=no*c.p,al=[],pa=[];for(let d=ini;d<=fin;d++){const j=(d-1)%7;if(j==0||j==4)al.push(DIA[j]);if(j>4)pa.push(DIA[j])}
