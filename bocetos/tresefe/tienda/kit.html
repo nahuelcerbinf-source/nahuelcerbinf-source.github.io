@@ -91,7 +91,7 @@ function pagos(n,stock){var f=forma;if(stock&&f=='sena')f='total';
 var forma='sena';try{forma=sessionStorage.t3f||forma}catch(e){}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-t3f]');if(!b)return;e.preventDefault();forma=b.dataset.t3f;try{sessionStorage.t3f=forma}catch(x){}
  var o=b.closest('.t3-carro');$$('.t3-carro').forEach(function(x){x.dataset.k=''});carro();var q=$('[data-t3f="'+forma+'"]',o);q&&q.focus({preventScroll:true})});
-function carro(){fotos();$$('#modal-cart .js-cart-total-container, .js-cart-page .js-cart-total-container').forEach(function(t){
+function carro(){fotos();$$('#modal-cart .js-cart-total-container, #shoppingCartPage .js-cart-total-container').forEach(function(t){
  var r=t.closest('form')||document,s=$('.js-cart-subtotal',r),n=s?parseInt(s.dataset.priceraw,10)/100:0,o=$('.t3-carro',t.parentNode);
  var stock=$$('.js-cart-item, .cart-item',r).some(function(i){return esStock(i.textContent)}),k=n+'|'+stock;
  if(!o){o=document.createElement('div');o.className='t3-carro';t.after(o)}
