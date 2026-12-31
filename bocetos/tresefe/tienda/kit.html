@@ -35,6 +35,7 @@ function hSena(p){return '<div class="t3-sn"><p>Hoy señás con <b>'+$p(sena(p))
 function hFormas(p,q){return !C.menos&&!q?'':'<div class="t3-fp">'+(C.menos?'<p><span>Por transferencia</span><b>'+$p(p*(100-C.menos)/100)+'</b><em>'+C.menos+'% menos</em></p>':'')+(q?'<p><span>'+q.c+' cuotas de <b>'+$p(q.v)+'</b> '+(q.s?'sin interés':'con interés')+'</span></p>':'')+'</div>'}
 /* cinta */
 var h=$('.js-head-main');h=h&&(h.closest('section')||h);
+if(C.menos){C.cinta.splice(2,0,C.menos+'% menos si pagás todo de una por transferencia');$$('.t3-10').forEach(function(x){x.textContent=', y tenés '+C.menos+'% menos'})}
 if(h){var una=C.cinta.map(function(x){return '<span>'+E(x)+'</span>'}).join('');h.parentNode.insertBefore(H('<a class="t3-cin" href="/preguntas-frecuentes/" aria-label="'+E(C.cinta.join('. '))+'"><div aria-hidden="true">'+una+una+una+una+'</div></a>'),h)}
 function sin(e){var x=e.textContent;if(/,00\s*$/.test(x))e.textContent=x.replace(/,00\s*$/,'').trim()}
 /* tarjetas */
@@ -85,7 +86,6 @@ function fotos(){$$('.js-cart-item, .cart-item').forEach(function(i){var l=$('a[
  var u=l.getAttribute('href').split('/productos/')[1].split(/[\/?]/)[0],c=q[q.length-1].slice(1,-1).trim(),a=(window.t3A||[]).filter(function(x){return x.u==u})[0],x=a&&(a.f[c]||a.e[c]);
  if(x&&m.dataset.t3!=c){m.dataset.t3=c;m.removeAttribute('srcset');m.removeAttribute('data-srcset');m.src=/^https?:/.test(x)?x:CDN+x}})}
 window.t3A=A;
-if(C.menos){C.cinta.splice(2,0,C.menos+'% menos si pagás todo de una por transferencia');$$('.t3-10').forEach(function(x){x.textContent=', y tenés '+C.menos+'% menos'})}
 function pagos(n,stock){var f=forma;if(stock&&f=='sena')f='total';
  var op=function(k,t,m,d){return '<button type="button" data-t3f="'+k+'" aria-pressed="'+(f==k)+'"><span>'+t+'</span><b>'+$p(m)+'</b><small>'+d+'</small></button>'};
  return '<div class="t3-pg"><h3>¿Cómo querés pagar?</h3>'+(stock?'':op('sena','Señar hoy',sena(n),'El '+C.sena+'%. Los '+$p(n-sena(n))+' restantes, antes del envío.'))+op('total','Todo de una',n*(100-C.menos)/100,C.menos?C.menos+'% menos por transferencia. Ahorrás '+$p(n*C.menos/100)+'.':'Por transferencia, en un solo pago.')+op('cuotas','12 cuotas',n*.148,'Cada una, con interés. Con tarjeta.')+
