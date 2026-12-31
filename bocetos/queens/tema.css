@@ -116,3 +116,4 @@ body:has(#hero .me) #ver-c{display:none!important}
 @media(max-width:820px){.gal .gr{aspect-ratio:.82;max-height:66svh}.gal .m button{width:54px;height:76px}}
 .nota5 .est,.co .rg>span,.conf .est{background-image:linear-gradient(90deg,var(--oro) 98%,#00000030 98%)}
 #vista .gal .gr,#vista .gal .m button{background:var(--pa,#f3eaef)!important}
+#vista .p .im{background:#f3eaef}#vista .p .im img{object-fit:contain!important;object-position:50% 100%;mix-blend-mode:multiply}
