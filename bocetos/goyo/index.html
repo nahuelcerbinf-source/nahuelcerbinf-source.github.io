@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nahuelcerbin.com/bocetos/goyo/">
+<meta property="og:title" content="Propuesta para Goyo Pizza"><meta property="og:description" content="Así podría quedar tu tienda. Hecho por Nahuel Cerbin.">
+<meta property="og:image" content="https://nahuelcerbin.com/bocetos/goyo/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>Propuesta para Goyo Pizza</title><link rel="stylesheet" href="tema.css?v=1"></head><body>
+<div class="aviso"><span>Propuesta de Nahuel Cerbin. No es la tienda oficial. <a href="https://goyopizza.com.ar/" target="_blank" rel="noopener">Ir a la tienda real</a></span><div class="modo" role="group" aria-label="Qué versión de la tienda se ve"><button data-modo="original" aria-pressed="false">Original</button><button data-modo="nueva" aria-pressed="true">Renovada</button></div></div>
+<div id="orig" hidden><picture><source media="(max-width:700px)" srcset="img/hoy/cel.webp"><img src="img/hoy/pc.webp" alt="Captura de la tienda de Goyo como está hoy" loading="lazy"></picture></div>
+<div id="nueva">
+<header><nav aria-label="Principal"><a href="#pizzas">Pizzas</a><a href="#carta">Para acompañar</a><a href="#llega">Cómo llega</a></nav><a class="lg" href="#pizzas" aria-label="Inicio"><img src="img/logo.webp" alt="Goyo Pizza, horno de barrio" width="640" height="328"></a><button id="ab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.6 11h10.6l2.3-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Mi pedido</span><b id="n">0</b></button></header>
+<main>
+<section class="hero" id="pizzas" aria-label="Elegí y armá tu pizza">
+ <div class="tx"><p class="guia">Elegí tu pizza a la leña y sumale lo que quieras.</p><h1 id="nom"></h1><p id="ing"></p><div id="gusto"></div></div>
+ <div class="mesa" data-corte="libre"><button class="fl iz" data-paso="-1" aria-label="Pizza anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="pz" aria-live="polite"></div><button class="fl de" data-paso="1" aria-label="Pizza siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="sm"><h2>Sumale a esta pizza</h2><div id="ext"></div></div>
+ <div class="cp"><p id="pre"></p><button class="btn" id="add" type="button"></button></div>
+ <div class="tira" id="tira" role="group" aria-label="Todas las pizzas"></div>
+</section>
+<p class="est" id="est"></p>
+<section class="carta" id="carta"></section>
+<section class="frio" id="frio"></section>
+<section class="llega" id="llega"><div class="in"><h2>¿Llegamos a tu casa?</h2><p>El envío es sin cargo en La Lucila y alrededores.</p>
+ <form id="fcp"><label for="cp">Tu código postal</label><div><input id="cp" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="1636"><button class="btn" type="submit">Ver</button></div></form><p id="rcp" role="status"></p>
+ <dl><div><dt>Pedidos</dt><dd>Martes a domingo, de 18:30 a 22:45</dd></div><div><dt>Entrega</dt><dd>De 20 a 23 h, desde $22.000</dd></div><div><dt>Retiro</dt><dd>Rawson 3712, de 19 a 23 h, sin mínimo</dd></div></dl></div><img src="img/horno.webp" alt="El horno a leña de Goyo, encendido" loading="lazy"></section>
+<section class="res" aria-label="Reseñas"><div class="rh"><h2>4,6 en Google</h2><p>Con 162 reseñas del local de La Lucila.</p></div><div class="rio" data-corte="libre"><div id="rs"></div></div><p class="pie">Contadas con nuestras palabras a partir de <a href="https://www.google.com/maps/place/Goyo+pizza+(horno+de+barrio)/@-34.4979123,-58.4894028,17z" target="_blank" rel="noopener">sus reseñas en Google</a>, de 4 y 5 estrellas. Vistas el 31/12/2026.</p></section>
+<section class="preg"><h2>Antes de pedir</h2>
+<details><summary>¿Hacen mitad y mitad?</summary><p>No, cada pizza sale de un solo gusto. Sí podés sumarle jamón o morrón.</p></details>
+<details><summary>¿La sin gluten es apta para celíacos?</summary><p>No. Es sin gluten, pero en la cocina no se puede asegurar que no haya contaminación cruzada.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>Con tarjeta de crédito o débito desde la tienda, o en efectivo cuando recibís o retirás.</p></details>
+<details><summary>¿Y si pido fuera de horario?</summary><p>El pedido queda tomado y te lo llevan el próximo día de reparto. Los lunes está cerrado.</p></details></section>
+</main>
+<footer><p>Rawson 3712, La Lucila. WhatsApp 11 3812-8424. Instagram @goyo_pizza</p><p>Boceto hecho por Nahuel Cerbin para mostrarle a Goyo cómo podría quedar su tienda. La marca, el logo y las fotos son de Goyo. Acá no se vende nada ni se guardan datos. Precios tomados de la tienda el 31/12/2026. Bebidas con alcohol, solo para mayores de 18 años.</p></footer>
+</div>
+<dialog id="car" aria-label="Mi pedido"></dialog><div id="av" role="status"></div>
+<script src="datos.js?v=1"></script><script src="app.js?v=1"></script></body></html>
