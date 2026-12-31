@@ -77,6 +77,13 @@ header{border-bottom:0}header nav a:hover{color:#ff8cc4}
 @media(min-width:821px) and (max-height:560px){.pr9 br{display:none}.pr9 span{font-size:12.5px}.pa9{gap:14px}#hero .ch9 img{height:22px}.tt9{gap:4px}.ch9 button{font-size:12px;padding-bottom:3px}.re9 b{font-size:17px}.av9 button{min-height:27px}#hero .btn{min-height:34px;padding:3px 18px}#hero .tt9 h1{font-size:22px}.ln9 .es9 text{font-size:12px}}
 @media(max-width:820px) and (max-height:700px){.es9{height:clamp(150px,calc(100svh - 530px),200px);margin-top:9px}.av9 button{min-height:38px}#hero .ch9 img{height:36px;margin-bottom:3px}.ch9{margin-top:8px}#hero .re9{margin-top:8px}.re9 span{margin-top:1px}#hero .tt9 h1{font-size:30px;margin:9px 0 8px}.pa9{margin-top:8px!important}#hero .btn{min-height:46px}}
 @media(min-width:821px) and (max-height:560px){#hero .ch9 img[src*='v33']{padding-top:3px}}
+
+/* ocho aerolíneas en dos filas */
+.av9{grid-template-columns:repeat(4,1fr);gap:2px;background:#4a4a4a}.av9 button,.av9 button:hover:not([aria-pressed=true]){background:#111}.av9 button{font-size:15px;min-height:40px;padding:0 2px}.av9 button:hover:not([aria-pressed=true]){background:#333}.av9 button[aria-pressed=true]{background:#fff}
+@media(min-width:821px) and (max-height:660px){.av9 button{min-height:33px}}@media(min-width:821px) and (max-height:560px){.av9 button{min-height:23px;font-size:13px}}
+@media(max-width:820px){.av9 button{min-height:40px;font-size:14.5px}}@media(max-width:820px) and (max-height:700px){.av9 button{min-height:34px;font-size:14px}}
+@media(max-width:820px) and (max-height:700px){.ln9 .es9{height:clamp(132px,calc(100svh - 552px),200px)}#hero .tt9 h1{margin:0 0 6px;padding-top:14px}}
+@media(max-width:820px){#hero .tt9 h1{padding-top:12px}}
 /* ================= ficha ================= */
 .fi{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;align-items:start}
 .gal{grid-template-columns:76px minmax(0,1fr)}.gal .m button{width:76px;height:76px;border-radius:6px;overflow:hidden;background:#fff}.gal .m img,.gal .gr img{width:100%;height:100%;object-fit:contain;padding:4%}
