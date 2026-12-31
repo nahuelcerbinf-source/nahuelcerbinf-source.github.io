@@ -1,4 +1,11 @@
-<i id="t3-kit"></i><script>
+<i id="t3-kit"></i><style>
+.product-images-slider{transition:height .25s}
+.product-thumb{padding-bottom:125%!important}.product-thumb img{object-fit:cover!important;width:100%!important;height:100%!important}
+.t3-ck .js-notification-cookie-private{display:flex!important;align-items:center;gap:14px;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;background:#fff!important;border:0!important;border-top:2px solid var(--tin)!important;text-align:left;font-size:13.5px;line-height:1.35;z-index:10000!important}
+.t3-ck .js-notification-cookie-private .notification-message{flex:1;max-width:900px;margin:0}
+.t3-ck .js-acknowledge-cookies-private{flex:none;min-height:46px;margin:0!important;padding:0 22px!important;background:var(--tin)!important;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none!important;border:0;border-radius:0 0 0 14px}
+.t3-ck [data-nube-sdk-floating]:has(iframe),.t3-ck .btn-whatsapp{bottom:var(--t3ck)!important}
+</style><script>
 /* TresEFE, por Nahuel Cerbin. Lo que puede cambiar está en C, A y F. Los precios, las cuotas y los colores se leen de la tienda. */
 (function(){
 var C={sena:40,menos:10,wa:'543517059481',cinta:['Envío gratis a CABA, La Plata, Rosario, Córdoba Capital y más','Confirmás con el 40% de seña','10% menos si pagás todo de una por transferencia','Hasta 12 cuotas con interés']},
@@ -79,6 +86,14 @@ function carro(){fotos();$$('#modal-cart .js-cart-total-container, .js-cart-page
  if(o.dataset.k==k)return;o.dataset.k=k;
  o.innerHTML=n>0?(stock?'':hSena(n))+'<div class="t3-fp"><p><span>Por transferencia</span><b>'+$p(n*(100-C.menos)/100)+'</b><em>'+C.menos+'% menos</em></p></div>':''})}
 carro();var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;carro();tarjetas()},150)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-priceraw']});
+/* cartel de cookies: abajo de todo, con botón grande, y el WhatsApp sube mientras está */
+var ck=$('.js-notification-cookie-private');if(ck){(function(){var R=document.documentElement;
+ function mira(){var v=ck.style.display!='none';R.classList.toggle('t3-ck',v);if(v)R.style.setProperty('--t3ck',ck.offsetHeight+'px')}
+ mira();new MutationObserver(mira).observe(ck,{attributes:true,attributeFilter:['style']});addEventListener('resize',mira)})()}
+/* fotos de la ficha: el alto sigue a la foto que se ve, así no queda hueco abajo */
+var pf=$('.product-images-slider');if(pf){(function(){
+ function alto(){var a=$('.swiper-slide-active',pf)||$('.swiper-slide',pf),h=a&&a.offsetHeight;if(h>80&&pf.style.height!=h+'px')pf.style.height=h+'px'}
+ alto();new MutationObserver(alto).observe(pf,{attributes:true,attributeFilter:['class'],subtree:true});addEventListener('resize',function(){setTimeout(alto,150)});addEventListener('load',alto)})()}
 /* portada: armá tu mueble */
 var ar=$('#t3-arm');if(ar){(function(){
  var S={i:0,c:'Rojo'},L={};
