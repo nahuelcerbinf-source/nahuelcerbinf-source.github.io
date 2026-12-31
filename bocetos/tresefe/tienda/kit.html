@@ -5,6 +5,11 @@
 .t3-ck .js-notification-cookie-private .notification-message{flex:1;max-width:900px;margin:0}
 .t3-ck .js-acknowledge-cookies-private{flex:none;min-height:46px;margin:0!important;padding:0 22px!important;background:var(--tin)!important;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none!important;border:0;border-radius:0 0 0 14px}
 .t3-ck [data-nube-sdk-floating]:has(iframe),.t3-ck .btn-whatsapp{bottom:var(--t3ck)!important}
+.t3-pg{margin:10px 0 12px;text-align:left}.t3-pg h3{font-size:17px!important;margin:0 0 7px!important}
+.t3-pg button{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1px 10px;width:100%;margin:0 0 6px;padding:9px 13px;background:#fff;border:1px solid var(--lin);border-radius:0 0 0 14px;color:var(--tin);text-align:left;font:inherit;cursor:pointer}
+.t3-pg button span{font-weight:700;font-size:14.5px}.t3-pg button b{font-size:18px;font-weight:800}.t3-pg button small{grid-column:1/3;font-size:12.5px;line-height:1.35;color:var(--gri)}
+.t3-pg button[aria-pressed=true]{background:var(--tin);border-color:var(--tin);color:#fff}.t3-pg button[aria-pressed=true] small{color:#e4e3dd}.t3-pg button[aria-pressed=true] b{color:var(--oro)}
+.t3-pg p{margin:8px 0 0!important;padding:8px 12px;background:#fdf3d3;font-size:13px;line-height:1.4;color:var(--tin)}
 </style><script>
 /* TresEFE, por Nahuel Cerbin. Lo que puede cambiar está en C, A y F. Los precios, las cuotas y los colores se leen de la tienda. */
 (function(){
@@ -79,12 +84,19 @@ function fotos(){$$('.js-cart-item, .cart-item').forEach(function(i){var l=$('a[
  var u=l.getAttribute('href').split('/productos/')[1].split(/[\/?]/)[0],c=q[q.length-1].slice(1,-1).trim(),a=(window.t3A||[]).filter(function(x){return x.u==u})[0],x=a&&(a.f[c]||a.e[c]);
  if(x&&m.dataset.t3!=c){m.dataset.t3=c;m.removeAttribute('srcset');m.removeAttribute('data-srcset');m.src=/^https?:/.test(x)?x:CDN+x}})}
 window.t3A=A;
+function pagos(n,stock){var f=forma;if(stock&&f=='sena')f='total';
+ var op=function(k,t,m,d){return '<button type="button" data-t3f="'+k+'" aria-pressed="'+(f==k)+'"><span>'+t+'</span><b>'+$p(m)+'</b><small>'+d+'</small></button>'};
+ return '<div class="t3-pg"><h3>¿Cómo querés pagar?</h3>'+(stock?'':op('sena','Señar hoy',sena(n),'El '+C.sena+'%. Los '+$p(n-sena(n))+' restantes, antes del envío.'))+op('total','Todo de una',n*(100-C.menos)/100,C.menos+'% menos por transferencia. Ahorrás '+$p(n*C.menos/100)+'.')+op('cuotas','12 cuotas',n*.148,'Cada una, con interés. Con tarjeta.')+
+ '<p>'+(f=='cuotas'?'En el último paso elegís <b>tarjeta</b> y la cantidad de cuotas.':'En el último paso elegís <b>transferencia</b>. Apenas confirmás el pedido te aparecen el alias, el CVU y el titular.'+(f=='sena'?' El pedido figura por el total: hoy transferís solo <b>'+$p(sena(n))+'</b>.':''))+'</p></div>'}
+var forma='sena';try{forma=sessionStorage.t3f||forma}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-t3f]');if(!b)return;e.preventDefault();forma=b.dataset.t3f;try{sessionStorage.t3f=forma}catch(x){}
+ var o=b.closest('.t3-carro');$$('.t3-carro').forEach(function(x){x.dataset.k=''});carro();var q=$('[data-t3f="'+forma+'"]',o);q&&q.focus({preventScroll:true})});
 function carro(){fotos();$$('#modal-cart .js-cart-total-container, .js-cart-page .js-cart-total-container').forEach(function(t){
  var r=t.closest('form')||document,s=$('.js-cart-subtotal',r),n=s?parseInt(s.dataset.priceraw,10)/100:0,o=$('.t3-carro',t.parentNode);
  var stock=$$('.js-cart-item, .cart-item',r).some(function(i){return esStock(i.textContent)}),k=n+'|'+stock;
  if(!o){o=document.createElement('div');o.className='t3-carro';t.after(o)}
  if(o.dataset.k==k)return;o.dataset.k=k;
- o.innerHTML=n>0?(stock?'':hSena(n))+'<div class="t3-fp"><p><span>Por transferencia</span><b>'+$p(n*(100-C.menos)/100)+'</b><em>'+C.menos+'% menos</em></p></div>':''})}
+ o.innerHTML=n>0?pagos(n,stock):''})}
 carro();var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;carro();tarjetas()},150)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-priceraw']});
 /* cartel de cookies: abajo de todo, con botón grande, y el WhatsApp sube mientras está */
 var ck=$('.js-notification-cookie-private');if(ck){(function(){var R=document.documentElement;
