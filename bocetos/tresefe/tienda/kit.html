@@ -1,0 +1,98 @@
+<i id="t3-kit"></i><script>
+/* TresEFE, por Nahuel Cerbin. Lo que puede cambiar está en C, A y F. Los precios, las cuotas y los colores se leen de la tienda. */
+(function(){
+var C={sena:40,menos:10,wa:'543517059481',cinta:['Envío gratis a CABA, La Plata, Rosario, Córdoba Capital y más','Confirmás con el 40% de seña','10% menos si pagás todo de una por transferencia','Hasta 12 cuotas con interés']},
+CDN='https://acdn-us.mitiendanube.com',
+/* muebles de la portada: f = fotos de la tienda, e = color ilustrativo */
+A=[{"id":350743870,"u":"rack-jov-5netj","n":"Rack Jov","t":"Rack","m":[120,70,32],"y":67,"p":552160,"an":812000,"f":{"Bordó":"/stores/004/974/678/products/bordo-931f6cd6df931d4eb717816117681469-640-0.webp","Negro":"/stores/004/974/678/products/negro-25a0e4e2e73f0a183617816117685903-640-0.webp","Rojo":"/stores/004/974/678/products/rojo-4ab40078c8afdcc21517816117685715-640-0.webp","Beige":"/stores/004/974/678/products/beige-0f571ac6eb3c286b2f17816117682568-640-0.webp","Amarillo":"/stores/004/974/678/products/amarillo-104335c1cfbd6252c117816117685624-640-0.webp"},"e":{}},{"id":371562276,"u":"vagana-copia-g0nfm","n":"Estantería Máni","t":"Estantería","m":[100,190,34],"y":41,"p":1480000,"an":1620000,"f":{"Azul":"/stores/004/974/678/products/estanteria-azul-con-vinilos-retro-227d45c3c97c76f5d417909533248371-640-0.webp"},"e":{"Negro":"https://nahuelcerbin.com/bocetos/tresefe/tienda/mani-negro.webp","Blanco":"https://nahuelcerbin.com/bocetos/tresefe/tienda/mani-blanco.webp","Rojo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/mani-rojo.webp","Amarillo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/mani-amarillo.webp","Rosa":"https://nahuelcerbin.com/bocetos/tresefe/tienda/mani-rosa.webp"}},{"id":390104271,"u":"estanteria-ojiva-1i4h2","n":"Estantería Ojiva","t":"Arco","m":[60,180,32],"y":62,"p":690000,"an":840000,"f":{"Azul":"/stores/004/974/678/products/estanteraa-azul-en-estudio-minimalista-1-b43a39fe852cda732f17980351018629-640-0.webp"},"e":{"Negro":"https://nahuelcerbin.com/bocetos/tresefe/tienda/ojiva-negro.webp","Blanco":"https://nahuelcerbin.com/bocetos/tresefe/tienda/ojiva-blanco.webp","Rojo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/ojiva-rojo.webp","Amarillo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/ojiva-amarillo.webp","Rosa":"https://nahuelcerbin.com/bocetos/tresefe/tienda/ojiva-rosa.webp"}},{"id":390102215,"u":"recibidor-nara-7vvzq","n":"Recibidor Nara","t":"Recibidor","m":[90,90,25],"y":50,"p":544000,"an":750000,"f":{"Verde oliva":"/stores/004/974/678/products/consola-verde-oliva-vista-frontal-91d48006d86eff51fe17980342601404-640-0.webp"},"e":{"Negro":"https://nahuelcerbin.com/bocetos/tresefe/tienda/nara-negro.webp","Blanco":"https://nahuelcerbin.com/bocetos/tresefe/tienda/nara-blanco.webp","Rojo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/nara-rojo.webp","Amarillo":"https://nahuelcerbin.com/bocetos/tresefe/tienda/nara-amarillo.webp","Azul":"https://nahuelcerbin.com/bocetos/tresefe/tienda/nara-azul.webp"}},{"id":344021927,"u":"escritorio-sigma","n":"Escritorio Sigma","t":"Escritorio","m":[125,76,60],"y":50,"p":543320,"an":799000,"f":{"Rojo":"/stores/004/974/678/products/escritoriorojo-c6168070796c3bb9e817787626945409-640-0.webp"},"e":{}}],
+/* qué foto muestra cada color, por producto */
+F={"308281114":{"Verde":0,"Azul":1,"Rojo":3},"231293646":{"Rosa":0,"Bordó":2,"Amarillo":3,"Naranja":5},"350743870":{"Bordó":0,"Negro":1,"Rojo":2,"Beige":3,"Amarillo":4},"338621853":{"Rosa":0},"330945652":{"Bordó":0,"Amarillo":2,"Blanco":3,"Negro":5},"328675002":{"Blanco":0},"231524729":{"Naranja":0,"Verde":1,"Azul":2,"Negro":3},"359218197":{"Negro":0,"Rosa":1},"347281092":{"Bordó":0,"Plata":1,"Amarillo":2,"Negro":3},"344022996":{"Plata":0},"342614867":{"Negro":0},"330938159":{"Gris":0},"329840431":{"Blanco":0},"328674804":{"Gris":0},"308280453":{"Negro":0},"308280346":{"Negro":0,"Verde":1,"Naranja":2},"231527946":{"Negro":0,"Blanco":1},"231527071":{"Rosa":0},"390861981":{"Bordó":0},"390858951":{"Beige":0},"390104271":{"Azul":0},"390102215":{"Verde oliva":0},"383742966":{"Rojo":0},"378419598":{"Verde ingles":0},"378400544":{"Rojo":0},"378397328":{"Bordó":0},"378396175":{"Amarillo":0},"371598129":{"Plata":0},"371595186":{"Bordó":0},"371590579":{"Negro":0},"371576407":{"Bordó":0},"371564044":{"Verde":0},"371562276":{"Azul":0},"360365863":{"Negro":0},"359443815":{"Negro":0},"359441278":{"Negro":0},"359423384":{"Blanco":1},"359422359":{"Bordó":0},"359417778":{"Negro":0},"359408537":{"Negro":0},"359407156":{"Negro":0},"359221123":{"Negro":0},"359220228":{"Blanco":0},"359211772":{"Negro":0},"359203661":{"Negro":0},"359201985":{"Azul":0},"358239244":{"Beige":0},"358021659":{"Rosa":0,"Verde Oliva":2,"Negro":4},"357999579":{"Amarillo":0,"Bordó":2,"Verde Oliva":3,"Rosa":4},"357987149":{"Amarillo":0,"Verde":1,"Rosa":2},"357690963":{"Amarillo":0,"Verde Oliva":1},"344023628":{"Beige":0},"344021927":{"Rojo":0},"342617923":{"Beige":0,"Bordó":1},"341299776":{"Bordó":0},"340159703":{"Negro":0},"340149874":{"Beige":0},"338739870":{"Amarillo":0},"338740834":{"Amarillo":0},"338738961":{"Negro":0,"Azul":1,"Blanco":2,"Amarillo":3},"338737542":{"Azul":0,"Amarillo":1},"338732987":{"Blanco":0,"Negro":1},"338667759":{"Blanco":1,"Negro":2},"330943752":{"Negro":0,"Rojo":1},"330938775":{"Beige":0},"329838819":{"Plata":0},"329838016":{"Negro":0,"Blanco":1,"Rosa":2,"Azul":3},"328693760":{"Negro":0},"328691684":{"Negro":0},"328676915":{"Azul":0},"328675734":{"Rojo":0},"328675574":{"Rojo":0,"Azul":1},"327987914":{"Rojo":0},"231525881":{"Naranja":1}},
+T={'Amarillo':'#f0b80c','Azul':'#1259c9','Beige':'#d6c5a0','Blanco':'#f4f3ee','Bordó':'#6e1f28','Celeste':'#86bfe0','Gris':'#8b8e91','Naranja':'#ea6418','Negro':'#232326','Plata':'#c3c6c9','Rojo':'#c4201f','Rosa':'#eea0b2','Verde':'#2f7a47','Verde inglés':'#1f4a35','Verde oliva':'#6d7540','Verde lima':'#9ccc2e'},
+ORD=['Negro','Blanco','Beige','Rojo','Bordó','Amarillo','Azul','Rosa','Verde oliva'];
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function H(x){var t=document.createElement('template');t.innerHTML=x.trim();return t.content}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $p(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function sena(n){return Math.round(n*C.sena/100)}
+function cuotas(v){try{var g=JSON.parse(v.installments_data),m=null;for(var k in g)for(var c in g[k])if(!m||+c>m.c)m={c:+c,v:g[k][c].installment_value,s:g[k][c].without_interests};return m&&m.c>1?m:null}catch(e){return null}}
+function esStock(n){return /\bstock\b/i.test(n)}
+function lindo(s){s=s.replace(/\s+/g,' ').trim();if(/[a-zá-ú]{3}/.test(s))return s.replace(/^Estanteria\b/,'Estantería').replace(/^Estacion\b/,'Estación');return s.toLowerCase().replace(/(^|[\s"(])([a-zá-ú])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\b(Ii|Iii|Iv|Xl)\b/g,function(m){return m.toUpperCase()}).replace(/ (Para|De|Con|Y) /g,function(m){return m.toLowerCase()}).replace(/^Estanteria\b/,'Estantería').replace(/^Estacion\b/,'Estación')}
+function wa(t){return 'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t)}
+function hSena(p){return '<div class="t3-sn"><p>Hoy señás con <b>'+$p(sena(p))+'</b></p><span>El '+C.sena+'%. Los '+$p(p-sena(p))+' restantes, antes del envío.</span></div>'}
+function hFormas(p,q){return '<div class="t3-fp"><p><span>Por transferencia</span><b>'+$p(p*(100-C.menos)/100)+'</b><em>'+C.menos+'% menos</em></p>'+(q?'<p><span>'+q.c+' cuotas de <b>'+$p(q.v)+'</b> '+(q.s?'sin interés':'con interés')+'</span></p>':'')+'</div>'}
+/* cinta */
+var h=$('.js-head-main');h=h&&(h.closest('section')||h);
+if(h){var una=C.cinta.map(function(x){return '<span>'+E(x)+'</span>'}).join('');h.parentNode.insertBefore(H('<a class="t3-cin" href="/preguntas-frecuentes/" aria-label="'+E(C.cinta.join('. '))+'"><div aria-hidden="true">'+una+una+una+una+'</div></a>'),h)}
+function sin(e){var x=e.textContent;if(/,00\s*$/.test(x))e.textContent=x.replace(/,00\s*$/,'').trim()}
+/* tarjetas */
+function vars(e){try{return JSON.parse(e.dataset.variants)}catch(x){return null}}
+function tarjetas(){$$('.js-item-product').forEach(function(e){if(e.t3)return;var n=$('.js-item-name',e);if(!n)return;e.t3=1;n.textContent=lindo(n.textContent);$$('.js-price-display,.js-compare-price-display',e).forEach(sin);
+ var o=e.dataset.variants?e:e.closest('[data-variants]')||$('[data-variants]',e),v=o&&vars(o),pc=$('.product-item-price-container',e);if(!v||!v[0]||!pc||!v[0].price_number)return;
+ if(!(v[0].compare_at_price_number>v[0].price_number)){var q=$('.js-compare-price-display',e);if(q)q.style.setProperty('display','none','important')}
+ pc.after(H('<p class="t3-ct">'+(esStock(n.textContent)?'<b>Entrega inmediata</b>':'Señás con <b>'+$p(sena(v[0].price_number))+'</b>')+'</p>'))})}
+tarjetas();
+/* ficha */
+var sp=$('#single-product'),fm=$('#product_form');
+if(sp&&fm){(function(){
+ var hn=$('.js-product-name',sp),nom=lindo(hn.textContent),v=vars(sp.dataset.variants?sp:$('[data-variants]',sp)||sp);if(!v)return;hn.textContent=nom;
+ var id=v[0].product_id,st=esStock(nom),fo=F[id]||{},lb=$('.js-insta-variation-label',fm),pre=$('.js-price-container',sp),de=$('.js-product-description',sp),tx=de?de.textContent.replace(/\s+/g,' '):'';
+ var g=H('<p class="t3-g"><a href="'+(window.t3mapa||'https://www.google.com/maps/search/?api=1&query=Tresefe+carpinteria+metalica+Cordoba')+'" target="_blank" rel="noopener"><i aria-hidden="true">★★★★★</i>5,0 en Google, 3 reseñas</a></p>');hn.after(g);
+ var caja=document.createElement('div');caja.className='t3-pagos';pre.after(caja);
+ var nota=document.createElement('p');nota.className='t3-nc';nota.setAttribute('aria-live','polite');var vr=$('.js-product-variants',fm);if(vr&&v[0].option0)vr.after(nota);
+ var md=medidas(tx);$$('.js-variant-button .btn-variant-content',fm).forEach(function(b){var c=T[b.dataset.name];if(c)b.style.background=c});
+ /* stock: el color sale de la descripción, porque en alguno la variante cargada es otra */
+ var cs=st&&v.length==1&&(tx.match(/COLOR:?\s*([a-zá-ú]+(?: (?:oliva|ingl[eé]s|lima|pastel))?)/i)||[])[1];if(cs&&vr){vr.style.display='none';vr.after(H('<p class="t3-nc">Color: <b>'+E(cs.toLowerCase())+'</b></p>'))}
+ function act(){var c=lb?lb.textContent.trim():v[0].option0;return v.filter(function(x){return x.option0==c})[0]||v[0]}
+ function limpio(){$$('.js-price-container .js-price-display,.js-price-container .js-compare-price-display',sp).forEach(sin)}
+ function pinta(mueve){setTimeout(limpio,60);limpio();var x=act(),c=x.option0,p=x.price_number;if(!(x.compare_at_price_number>p))$$('.js-compare-price-display',pre).forEach(function(q){q.style.setProperty('display','none','important')});
+  caja.innerHTML=(st?'':hSena(p))+hFormas(p,cuotas(x))+'<a class="t3-wa" target="_blank" rel="noopener" href="'+E(wa(st?'Hola, quiero el '+nom+' que tienen en stock.':'Hola, quiero señar '+nom+(c?' en color '+c.toLowerCase():'')+(md?' ('+md.t+')':'')+'. La seña es de '+$p(sena(p))+'.'))+'">'+(st?'Consultar por WhatsApp':'Señar por WhatsApp')+'</a>';
+  if(c&&!st){var k=fo[c];nota.textContent=!mueve&&k!==0?'':k!=null?'La foto muestra este color.':x.image_url&&v.some(function(y){return y.image_url!=x.image_url})?'':'La foto muestra otro color. El tuyo lo pintamos en '+c.toLowerCase()+'.';
+   if(mueve&&k!=null){var th=$$('.js-product-thumb',sp)[k];if(th)th.click()}}}
+ /* arranca en el color de la primera foto, no en el primero de la lista */
+ var ini=null;for(var k in fo)if(fo[k]===0)ini=k;
+ var url=/variant=/.test(location.search);
+ pinta(false);
+ if(lb)new MutationObserver(function(){pinta(true)}).observe(lb,{childList:true,characterData:true,subtree:true});
+ if(ini&&!url&&act().option0!=ini)addEventListener('load',function(){setTimeout(function(){var b=$$('.js-variant-button',fm).filter(function(b){return b.dataset.option==ini})[0];if(b)b.click()},300)});
+ var pl=(tx.match(/fabricaci[oó]n:?\s*(\d+\s*(?:\/|a|-)\s*\d+|\d+)/i)||[])[1],z=$('.product-info-description',sp)||fm,q='';
+ q+=st?'<div class="t3-tj borde"><h2>Ya está hecho</h2><p>Es una unidad en stock, lista para enviar. No hay que esperar la fabricación.</p></div>':'<div class="t3-tj borde"><h2>¿Cuándo sale mi pedido?</h2><p>Se fabrica a pedido'+(pl?', de '+pl.replace(/\s*[\/-]\s*/,' a ')+' días desde la seña':'')+'. Después sale por expreso.</p></div>';
+ if(md)q+='<div class="t3-tj"><h2>Medidas</h2><div class="t3-co">'+md.l.map(function(x){return '<p><b>'+x[0]+'</b>cm de '+x[1]+'</p>'}).join('')+'</div>'+(st?'':'<p>¿Necesitás otra? Adaptamos medidas y cantidad de estantes. Escribinos por WhatsApp.</p>')+'</div>';
+ q+='<div class="t3-tj borde"><h2>Envío</h2><p>Gratis a CABA, La Plata, Rosario, Córdoba Capital y más. Para otra ciudad, pasanos tu código postal por WhatsApp.</p></div>';
+ z.parentNode.insertBefore(H('<div class="t3-cajas">'+q+'</div>'),z)})()}
+/* "120 x 70h x 32", "180h x 60 x 32" o "125 cm de largo x 76 cm de alto x 60 cm de prof" */
+function medidas(t){var m=t.match(/MEDIDAS?\s*:?\s*([^()]{6,90})/i);if(!m)return null;var s=m[1].split(/\bCOLOR|Tiempo|ENV[IÍ]O|Si nec/i)[0],a={},r=/(\d+(?:[.,]\d+)?)\s*(h)?\s*(?:cm|cms)?\s*(?:de\s+)?(largo|ancho|alto|di[aá]metro|prof\w*)?/gi,x,l=[];
+ while((x=r.exec(s))){var k=(x[3]||'').toLowerCase();l.push([x[1],x[2]?'alto':/^prof/.test(k)?'profundidad':/^di/.test(k)?'diámetro':k=='largo'||k=='ancho'?'ancho':k])}
+ if(l.length<2||l.length>3)return null;
+ var lib=l.filter(function(y){return !y[1]});if(lib.length&&!l.some(function(y){return y[1]=='alto'}))return null;
+ if(lib.length){var or=['ancho','profundidad'].filter(function(o){return !l.some(function(y){return y[1]==o})});lib.forEach(function(y){y[1]=or.shift()})}
+ var or2={ancho:0,'diámetro':0,alto:1,profundidad:2};if(l.some(function(y,i){return !y[1]||l.some(function(w,j){return j>i&&w[1]==y[1]})}))return null;
+ l.sort(function(p,q){return or2[p[1]]-or2[q[1]]});return {l:l,t:l.map(function(y){return y[0]}).join(' × ')+' cm'}}
+/* carrito: la seña del total, salvo que haya algo de stock */
+function carro(){$$('#modal-cart .js-cart-total-container, .js-cart-page .js-cart-total-container').forEach(function(t){
+ var r=t.closest('form')||document,s=$('.js-cart-subtotal',r),n=s?parseInt(s.dataset.priceraw,10)/100:0,o=$('.t3-carro',t.parentNode);
+ var stock=$$('.js-cart-item, .cart-item',r).some(function(i){return esStock(i.textContent)}),k=n+'|'+stock;
+ if(!o){o=document.createElement('div');o.className='t3-carro';t.after(o)}
+ if(o.dataset.k==k)return;o.dataset.k=k;
+ o.innerHTML=n>0?(stock?'':hSena(n))+'<div class="t3-fp"><p><span>Por transferencia</span><b>'+$p(n*(100-C.menos)/100)+'</b><em>'+C.menos+'% menos</em></p></div>':''})}
+carro();var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;carro();tarjetas()},150)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-priceraw']});
+/* portada: armá tu mueble */
+var ar=$('#t3-arm');if(ar){(function(){
+ var S={i:0,c:'Rojo'},L={};
+ function fot(a,c){return a.f[c]||a.e[c]}
+ function src(x){return /^https?:/.test(x)?x:CDN+x}
+ function colores(a){return ORD.filter(function(c){return fot(a,c)&&(!a.vs||a.vs.indexOf(c)>-1)})}
+ function color(a){return colores(a).indexOf(S.c)>-1?S.c:colores(a)[0]}
+ function ver(foco){var a=A[S.i],c=color(a),b=T[c],fd='#'+[1,3,5].map(function(i){return Math.round(255*.91+parseInt(b.slice(i,i+2),16)*.09).toString(16)}).join('');
+  ar.style.setProperty('--pt',b);ar.style.backgroundColor=fd;
+  ar.innerHTML='<figure class="foto"><span class="marco"><img src="'+src(fot(a,c))+'" alt="'+a.n+' en color '+c.toLowerCase()+'" style="object-position:50% '+a.y+'%"></span><figcaption>'+(a.f[c]?'Foto real':'Color ilustrativo')+'</figcaption></figure><div class="lado"><h1>Armá tu mueble</h1><div class="elegir"><p class="paso">Elegí el mueble</p><div class="muebles" role="group" aria-label="Mueble">'+A.map(function(q,i){var z=colores(q).indexOf(c)>-1?c:Object.keys(q.f)[0];return '<button type="button" data-m="'+i+'" aria-pressed="'+(i==S.i)+'"><img src="'+src(fot(q,z)).replace('-640-0','-240-0')+'" alt="" style="object-position:50% '+q.y+'%"><span>'+q.t+'</span></button>'}).join('')+'</div><p class="paso">Color del caño <b>'+c+'</b></p><div class="chapas" role="group" aria-label="Color del caño">'+colores(a).map(function(x){return '<button type="button" data-c="'+x+'" aria-pressed="'+(x==c)+'" aria-label="'+x+'" title="'+x+'" style="--c:'+T[x]+'"></button>'}).join('')+'</div><p class="mas"><a href="/productos/'+a.u+'/">'+(a.vs?'Ver los '+a.vs.length+' colores':'Ver todos los colores')+'</a></p></div><div class="pagar"><h2><a href="/productos/'+a.u+'/">'+a.n+'</a></h2><p class="md">'+a.m.join(' × ')+' cm (ancho, alto, prof.)</p><p class="precio">'+(a.an>a.p?'<s>'+$p(a.an)+'</s> ':'')+$p(a.p)+'</p>'+hSena(a.p)+hFormas(a.p,a.q)+'<button type="button" class="t3-btn" data-add>Agregar al carrito</button><a class="t3-wa" target="_blank" rel="noopener" href="'+E(wa('Hola, quiero señar '+a.n+' en color '+c.toLowerCase()+' ('+a.m.join(' × ')+' cm). La seña es de '+$p(sena(a.p))+'.'))+'">Señar por WhatsApp</a><p class="env-g">Envío gratis a CABA, Rosario, Córdoba y más.</p></div></div>';
+  if(foco){var e=$(foco,ar);if(e)e.focus({preventScroll:true})}}
+ function pasos(){var a=A[S.i];if($('#t3-s1')){$('#t3-s1').textContent=$p(sena(a.p));$('#t3-s2').textContent=$p(a.p-sena(a.p));$('#t3-baj').textContent='Los montos son de '+a.n+', '+$p(a.p)+'.'}}
+ ar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m!=null){S.i=+b.dataset.m;ver('[data-m="'+S.i+'"]');pasos();return}
+  if(b.dataset.c){S.c=b.dataset.c;ver('[data-c="'+S.c+'"]');return}
+  if('add' in b.dataset){var a=A[S.i];b.disabled=true;b.textContent='Agregando';fetch('/comprar/',{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({add_to_cart:a.id,'variation[0]':color(a),quantity:1})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){if(!r.success)throw 0;b.replaceWith(H('<a class="t3-btn" href="/comprar/">Agregado. Ver carrito</a>'));$$('.js-cart-widget-amount').forEach(function(q){q.textContent=(parseInt(q.textContent,10)||0)+1;q.style.display=''})}).catch(function(){b.disabled=false;b.textContent='No se pudo. Probá de nuevo'})}});
+ ver();pasos();
+ /* precios de hoy, leídos de cada producto */
+ A.forEach(function(a,i){fetch('/productos/'+a.u+'/').then(function(r){return r.ok?r.text():''}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html'),e=$('#single-product',d),v=e&&vars(e.dataset.variants?e:$('[data-variants]',e)||e);if(!v)return;a.p=v[0].price_number;a.an=v[0].compare_at_price_number||0;a.q=cuotas(v[0]);a.vs=v.filter(function(x){return x.available}).map(function(x){return x.option0});if(i==S.i&&!ar.contains(document.activeElement)){ver();pasos()}}).catch(function(){})})})()}
+})()
+</script>
