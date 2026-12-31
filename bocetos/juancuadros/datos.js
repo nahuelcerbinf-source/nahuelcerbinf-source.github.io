@@ -71,7 +71,7 @@ void main(){float cy=cos(yw),sy=sin(yw),cp=cos(pi),sp=sin(pi);vec3 o=TA+zo*vec3(
 let gl=null,PR=null,cvs=null,tx=null,an9=0,lento=1,tc=null,vivo=0;
 const Q={yw:-.42,pi:.66,zo:300,ox:0,oy:0,ta:[0,24,2],hx:40,th:4.5,ty:40,tz:0,fl:0,lg:1,kn:0,mb:0,ro:0,g:'neg',F:[...GR.neg.pi],a:GR.neg.fr.map(x=>[...x]),la:[...GR.neg.la],ale:0};
 const UN=['X','S','O','C','R','yw','pi','zo','ro','hx','th','ty','tz','fl','lg','kn','mb','ni','F','A1','A2','A3','LA','TA'];
-function prende(){const c=$('#cv9');if(!c)return false;if(cvs===c)return !!gl;cvs=c;tx=null;gl=c.getContext('webgl',{antialias:false,alpha:false});if(!gl)return false;
+function prende(){const c=$('#cv9');if(!c)return false;if(cvs===c)return !!gl;cvs=c;tx=null;gl=c.getContext('webgl',{antialias:false});if(!gl)return false;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};PR=gl.createProgram();gl.attachShader(PR,sh(gl.VERTEX_SHADER,VS));gl.attachShader(PR,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(PR);if(!gl.getProgramParameter(PR,gl.LINK_STATUS)){gl=null;return false}
  gl.useProgram(PR);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(PR,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  for(const n of UN)PR[n]=gl.getUniformLocation(PR,n);return true}
