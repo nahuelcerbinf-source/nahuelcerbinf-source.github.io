@@ -78,6 +78,7 @@ carro();var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTime
 /* portada: armá tu mueble */
 var ar=$('#t3-arm');if(ar){(function(){
  var S={i:0,c:'Rojo'},L={};
+ try{var t3c=sessionStorage.t3c;if(t3c){sessionStorage.removeItem('t3c');S=JSON.parse(t3c);var abre=function(){setTimeout(function(){var b=$('.js-modal-open-private[data-target="#modal-cart"]');b&&b.click()},400)};document.readyState=='complete'?abre():addEventListener('load',abre)}}catch(e){}
  function fot(a,c){return a.f[c]||a.e[c]}
  function src(x){return /^https?:/.test(x)?x:CDN+x}
  function colores(a){return ORD.filter(function(c){return fot(a,c)&&(!a.vs||a.vs.indexOf(c)>-1)})}
@@ -90,7 +91,7 @@ var ar=$('#t3-arm');if(ar){(function(){
  ar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.m!=null){S.i=+b.dataset.m;ver('[data-m="'+S.i+'"]');pasos();return}
   if(b.dataset.c){S.c=b.dataset.c;ver('[data-c="'+S.c+'"]');return}
-  if('add' in b.dataset){var a=A[S.i];b.disabled=true;b.textContent='Agregando';fetch('/comprar/',{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({add_to_cart:a.id,'variation[0]':color(a),quantity:1})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){if(!r.success)throw 0;b.replaceWith(H('<a class="t3-btn" href="/comprar/">Agregado. Ver carrito</a>'));$$('.js-cart-widget-amount').forEach(function(q){q.textContent=(parseInt(q.textContent,10)||0)+1;q.style.display=''})}).catch(function(){b.disabled=false;b.textContent='No se pudo. Probá de nuevo'})}});
+  if('add' in b.dataset){var a=A[S.i];b.disabled=true;b.textContent='Agregando';fetch('/comprar/',{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:new URLSearchParams({add_to_cart:a.id,'variation[0]':color(a),quantity:1})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){if(!r.success)throw 0;b.textContent='Agregado';sessionStorage.t3c=JSON.stringify(S);location.reload()}).catch(function(){b.disabled=false;b.textContent='No se pudo. Probá de nuevo'})}});
  ver();pasos();
  /* precios de hoy, leídos de cada producto */
  A.forEach(function(a,i){fetch('/productos/'+a.u+'/').then(function(r){return r.ok?r.text():''}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html'),e=$('#single-product',d),v=e&&vars(e.dataset.variants?e:$('[data-variants]',e)||e);if(!v)return;a.p=v[0].price_number;a.an=v[0].compare_at_price_number||0;a.q=cuotas(v[0]);a.vs=v.filter(function(x){return x.available}).map(function(x){return x.option0});if(i==S.i&&!ar.contains(document.activeElement)){ver();pasos()}}).catch(function(){})})})()}
