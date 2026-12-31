@@ -1864,3 +1864,9 @@ TIENDA.secciones={
 guarda:()=>`<div class="gua" aria-hidden="true"></div>`,
 entra:()=>`<section class="mee"><div class="w"><div><h2>¿Me entra?</h2><p>Cada tejido tiene su medida. Poné tu contorno de busto y mirá cuáles te quedan.</p><label for="bu">Contorno <b id="bun">${TIENDA.bu} cm</b></label><input id="bu" type="range" min="80" max="124" value="${TIENDA.bu}"><p class="ch7">Es una guía. Las piezas pueden variar algunos centímetros.</p></div><div id="ent" aria-live="polite">${ent()}</div></div></section>`,
 historia:()=>`<section class="hi7"><img src="img/sl1.webp" alt="Dos sweaters de Fogón en el corral" loading="lazy"><div class="w"><h2>Reunidos en torno al gran fogón</h2><div><p>Tejidos con dos agujas y en telar, en lana de oveja, llama y algodón. Cada pieza sale distinta y no se repite.</p><a class="btn" href="#/taller">Cómo se hacen</a></div></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

@@ -1358,3 +1358,9 @@ document.addEventListener('input',e=>{if(e.target.id=='hor'){TIENDA.hora=+e.targ
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-ce]')){TIENDA.ce=+b.dataset.ce;document.querySelector('#mo9').innerHTML=TIENDA.monte();document.querySelector('#rot').innerHTML=TIENDA.rot();document.querySelectorAll('[data-ce]').forEach((x,i)=>x.setAttribute('aria-pressed',i==TIENDA.ce))}else if(b=q('[data-fm]'))sel[TIENDA.cerros[TIENDA.ce][1]]=+b.dataset.fm;else return;document.querySelector('#bar9').innerHTML=TIENDA.bar9()});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-llevar]');if(b){const p=prod(b.dataset.llevar);sumar(p,ki(p),1)}});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

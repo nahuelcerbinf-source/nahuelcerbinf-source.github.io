@@ -141,3 +141,9 @@ new MutationObserver(carroVista).observe(document.getElementById('car'),{childLi
 addEventListener('DOMContentLoaded',montar);
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-cp]'))setTimeout(()=>$('#li .env .i-vive')?.focus(),0)});
 TIENDA.paginas.entregas={img:'m157-0',col:'#3b2420',ac:'#ffffff',h1:'Cómo llega tu regalo',p:'Lo que conviene saber antes de elegir, tal como lo publica la tienda.',cta:['Ver las cajas','#/'],nota:['',''],bloques:[{h:'Entregas en CABA y GBA',lista:[['Cuándo pedirlo','Unas 24 horas hábiles antes. Comprando un día hábil entre las 8 y las 15, puede llegar en el día como merienda o al día siguiente como desayuno.'],['Franjas','7:30 a 9:30, 8:30 a 10:30 y 10:30 a 13. De 13 a 17 solo de lunes a viernes, sin feriados. Con un margen de 2 horas.'],['Horario exacto','Envío Premium, con transporte exclusivo. Suma $25.900.'],['Si nadie atiende','El chofer espera 15 minutos. Si no se entrega, el nuevo envío se paga otra vez y los comestibles frescos se descartan.'],['Cuánto sale','Depende de la localidad. Escribila en la etiqueta de cualquier caja y ves el total.']]}]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

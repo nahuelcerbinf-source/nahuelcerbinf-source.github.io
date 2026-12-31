@@ -858,3 +858,9 @@ TIENDA.capa=i=>{const [n,c,f]=TIENDA.tablas[i],v=x=>x===1?'<td class="si"><i>Sí
 TIENDA.extra=()=>`<section class="comparar"><div class="w"><h2>Qué trae cada uno</h2><p>Compará las cajas lado a lado y tocá la que quieras.</p><div class="sel">${TIENDA.tablas.map(([n],i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${n}">${n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 
 TIENDA.enFicha=p=>['gourmet','fernetera','sorprende'].includes(p.id)?'<p class="mayores">Incluye bebida con alcohol: solo para mayores de 18 años.</p>':'';
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

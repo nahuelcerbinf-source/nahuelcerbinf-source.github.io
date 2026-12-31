@@ -549,3 +549,9 @@ TIENDA.extra=()=>`<section class="atado"><div class="w"><h2>Armá tu atado</h2><
 if(typeof document!='undefined')document.addEventListener('click',e=>{const t=e.target.closest('[data-at],[data-atar]');if(!t)return;const A=TIENDA.atado;
 if(t.dataset.at){const [i,d]=t.dataset.at.split(',').map(Number);A[i]=Math.max(0,A[i]+d);document.getElementById('atado').innerHTML=TIENDA.atadoHtml();document.querySelector(`[data-at="${t.dataset.at}"]:not(:disabled)`)?.focus({preventScroll:true})}
 else A.forEach((q,i)=>q&&sumar(TIENDA.productos[0],i,q))});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

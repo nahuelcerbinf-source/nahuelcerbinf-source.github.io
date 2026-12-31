@@ -951,3 +951,9 @@ TIENDA.enFicha=(p,k)=>{const v=p.v[k];
  if(p.juego==6)return `<div class="tj cuenta"><h2>Cuánto sale cada una</h2><p><b>${plata(v.p/6)}</b> por taza<br><b>${plata(v.p)}</b> las seis</p></div>`;
  if(p.med)return `<div class="tj lam2"><h2>Lámina de la pieza</h2><svg viewBox="0 0 300 210" role="img" aria-label="Corte de la taza: 7,5 cm de diámetro interior y 7,5 cm de alto"><path d="M70 40H200V112C198 158 176 176 135 176S72 158 70 112Z" fill="none" stroke="#2e1e12" stroke-width="2"/><path d="M80 40V112C82 150 100 164 135 164S188 150 190 112V40" fill="none" stroke="#2e1e12" stroke-dasharray="4 4"/><path d="M80 24H190M80 18v12M190 18v12M220 40V176M214 40h12M214 176h12" stroke="#9a5a34" fill="none"/><text x="135" y="17" text-anchor="middle">Ø 7,5 cm</text><text x="228" y="112">7,5 cm</text><text x="135" y="200" text-anchor="middle">230 cc</text></svg></div>`;
  return p.id=='cane-chica'?`<div class="tj"><h2>Las Cané, una al lado de la otra</h2>${im('escala','Tazas Cané de distintos tamaños en fila')}</div>`:''};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

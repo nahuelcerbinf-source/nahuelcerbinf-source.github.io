@@ -1008,3 +1008,9 @@ TIENDA.capa=i=>{const b=TIENDA.camas[i],li=(id,k,t)=>{const p=prod(id),v=p.v[k];
  return `<div id="capa"><div class="plano">${TIENDA.cama(i)}</div><div class="det"><h3>${b.n}</h3><p>Colchón de ${b.c[0]} x ${b.c[1]} cm. El acolchado mide ${b.a[0]} x ${b.a[1]} cm.</p><ul>${li('acolchado',b.i,'Acolchado reversible')}${b.pk!=null?li('pack',b.pk,'Acolchado y chichonera'):''}${b.chi?li('chichonera',0,'Chichonera sola'):''}${b.sab?li('sabanas',0,'Sábanas con broderie'):''}</ul></div></div>`};
 TIENDA.extra=()=>`<section class="camas"><div class="w"><h2>¿Qué cama estás armando?</h2><p class="baj">Elegila y te mostramos la medida y el precio que le van.</p><div class="mu">${TIENDA.camas.map((b,i)=>`<button data-capa="${i}" aria-pressed="${i==3}" aria-label="${b.n}">${TIENDA.cama(i,1)}<span>${b.n}</span></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(3)}</div></div></section>`;
 TIENDA.enFicha=(p,k)=>p.id=='acolchado'?`<div class="tj plano"><h2>A escala</h2>${TIENDA.cama(k)}</div>`:'';
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

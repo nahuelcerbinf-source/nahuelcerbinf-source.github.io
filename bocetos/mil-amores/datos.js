@@ -807,3 +807,9 @@ TIENDA.capa=i=>{const m=M[i],c=m.col[0],p=prod(m.id);return `<div id="capa"><h3>
 <div class="bo-l">${B[m.id].map((b,j)=>`<details ${j?'':'open'}><summary>${tira}<span>${b[0]}</span></summary><p>${b[1]}</p></details>`).join('')}</div></div></div>`};
 TIENDA.extra=()=>`<section class="bols" id="bolsillos"><div class="w"><h2>Abrile los cierres</h2><p>Elegí el modelo y tocá cada bolsillo. Los tres están a la misma escala.</p><div class="ops bo-m">${M.map((m,i)=>`<button data-capa="${i}" aria-pressed="${i==0}" aria-label="${m.n}">${m.n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 })();
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

@@ -98,3 +98,9 @@ TIENDA.mejoras={intro:'Con tus fotos, tus precios y tus talles de hoy.',puntos:[
 ['Qué es cada prenda','Muchas fichas no tienen texto.','Lo que se ve y la tela, antes del talle.','Menos dudas antes de pagar.','#/p/malibu'],
 ['Los calces comparados','Cada pantalón está en su ficha.','Seis calces uno al lado del otro.','Se elige el pantalón por cómo cae.','#/'],
 ['El envío gratis a la vista','Se lee en la barra de arriba.','El carrito dice cuánto falta.','Se suma la segunda prenda.','#/']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

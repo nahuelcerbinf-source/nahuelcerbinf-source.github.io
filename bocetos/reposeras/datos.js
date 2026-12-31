@@ -52,3 +52,9 @@ TIENDA.contacto={h:'Escribinos',p:'Para saber qué colores hay hoy, coordinar un
 /* La regla de la tienda, también en el carrito: gratis desde $250.000, o si solo llevás la reposera con sombrilla (así figura hoy) */
 Object.defineProperty(TIENDA.envio.cps[1].tabs[0][0],'p',{enumerable:true,get:()=>{try{return carro.length&&(carro.every(b=>b.id=='con-sombrilla')||carro.reduce((t,b)=>t+precio(b)*b.q,0)>=250000)?0:10000}catch(e){return 10000}}});
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

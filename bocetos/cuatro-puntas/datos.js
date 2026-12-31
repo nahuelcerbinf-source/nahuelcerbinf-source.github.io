@@ -44,3 +44,9 @@ TIENDA.extra=()=>`<section class="lug"><div class="w"><h2>¿Cómo la querés lle
 TIENDA.enFicha=(p)=>p.cat=='materas'?`<div class="tj arm"><b>¿La llevás con todo?</b><p>Armá el equipo con termo, mate, bombilla y yerbero, y mirá el total antes de comprar.</p><a class="lk" href="#/" data-ir="hero">Armar mi equipo</a></div>`:'';
 TIENDA.contacto={h:'Escribinos',p:'Para consultar colores, encargar un grabado o coordinar un retiro.',datos:[['WhatsApp','+54 9 379 478-2528'],['Instagram','@cuatro.puntas'],['Local','España 987, Corrientes'],['Horarios','Lunes a sábado de 9 a 12.30 y de 17 a 21']]};
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

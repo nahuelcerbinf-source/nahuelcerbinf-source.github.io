@@ -1022,3 +1022,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-cafe],#her
 TIENDA.enFicha=p=>p.alt?`<div class="pg-sello"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pg-aro" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="35"/><text><textPath href="#pg-aro" textLength="278">TOSTADO EN CÓRDOBA · CAFÉ DE COLOMBIA ·</textPath></text><image href="img/peregrino.webp" x="43" y="33" width="34" height="54"/></svg><p><b>Creció a ${pgM(p)} metros</b>${pgFicha(p,'Finca')?'En la finca '+pgFicha(p,'Finca')+', ':'En '}${pgFicha(p,'Origen')}. Se tuesta en Córdoba.</p></div>`:'';
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
 TIENDA.orden=['productos','franja','resenas','porque','preguntas'];
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

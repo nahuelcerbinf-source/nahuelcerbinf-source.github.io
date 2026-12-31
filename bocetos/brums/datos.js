@@ -1343,3 +1343,9 @@ TIENDA.enFicha=p=>{const c=TIENDA.cuerpos[p.id];if(!c)return '';const m=['Bombo'
 TIENDA.secciones={
 brazos:()=>`<section class="bra"><img src="img/p7b.webp" alt="Batería tradicional apilada al lado de una persona con una Brums entera en los brazos" loading="lazy"><div><h2>Atrás, una batería común. En los brazos, una Brums.</h2><p>Mismos diámetros, una fracción del espacio. Entra en el placard, en el baúl y en el ascensor.</p><a class="btn" href="#/p/bombo-flat">Ver el bombo de 8 cm</a></div></section>`,
 sellos:()=>`<section class="sel"><div class="w"><h2>No lo decimos solo nosotros</h2><ul><li><b>2 veces</b>Sello de Buen Diseño Argentino</li><li><b>1.er puesto</b>Concurso de emprendedores de Bragado</li><li><b>NAVES</b>Ganadores del concurso del IAE Business School</li><li><b>Desde 2020</b>Exportando al mundo</li></ul><a class="lk" href="#/nosotros">Conocer la historia</a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

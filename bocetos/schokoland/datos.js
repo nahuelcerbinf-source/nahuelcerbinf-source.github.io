@@ -1258,3 +1258,9 @@ TIENDA.portadaHtml=(p,k,v)=>`<div class="nueve w"><div class="dp-c"><h1>${TIENDA
 <div class="dp-t"><div class="dp-co" id="corte">${TIENDA.corte(TIENDA.dm)}</div><p class="dp-n" id="dn" aria-live="polite">${TIENDA.nombre9(TIENDA.dm)}</p></div>
 <div class="dp-d"><div class="dp-g" role="group" aria-label="Los nueve rellenos">${TIENDA.domos.map(([n],i)=>`<button data-dm="${i}" aria-pressed="${i==TIENDA.dm}"><img src="img/dm${i}.webp" alt=""><span>${n}</span></button>`).join('')}</div><p class="dp-a">Relleno dibujado, para imaginarlo. ${EJ('Propuesta')}</p></div></div>`;
 addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const i=TIENDA.dm=+b.dataset.dm;document.querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.getElementById('corte').innerHTML=TIENDA.corte(i);document.getElementById('dn').innerHTML=TIENDA.nombre9(i)});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

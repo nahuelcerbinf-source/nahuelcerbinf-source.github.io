@@ -25,3 +25,9 @@ TIENDA.enFicha=p=>{const m=TIENDA.mesa.find(m=>m[1]==p.id);if(!m||m[0]=='playo')
 TIENDA.contacto={h:'Escribinos',p:'Para saber cuánto tarda una pieza por encargo o preguntar por otro tamaño.',datos:[['WhatsApp','11 5751-9796'],['Instagram','@lc_ceramicadeautor'],['Retiro','Avellaneda 2764, Flores, Capital Federal. Lunes, viernes y sábado de 9 a 18'],['Envíos','A todo el país']]};
 
 TIENDA.capt='27/12/2026';
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

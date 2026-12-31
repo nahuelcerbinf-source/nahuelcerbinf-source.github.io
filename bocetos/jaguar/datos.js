@@ -142,3 +142,9 @@ TIENDA.contacto={h:'Contacto',p:'Atención de lunes a viernes, de 8 a 16.',datos
 addEventListener('DOMContentLoaded',()=>{delHash();let ult=null;const todo=()=>{ficha9();carroVista();const e=$('#esc');if(e&&e!=ult){ult=e;PX=0;VISTO='';pinta9()}};
  new MutationObserver(todo).observe(document.getElementById('vista'),{childList:true,subtree:true});
  new MutationObserver(carroVista).observe(document.getElementById('car'),{childList:true,subtree:true});if(actual())redibujar();todo();arranca();document.fonts?.ready.then(()=>{PX=0;escena()});FAM[0].ids.forEach(i=>{const p=J9(i);new Image().src=`img/${p.v[p.def].i}.webp`})});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

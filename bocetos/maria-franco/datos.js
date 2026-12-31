@@ -604,3 +604,9 @@ document.addEventListener('click',e=>{const pl=e.target.closest('[data-plato]'),
  let foco;if(pl){m.n=Math.min(16,Math.max(2,m.n+ +pl.dataset.plato))}else if(b?.dataset.mesa){m.n=Math.min(16,Math.max(2,m.n+ +b.dataset.mesa));foco=`[data-mesa="${b.dataset.mesa}"]`}else if(b?.dataset.gusto){m.g=+b.dataset.gusto;foco=`[data-gusto="${m.g}"]`}else return;
  $('#hero').innerHTML=TIENDA.portadaHtml();if(foco)$(foco)?.focus({preventScroll:true})});
 TIENDA.contacto={h:'Hablemos',p:'Para consultar por un pedido, un sabor o un envío.',datos:[['WhatsApp','11 3231-4669'],['El local','Av. Boedo 2059, CABA'],['Horarios','Lunes a sábado, de 9 a 14 y de 17 a 20'],['Instagram','@mariafranco.gourmet']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

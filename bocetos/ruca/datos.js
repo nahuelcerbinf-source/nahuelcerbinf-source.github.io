@@ -72,3 +72,9 @@ TIENDA.extra=()=>`<section class="sal"><div class="w"><h2>¿Para qué salida?</h
 TIENDA.donde={steffen:{atras:'steffen'},tromen:{atras:'tromen'},epuyen:{manubrio:'epuyen'},nonthue:{cuadro:'nonthue'},tacuru:{tubo:'tacuru'},yehuin:{asiento:'yehuin'},'combo-viajero':{atras:'steffen',manubrio:'epuyen'},'porta-steffen':{atras:'steffen'},'steffen-cubre':{atras:'steffen'}};
 TIENDA.enFicha=(p,k)=>{const d=TIENDA.donde[p.id];if(!d)return '';const antes=sel[p.id],r=TIENDA.rec[p.v[k].i];const h=dibujo(d,0,'');return `<div class="tj donde"><b>Dónde va</b>${h}<p>Dibujo de referencia${lugarDe(p.id)&&conFoto(p.id).length>1?'. El color se elige arriba':''}.</p></div>`};
 TIENDA.contacto={h:'Escribinos',p:'Para elegir un bolso según tu bici o coordinar el retiro en el taller.',datos:[['WhatsApp','11 6682-1551'],['Instagram','@rucaoutdoors'],['Facebook','rucaoutdoors'],['Taller','Burzaco, Buenos Aires. Se consulta antes de pasar.']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

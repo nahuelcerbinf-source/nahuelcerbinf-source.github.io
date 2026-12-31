@@ -1019,3 +1019,9 @@ TIENDA.mejoras={intro:'Usé tus fotos, tu logo, tus productos y tus precios de h
 ['Nombres que se entienden','Hay fichas que se llaman "art 171", "195" o "art 2635".','Nombres que dicen qué es cada cosa.','Se encuentra al buscar y se recuerda al recomendar.','#/p/cinto-cascarudo'],
 ['El descuento, a la vista','El 15% por transferencia está escrito sobre una foto, con un error de tipeo.','El precio con transferencia aparece en la portada y en cada ficha.','Ver el número final ayuda a decidir.','#/p/tote-3012'],
 ['Para revisar','Tu portada dice 41 años y el texto de abajo dice más de 39. La hebilla ovalada cambia de precio según el talle.','Usé los 41 años de tu portada.','Dos números distintos hacen dudar.','#/taller']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

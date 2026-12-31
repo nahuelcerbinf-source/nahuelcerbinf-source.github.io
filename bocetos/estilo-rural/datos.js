@@ -1049,3 +1049,9 @@ return `<div id="capa"><svg viewBox="0 0 400 372" role="img" aria-label="Chomba 
 <path class="med" d="M382 ${y}V${y+h}M372 ${y}h20M372 ${y+h}h20"/><text transform="translate(368 ${y+h/2}) rotate(-90)">${String(l).replace('.',',')} cm</text></svg>
 <div class="ct-t"><h3>Talle ${t}</h3><p>${String(a).replace('.',',')} cm de axila a axila y ${String(l).replace('.',',')} cm de alto, aproximados.</p><p>Extendé una chomba que te quede bien, medila igual y compará.</p><p><b>${plata(29000)}</b></p><a class="btn" href="#/p/chomba" data-pre="chomba,${i}">Ver la chomba ${t}</a></div></div>`};
 TIENDA.extra=()=>`<section class="med-s"><div class="w"><h2>Medí una tuya y pedí tranquilo</h2><p>La chomba de dama, talle por talle, dibujada a escala.</p><div class="mu" role="group" aria-label="Talle de chomba">${CHO.map((c,i)=>`<button data-capa="${i}" aria-pressed="${i==1}" aria-label="Talle ${c[0]}">${c[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(1)}</div></div></section>`;
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

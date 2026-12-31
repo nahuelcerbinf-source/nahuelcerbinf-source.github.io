@@ -19,3 +19,9 @@ TIENDA.tam=['alas','luisa','roma','africa','camila','tina','alsacia','lucerna','
 TIENDA.capa=i=>{const p=prod(TIENDA.tam[i]),[a,h,f]=p.m;return `<div id="capa"><div class="dib">${TIENDA.escala(p)}</div><a class="fich" href="#/p/${p.id}">${im(p.img[0],'')}<h3>${p.n}</h3><span>${a} de ancho, ${h} de alto${f?` y ${f} de fuelle`:''}, en cm</span><b>${plata(p.v[0].p)}</b><u>Ver la pieza</u></a></div>`};
 TIENDA.extra=()=>`<section class="tam"><div class="w"><h2>¿De qué tamaño es?</h2><p>Tocá una y compará con una hoja A4. Las medidas son las de cada ficha.</p><div class="nom">${TIENDA.tam.map((id,i)=>`<button data-capa="${i}" aria-pressed="${i==1}" aria-label="${prod(id).n}">${prod(id).n.replace(/^\S+ /,'')}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(1)}</div></div></section>`;
 TIENDA.enFicha=(p,k)=>`${p.v[k].real?'':`<p class="sinfoto">Foto en ${p.v[k].t.toLowerCase()}: falta cargar. Se muestra la pieza en ${p.v[p.def].t.toLowerCase()}.</p>`}<div class="tj dib"><b>El tamaño, a escala</b>${TIENDA.escala(p)}</div>`;
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

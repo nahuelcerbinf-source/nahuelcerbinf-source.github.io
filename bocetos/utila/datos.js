@@ -31,3 +31,9 @@ TIENDA.secciones={porque:()=>`<section class="porq"><div class="w"><a href="porq
 TIENDA.enFicha=(p,k)=>{const v=p.v[k];TIENDA.ant=0;
  return `<div class="tj esca"><b>El de ${v.cm} cm sobre un sillón de 200 cm</b><div class="pared">${TIENDA.escena(TIENDA.foto[p.id]||'k'+p.id,v.cm,p.v.map(x=>x.cm),p.n)}</div><small>El sillón es una referencia nuestra, para comparar.</small></div>`};
 TIENDA.contacto={h:'Escribinos',p:'Para elegir medida, preguntar por un modelo o comprar varios.',datos:[['WhatsApp','3404 492327'],['Instagram','@utila_relojes'],['Retiro en UTILA','Sarmiento 1094, San Carlos Centro, Santa Fe. Lunes a viernes de 9 a 18, sábado de 9 a 12'],['Envíos','A todo el país']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

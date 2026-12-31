@@ -39,3 +39,9 @@ TIENDA.capa=i=>{const [t,d,l]=TIENDA.lugar[i];return `<div id="capa"><div class=
 TIENDA.extra=()=>`<section class="lug"><div class="w"><h2>¿Cuánto lugar tenés?</h2><div class="nom">${TIENDA.lugar.map((o,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${o[0]}">${o[0]}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.enFicha=(p,k)=>`<div class="tj dato"><b>Cómo te llega</b><p>Flete o transporte a coordinar por WhatsApp, a todo el país.${p.id=='full'?' Disponible 7 días después de la compra.':''}</p></div>`;
 TIENDA.contacto={h:'Hablá con Kapa',p:'Para coordinar el envío, el retiro o consultar un modelo.',datos:[['WhatsApp','3541 27-6456'],['Instagram','@kapacba'],['Facebook','KAPACBA'],['Taller','Joaquín Castellano 581, Villa San Nicolás, Córdoba']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

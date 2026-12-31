@@ -34,3 +34,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-torta],[da
 TIENDA.enFicha=(p,k)=>p.id=='mesa'?`<div class="tj"><b>En la mesa</b><div class="chica">${TIENDA.mesa(TIENDA.combos[k])}</div><ul class="trae">${TIENDA.incluye(TIENDA.combos[k]).map(([a,b])=>`<li><b>${b}</b> ${typeof b=='number'?a.toLowerCase():'de torta'}</li>`).join('')}</ul></div>`:p.rinde?`<div class="tj"><b>¿Para cuántos alcanza?</b><table class="rin"><tr><th>Caja</th><th>Sin torta</th><th>Con torta</th></tr>${p.rinde.map(r=>`<tr><td>${r[0]} u.</td><td>${r[1]} personas</td><td>${r[2]} personas</td></tr>`).join('')}</table><p class="ay"><a class="lk" href="#/guia">Cómo se calcula</a></p></div>`:'';
 TIENDA.contacto={h:'Escribinos',p:'Contanos la fecha, cuántos son y qué te gustaría.',datos:[['WhatsApp','343 516-6916'],['Instagram','@malenapasteleriaparana'],['Taller','Miguel David, entre División de los Andes y Camerano, Paraná'],['Entregas','De lunes a sábado, a coordinar']]};
 addEventListener('hashchange',()=>{if(location.hash=='#cuenta'){location.hash='#/';setTimeout(()=>$('#cuenta')?.scrollIntoView(),150)}});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

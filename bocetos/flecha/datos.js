@@ -140,3 +140,9 @@ talles:()=>`<section id="talles" class="sec-t"><div class="w"><h2>Pedí uno meno
 historia:()=>`<section class="hist"><div class="w"><div class="ht"><h2>Desde 1962 la zapatilla argentina</h2><p>Flecha nació como la primera zapatilla de lona de la Argentina. Volvió en 2019, y hoy se fabrica con suela de caucho vulcanizado.</p><a class="btn claro" href="#/nosotros">Conocer la historia</a></div>
 <div class="hf"><img src="img/s3.webp" alt="Flecha negra de lona clásica" loading="lazy"><img src="img/s12.webp" alt="Flecha negra de 4 pisos" loading="lazy"></div></div></section>`,
 porque:()=>`<section class="porq"><div class="w"><div><h2>Por qué cambié cada cosa</h2><p>Cuatro cambios, comparados con la tienda de hoy.</p></div><a class="btn" href="porque/">Ver el por qué</a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

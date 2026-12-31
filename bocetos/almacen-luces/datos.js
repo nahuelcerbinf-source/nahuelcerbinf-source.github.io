@@ -1322,3 +1322,9 @@ TIENDA.enFicha=(p,k)=>{const m=DE(p.id);return m?`<div class="tj esc ef"><h2>A e
 TIENDA.capa=i=>{const F=FORMAS[i],col=['Blanco','Beige','Arpillera o lino','Beige'][i];return `<div id="capa"><h3>${F.n}</h3><ul>${F.m.map(([id,d,partes,ex])=>{const p=prod(id),k=p.def;return `<li style="--w:${d}"><a href="#/p/${id}" data-pre="${id},${k}">${lampara(partes,col,ex,{w:d*10+60,y:90,h:i==1?700:i==3?470:400})}<span>${d} cm</span><b>Desde ${plata(Math.min(...p.v.map(v=>v.p)))}</b></a></li>`}).join('')}</ul>${i>1?'<p class="ori">Alto orientativo: la tienda publica solo los diámetros.</p>':''}</div>`};
 TIENDA.extra=()=>`<section class="med"><div class="w"><h2>¿Qué tamaño te va?</h2><p>Los tres anchos de cada forma, en la misma escala.</p><div class="mu">${FORMAS.map((F,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${F.n}">${F.n}</button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
 TIENDA.orden=['datos','productos','extra','franja','preguntas'];
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

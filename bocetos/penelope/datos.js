@@ -1458,3 +1458,9 @@ medida:()=>`<section class="mdd"><div class="w"><div><h2>¿Qué talle pido?</h2>
 document.addEventListener('input',e=>{if('cto' in e.target.dataset){TIENDA.cto=+e.target.value;document.querySelector('#cto').textContent=TIENDA.cto+' cm';document.querySelector('#tl9').innerHTML=tll()}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if((b=q('[data-era]')))ponEra(+b.dataset.era);else if((b=q('[data-llevar]')))sumar(prod(b.dataset.llevar),0,1);else if((b=q('[data-qz]'))){if(b.dataset.qz=='x')TIENDA.qz=[];else TIENDA.qz.push(+b.dataset.qz);document.querySelector('#qz').innerHTML=quiz();(document.querySelector('#qz button')).focus({preventScroll:true})}});
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"></a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

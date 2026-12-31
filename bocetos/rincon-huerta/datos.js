@@ -84,3 +84,9 @@ TIENDA.mejoras={intro:'Usé tus fotos, tus productos y tus precios de hoy. La id
 ['Lo que queda, a la vista','Con poco stock, no avisa antes de tocar.','Dice cuándo queda uno.','Ayuda a decidirse.','#/'],
 ['Tus reseñas','En Google tenés 5 estrellas y en la tienda no aparecen.','Se ven en la portada y en las fichas.','Da confianza a quien no te conoce.','#/'],
 ['Para completar','No hay costo de envío publicado y el Kit Día del Padre sigue a la vista.','Lo dejé avisado y no destaqué lo que está fuera de fecha.','Con el envío cargado, se compra sin preguntar.','#/contacto']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

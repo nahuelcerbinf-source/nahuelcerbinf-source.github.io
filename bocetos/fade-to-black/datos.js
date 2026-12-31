@@ -3338,3 +3338,9 @@ talle:()=>`<section class="tal"><div class="w"><div><h2>Medí una remera tuya</h
 bond:()=>`<section class="bon"><div class="fo1"><img src="img/local1.webp" alt="Remera de Metallica en el local" loading="lazy"><img src="img/local2.webp" alt="Buzo de Ramones en el local" loading="lazy"><img src="img/local3.webp" alt="Remera de Iron Maiden en el local" loading="lazy"></div><div class="w"><h2>En Bond Street desde 2004</h2><div><p>Diseñamos cada estampa nosotros. Podés pasar a verlas o retirar tu compra sin pagar envío.</p><p class="di1">Av. Santa Fe 1670, planta baja, local 38</p><a class="btn" href="#/local">Cómo llegar</a></div></div></section>`};
 
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

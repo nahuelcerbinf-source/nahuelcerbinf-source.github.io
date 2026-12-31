@@ -123,3 +123,9 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('[data-pre]');i
 let ya=0;new MutationObserver(()=>{if($('.mc'))arranca();const g=$('.g.rel'),p=g&&actual();if(p&&g.dataset.p!=p.id){g.dataset.p=p.id;const L=DP.filter(x=>x!=p&&x.cat==p.cat).slice(0,4);for(const x of DP)if(L.length<4&&x!=p&&!L.includes(x))L.push(x);g.innerHTML=L.map(card).join('')}}).observe(document.getElementById('vista'),{childList:true});
 function arranca(){const z=$('.mc .aban');if(!z||z.dataset.ok)return;z.dataset.ok=1;abre();if(z.classList.contains('cerrado'))setTimeout(()=>{z.classList.remove('cerrado');abierto=true;abre()},450)}
 addEventListener('DOMContentLoaded',()=>{arranca();if(actual())redibujar()});
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

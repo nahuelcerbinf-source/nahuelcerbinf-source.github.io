@@ -671,3 +671,9 @@ if(typeof document!='undefined')document.addEventListener('click',e=>{const t=e.
 /* en la ficha: la pieza al lado de una hoja A4, a escala */
 T_.enFicha=(p,k)=>{const v=p.v[k],m=T_.corte[v.c.slice(4)],w=ancho(p,v.c),alto=w*m.h/m.w,H=Math.max(alto,29.7);
  return `<div class="tj escala"><h2>De qué tamaño es</h2><div class="es-m" style="--W:${(w+21+6).toFixed(1)};--H:${H.toFixed(1)}"><span class="a4" style="width:${(2100/(w+27)).toFixed(2)}%"><i>Hoja A4</i></span><img src="img/${v.c}.webp" alt="${p.n} al lado de una hoja A4" style="width:${(100*w/(w+27)).toFixed(2)}%"></div><p>Dibujada a escala con las medidas de la tienda: ${p.ficha[0][1]}.</p></div>`};}
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

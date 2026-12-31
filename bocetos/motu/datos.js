@@ -61,3 +61,9 @@ TIENDA.secciones={
 colores:()=>`<section class="carta"><div class="w"><figure>${im('carta','Carta de colores de MOTU: veinte muestras pintadas y numeradas')}</figure><div><h2>Los colores, con su número</h2><p>Es la carta de la tienda. El número de cada muestra es el mismo que elegís en la ficha.</p><ul>${prod('goyo').v.map(v=>`<li><i style="--h:${v.h}"></i>${v.n}</li>`).join('')}</ul></div></div></section>`,
 porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
 TIENDA.contacto={h:'Escribinos',p:'Para elegir color, pedir una medida especial o consultar precios para tu bar.',datos:[['WhatsApp','11 3524-3860'],['Instagram','@motuherreria'],['Retiro','Por San Isidro, a coordinar'],['Envíos','A cargo del cliente, los gestiona MOTU']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

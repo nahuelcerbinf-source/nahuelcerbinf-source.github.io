@@ -97,3 +97,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-pu],[data-
 
 /* el envío gratis es solo a sucursal de Correo Argentino, desde $100.000 */
 TIENDA.envio.cps.forEach(c=>c.tabs[1].forEach(o=>{if(!o.n.startsWith('Correo'))return;const p=o.p;Object.defineProperty(o,'p',{get:()=>typeof carro!='undefined'&&carro.reduce((a,b)=>a+precio(b)*b.q,0)>=100000?0:p})}));
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

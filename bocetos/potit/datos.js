@@ -95,3 +95,9 @@ TIENDA.mejoras={intro:'Con tus fotos, tus guías y tus precios de hoy.',puntos:[
 ['La guía adentro de la ficha','Las guías de cuidado están en una página aparte.','Luz, riego y lugar dibujados en cada planta, con su dato.','Se contesta el miedo a que se muera, donde se decide.','#/p/p19'],
 ['Cuánto mide','Las medidas van en el texto de la ficha.','La maceta dibujada con sus centímetros.','Se entiende si entra en el lugar.','#/p/p19'],
 ['Buscar una planta','Cada guía se abre de a una.','Un buscador con filtro por luz, y el dúo que la trae.','La guía lleva a comprar.','#/guia']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

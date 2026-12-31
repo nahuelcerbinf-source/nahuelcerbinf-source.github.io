@@ -36,3 +36,9 @@ TIENDA.secciones={
 TIENDA.enFicha=(p,k)=>p.fam?`<div class="tj esc"><b>Los tamaños, a escala</b><div class="rg3">${p.d_.map((d,i)=>`<button data-op="${i}" aria-pressed="${i==k}" style="--e:${d/p.d_[0]}"><span><img src="img/t-${p.id}.webp" alt=""></span><strong>${cm(d)}</strong><small>${plata(p.v[i].p)}</small></button>`).join('')}</div></div>
 <div class="tj para"><b>¿Cuántos se sientan?</b><p>Un plato de ${cm(p.d_[k])} para cada uno, con 15% menos por transferencia.</p><div class="pn">${[2,4,6,8].map(n=>`<button data-lv="${n}"><b>${n} platos</b><span>${plata(p.v[k].p*n)}</span><small>${plata(p.v[k].p*n*.85)} transf.</small></button>`).join('')}</div></div>`:'';
 TIENDA.contacto={h:'Escribinos',p:'Para elegir una línea, pedir piezas con tu logo o armar la vajilla de tu local.',datos:[['WhatsApp','11 5311-2943'],['Instagram','@barro_alfareria'],['Showroom','Salguero 162, Boulogne, zona norte'],['Envíos','A todo el país']]};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

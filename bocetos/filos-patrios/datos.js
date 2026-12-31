@@ -932,3 +932,9 @@ TIENDA.enFicha=p=>{const l=LARGO[p.id];return l?`<div class="tj esc-f"><h2>A esc
 addEventListener('DOMContentLoaded',()=>setTimeout(()=>{const o=window.pc;window.pc=()=>{o();const s=carro.reduce((a,b)=>a+precio(b)*b.q,0),f=15000-s,li=document.getElementById('li'),bt=document.getElementById('pagar');if(bt)bt.disabled=!!s&&f>0;if(li&&s&&f>0)li.insertAdjacentHTML('afterbegin',`<p class="minimo">Te faltan <b>${plata(f)}</b> para la compra mínima de $15.000.</p>`)}}));
 
 TIENDA.secciones={...(TIENDA.secciones||{}),porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="porque/h1.webp" alt="" loading="lazy"><img src="porque/a1.webp" alt="" loading="lazy"><span><b>¿Por qué cambié cada cosa?</b>Tu tienda de hoy y la propuesta, lado a lado. Son cuatro cambios.<i>Ver el porqué</i></span></a></div></section>`};
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();

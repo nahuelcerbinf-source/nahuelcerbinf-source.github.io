@@ -511,3 +511,9 @@ TIENDA.dias=(()=>{const n=new Date(Date.now()-3*36e5),h=Date.UTC(n.getUTCFullYea
  for(let i=3;o.length<6;i++){const d=new Date(h+i*864e5);if(d.getUTCDay()>=4&&!['12-25','01-01'].includes(d.toISOString().slice(5,10)))o.push({e:f(d),antes:f(new Date(h+(i-3)*864e5)),hoy:i==3})}return o})();
 TIENDA.capa=i=>{const d=TIENDA.dias[i];return `<div id="capa"><h3>${tn(d.e[0])} ${d.e[1]}</h3><p>${d.hoy?'Para llegar con las 72 horas, pedilo <b>hoy</b>.':`Pedilo a más tardar el <b>${d.antes[0]} ${d.antes[1]}</b>.`} Después te escriben para coordinar la entrega o el retiro.</p><a class="btn" href="#/" data-ir="productos">Elegir los sabores</a></div>`};
 TIENDA.extra=()=>`<section class="cal"><div class="w"><h2>¿Para qué día los querés?</h2><p>Entregan jueves, viernes y sábados. Tocá el día y mirá hasta cuándo podés pedir.</p><div class="ds6">${TIENDA.dias.map((d,i)=>`<button data-capa="${i}" aria-pressed="${!i}" aria-label="${tn(d.e[0])} ${d.e[1]}"><small>${tn(d.e[0])}</small><b>${d.e[1]}</b></button>`).join('')}</div><div id="zc" aria-live="polite">${TIENDA.capa(0)}</div></div></section>`;
+;/* sugerencia del carrito: siempre al precio real de la tienda, sin descuento de ejemplo (pedido de Nahuel, 31/12) */
+(()=>{if(typeof TIENDA!='object'||!TIENDA.sumar)return;try{TIENDA.sumar.off=0}catch(e){}
+const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuento exclusivo/i.test(p.textContent)){const s=p.querySelector('svg');p.textContent=' Para sumar a tu pedido';if(s)p.prepend(s);p.parentNode.querySelectorAll('s').forEach(e=>e.remove())}
+document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
+const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
+document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();
