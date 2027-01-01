@@ -165,3 +165,7 @@ body,button,input{font-feature-settings:"lnum" 1,"tnum" 1}
 .co .ma6 button{display:block!important;height:auto!important;min-height:0!important;padding:0 0 11px!important;line-height:1.1}
 .gal .m img,.gal .m button,.co .can,.co .cant,.co .add>div{border-radius:0!important}
 .co .ma6 button{display:flex!important;flex-direction:column}.ma6 button img{aspect-ratio:auto!important;height:172px!important;flex:none}@media(max-width:820px){.ma6 button img{height:152px!important}}
+
+/* control 1/1 */
+@media(min-width:821px) and (max-height:560px){.ce7>img,.hi7 img{object-position:50% 0}.ma7 [aria-pressed=true] span{display:block;font-size:14.5px;line-height:1.25}.ma7 button{padding:3px 0;min-height:30px}#hero .wy7 h1{font-size:28px}}
+@media(min-width:821px){#vista .f>img[src*="20-10"],.f>img[src*="20-10"]{object-position:50% 8%!important}}
