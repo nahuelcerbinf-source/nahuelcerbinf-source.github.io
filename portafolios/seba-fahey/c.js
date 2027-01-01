@@ -1,0 +1,3 @@
+document.getElementById('ir').addEventListener('click',()=>{const a=document.getElementById('aviso'),t=document.getElementById('msj').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>a.textContent='Mensaje copiado, pegalo en el chat.',()=>a.textContent='Copiá el mensaje de arriba y pegalo en el chat.')});
+if(/animada/.test(location.search))document.querySelectorAll('a[href="mentoria/"],a[href="../"]').forEach(a=>a.href+='?animada');
+{const b=document.querySelector('.barra'),f=()=>b.classList.toggle('on',scrollY>innerHeight*.8);addEventListener('scroll',f,{passive:true});f()}

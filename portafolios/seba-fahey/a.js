@@ -1,0 +1,27 @@
+// Motor de sonido: ejemplo original hecho para esta página. x va de 0 (silbido) a 1 (de más).
+const BPM=92,PASO=60/BPM/4,N=128,nt=m=>440*2**((m-69)/12);
+const AC=[[57,60,64,67],[53,57,60,64],[48,55,60,64],[55,59,62,67],[57,60,64,67],[53,57,60,65],[50,57,62,65],[52,56,59,64]];
+// [paso, nota, largo]
+const ME=[[0,76,6],[6,74,2],[8,72,6],[14,71,2],[16,69,10],[28,72,2],[30,74,2],[32,76,6],[38,79,2],[40,76,8],[48,74,12],[64,76,6],[70,74,2],[72,72,6],[78,71,2],[80,69,8],[90,77,2],[92,76,2],[94,74,2],[96,77,6],[102,76,2],[104,74,8],[112,71,8],[120,68,7]];
+const PI=[],BA=[],DR=[],PA=[],AO=[],MA=[];
+AC.forEach((a,c)=>{const b=c*16;[[0,6],[6,4],[10,6]].forEach(([p,l],i)=>a.forEach((n,k)=>(i!=1||k)&&PI.push([b+p,n,l,k])));[[0,5],[6,2],[8,4],[14,2]].forEach(([p,l],i)=>BA.push([b+p,a[0]-(a[0]>52?24:12)+(i==3?7:0),l]));
+ for(let i=0;i<16;i+=2)DR.push([b+i,'h',1]);[0,7,10].forEach(i=>DR.push([b+i,'b',2]));[4,12].forEach(i=>DR.push([b+i,'c',2]));a.forEach(n=>PA.push([b,n+12,16]));
+ AO.push([b+8,a[2]+12,4],[b+12,a[1]+12,4]);for(let i=0;i<16;i++)MA.push([b+i,a[(i*3+c)%4]+24+(i%5==4?12:0),1]);[3,6,11,14].forEach(i=>MA.push([b+i,90,1]))});
+const PISTAS=[['Silbido',ME,0],['Piano',PI,.18],['Bajo',BA,.34],['Batería',DR,.45],['Cuerdas',PA,.56],['Acordeón',AO,.66],['Todo lo demás',MA,.85]];
+const nivel=(i,x)=>{const u=PISTAS[i][2];if(!i)return x>.84?Math.max(.25,1-(x-.84)*6):1;return Math.max(0,Math.min(1,(x-u+.02)/.07))};
+const motor=(c,sal)=>{const mas=c.createDynamicsCompressor();mas.threshold.value=-14;mas.ratio.value=4;const vol=c.createGain();vol.gain.value=.85;mas.connect(vol).connect(sal);
+ const sr=c.sampleRate,ir=c.createBuffer(2,sr*1.8,sr);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}const rv=c.createConvolver();rv.buffer=ir;const rg=c.createGain();rg.gain.value=.22;rv.connect(rg).connect(mas);
+ const ru=c.createBuffer(1,sr*2,sr),rd=ru.getChannelData(0);for(let i=0;i<rd.length;i++)rd[i]=Math.random()*2-1;
+ const G=PISTAS.map(()=>{const g=c.createGain();g.gain.value=0;return g});const tel=c.createBiquadFilter();tel.type='lowpass';tel.frequency.value=2600;G[0].connect(tel);tel.connect(mas);const rs=c.createGain();rs.gain.value=0;tel.connect(rs);rs.connect(rv);G.slice(1).forEach((g,i)=>{g.connect(mas);if(i!=1&&i!=2)g.connect(rv)});
+ const so=c.createBufferSource();so.buffer=ru;so.loop=true;const sf=c.createBiquadFilter();sf.type='bandpass';sf.frequency.value=1800;sf.Q.value=.5;const sg=c.createGain();so.connect(sf).connect(sg).connect(mas);so.start();
+ const osc=(ty,f,t,l,v,d,at=.005,re=.08)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,Math.max(t+at,t+l-re));g.gain.linearRampToValueAtTime(0,t+l+re);o.connect(g).connect(d);o.start(t);o.stop(t+l+re+.02);return[o,g]};
+ const perc=(t,f,v,l,q,d)=>{const s=c.createBufferSource();s.buffer=ru;const b=c.createBiquadFilter();b.type=q;b.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);s.connect(b).connect(g).connect(d);s.start(t,Math.random());s.stop(t+l)};
+ const pla=(f,t,l,v,d,lp)=>{const g=c.createGain(),b=c.createBiquadFilter();b.type='lowpass';b.frequency.setValueAtTime(lp,t);b.frequency.exponentialRampToValueAtTime(lp*.3,t+l);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+l+.5);b.connect(g).connect(d);[[1,'triangle',1],[2,'sine',.35],[3.01,'sine',.12]].forEach(([m,ty,a])=>{const o=c.createOscillator(),h=c.createGain();o.type=ty;o.frequency.value=f*m;h.gain.value=a;o.connect(h).connect(b);o.start(t);o.stop(t+l+.52)})};
+ const fp=c.createBiquadFilter();fp.type='lowpass';fp.frequency.value=1500;fp.connect(G[4]);const fa=c.createBiquadFilter();fa.type='lowpass';fa.frequency.value=2400;fa.connect(G[5]);
+ return{x(x,t=c.currentTime){G.forEach((g,i)=>g.gain.setTargetAtTime(nivel(i,x)*[.55,.5,.75,.8,.34,.42,.6][i],t,.06));const f=Math.max(0,1-x/.16);sg.gain.setTargetAtTime(.022*f,t,.06);tel.frequency.setTargetAtTime(2600+(1-f)*9000,t,.06);rs.gain.setTargetAtTime(.5*(1-f),t,.06)},
+ paso(p,t){for(const[s,n,l]of ME)if(s==p){const[o]=osc('sine',nt(n),t,l*PASO*.94,.34,G[0],.05,.07);o.frequency.setValueAtTime(nt(n)*.965,t);o.frequency.exponentialRampToValueAtTime(nt(n),t+.07);if(l>3){const v=c.createOscillator(),q=c.createGain();v.frequency.value=5.6;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(nt(n)*.011,t+.35);v.connect(q).connect(o.frequency);v.start(t);v.stop(t+l*PASO+.1)}}
+  for(const[s,n,l,k]of PI)if(s==p)pla(nt(n),t+k*.007,l*PASO,.17,G[1],3200);for(const[s,n,l]of BA)if(s==p)pla(nt(n),t,l*PASO,.62,G[2],700);
+  for(const[s,n]of DR)if(s==p){if(n=='b'){const[o,g]=osc('sine',130,t,.2,.85,G[3],.002,.1);o.frequency.exponentialRampToValueAtTime(44,t+.1)}else n=='c'?(perc(t,1700,.42,.17,'bandpass',G[3]),osc('triangle',190,t,.05,.2,G[3],.001,.05)):perc(t,8200,s%4?.07:.13,.05,'highpass',G[3])}
+  for(const[s,n,l]of PA)if(s==p)[-5,5].forEach(d=>{const[o]=osc('sawtooth',nt(n),t,l*PASO,.05,fp,.5,.3);o.detune.value=d});
+  for(const[s,n,l]of AO)if(s==p)[-9,0,9].forEach(d=>{const[o]=osc('sawtooth',nt(n),t,l*PASO,.085,fa,.05,.08);o.detune.value=d});
+  for(const[s,n]of MA)if(s==p)n==90?perc(t,2600,.4,.07,'bandpass',G[6]):osc('square',nt(n),t,.09,.12,G[6],.002,.03)}};};
