@@ -39,7 +39,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-d7],[dat
  if(d.d7)return pon7(+d.d7);if(d.tp){Q9.s=d.tp;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();d.lla=='hero'?window.sumar(pr7(),HK[K7.d].v,1):window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=()=>'$5.000';
+TIENDA.hadd=1;TIENDA.corta=()=>'Retiro o envío, $5.000';TIENDA.totn='Total sin envío:';
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['brownie','pan-sarraceno-de-molde','alfacookie'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'9-1',col:'#22367f',ac:'#fff',h1:'Entregas y retiro',p:'En zonas de CABA y Gran Buenos Aires, o por sus locales.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Zona','Consultá tu dirección antes de comprar, por WhatsApp al 11 3957-6741.'],['Cuándo','De martes a viernes, de 10 a 16. Lo pedido entre el viernes a las 16 y el domingo se coordina para el martes en adelante.'],['Costo','$5.000. También podés mandar una mensajería.'],['Retiro en Palermo','Nicaragua 4849.'],['Retiro en Villa Urquiza','Bucarelli 2181.']]}]}};
