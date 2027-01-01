@@ -134,3 +134,8 @@ body:has(#hero .ip6) #ver-c{display:none!important}
 .ot6 .et b{font-weight:700}
 @media(min-width:821px){.gal .m{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .co .pas:not(.pago){display:none!important}
+
+/* control 1/1 */
+[data-f6="4"] span{font-size:.88em}
+#hero .mo6{z-index:3}
+@media(min-width:821px){#hero .il6{right:auto;left:50%;transform:translateX(-50%)}}
