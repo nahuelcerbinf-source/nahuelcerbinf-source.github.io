@@ -77,6 +77,6 @@ footer{background:var(--arena);padding:34px var(--m) 44px;font-size:1rem}footer 
   .cu span{padding:3px 7px 2px 6px;line-height:1.15}.dia span,.ves span{font-size:.94rem}
   .adentro{display:flex;flex-direction:column}.adentro>img{flex:1 1 0}.adentro>div{flex:none;padding:18px 18px 12px}.adentro p{margin:8px 0 14px}
   .idea,.camino{grid-template-columns:1fr}.idea img{order:-1;max-height:110vw}
-  ol{columns:1}
+  ol{columns:1}.barra{padding:8px 20px}.barra a{font-size:1.05rem;white-space:nowrap}.barra .b-c{padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){html:not(.mov) *{transition:none!important}html:not(.mov){scroll-behavior:auto}}
