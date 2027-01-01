@@ -114,13 +114,16 @@ function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.r
 const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):opcion().p===0?'Gratis':'A definir'):T.corta?T.corta(c.sub):/c[oó]digo postal/.test(T.coordina||'')?'Según tu código postal':'A coordinar'}</span></div><div class="tot"><span>${T.totn||"Total:"}</span><span id="tot">${plata(c.tot)}</span></div>`;
 const detalle=b=>{const p=prod(b.id),v=p.v[b.k];const vn=b.vn??v.n;return `${vn?`<small>${vn}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
 const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
-function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
+/* TIENDA.tope=1: el carrito no deja pasar el stock real de cada opción (productos[].v[].stock) y avisa cuántas quedan */
+const queda=b=>T.tope?prod(b.id).v[b.k].stock??1/0:1/0,lleva=b=>carro.reduce((a,x)=>a+(x.id==b.id&&x.k==b.k?x.q:0),0),lleno1=b=>lleva(b)>=queda(b);
+function pc(){if(T.tope){for(const b of carro)b.q-=Math.max(0,lleva(b)-queda(b));for(let i=carro.length;i--;)if(carro[i].q<1)carro.splice(i,1)}
+const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
 const s=T.sumar,sp=s&&prod(s.id),sv=sp&&sp.v[s.k||0],ya=!sv||carro.some(b=>b.promo);
-$('#li').innerHTML=n?carro.map((b,i)=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${prod(b.id).n}${detalle(b)}<div class="cant"><button data-b="${i},-1" aria-label="Quitar uno">−</button><span>${b.q}</span><button data-b="${i},1" aria-label="Sumar uno">+</button></div></div><b>${plata(precio(b)*b.q)}</b></div>`).join('')
+$('#li').innerHTML=n?carro.map((b,i)=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${prod(b.id).n}${detalle(b)}<div class="cant"><button data-b="${i},-1" aria-label="Quitar uno">−</button><span>${b.q}</span><button data-b="${i},1" aria-label="Sumar uno"${lleno1(b)?' disabled style="opacity:.35"':''}>+</button></div>${lleno1(b)?`<small>${queda(b)==1?'Queda 1':'Quedan '+queda(b)} en stock</small>`:''}</div><b>${plata(precio(b)*b.q)}</b></div>`).join('')
 +(ya?'':`<div class="suma" ${pinta(sp)}><p>${ico('oferta')}¡Descuento exclusivo para vos! ${EJ()}</p><div><div class="f">${im(sv.i)}</div><div><b>${sp.n}</b>${sv.n?`<small>${sv.n}</small>`:''}<p><s>${plata(sv.p)}</s> <strong>${plata(sv.p*(1-s.off/100))}</strong></p><button data-promo>Agregar al carrito</button></div></div></div>`)
 +(E?envios():''):'<p style="padding:28px 0">Todavía no agregaste nada.</p>';
 $('#cu').innerHTML=n?filas(cuentas()):''}
-function sumar(p,k,q){const d=E||dia==null?'':D[dia].n,s=p.arma?[...caja(p)].sort((a,b)=>a-b):null,vn=p.v[k].n,x=carro.find(b=>b.id==p.id&&b.k==k&&b.vn==vn&&b.d==d&&!b.promo&&''+b.s==''+s);x?x.q+=q:carro.push({id:p.id,k,q,d,s,vn});if(p.arma)cajas[p.id]=[];pc();aviso(p,k,q);if(p.arma)redibujar()}
+function sumar(p,k,q){if(lleno1({id:p.id,k})){$('#ver-c').click();return}q=Math.min(q,queda({id:p.id,k})-lleva({id:p.id,k}));const d=E||dia==null?'':D[dia].n,s=p.arma?[...caja(p)].sort((a,b)=>a-b):null,vn=p.v[k].n,x=carro.find(b=>b.id==p.id&&b.k==k&&b.vn==vn&&b.d==d&&!b.promo&&''+b.s==''+s);x?x.q+=q:carro.push({id:p.id,k,q,d,s,vn});if(p.arma)cajas[p.id]=[];pc();aviso(p,k,q);if(p.arma)redibujar()}
 let tt;function aviso(p,k,q){const v=p.v[k];$('#cup').hidden=true;$('#av').innerHTML=`<div class="f">${im(v.i,'','eager')}</div><div>${p.n}<small>${q} x ${plata(v.p)}</small><p><b>¡Agregado al carrito!</b> <button data-ver>Ver carrito</button></p></div><button class="x" data-xa aria-label="Cerrar">×</button>`;$('#av').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#av').hidden=true,7000)}
 const abrir=()=>{$('#av').hidden=true;pc();$('#car').open||$('#car').showModal()};
 
@@ -157,7 +160,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if('promo' in d){carro.push({id:T.sumar.id,k:T.sumar.k||0,q:1,d:'',s:null,promo:1});pc()}
  else if(d.cat){cat=d.cat;const y=scrollY;pintar();scrollTo(0,y);$(`[data-cat="${cat}"]`).focus({preventScroll:true})}
  else if(d.dia){dia=dia===+d.dia?null:+d.dia;$$('[data-dia]').forEach((b,i)=>b.setAttribute('aria-pressed',i===dia))}
- else if(d.q){cant=Math.max(1,cant+ +d.q);$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(p.v[ki(p)].p*cant)}
+ else if(d.q){cant=Math.max(1,Math.min(cant+ +d.q,queda({id:p.id,k:ki(p)})));$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(p.v[ki(p)].p*cant)}
  else if(d.f){$('#gr').innerHTML=im(d.f,p.n,'eager');$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b==t))}
  else if('pausa' in d){pausa=!pausa;t.textContent=pausa?'Seguir':'Pausar'}
  else if(d.capa!=null){$$('[data-capa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.capa==d.capa));$('#zc').innerHTML=T.capa(+d.capa)}
