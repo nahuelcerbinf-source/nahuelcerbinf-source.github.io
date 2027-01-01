@@ -29,7 +29,7 @@ const pinta=t=>{cf.clearRect(0,0,W,H);cb.clearRect(0,0,W,H);const b=H-S,base=Mat
   T.sort((m,n)=>m.z-n.z);
   for(const q of T){const g=mov?lim((t-q.t)/1900):1,v=mov?Math.sin(t/1300+q.x*7)*.5+Math.sin(t/470+q.x*13)*.12:0;c=q.p==='olivo'?cb:cf;c.save();c.translate(q.x*W,b+8+q.z*6);P[q.p](base*q.s,g,rnd(q.r),v);c.restore()}
   c=cf;tie(3)};
-const planta=(p,x,d=0,s)=>{if(p==='olivo'){if(W<800)x=x<.5?.03+x*.18:.97-(1-x)*.18;else if(x<.47)s=.56+Math.random()*.1;else if(x>.64&&x<.97)x=x<.8?.62:.985}T.push({p,x,t:performance.now()+d,s:s||.8+Math.random()*.4,r:Math.random()*1e9|0,z:Math.random()});if(T.length>46)T.shift()};
+const planta=(p,x,d=0,s)=>{if(p!=='olivo'&&W>=800&&x<.47)s=Math.min(s||.68+Math.random()*.22,.95);if(p==='olivo'){if(W<800)x=x<.5?.03+x*.18:.97-(1-x)*.18;else if(x<.47)s=.56;else if(x>.64&&x<.97)x=x<.8?.62:.985}T.push({p,x,t:performance.now()+d,s:s||.8+Math.random()*.4,r:Math.random()*1e9|0,z:Math.random()});if(T.length>46)T.shift()};
 cubre();
 const m0=W<800?[['hoja',.06,.8],['graminea',.93,.9],['agapanto',.8,.6],['romero',.22,.6]]:[['graminea',.045,.95],['romero',.13,.8],['graminea',.2,1.05],['agapanto',.3,1],['graminea',.4,.8],['hoja',.5,.95],['romero',.585,.8],['agapanto',.955,.9]];
 m0.forEach(([p,x,s],i)=>{planta(p,x,250+i*190,s);T.at(-1).r=i*7919+31});
