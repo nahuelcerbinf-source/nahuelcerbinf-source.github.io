@@ -18,7 +18,7 @@ TIENDA.portadaHtml=()=>{const m=M7();return `<div class="wz7 cl7" id="wz7" style
 <div id="pz7">${pz7()}</div><div class="fn7" id="fn7">${fn7()}</div><button type="button" class="st7" data-lla="saltar">Ir a la tienda</button></div></div>`};
 /* ---- el piloto en 3D ---- */
 let A7=null,cg7=null,hay3=(()=>{try{return location.protocol!='file:'&&!!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
-const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=10';s.onload=ok;s.onerror=no;document.head.append(s)});
+const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=11';s.onload=ok;s.onerror=no;document.head.append(s)});
 const caja0=document.createElement('div');caja0.style.cssText='position:fixed;left:-999px;top:0;width:300px;height:200px';
 /* el video real de la moto: uno solo para toda la visita, se ve por el lente y después a pantalla completa */
 let vid7=null;const toma7=()=>{const v=$('#vd7');if(!v)return;if(!vid7){vid7=v;v.muted=true}else if(v!=vid7)v.replaceWith(vid7)};
