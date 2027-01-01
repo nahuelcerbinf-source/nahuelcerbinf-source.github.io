@@ -263,3 +263,6 @@ body .pzzz.pzzz .mozz img{left:34%}body .pzzz.pzzz .mozz img[data-o="-1"]{left:2
 .szzz .agzz,.szzz .agzz span{font-size:15.5px!important}@media(min-width:821px){.szzz .agzz,.szzz .agzz span{font-size:17px!important}}
 @media(min-width:821px) and (max-width:1100px){.szzz .pizz s{display:block;margin:0}.szzz .pizz b{text-align:center}}
 .ho8 label,.pizz label{position:relative}body .vh,body .pzzz.pzzz .vh{font-size:1px!important;line-height:1px;white-space:nowrap;left:0;top:0}
+@media(min-width:821px) and (max-width:1100px){body .pzzz.pzzz #bazz p span{display:none}body .pzzz.pzzz #bazz p{white-space:nowrap}}
+/* compu baja (911x367): la portada entra entera, con el botón a la vista */
+@media(min-width:821px) and (max-height:480px){body:has(#hero .pz8) .anuncios{position:absolute!important;visibility:hidden;height:0!important;overflow:hidden}.pz8{--mh:max(249px,calc(100svh - 118px))}.ca8{padding:9px 0}.es8{padding:6px 0 3px}.rg8{padding-top:0}#ra8{height:40px}}

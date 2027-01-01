@@ -250,3 +250,4 @@ body .pzzz.pzzz .mozz img{bottom:0}
 @media(max-width:820px){#perchero .pzzz{--mh:396px}body #perchero .pzzz.pzzz .mozz img{height:272px;left:20%}body #perchero .pzzz.pzzz .mozz img[data-o="-1"]{left:-12%;opacity:0}body #perchero .pzzz.pzzz .mozz img[data-o="1"]{left:52%;opacity:0}#perchero .pezz{width:57vw;right:8px}#perchero .bozz,#perchero .bfzz{width:74px;height:90px;left:2%}#perchero #nbzz{font-size:12.5px}}
 #perchero .bfzz img{width:64%!important}
 .pizz label{position:relative}
+@media(min-width:821px) and (max-width:1100px){body .pzzz.pzzz #bazz p span{display:none}body .pzzz.pzzz #bazz p{white-space:nowrap}}
