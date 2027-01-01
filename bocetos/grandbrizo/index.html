@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Grand Brizo La Plata · propuesta de página</title>
+<meta name="description" content="Propuesta de página para Grand Brizo La Plata, hecha por Nahuel Cerbin. No es la web oficial del hotel.">
+<meta property="og:title" content="Grand Brizo La Plata, propuesta de página">
+<meta property="og:description" content="Llegás a La Plata, aparece el hotel y caminás por adentro de la habitación.">
+<meta property="og:image" content="https://nahuelcerbin.com/bocetos/grandbrizo/og.jpg">
+<link rel="preload" href="f/rufina-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ciudad.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Propuesta de Nahuel Cerbin. No es la web oficial del hotel. <a href="porque/">Qué cambia</a></p>
+
+<header class="cab" id="cab">
+  <a href="#llegada" class="logo" aria-label="Grand Brizo La Plata, inicio"><i></i></a>
+  <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#recorrido">Recorrido</a><a href="#hotel">El hotel</a><a href="#cerca">Cerca</a></nav>
+  <a href="#reservar" class="bt">Reservar</a>
+</header>
+
+<main>
+<section class="lleg" id="llegada" aria-label="Llegada">
+  <div class="esc" id="esc">
+    <div class="sol"></div>
+    <h1 class="tit" id="tit"><span>Bienvenidos a</span> <b>La <i>Plata</i></b></h1>
+    <img class="ciu" id="ciu" src="img/ciudad.webp" width="1900" height="520" alt="La Plata desde la terraza del hotel, con la Municipalidad, la Plaza Moreno y la Catedral">
+    <img class="fac" id="fac" src="img/fachada.webp" width="1200" height="800" alt="Fachada de hormigón del Grand Brizo La Plata, sobre la avenida 51">
+    <div class="fic" id="fic">
+      <p class="fn">Y este es tu hotel.</p>
+      <p>Avenida 51 Nº 715, frente al Teatro Argentino. Cuatro estrellas y 4,6 en Google, con 1.900 opiniones.</p>
+      <p class="fb"><a href="#reservar" class="bt">Elegir fechas</a> <a href="#recorrido" class="lk">Entrar a una habitación</a></p>
+    </div>
+    <p class="baja" id="baja" aria-hidden="true">Bajá y mirá cómo llegás</p>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="itx">
+    <h2>Dejás el auto en el subsuelo y el centro lo hacés a pie.</h2>
+    <p>La Municipalidad está a 300 metros y la Catedral a 600. Cuando volvés, la pileta cubierta de la terraza mira a toda la ciudad.</p>
+    <dl><div><dt>Entrada</dt><dd>desde las 15</dd></div><div><dt>Salida</dt><dd>hasta las 11</dd></div><div><dt>Desayuno</dt><dd>buffet</dd></div><div><dt>Cochera</dt><dd>con cargo</dd></div></dl>
+  </div>
+  <figure class="i1"><img src="img/lobby.webp" width="900" height="700" loading="lazy" alt="Lobby con sillones curvos, almohadones azules y una biblioteca de madera oscura"><figcaption>El lobby</figcaption></figure>
+  <figure class="i2"><img src="img/tierra.webp" width="900" height="700" loading="lazy" alt="Salón del restaurante Tierra con mural de plantas y mesas servidas"><figcaption>Tierra, el restaurante</figcaption></figure>
+</section>
+
+<section class="hab" id="habitaciones">
+  <div class="hc"><h2>Elegí tu habitación</h2><p>Los precios son los «desde» que publica hoy el hotel, por noche.</p></div>
+  <div class="tabs" role="tablist" aria-label="Tipos de habitación" id="tabs"></div>
+  <div class="hp" id="hp" role="tabpanel" tabindex="0"></div>
+</section>
+
+<section class="rec" id="recorrido">
+  <div class="rc">
+    <h2>Ahora metete adentro</h2>
+    <p>Arrastrá para mirar alrededor y tocá el piso para caminar. Con «Maqueta» la ves entera desde arriba.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="application" aria-label="Recorrido en 3D de una habitación de ejemplo. Con las flechas caminás.">
+    <div class="carga" id="carga"><img src="img/cuarto.webp" alt="" loading="lazy"><p>Abriendo la puerta…</p></div>
+    <p class="ejem">Habitación de ejemplo, no es una del hotel</p>
+    <div class="modos" role="group" aria-label="Forma de ver"><button type="button" data-modo="recorrer" aria-pressed="true">Recorrer</button><button type="button" data-modo="maqueta" aria-pressed="false">Maqueta</button></div>
+    <div class="pasos" id="pasos" role="group" aria-label="Ir a"><button type="button" data-ir="entrada">Puerta</button><button type="button" data-ir="bano">Baño</button><button type="button" data-ir="cama">Cama</button><button type="button" data-ir="sillon">Sillón</button><button type="button" data-ir="ventana">Ventana</button></div>
+    <aside class="plano"><svg id="plano" viewBox="-0.25 -0.25 7.7 4.8" role="img" aria-label="Plano de la habitación de ejemplo con tu posición"></svg><a href="#reservar" class="bt">Reservar</a></aside>
+  </div>
+  <p class="nota">Las medidas y los muebles de este recorrido son inventados, en el estilo del hotel. La vista de la ventana sí sale de una foto real desde su terraza, completada abajo. Con el plano y las fotos de cada habitación se arma igual, pero con las de verdad.</p>
+</section>
+
+<section class="res" id="reservar">
+  <div class="rt"><h2>Reservá directo con el hotel</h2><p>Elegís fechas y habitación, ves la cuenta y seguís en la reserva oficial del hotel. Acá no se cobra nada.</p>
+  <p class="tel">¿Preferís hablar? <a href="tel:+542215126200">0221 512-6200</a></p></div>
+  <form class="rf" id="rf" novalidate>
+    <label>Llegada<input type="date" id="de" required></label>
+    <label>Salida<input type="date" id="ha" required></label>
+    <label>Personas<select id="pe"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label>Habitación<select id="qu"></select></label>
+    <p class="cta" id="cta" aria-live="polite"></p>
+    <a class="bt gr" id="seguir" href="https://www.hotelgrandbrizolaplata.com/" target="_blank" rel="noopener">Seguir en la reserva oficial</a>
+  </form>
+</section>
+
+<section class="hot" id="hotel">
+  <h2>De la mesa de Tierra a la terraza</h2>
+  <div class="gal">
+    <figure class="a"><img src="img/pileta.webp" width="900" height="700" loading="lazy" alt="Pileta cubierta con paredes de vidrio y la ciudad de fondo"><figcaption><b>Pileta cubierta</b> Con techo y paredes de vidrio, en lo alto del edificio. Al lado, el solárium.</figcaption></figure>
+    <figure class="b"><img src="img/cielo.webp" width="900" height="500" loading="lazy" alt="Gente en los sillones del sky bar al atardecer, con las torres de la Catedral atrás"><figcaption><b>Cielo Sky Bar</b> Tragos en la terraza con las torres de la Catedral enfrente.</figcaption></figure>
+    <figure class="c"><img src="img/plato.webp" width="560" height="771" loading="lazy" alt="Un cocinero termina un plato de carne con hojas verdes"><figcaption><b>Tierra</b> Viernes y sábados desde las 20.</figcaption></figure>
+    <figure class="d"><img src="img/gym.webp" width="350" height="233" loading="lazy" alt="Gimnasio con piso de madera y ventanales"><figcaption><b>Gimnasio</b> Con vista a la ciudad.</figcaption></figure>
+    <figure class="e"><img src="img/spa.webp" width="350" height="233" loading="lazy" alt="Sala de relax del spa con reposeras"><figcaption><b>Estado Puro Spa</b> Sauna y masajes.</figcaption></figure>
+  </div>
+</section>
+
+<section class="opi" aria-label="Opiniones de Google">
+  <p class="nota46"><b>4,6</b> en Google<br>1.900 opiniones</p>
+  <div class="oq" id="oq">
+    <blockquote><p>«La habitación espectacular: súper amplia, limpia y con vistas a la ciudad. Cama king re cómoda.»</p><cite>Ani, 4 de 5</cite></blockquote>
+    <blockquote><p>«Ya es la sexta vez que me hospedo en este hotel en La Plata y siempre me voy con ganas de volver.»</p><cite>Luciano Inchauspe, 5 de 5</cite></blockquote>
+    <blockquote><p>«Un hermoso hotel, edificio estilo brutalista. Muy moderno y en el centro de la plata.»</p><cite>Guille Leon, 5 de 5</cite></blockquote>
+  </div>
+</section>
+
+<section class="cer" id="cerca">
+  <div class="ct"><h2>Lo que tenés a la vuelta</h2><ul id="lug"></ul></div>
+  <div class="mp"><svg id="mapa" viewBox="0 0 900 640" role="img" aria-label="Esquema de calles del centro de La Plata con el hotel y los lugares cercanos"></svg><p>Esquema de calles. Las distancias son las que publica el hotel.</p></div>
+</section>
+</main>
+
+<footer class="pie">
+  <i class="lg" role="img" aria-label="Grand Brizo La Plata"></i>
+  <p>Avenida 51 Nº 715 y 9, La Plata<br><a href="tel:+542215126200">0221 512-6200</a><br><a href="mailto:reservas.lp@grandbrizohoteles.com">reservas.lp@grandbrizohoteles.com</a></p>
+  <p>Parte de Álvarez Argüelles Hoteles.<br><a href="https://www.instagram.com/hotelgrandbrizo.lp" rel="noopener" target="_blank">Instagram del hotel</a></p>
+  <p class="pr">Página de muestra hecha por <a href="https://nahuelcerbin.com">Nahuel Cerbin</a> con fotos y datos públicos del hotel.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
