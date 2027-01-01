@@ -36,7 +36,7 @@ const inicio=()=>`<section id="viaje"><div class="fijo"><canvas id="casa" aria-l
 <div class="t1"><h1>Casa nueva</h1><p>Poné las medidas de tus cuartos y mirá cómo entran los muebles antes de encargarlos.</p><button class="btn" data-pa="1">Empezar por el living</button><p class="goo">Fábrica en Berazategui. Envíos a todo el país.</p></div>
 <div class="pn" id="pn" hidden></div>
 <div class="pas" role="group" aria-label="Cuartos">${cu.map((c,i)=>`<button data-pa="${i+1}">${cap(c.n.slice(3))}</button>`).join('')}<button data-pa="5">Toda</button></div></div></section>
-<section class="tela"><div class="tf">${im('telas','Telas de tapicería en azul, azul oscuro y beige')}</div><div class="tt2"><h2>Un café no lo arruina</h2><p>Hay telas con proceso antimanchas y antidesgarro. El color lo elegís vos, y las patas también.</p><p><b>5 años de garantía</b> en la estructura de los sofás.</p></div></section>
+<section class="tela"><div class="tf">${im('tela','El Esquinero Sofía tapizado en verde')}</div><div class="tt2"><h2>Un café no lo arruina</h2><p>Hay telas con proceso antimanchas y antidesgarro. El color lo elegís vos, y las patas también.</p><p><b>5 años de garantía</b> en la estructura de los sofás.</p></div></section>
 <section class="cat" id="catalogo"><div class="w"><h2>Todos los muebles</h2><p class="mu">En esta muestra los precios van en blanco: falta que la casa los cargue.</p><div id="ls">${lista()}</div></div></section>
 ${comoS()}${opis()}
 <section class="faq" id="preguntas"><div class="w"><h2>Antes de señar</h2><div>${FAQ.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
