@@ -17,7 +17,7 @@ TIENDA.portadaHtml=()=>{const m=M7();return `<div class="wz7 ${m.w?'cl7':''}" id
 <div id="pz7">${pz7()}</div><div class="fn7" id="fn7">${fn7()}</div><button type="button" class="st7" data-lla="saltar">Ir a la tienda</button></div></div>`};
 /* ---- el piloto en 3D ---- */
 let A7=null,cg7=null,hay3=(()=>{try{return location.protocol!='file:'&&!!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
-const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=3';s.onload=ok;s.onerror=no;document.head.append(s)});
+const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=4';s.onload=ok;s.onerror=no;document.head.append(s)});
 const caja0=document.createElement('div');caja0.style.cssText='position:fixed;left:-999px;top:0;width:300px;height:200px';
 async function pil7(c){if(!hay3)return null;try{await carga7();if(!A7){const k=c||$('#ca7')||(document.body.append(caja0),caja0);A7=PILOTO.crear(k,{modelos:MO,logo:LOGOW,ruta:'img/',calmo:calmo(),movil:innerWidth<700||matchMedia('(pointer:coarse)').matches});A7.caja=k;if(K7.i)A7.poner(K7.i,1);window.A7=A7;A7.alPintar=pin7}return A7}catch(e){hay3=false;document.documentElement.classList.add('no3d');return null}}
 const mide7=()=>{const h=$('#wz7');if(!h)return;const R=document.documentElement,an=$('.anuncios'),y=$('header').offsetHeight+(an?an.getBoundingClientRect().top+scrollY+an.offsetHeight:0);K7.top=Math.round(Math.min(y,innerHeight*.5));R.style.setProperty('--tp',K7.top+'px');
