@@ -65,6 +65,7 @@ header{transition:transform .35s,background .3s}.tr7 header{background:linear-gr
 .fo7:after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,#050507,#05050700 26%)}@media(max-width:820px){.fo7:after{background:linear-gradient(#050507,#05050700 8%,#05050700 76%,#050507)}.es7:after{height:46%;background:linear-gradient(#05050700,#050507 62%)}.ca7{clip-path:none}}
 html.tr7 body header,html.tr7 body header .w{background:transparent!important}html.tr7 body header{background:linear-gradient(#000c,#0000)!important}.es7 .fd7{opacity:var(--fd,0)}.es7:before{opacity:1}
 #hc7{position:absolute;top:0;height:100%;display:block;opacity:0}
+.fo7 #hp7{inset:auto}#hp7{left:44.614%!important;top:19.270%!important;width:32.076%!important;height:40.107%!important}
 /* ================= secciones ================= */
 .se9{padding:0;margin-top:clamp(56px,6.4vw,108px)}.cb9{margin-bottom:clamp(18px,2vw,32px)}.cb9 h2{margin:0;text-wrap:balance}.cb9 p{margin:10px 0 0;font-size:clamp(16.5px,1.25vw,20px);color:var(--gris);max-width:40em;line-height:1.4}
 .lg9,.g.rel.lg9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
