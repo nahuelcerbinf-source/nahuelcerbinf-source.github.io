@@ -66,6 +66,11 @@ figcaption{font-size:16px;color:var(--tin2);margin-top:9px}
 .rt p{margin-top:22px;font-size:20px;max-width:27em}.tel a{white-space:nowrap}
 .rf{background:var(--papel);color:var(--tin);padding:clamp(22px,2.6vw,38px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-radius:3px}
 .rf label{display:block;font-size:16px;color:var(--tin2)}.rf input,.rf select{display:block;width:100%;min-width:0;margin-top:5px;height:52px;border:1px solid #b3a899;border-radius:3px;background:#fff;color:var(--tin);padding:0 12px;font-size:18px}
+.rf label{min-width:0}.rf input,.rf select{-webkit-appearance:none;appearance:none;max-width:100%;margin-left:0;margin-right:0;text-align:left;line-height:50px;padding-top:0;padding-bottom:0}
+.rf input[type=date]{display:flex;align-items:center;justify-content:flex-start}
+/* iPhone: el valor de la fecha viene centrado y pegado arriba */
+.rf input::-webkit-date-and-time-value{margin:0;padding:0;height:50px;line-height:50px;text-align:left}
+.rf select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%232a2624' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") right 13px center no-repeat}
 .cta{grid-column:1/-1;border-top:1px solid #cfc6b8;padding-top:18px;min-height:5.2em}.cta b{font:700 30px/1.1 Rufina,Georgia,serif;display:block}.gr{grid-column:1/-1;text-align:center;padding:15px}
 /* hotel */
 .hot{padding:clamp(80px,10vw,150px) var(--mar) 40px}.hot h2{max-width:14em}
