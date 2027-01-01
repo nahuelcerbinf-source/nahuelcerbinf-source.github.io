@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-h8],[dat
  if(d.tp){Q9.s=d.tp;Q9.n=12;return gri()}if(d.ft){Q9.t=Q9.t==d.ft?'':d.ft;if(Q9.t)Q9.mi=0;Q9.n=12;return gri()}if('vm'in d){Q9.n+=16;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla!='hero')return window.sumar(KP(d.lla),+(d.vz||0),1);const p=hp8()[M9.h],r=mi8(p);r&&!r.no&&r.k>=0?window.sumar(p,r.k,1):$('#tienda').scrollIntoView({behavior:calmo()?'auto':'smooth'})}},true);
-TIENDA.hadd=1;
+TIENDA.hadd=1;TIENDA.corta=s=>s>=210000?'Gratis':'Según tu código postal';
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['faja-guarda-pampa-reversible','boina-de-hilo-de-algodon','gorra-de-gabardina-prelavada'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'10-0',col:'#123f38',ac:'#fff',h1:'Envíos y cambios',p:'De Rosario a todo el país.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Envío','El costo se calcula con tu código postal al comprar.'],['Gratis','Desde $210.000.'],['Cambio','Hasta 7 días corridos después de recibirla, con etiqueta y sin uso. El envío lo paga quien compra.'],['Outlet y segunda selección','No tienen cambio ni devolución. Si hay una falla, está contada en la ficha.']]}]}};
