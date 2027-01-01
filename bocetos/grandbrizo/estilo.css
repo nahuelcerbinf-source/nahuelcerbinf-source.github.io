@@ -1,5 +1,7 @@
 @font-face{font-family:Rufina;src:url(f/rufina-latin-400-normal.woff2)format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Rufina;src:url(f/rufina-latin-700-normal.woff2)format("woff2");font-weight:700;font-display:swap}
+/* Rufina trae números de alturas distintas: estos van todos parejos */
+@font-face{font-family:Rufina;src:url(f/numeros-400.woff2)format("woff2");font-weight:400;font-display:swap;unicode-range:U+30-39;size-adjust:97%}@font-face{font-family:Rufina;src:url(f/numeros-700.woff2)format("woff2");font-weight:700;font-display:swap;unicode-range:U+30-39;size-adjust:97%}
 @font-face{font-family:Jost;src:url(f/jost-latin-wght-normal.woff2)format("woff2");font-weight:300 700;font-display:swap}
 :root{--horm:#dcd7cf;--papel:#f4f1eb;--carb:#242120;--carb2:#322d2b;--cob:#a3623a;--cobc:#d79a70;--tin:#2a2624;--tin2:#5f5751;--most:#e0a73a;--mar:clamp(20px,5vw,84px)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
