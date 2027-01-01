@@ -17,7 +17,7 @@ TIENDA.portadaHtml=()=>{const m=M7();return `<div class="wz7 ${m.w?'cl7':''}" id
 <div id="pz7">${pz7()}</div><div class="fn7" id="fn7">${fn7()}</div><button type="button" class="st7" data-lla="saltar">Ir a la tienda</button></div></div>`};
 /* ---- el piloto en 3D ---- */
 let A7=null,cg7=null,hay3=(()=>{try{return location.protocol!='file:'&&!!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
-const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=4';s.onload=ok;s.onerror=no;document.head.append(s)});
+const carga7=()=>cg7??=new Promise((ok,no)=>{if(window.PILOTO)return ok();const s=document.createElement('script');s.src='piloto.js?v=6';s.onload=ok;s.onerror=no;document.head.append(s)});
 const caja0=document.createElement('div');caja0.style.cssText='position:fixed;left:-999px;top:0;width:300px;height:200px';
 async function pil7(c){if(!hay3)return null;try{await carga7();if(!A7){const k=c||$('#ca7')||(document.body.append(caja0),caja0);A7=PILOTO.crear(k,{modelos:MO,logo:LOGOW,ruta:'img/',calmo:calmo(),movil:innerWidth<700||matchMedia('(pointer:coarse)').matches});A7.caja=k;if(K7.i)A7.poner(K7.i,1);window.A7=A7;A7.alPintar=pin7}return A7}catch(e){hay3=false;document.documentElement.classList.add('no3d');return null}}
 const mide7=()=>{const h=$('#wz7');if(!h)return;const R=document.documentElement,an=$('.anuncios'),y=$('header').offsetHeight+(an?an.getBoundingClientRect().top+scrollY+an.offsetHeight:0);K7.top=Math.round(Math.min(y,innerHeight*.5));R.style.setProperty('--tp',K7.top+'px');
@@ -25,7 +25,7 @@ const mide7=()=>{const h=$('#wz7');if(!h)return;const R=document.documentElement
 const baja7=()=>{const h=$('#wz7');if(!h){document.documentElement.classList.remove('vj7');return}const e=$('#es7'),r=h.getBoundingClientRect(),L=h.offsetHeight-e.offsetHeight,p=L>10?Math.max(0,Math.min(1,-r.top/L)):0;K7.p=p;A7?.progreso(p,K7.top);
  document.documentElement.classList.toggle('vj7',p>.035&&p<.999);e.style.setProperty('--o',Math.max(0,1-p/.055));e.classList.toggle('ida7',p>.05);
  for(const l of $$('.le7')){const a=+l.dataset.de,b=+l.dataset.a;l.classList.toggle('on7',p>a&&p<b)}$('#pz7').classList.toggle('on7',p>.83&&p<.945);$('#fn7').classList.toggle('on7',p>.965)};
-function pin7(pv,cam,lib,w,h){if(pv<.78||pv>.97)return;const P=lib.P,m=w<821;for(const e of $$('.pz7')){const i=+e.dataset.z,q=A7.punto([P.mica,P.marco,P.espuma,P.correa][i]);const an=e.offsetWidth/2,x=Math.max(an+10,Math.min(w-an-10,q[0])),ar=i%2==0,hh=m?h*(i==3?.22:.13):h*.25;e.style.transform=`translate(${x-an}px,${ar?q[1]-hh-e.offsetHeight:q[1]+hh*.9}px)`}}
+function pin7(pv,cam,lib,w,h){if(pv<.78||pv>.97)return;const P=lib.P,m=w<821;for(const e of $$('.pz7')){const i=+e.dataset.z,q=A7.punto([P.mica,P.marco,P.espuma,P.correa][i]);const an=e.offsetWidth/2,x=Math.max(an+10,Math.min(w-an-10,q[0]+(!m&&i==3?an*.9:0))),ar=i%2==0,hh=m?h*(i==3?.22:.13):h*.25;e.style.transform=`translate(${x-an}px,${ar?q[1]-hh-e.offsetHeight:q[1]+hh*.9}px)`}}
 let ob7=null,oj7=0;async function entra7(){const h=$('#wz7');if(!h)return;mide7();baja7();if(!hay3){document.documentElement.classList.add('no3d');return}const a=await pil7();if(!a||!$('#ca7'))return;const c=$('#ca7');if(a.caja!=c){a.mudar(c);a.caja=c}mide7();baja7();a.talla();a.prender();requestAnimationFrame(()=>requestAnimationFrame(()=>$('#po7')?.classList.add('fu7')));
  ob7?.disconnect();ob7=new IntersectionObserver(x=>x[0].isIntersecting?a.prender():a.apagar());ob7.observe($('#es7'));
  clearInterval(oj7);if(!calmo()){let n=0;const S=[[-.9,.1],[.5,-.5],[-.7,.6],[.2,.1],[-1,-.3]];oj7=setInterval(()=>{if(!K7.z&&!document.hidden)a.mirar(...S[n++%S.length])},1500)}}
@@ -73,7 +73,7 @@ TIENDA.mejoras={intro:'Con tus fotos y tus precios.',puntos:[['¿Cómo quedan pu
 TIENDA.contacto={h:'Contacto',p:'Productos de enduro y motocross desde 1995.',datos:[['Dónde','9 de Julio 1450, El Talar, Buenos Aires'],['WhatsApp','11 5111-1762'],['Instagram','@wirtz.racing']]};
 for(const p of TIENDA.productos)p.corta??=p.d||"";
 addEventListener('DOMContentLoaded',()=>{
- const cu=window.cuentas;window.cuentas=()=>{const s=carro.reduce((a,b)=>a+precio(b)*b.q,0);TIENDA.envio.cps.forEach(z=>z.tabs.flat().forEach(o=>{o.p=s>GR?0:null}));return cu()};
+ const cu=window.cuentas;window.cuentas=()=>{const s=carro.reduce((a,b)=>a+precio(b)*b.q,0);TIENDA.totn=s>GR?'':'Total sin envío:';TIENDA.envio.cps.forEach(z=>z.tabs.flat().forEach(o=>{o.p=s>GR?0:null}));return cu()};
  const barra9=()=>{const u=$('#cu');if(u&&carro.length&&!$('.tr9',u)){const s=carro.reduce((a,b)=>a+precio(b)*b.q,0),f=GR-s;u.insertAdjacentHTML('afterbegin',`<div class="tr9"><p>${f<0?'<b>Tenés envío gratis y 3 cuotas sin interés</b>':`Sumá <b>${$$$(f+1)}</b>: envío gratis y 3 cuotas sin interés`}</p><i><s style="width:${Math.min(100,s/GR*100)}%"></s></i></div>`)}};
  new MutationObserver(barra9).observe($('#car'),{childList:true,subtree:true});
  let c=null;const a=()=>{const b=$('#wz7');if(b!=c){c=b;if(b)entra7();else{A7?.apagar();document.documentElement.classList.remove('vj7')}}};new MutationObserver(()=>{ficha9();a()}).observe($('#vista'),{childList:true,subtree:true});
