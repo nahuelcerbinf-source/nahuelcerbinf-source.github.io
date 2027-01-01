@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Victoria Kustermann, fotógrafa de marcas</title>
+<meta name="description" content="Propuesta de portafolio para Victoria Kustermann, fotógrafa de Buenos Aires.">
+<meta property="og:title" content="Victoria Kustermann, fotógrafa de marcas">
+<meta property="og:description" content="Mové los controles y revelá la foto.">
+<meta property="og:image" content="https://nahuelcerbin.com/portafolios/victoria-kustermann/og.jpg">
+<meta name="theme-color" content="#1f231c">
+<link rel="preload" href="f/big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/vicky.webp" as="image">
+<link rel="stylesheet" href="e.css?v=1">
+<script>if(/animada/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
+</head>
+<body>
+<header class="barra"><a href="#inicio" class="marca">Victoria K.</a><nav><a href="curso/" data-q>Curso</a><a class="b-c" href="#contacto">Contame tu marca</a></nav></header>
+<main>
+<section class="inicio" id="inicio">
+  <div class="visor" id="visor">
+    <img src="img/vicky.webp" width="1080" height="1140" alt="Victoria Kustermann sonriendo con su cámara Nikon en la mano" fetchpriority="high"><i class="tono"></i>
+    <h1>Victoria <br>Kustermann</h1>
+  </div>
+  <div class="panel">
+    <p class="rol">Fotógrafa de marcas en Buenos Aires. Y la que te enseña a revelar.</p>
+    <canvas id="histo" width="320" height="84" aria-hidden="true"></canvas>
+    <label><span>Luz<output></output></span><input type="range" min="-100" max="100" value="0" data-c="luz"></label>
+    <label><span>Contraste<output></output></span><input type="range" min="-100" max="100" value="0" data-c="con"></label>
+    <label><span>Temperatura<output></output></span><input type="range" min="-100" max="100" value="0" data-c="tem"></label>
+    <label><span>Color<output></output></span><input type="range" min="-100" max="100" value="0" data-c="sat"></label>
+    <div class="pie"><button type="button" id="cero">Dejala como Victoria</button></div>
+  </div>
+</section>
+
+<section class="obra" id="trabajos">
+  <h2>Que el producto se vea como se siente.</h2>
+  <div class="tanda uno">
+    <h3>Cosmética</h3>
+    <img src="img/labial.webp" width="1100" height="1467" alt="Retrato con labial rojo junto a la cara" loading="lazy">
+    <img src="img/labiales.webp" width="1100" height="1464" alt="Cinco labiales dorados abiertos sobre mármol" loading="lazy">
+    <img src="img/gloss.webp" width="1100" height="1467" alt="Brillo labial rojo en primer plano, con anteojos negros y pañuelo de colores" loading="lazy">
+  </div>
+  <div class="tanda dos">
+    <h3>Accesorios</h3>
+    <img src="img/collar.webp" width="1100" height="1467" alt="Collar dorado sobre un suéter verde" loading="lazy">
+    <img src="img/aro.webp" width="1100" height="1467" alt="Aro dorado en primer plano" loading="lazy">
+    <img src="img/anillo.webp" width="1100" height="1467" alt="Mano con anillo dorado tocando un aro" loading="lazy">
+  </div>
+  <div class="tanda tres">
+    <h3>Muebles y deco</h3>
+    <img src="img/silla.webp" width="777" height="1024" alt="Mujer riendo sentada en una silla de madera" loading="lazy">
+    <img src="img/mesa.webp" width="777" height="1024" alt="Mesa auxiliar de madera curva con juego de té" loading="lazy">
+  </div>
+</section>
+
+<section class="feat">
+  <img src="img/retrato.webp" width="1200" height="1598" alt="Retrato con vestido blanco bajo una tela rosada" loading="lazy">
+  <div>
+    <h2>Tu marca feat. su equipo.</h2>
+    <p>FEAT es el estudio creativo de Victoria. Producen, gestionan y hacen crecer las redes de una marca, con gente de marketing, filmmaking y diseño gráfico.</p>
+    <ul><li>Jornadas de foto y video</li><li>Estrategia y redes todos los meses</li><li>Retratos para líderes y marcas personales</li></ul>
+    <a class="boton" href="#contacto">Contame tu marca</a>
+  </div>
+</section>
+
+<section class="charlas">
+  <h2>También se sube al escenario.</h2>
+  <ul>
+    <li><strong>FDF Argentina</strong><span>Disertante</span></li>
+    <li><strong>Congreso Nómade</strong><span>De la técnica fotográfica al negocio digital</span></li>
+    <li><strong>Bloom</strong><span>Evento propio, junto a dos colegas, para más de 150 fotógrafos</span></li>
+    <li><strong>Exposición Perfecta</strong><span>Su podcast para fotógrafos</span></li>
+  </ul>
+</section>
+
+<section class="ense">
+  <h2>¿Querés mover esos controles sabiendo qué hacen?</h2>
+  <p>Victoria tiene un curso completo de Lightroom Classic: 23 módulos, más de 10 horas y acceso de por vida.</p>
+  <a class="boton" href="curso/" data-q>Mirá el curso</a>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>¿Qué hay que fotografiar?</h2>
+  <div class="ops" role="group" aria-label="Elegí una o más opciones"><button aria-pressed="false">mis productos</button><button aria-pressed="false">mi marca personal</button><button aria-pressed="false">contenido para redes</button><button aria-pressed="false">una campaña</button><button aria-pressed="false">una charla</button></div>
+  <p class="msj" id="msj" aria-live="polite"></p>
+  <a class="boton" id="ir" href="https://wa.me/5491131407303" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+  <p class="aviso">Abre el WhatsApp de consultas de FEAT, el estudio de Victoria.</p>
+</section>
+</main>
+<footer><p><a href="https://www.instagram.com/victoriak.ph/" target="_blank" rel="noopener">@victoriak.ph</a> y <a href="https://www.instagram.com/somos.feat/" target="_blank" rel="noopener">@somos.feat</a></p>
+<p>Propuesta de diseño de <a href="https://nahuelcerbin.com">Nahuel Cerbin</a>. No es la página oficial de Victoria. Fotos y datos de su Instagram y de su página de cursos.</p></footer>
+<script src="m.js?v=1"></script>
+</body>
+</html>
