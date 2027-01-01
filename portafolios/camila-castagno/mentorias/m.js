@@ -9,7 +9,7 @@ const baja=e=>{if(e.target.id==='disp')return;toc=true;ar=e.pointerId;esc.setPoi
 esc.addEventListener('pointerdown',baja);esc.addEventListener('pointermove',e=>{if(ar===e.pointerId)va(e);else if(e.pointerType==='mouse'&&e.target.id!=='disp'){toc=true;va(e)}});
 ['pointerup','pointercancel'].forEach(t=>esc.addEventListener(t,()=>ar=null));
 // en escritorio el visor sigue al mouse: un clic saca la foto
-esc.addEventListener('click',e=>{if(e.target.id!=='disp'&&matchMedia('(hover:hover)').matches)saca()});
+esc.addEventListener('click',e=>{if(e.target.id!=='disp'&&e.pointerType==='mouse')saca()});
 v.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();toc=true;x+=d[0]*.04;y+=d[1]*.04;pon()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();saca()}});
 id('disp').onclick=()=>saca();
 const lee=()=>{const c=y<.42?'el edificio':y>.62&&Math.abs(x-.45)<.3?'la gente':'el espacio entre la gente y el edificio';return c};
