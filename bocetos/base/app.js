@@ -115,7 +115,7 @@ const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}<
 const detalle=b=>{const p=prod(b.id),v=p.v[b.k];const vn=b.vn??v.n;return `${vn?`<small>${vn}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
 const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
-const s=T.sumar,sp=prod(s.id),sv=sp.v[s.k||0],ya=carro.some(b=>b.promo);
+const s=T.sumar,sp=s&&prod(s.id),sv=sp&&sp.v[s.k||0],ya=!sv||carro.some(b=>b.promo);
 $('#li').innerHTML=n?carro.map((b,i)=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${prod(b.id).n}${detalle(b)}<div class="cant"><button data-b="${i},-1" aria-label="Quitar uno">−</button><span>${b.q}</span><button data-b="${i},1" aria-label="Sumar uno">+</button></div></div><b>${plata(precio(b)*b.q)}</b></div>`).join('')
 +(ya?'':`<div class="suma" ${pinta(sp)}><p>${ico('oferta')}¡Descuento exclusivo para vos! ${EJ()}</p><div><div class="f">${im(sv.i)}</div><div><b>${sp.n}</b>${sv.n?`<small>${sv.n}</small>`:''}<p><s>${plata(sv.p)}</s> <strong>${plata(sv.p*(1-s.off/100))}</strong></p><button data-promo>Agregar al carrito</button></div></div></div>`)
 +(E?envios():''):'<p style="padding:28px 0">Todavía no agregaste nada.</p>';
