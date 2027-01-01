@@ -57,3 +57,8 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100vw);height:100dvh
  .fijo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(10px,2svh,20px) 16px 12px;--R:min(41vw,23svh)}.fijo .tx{display:contents}h1{font-size:clamp(33px,10vw,42px);grid-row:1}.esc{grid-row:2;margin-inline:-16px}.st{grid-row:3;margin:0 0 50px;align-items:end}.st .a p:first-child{max-width:none}.bts{margin-top:12px}#ps{left:16px;right:16px;top:auto;bottom:12px;transform:none;flex-direction:row;gap:6px}#ps button{flex:1;padding:0 4px}.st .b h2{font-size:29px}.cmp{margin-top:9px}
  .prim,#combos>.in,#mesa{grid-template-columns:minmax(0,1fr)}.prim>img{min-height:0;height:auto}.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 13px}.it h4{font-size:19px}.it .d{font-size:15px}.tg{font-size:14px}.it .fn{flex-wrap:wrap;gap:6px}.it .fn .su{flex:1}.sg button{font-size:14px;letter-spacing:-.01em}.li2{grid-template-columns:1fr}.li2 .fn{flex-wrap:nowrap}.li2 .it .fn .su{flex:none}#bd{padding:22px;gap:7px;height:330px}.fo img{height:250px}footer .in{grid-template-columns:1fr}#cn button{width:58px;height:58px}}
 .porq u{text-underline-offset:4px}
+
+/* control 1/1: carrito en los botones de sumar */
+.carri{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-right:9px}.su{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.btn{white-space:nowrap}.su .carri{width:18px;height:18px;margin-right:6px}#ab{display:inline-flex;align-items:center}#ab .carri{margin:0 8px 0 -3px}
+@media(max-width:700px){.btn .carri{margin-right:7px}.it .su{padding:0 10px}}
+@media(max-width:370px){.cmp .btn{padding:0 15px}}
