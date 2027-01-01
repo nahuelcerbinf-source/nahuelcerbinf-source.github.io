@@ -153,3 +153,5 @@ header{border-bottom:1px solid var(--linea)}
 .j-c{overflow:visible!important;gap:5px}.j-c button{flex:0 1 60px!important;min-width:0}
 /* control 1/1 */
 @media(max-width:820px){.j-num span{display:none}.j-b{align-self:stretch}}
+
+.hero.ph .btn{background:#fff!important;color:#141414!important}

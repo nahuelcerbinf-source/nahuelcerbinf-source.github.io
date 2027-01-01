@@ -104,6 +104,7 @@ porque:()=>`<section class="porq"><div class="w"><a href="porque/"><img src="por
 /* ================= ficha ================= */
 function prepara(p){const k=sel[p.id]??(sel[p.id]=kPara(p)),v=p.v[k],c=p.co[v.co];p.img=[c.i,...c.g];const T=p.tb.filter(f=>p.ta.includes(f[0]));
  p.ficha=[['Colores',colores(p).join(', ')],['Talles hoy',p.ta.join(', ')],['Largo',`De ${cm9(T[0][1])} a ${cm9(T[T.length-1][1])} cm`],['Artículo',p.art]]}
+TIENDA.productos.forEach(p=>{const c=p.co[p.v[p.def||0].co]||Object.values(p.co)[0];p.img=p.img?.[0]?p.img:[c.i,...(c.g||[])];p.corta??=`Talles ${p.ta[0]} al ${p.ta[p.ta.length-1]}`});
 const delHash=()=>{const p=TIENDA.productos.find(p=>location.hash=='#/p/'+p.id);if(p)prepara(p)};
 addEventListener('hashchange',delHash);
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-pre]');if(!t)return;const[id,k]=t.dataset.pre.split(','),p=J9(id);if(p){sel[id]=+k;prepara(p)}},true);
@@ -113,7 +114,7 @@ function eleccion(p,k){const v=p.v[k],cs=colores(p),r=talleEn(p),hay=uni9(p.v.fi
 <div class="pie9"><label for="pf">Mi pie mide</label><span><button type="button" data-pf="-0.1" aria-label="Un milímetro menos">−</button><b>${cm9(PIE)} cm</b><button type="button" data-pf="0.1" aria-label="Un milímetro más">+</button></span><input id="pf" type="range" min="${MIN}" max="${MAX}" step=".1" value="${PIE}"><p>${dice(p,v)}</p></div>
 <div hidden>${p.v.map((x,i)=>`<button type="button" data-op="${i}"></button>`).join('')}</div></div>`}
 const dice=(p,v)=>{const r=talleEn(p);if(!MIO)return 'Movelo y te decimos el talle en este modelo.';if(!r)return 'Este modelo no viene para esa medida.';const h=vars(p,r.t);return !h.length?`Te toca <b>${r.t}</b> y hoy no queda.`:h.some(o=>o.v.co==v.co)?`Te toca <b>${r.t}</b> en este modelo.`:`Te toca <b>${r.t}</b>. En este color no queda; sí en ${uni9(h.map(o=>o.v.co)).join(', ').toLowerCase()}.`};
-function ficha9(){const p=actual?.(),co=$('.co');if(!p||!co)return;const k=sel[p.id]??p.def,v=p.v[k];
+function ficha9(){const ot=$('.otra .g.rel:not(.rj)');if(ot){ot.className='g rel rj';ot.innerHTML=TIENDA.productos.filter(x=>!MIO||mio(x)).slice(0,4).map(x=>tarjeta(x)).join('')}const p=actual?.(),co=$('.co');if(!p||!co)return;const k=sel[p.id]??p.def,v=p.v[k];
  const pg=$('.pago',co);if(pg&&!pg.dataset.ok){pg.dataset.ok=1;pg.textContent=cuotaTxt(v.p)}
  if(!$('.el9',co)){$('.add',co).insertAdjacentHTML('beforebegin',eleccion(p,k));
   $('.add',co).insertAdjacentHTML('afterend','<p class="env9">Envío gratis superando los $60.000. Cambios dentro de los 30 días.</p>');
