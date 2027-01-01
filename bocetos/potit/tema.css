@@ -122,3 +122,5 @@ summary{font-weight:800}
 @media(min-width:821px) and (max-height:480px){#hero .pt h1{font-size:36px}#hero .pt .baj{margin:4px 0 7px}}
 @media(max-width:820px){#hero .pt h1{font-size:clamp(25px,7.6vw,32px);white-space:nowrap}}
 @media(min-width:821px) and (max-height:480px){#hero .pt .baj{max-width:none;font-size:14px}}
+
+.res .precio s{font-size:.6em;font-weight:500;opacity:.65;margin-right:.3em}
