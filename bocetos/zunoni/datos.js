@@ -84,7 +84,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-d7],[dat
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero'){const a=h7();window.sumar(a.p,a.k,1)}else window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
 const todoGratis=()=>carro.length&&carro.every(b=>KP(b.id)?.fs);
-TIENDA.hadd=1;TIENDA.corta=()=>todoGratis()?'Gratis en CABA y GBA':'Según tu código postal';
+TIENDA.hadd=1;TIENDA.corta=()=>todoGratis()?(TIENDA.totn='','Gratis en CABA y GBA'):(TIENDA.totn='Total sin envío:','Según tu código postal');
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['almohada-naturis-70-x-45','almohada-viscoelastica-sleeptime-70-x-40','almohada-confor-enn-hotel-70-x-50'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'411-2',col:'#16191d',ac:'#fff',h1:'Envíos',p:'Colchones, sommiers y sillones, gratis en CABA y GBA.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['CABA y GBA','Gratis en colchones, sommiers y sillones.'],['Resto del país','Gratis hasta el expreso que elijas. Desde ahí, el flete lo cobra el expreso.'],['Sábanas, almohadas y demás','El costo sale con tu código postal.'],['Retiro','En los showrooms de Loma Hermosa y Morón, con estacionamiento propio.'],['Antes de comprar','Medí puertas, escalera y ascensor. Los de resortes son los más pesados.']]}]}};

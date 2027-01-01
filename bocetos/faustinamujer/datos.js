@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-l8],[dat
  if(d.tp){Q9.s=d.tp;ver=20;return gri()}if(d.ft){const a=t.classList.contains('sc9');Q9.t=Q9.t==d.ft?'':d.ft;ver=20;gri();if(a)$('#gri9').scrollIntoView({block:'start'});else $(`[data-ft="${d.ft}"]`)?.focus({preventScroll:true});return}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();if(d.lla=='hero'){const a=act8();window.sumar(a.p,a.k,1)}else window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=n=>n>=160000?'Gratis':'Según tu código postal';
+TIENDA.hadd=1;TIENDA.corta=n=>n>=160000?(TIENDA.totn='','Gratis'):(TIENDA.totn='Total sin envío:','Según tu código postal');
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['cinturon-toledo','cinturon-pekin','cinturon-cuba'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'271-0',col:'#47302a',ac:'#fff',h1:'Envíos y cambios',p:'Gratis desde $160.000, por Andreani.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Costo','Gratis desde $160.000. Si es menos, el costo sale con tu código postal.'],['Cómo llega','Por Andreani, a domicilio o a sucursal. Una vez despachado, de 5 a 7 días hábiles.'],['Mar del Plata','En moto, $7.000. También podés retirar en Juan B. Justo 1597.'],['Cambios','Hasta 15 días hábiles, sin uso y con la etiqueta. Si es por talle o modelo, los dos envíos van por tu cuenta. Las promociones y los accesorios no tienen cambio.']]}]}};

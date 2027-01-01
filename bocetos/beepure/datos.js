@@ -183,7 +183,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-d7],[dat
  if(d.tp){Q9.s=d.tp;return gri()}if(d.dt){Q9.d=Q9.d==d.dt?'':d.dt;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();d.lla=='hero'?window.sumar(pr7(),K7.k[K7.d],1):window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=()=>'Según peso y destino';
+TIENDA.hadd=1;TIENDA.totn='Total sin envío:';TIENDA.corta=()=>'Según peso y destino';
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['bizcocheetos-de-queso-y-ghee','cookies-de-avena-y-mantequilla-de-mani','mantequilla-de-mani-sin-azucar'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'49-2',col:'#171412',ac:'#fff',h1:'Envíos y retiro',p:'Por Andreani al interior, o a tu puerta en CABA y Gran Buenos Aires.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['CABA y primer cordón','De 24 a 72 horas hábiles, de lunes a viernes.'],['Segundo y tercer cordón','De 48 a 96 horas hábiles.'],['Interior','Despachan los martes y viernes por Andreani. Desde ahí, de 2 a 10 días hábiles.'],['No llegan a','Catamarca, Corrientes, Chubut, Formosa, Misiones, Salta y Santiago del Estero.'],['Costo','Según el peso y el destino.'],['Retiro','Depósito VAC LOG, Martín de Gaínza 801, Moreno, Parque Industrial Buen Ayre, lote 21. De 9 a 15, pasadas las 24 horas hábiles.']]}]}};

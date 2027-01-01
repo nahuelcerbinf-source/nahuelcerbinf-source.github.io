@@ -184,3 +184,5 @@ body{font-size:17px}.lt9 h3{font:400 clamp(23px,1.75vw,29px)/1.06 var(--h);lette
 @media(max-width:760px){.lt9 h3{font-size:21px}.lt9>p{font-size:15px}.p9 b{font-size:19px}.p9 i{font-size:14.5px}.mas{font-size:15.5px}.md9 b{font-size:15px}.md9 span{font-size:13.5px}.md9{gap:8px}.porq b{font-size:25px!important}.lg9,.g.rel.lg9{gap:30px 10px}}
 .no7 h2,.nl7 span{color:#fff!important}
 .eb6.ft6 em{z-index:2}.eb6.ft6 em:not(.v6){bottom:-31px}.es6:has(.ft6){padding-bottom:46px}
+
+.eb6.ft6 em{background:#c1cdc7;padding:2px 4px;border-radius:4px}.ec6{gap:calc(100%*19/var(--t))}

@@ -18,7 +18,7 @@ header{border-bottom:0}header nav a:hover{text-decoration:underline;text-underli
 /* ================= portada: cinco letras ================= */
 #hero.hero{zoom:1!important;display:block;min-height:0;height:auto;max-height:none;padding:0!important;background:none;overflow:hidden;gap:0!important}#hero i{font-style:normal}
 .pa8{--mh:clamp(330px,calc(100svh - 166px),860px);display:grid;grid-template-columns:minmax(0,1fr) auto;background:#dedad6;height:var(--mh);overflow:hidden}
-.in8{display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,2.6vw,48px) 0 max(24px,calc(50vw - 680px));min-width:0}
+.in8{display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,2.6vw,48px) 0 max(24px,calc(50vw - 590px));min-width:0}
 #hero .in8 h1{margin:0 0 clamp(14px,3vh,34px);font:400 clamp(34px,min(4.5vw,9.6vh),84px)/.94 var(--h);letter-spacing:-.005em;color:#2b211d;text-wrap:balance;max-width:none}
 .ac8{display:flex;height:var(--mh);width:calc(var(--mh)*.8 + 4*clamp(64px,7.6vw,128px))}
 #hero .pn8{flex:1 1 0;min-width:0;position:relative;overflow:hidden;border:0;border-radius:0;padding:0;margin:0;background:var(--c);cursor:pointer;height:100%;transition:flex-basis .7s cubic-bezier(.25,.9,.25,1),flex-grow .7s cubic-bezier(.25,.9,.25,1)}

@@ -70,7 +70,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-d7],[dat
  if(d.tp){Q9.s=d.tp;return gri()}if(d.dt){Q9.d=Q9.d==d.dt?'':d.dt;return gri()}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();d.lla=='hero'?window.sumar(pr7(),0,1):window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=()=>'Según tu zona';
+TIENDA.hadd=1;TIENDA.totn='Total estimado:';TIENDA.corta=()=>'Según tu zona';
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id);return['chorizo-de-cerdo','provoleta-napolitana','carbon-especial'].find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'vacio',col:'#141110',ac:'#fff',h1:'Envíos y retiro',p:'La carne viaja en camión refrigerado, o la retirás en el local.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Briosa Delivery','Pilar y alrededores, Escobar y Tigre. Sin cargo, en compras desde $70.000. Dentro de los 2 días hábiles.'],['CABA, San Isidro y Vicente López','Almacén y bebidas que no necesitan frío, sin cargo desde $100.000 y hasta 25 kg.'],['Resto del país','Por Correo Argentino, solo lo que no necesita frío. El costo depende del peso y del destino.'],['Retiro en Pilar','Panamericana, ramal Pilar, km 47,5, colectora este. Lunes a sábados de 8 a 21, domingos de 8 a 13.'],['Retiro en Maschwitz','Colectora Este, ramal Escobar 1875. Lunes a sábados de 8 a 21, domingos de 8 a 13.']]}]}};

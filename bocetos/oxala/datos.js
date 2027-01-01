@@ -86,7 +86,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-p8],[dat
  if(d.tp){Q9.s=d.tp;Q9.t='';ver9=24;return gri()}if(d.ft){Q9.t=Q9.t==d.ft?'':d.ft;ver9=24;return gri()}if('vm' in d){const y=ver9;ver9=999;gri();return $$('#gri9 .lt9 h3 a')[y]?.focus({preventScroll:true})}
  if(d.oc){e.preventDefault();$(`.ops [data-op="${d.oc}"]`)?.click();return}
  if(d.lla){e.preventDefault();e.stopPropagation();d.lla=='hero'?window.sumar(pr8(),0,1):window.sumar(KP(d.lla),+(d.vz||0),1)}},true);
-TIENDA.hadd=1;TIENDA.corta=s=>s>=140000?'Gratis':'Según tu código postal';
+TIENDA.hadd=1;TIENDA.corta=s=>s>=140000?(TIENDA.totn='','Gratis'):(TIENDA.totn='Total sin envío:','Según tu código postal');
 TIENDA.sumar={off:0,k:0,get id(){const ya=carro.map(b=>b.id),M=carro.some(b=>KP(b.id)?.cat=='mo');return(M?['medias-oxala-negras','gorra-gabardina-oxala-beige','minimorral-relieve-negro']:['medias-oxala-negras','medias-cortas-oxala','gorra-gabardina-con-red']).find(x=>KP(x)&&!ya.includes(x))}};
 TIENDA.tope=b=>{const p=KP(b?.id);return p?(p.v[b.k??sel[p.id]??0]||p.v[0]).stock:99};
 TIENDA.paginas={envios:{img:'109-4',col:'#1b1a19',ac:'#fff',h1:'Envíos y cambios',p:'Gratis desde $140.000, a todo el país.',cta:['Ver la tienda','#/'],nota:['',''],bloques:[{h:'Cómo es',lista:[['Costo','Gratis desde $140.000. Si es menos, se calcula con tu código postal.'],['Cuánto tarda','De 3 a 7 días hábiles desde que se acredita el pago. Va por OCA.'],['Retiro','Gratis, en Av. Constitución 5274, Mar del Plata. De lunes a sábado, de 10 a 19.'],['Cambio','Hasta 15 días desde la compra, con la factura y la etiqueta. El envío del cambio va por tu cuenta.'],['Si llega fallado','Les mandás una foto y te envían uno nuevo.']]}]}};
