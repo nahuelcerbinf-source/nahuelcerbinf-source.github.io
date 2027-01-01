@@ -2,7 +2,7 @@
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches||/animada/.test(location.search))R.classList.add('mov');
 const l=$('[data-luz]');l.innerHTML=l.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const W=[...l.children];
 const d=$('.dia'),fe=$('.e'),fg=$(innerWidth>760?'.g':'.h'),b=$('.barra');let q=0;
-const sc=()=>{q=0;const h=innerHeight;b.classList.toggle('s',scrollY>h*.8);
+const sc=()=>{q=0;const h=innerHeight;b.classList.toggle('s',$('.tapa-t').getBoundingClientRect().top<b.offsetHeight+60);
  const r=l.getBoundingClientRect(),k=(h*.82-r.top)/(r.height+h*.25);W.forEach((w,i)=>w.classList.toggle('on',i/W.length<k));
  const n=fg.getBoundingClientRect().top<h*.7;d.classList.toggle('n',n);d.classList.toggle('t',!n&&fe.getBoundingClientRect().top<h*.6)};
 addEventListener('scroll',()=>q||(q=requestAnimationFrame(sc)),{passive:true});addEventListener('resize',sc);sc();
