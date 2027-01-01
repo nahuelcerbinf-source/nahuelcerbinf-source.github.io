@@ -111,3 +111,5 @@ body:has(#hero .me) #ver-c{display:none!important}
 .gal .gr img[src*='/v'],.gal .m img[src*='/v']{padding:2%!important}
 .co .tj h1{font-size:clamp(32px,3.2vw,50px);letter-spacing:-.035em}
 @media(max-width:820px){header .w>a img,header img{height:42px!important}}
+/* control 1/1 */
+@media(min-width:821px) and (max-height:430px){#hero .ch9 img{display:none}.ch9 button{padding-block:4px!important}}

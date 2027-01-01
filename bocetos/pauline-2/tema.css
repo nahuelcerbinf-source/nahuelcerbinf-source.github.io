@@ -110,3 +110,5 @@ body:has(#hero .me) #ver-c{display:none!important}
 .pi{flex-direction:column;align-items:stretch;text-align:center;gap:12px;left:14px;right:14px;bottom:42px}#hero .pi p{max-width:none;font-size:15.5px}.pi p b{font-size:24px}.pi .mb{padding:0;flex-wrap:nowrap}#hero .pi .btn{flex:1 1 0;padding:6px 10px;font-size:15.5px}
 .fin9 .ms{flex:1 1 0;height:auto;min-height:0}.fin9 .mc{padding-top:8px}}
 @media(max-height:560px) and (min-width:821px){.cine{--al:max(262px,calc(100svh - 106px))}#hero .pi p{font-size:14px}.pi p b{font-size:18px}#hero .pi .btn{min-height:42px;font-size:14.5px}}
+/* control 1/1 */
+@media(max-width:820px){#hero .sc[data-s="2"] .pal{top:10%}#hero .sc[data-s="2"] .tor{top:45%;width:64%}}

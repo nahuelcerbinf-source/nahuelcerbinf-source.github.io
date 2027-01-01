@@ -54,3 +54,4 @@ const arregla9=()=>{const p=document.querySelector('#li .suma>p');if(p&&/descuen
 document.querySelectorAll('#li .it .ej').forEach(e=>{if(/con 0%/.test(e.textContent))e.remove()})};
 const va9=()=>{const l=document.getElementById('car')||document.body;new MutationObserver(arregla9).observe(l,{childList:true,subtree:true});arregla9()};
 document.readyState=='loading'?document.addEventListener('DOMContentLoaded',va9):va9()})();
+TIENDA.corta=s=>s>=600000?'Gratis en CABA y GBA':'A coordinar';

@@ -55,3 +55,6 @@ dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:
 .carta{padding:44px 16px 20px}.cat ul{grid-template-columns:1fr 1fr;gap:26px 14px}.frio h2,.rh,.pie{padding-inline:16px}.frio ul{padding-inline:16px}.frio li{width:140px}.llega{grid-template-columns:1fr}.in{padding:44px 16px}.llega>img{min-height:0;aspect-ratio:4/3}.res{padding-top:44px}#rs figure{width:264px}.preg{padding-block:44px;padding-inline:16px}}
 
 .porq{display:flex;align-items:center;justify-content:center;gap:24px;background:var(--n2);color:var(--c);padding:32px 20px;text-decoration:none}.porq img{width:84px;height:120px;object-fit:cover;object-position:top;border-radius:8px}.porq b{display:block;font-size:20px;margin-bottom:4px}
+
+/* control 1/1 */
+.ca{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:9px;vertical-align:-5px}.su .ca,[data-sg] .ca{width:18px;height:18px;margin-right:7px}

@@ -109,3 +109,5 @@ body:has(#hero .bc9) #ver-c{display:none!important}
 @media(max-width:820px){header .w>a img,header img{height:50px!important;max-height:none!important;max-width:none!important}.gal .gr{max-height:52svh}}
 .it .f img,#av .f img,.suma .f img{object-fit:cover!important}
 #vista .p .im{background:#f3f1e6}
+/* control 1/1 */
+.nu9 .m9{display:none}@media(max-width:820px){.nu9 .m9{display:inline}#hero .nu9 span{white-space:nowrap}}@media(max-width:389px){#hero .nu9 b{font-size:43px}#hero .pi9 .btn{padding-inline:12px;font-size:15px}}

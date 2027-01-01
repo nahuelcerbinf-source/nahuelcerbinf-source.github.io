@@ -111,7 +111,7 @@ ${resena()}<section${T.grilla=='limpia'?' class="gr-limpia"':''}><div class="w">
 /* ---- cuentas del carrito ---- */
 const precio=b=>prod(b.id).v[b.k].p*(b.promo?1-T.sumar.off/100:1),unidades=()=>carro.reduce((a,b)=>a+b.q,0);
 function cuentas(){const n=carro.reduce((a,b)=>a+(b.promo?0:b.q),0),base=carro.reduce((a,b)=>a+(b.promo?0:precio(b)*b.q),0),sub=carro.reduce((a,b)=>a+precio(b)*b.q,0),o=off(n),des=Math.round(base*o/100),en=E?opcion().p||0:0;return {o,sub,des,en,tot:sub-des+en}}
-const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):opcion().p===0?'Gratis':'A definir'):'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
+const filas=c=>`<div class="ds"><span>${E?'Subtotal (sin envío):':'Subtotal:'}</span><span>${plata(c.sub)}</span></div>${c.o?`<div class="ds"><span>Llevando más, ${c.o}% ${EJ()}</span><span>−${plata(c.des)}</span></div>`:''}<div class="ds"><span>${E?'Envío:':'Entrega:'}</span><span>${E?(c.en?plata(c.en):opcion().p===0?'Gratis':'A definir'):T.corta?T.corta(c.sub):/c[oó]digo postal/.test(T.coordina||'')?'Según tu código postal':'A coordinar'}</span></div><div class="tot"><span>Total:</span><span id="tot">${plata(c.tot)}</span></div>`;
 const detalle=b=>{const p=prod(b.id),v=p.v[b.k];const vn=b.vn??v.n;return `${vn?`<small>${vn}</small>`:''}${b.s?`<small>${resumen(b.s)}</small>`:''}${b.d?`<small>Para el ${b.d}, a confirmar</small>`:''}${b.promo?EJ('Ejemplo con '+T.sumar.off+'%'):''}`};
 const resumen=s=>T.sabores.map((x,i)=>[s.filter(y=>y==i).length,x.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 function pc(){const n=unidades();$('#n').textContent=n;$('#vn').textContent=n;$('#ver-c').hidden=!n||location.hash=='#/compra';$('#pie').hidden=!n;
@@ -129,7 +129,7 @@ const compra=()=>{if(!carro.length)return `<div class="w" style="padding:60px 0"
 const c=cuentas();return `<div class="w comp"><p class="mig"><a href="#/">Seguir comprando</a></p><h1>Revisá tu pedido</h1><div class="cq"><div>
 <div class="tj"><h2>Tu compra</h2>${carro.map(b=>`<div class="it"><div class="f">${im(prod(b.id).v[b.k].i)}</div><div>${b.q} x ${prod(b.id).n}${detalle(b)}</div><b>${plata(precio(b)*b.q)}</b></div>`).join('')}</div>
 <div class="tj"><h2>Entrega</h2>${E?`<p><b>${opcion().n}</b><br>${(opcion().d||'').replace(/\.$/,'')}. ${/^\d/.test(zona().cp)?'CP ':''}${zona().cp.replace(/^./,c=>c.toUpperCase())}.</p>`:`<p>${T.coordina}</p>`}</div>
-<div class="tj"><h2>Pago</h2><p>${T.pagos}.</p></div></div>
+${T.pagos?`<div class="tj"><h2>Pago</h2><p>${T.pagos}.</p></div>`:''}</div>
 <div class="tj re"><h2>Total</h2>${filas(c)}${T.resenas?.puntaje?`<p class="conf"><span class="est" aria-hidden="true">★★★★★</span> ${T.resenas.puntaje} en Google</p>`:''}<div class="fin"><b>Hasta acá llega el boceto.</b> No se compró nada. En la tienda de verdad, acá se completan los datos y ${T.cobra||'se paga con Tiendanube, como siempre'}.</div><a class="lk" href="${T.real}" target="_blank" rel="noopener">Ir a la tienda real</a></div></div></div>`};
 
 /* ---- navegación ---- */

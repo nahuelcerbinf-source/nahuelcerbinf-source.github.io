@@ -122,3 +122,5 @@ h1,h2,h3{font-weight:800;letter-spacing:-.03em}h2{font-size:clamp(32px,4vw,66px)
 @media(max-width:820px){#sillones,#comedores,#resenas{scroll-margin-top:190px}header .w>a img,header img{height:34px!important}.ba9{position:static}.ba9 .te7{overflow-x:auto;margin-inline:calc(50% - 50vw);padding:4px 16px;scrollbar-width:none;width:100vw;box-sizing:border-box}.gal .gr{aspect-ratio:1.15!important}}
 @media(max-width:760px){.lg9,.g.rel.lg9,.cx9{grid-template-columns:minmax(0,1fr)!important;gap:34px}.cx9 .lt9,.cx9 .lt9:nth-child(-n+2){grid-column:auto}.lt9 .fi9{display:flex}.lt9 .mas{width:auto;margin:0;padding:6px 20px}.lt9>p{font-size:16px}.p9 b{font-size:22px}}
 .te7.ft7{align-content:flex-start;height:auto}@media(max-width:820px){.tp9{gap:18px!important;padding-inline:0!important}.tp9 button{padding-inline:0!important}}
+/* control 1/1 */
+.so7.ta em{opacity:0!important}@media(min-width:821px) and (max-height:430px){.tm7{height:max(200px,calc(100svh - 164px))}.pi7{padding-block:2px}#hero .tm7 .btn{min-height:32px}}

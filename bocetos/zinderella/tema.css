@@ -114,3 +114,5 @@ h2{font-size:clamp(32px,3.8vw,62px);line-height:1.03;letter-spacing:-.012em;text
 h1,h2,h3,.ta8 b,.nu8,.nf9 b,.ot9 select{font-variant-numeric:lining-nums!important}
 #hero .pr8 em{font-style:normal}@media(max-width:820px){#hero .pr8 em{display:none}}.nota5 .est,.co .rg>span{background:linear-gradient(90deg,var(--oro) 86%,#00000030 86%)!important;-webkit-background-clip:text!important;background-clip:text!important}
 @media(min-width:821px) and (max-height:430px){.mi8{display:none}}
+/* control 1/1 */
+.ot9 select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}.ec8:has(~.si) .nu8{opacity:0}@media(min-width:821px) and (max-height:430px){.tx8{gap:4px;padding-block:3px}.ta8 button{min-height:30px}#hero .pr8 span{font-size:12.5px;line-height:1.15}}

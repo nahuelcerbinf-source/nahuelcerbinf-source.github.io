@@ -11,7 +11,7 @@ const APTO=['Sin gluten','Kosher','Vegano'];
 const MO=[
 ['d0','c0','f0_2','#6b3216','#fff3e6','#3a1808','50% 72%','Alfajores','Caja de 6. Chocolate y dulce de leche.'],
 ['d21','c21','f21_2','#c2472e','#fff4ea','#4a1a0c','50% 88%','Conitos','Caja de 6. Una galletita y una torre de dulce.'],
-['d5','c5','fbol','#134b73','#eef7ff','#08243a','50% 62%','Frozen','Frambuesas de El Bolsón, en un bocado. 140 g.'],
+['d5','c5','fbol','#134b73','#eef7ff','#08243a','50% 62%','Frozen','Frambuesas de El Bolsón, en un bocado. 140 g.'],
 ['d8','c8','f8_1','#f0b92f','#3a1d0c','#6b3216','50% 66%','Bombones','Caja de 6. Las clásicas figuritas.'],
 ['d56','c56','f56_2','#5d6b12','#f8fbe0','#2f360a','50% 42%','Dubai','Crema de pistachos y masa kadaifi crocante.'],
 ['d27','c28','f23_3','#7a1f45','#ffeef4','#3c0d21','50% 78%','Dulces','Cerezas y azúcar. Nada más.']];

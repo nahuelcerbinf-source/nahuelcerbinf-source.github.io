@@ -237,3 +237,5 @@ header{border-bottom:1px solid var(--linea)}
 /* las estrellas, llenas hasta la nota real */
 .nota5 .est,.co .rg>span,.conf .est{background:linear-gradient(90deg,var(--oro) 86%,#00000030 86%);-webkit-background-clip:text;background-clip:text;color:#0000!important}
 .nota5 .est{display:inline-block;width:max-content;justify-self:start;align-self:flex-start}
+/* control 1/1 */
+@media(max-width:820px){#hero .so-t h1{font-size:30px}}

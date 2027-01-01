@@ -109,3 +109,5 @@ h2{font-size:clamp(36px,4.2vw,72px);line-height:.98}
 #zapatos,#adentro,#cuidado,#local{scroll-margin-top:125px}@media(max-width:820px){#zapatos,#adentro,#cuidado,#local{scroll-margin-top:200px}}#adentro{scroll-margin-top:90px}
 .co .tj:has(>div>.ops){display:none!important}.nota5 strong,.co .precio{font-family:var(--t)!important;font-weight:650!important;letter-spacing:-.03em}.co .precio{font-size:clamp(28px,2.3vw,36px)!important}
 #vista .gal button,#vista .gal .gr,#vista .gal img{background:#f3e8da!important}
+/* control 1/1 */
+.mu7.no i{opacity:1;position:relative}.mu7.no i::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 calc(50% - 2px),#fff 0,#fff calc(50% + 1px),#24140c 0,#24140c calc(50% + 2px),#0000 0)}.mu7.no span{opacity:.72}.mu7.no[aria-pressed=true] i::after{content:none}

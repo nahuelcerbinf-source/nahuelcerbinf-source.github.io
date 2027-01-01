@@ -87,3 +87,5 @@ body:has(#hero .ja0) #ver-c{display:none!important}
 .it .f img,#av .f img,.suma .f img{object-fit:cover!important}
 #vista .p .im{background:#f4ece4}
 .co .precio{font-family:var(--h)!important;font-weight:750!important}
+/* control 1/1 */
+@media(min-width:821px) and (max-height:430px){#hero .ja0 h1{paint-order:stroke;-webkit-text-stroke:7px #ffe7cd}}

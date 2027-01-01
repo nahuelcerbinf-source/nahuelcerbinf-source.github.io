@@ -129,3 +129,5 @@ h1,h2,h3,.ta8 b,.nu8,.nf9 b,.ot9 select{font-variant-numeric:lining-nums!importa
 header .w>a img,header img{height:66px!important}@media(max-width:820px){header .w>a img,header img{height:54px!important}.gal .m [aria-pressed=true]{display:block}.gal .m{display:flex!important;gap:8px}.me9 .w{grid-template-columns:1fr}.me9 img{min-height:0;height:210px;object-position:50% 20%}.tb9{font-size:16px}.tb9 th,.tb9 td{padding:6px 10px}}
 .av9{margin:0 0 10px;font-size:16px;line-height:1.35;color:#2c1b12;font-weight:600}
 @media(max-width:760px){.p9 i{white-space:nowrap}}
+/* control 1/1 */
+.ot9 select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}

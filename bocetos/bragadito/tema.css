@@ -91,3 +91,5 @@ body:has(#hero .br0) #ver-c{display:none!important}
 #vista .p .im{background:#3a1709}
 .co .precio{font-family:var(--h)!important;font-weight:400!important}
 .do9 li{display:block;min-width:0;height:auto}.do9 img{height:auto!important}
+/* control 1/1 */
+.tb0:before{background:none}@media(min-width:821px){.tb0:before{background:linear-gradient(#0000 calc(100% - 4px),#140802 0)}}
