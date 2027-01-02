@@ -57,3 +57,4 @@ header,header .w{background:#efeeea}header .w{height:84px}header img{width:auto;
 #hero .etq p,#hero .etq .nom{color:#33382b;text-shadow:none}#hero .etq .tra b{color:#8a4a1c}#hero .etq .mide{color:#59604d}
 @media (min-width:1100px){body.ficha #vista>.w:first-child{max-width:1340px}.fi.f-clara{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:36px}.fi .gal .gr{aspect-ratio:5/6}.fi .gal .gr img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}}
 /* cinta */.anuncios{--gira-f:#8a5a2c;--gira-t:#fff}
+/* iPhone: la foto se estiraba sobre el texto */.mues .nom img{height:auto;align-self:start}

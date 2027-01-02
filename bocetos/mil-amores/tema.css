@@ -49,3 +49,4 @@ header{background:#fff}header img{width:104px;height:auto}
 @media (min-width:821px){section .g.g.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 section .g.g.rel>.p.p{grid-column:auto!important;grid-row:auto!important}
 /* cinta */.anuncios{--gira-f:#b03a35;--gira-t:#ffffff}
+/* iPhone: la foto se estiraba sobre el texto */.regla img{height:auto;align-self:start}
