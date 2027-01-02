@@ -301,3 +301,9 @@ function importe(){if(ocupado)return;const p=actual(),b=$('.add [data-add]');if(
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-pack]');if(t&&T.packs){cant=+t.dataset.pack;$('.add .cant span').textContent=cant;$('.fija b').textContent=plata(aPagar(actual(),ki(actual()),cant))}importe()});
 new MutationObserver(l=>{if(l.some(m=>m.type!='childList'||[...m.addedNodes,...m.removedNodes].some(n=>!/^B-/.test(n.nodeName)&&!n.classList?.contains('imp'))))importe()}).observe($('#vista'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled']});
 let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;saca($('.add .imp'));importe()}});document.fonts?.ready.then(()=>{saca($('.add .imp'));importe()});importe()})();
+/* menú del celular: si los links quedan del mismo color que el panel (tiendas de encabezado oscuro), el panel toma el color del encabezado */
+document.addEventListener('click',e=>{if(!e.target.closest?.('#mn'))return;const n=document.querySelector('header nav.ab'),a=n&&[...n.querySelectorAll('a')].find(x=>x.offsetHeight);if(!a)return;
+ const num=c=>(c.match(/[\d.]+/g)||[]).map(Number),lz=c=>{const m=num(c).slice(0,3).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*m[0]+.7152*m[1]+.0722*m[2]},ct=(x,y)=>(Math.max(x,y)+.05)/(Math.min(x,y)+.05),
+ fo=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor,m=num(c);if(m.length==3||m[3]>.9)return c}return 'rgb(255,255,255)'},t=lz(getComputedStyle(a).color);
+ if(ct(t,lz(fo(n)))>=3)return;let f=fo(document.querySelector('header .w')||n.parentElement);if(ct(t,lz(f))<3)f=t>.4?'#151515':'#fff';
+ document.head.insertAdjacentHTML('beforeend',`<style>header nav.ab{background:${f}!important;border-color:${t>.4?'#ffffff30':'#00000020'}!important}</style>`)});
